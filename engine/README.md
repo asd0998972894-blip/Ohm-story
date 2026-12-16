@@ -20,6 +20,9 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 | `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk`), การหายใจ (`idle`), กะพริบตา, easing, keyframe |
 | `lib/stage.js` | renderer, mood แสง (`mystery`, `day`, `sunset`, `danger`, `interior`, `studio`), พื้นแบบ baseplate, ต้นไม้, ตึก, หิน, ไฟถนน, ฝุ่นลอย, กล้อง (`cameraAt`, `SHOTS`), bloom, vignette |
 | `lib/nature.js` | **ฉากธรรมชาติแบบสมจริง (ไม่ใช่บล็อก)**: ท้องฟ้าไล่สี+ดวงอาทิตย์ (`sky`), พื้นดินเป็นเนินพร้อมทางเดิน (`terrain` → `heightAt`, `pathAt`, `isPath`), ป่าต้นไม้ใบกลม/สน (`forest`), หญ้าไหวตามลม (`grassField`), ดอกไม้ (`flowers`), หินมีมอส (`rocks`), ลำแสง (`lightShafts`) ต้องเรียก `tick(t)` ทุกเฟรมเพื่อให้ลมพัด ตัวอย่าง: `shots/test_nature_forest.js` |
+| `lib/town.js` | **เมืองยุโรปเก่าแบบสมจริง**: ถนนหิน (`street`), บ้านเรียงแถว (`house`, `streetRow`), หอนาฬิกาที่เข็มเดินได้และระฆังแกว่งได้ (`clockTower`, `clockFace`, `tickTime`), ไฟถนน (`lampPost`), ป้ายประกาศข้อความไทยที่เน้นทีละข้อได้ (`noticeBoard`), ซุ้มประตูเมือง (`townGate`), ฉากในร่ม (`room`, `table`, `chair`, `wallClock`, `hangingLamp`, `bed`, `windowFrame`, `curtains`, `guestBook`) และฟอนต์ไทย (`loadFonts`) ชิ้นที่อยู่นิ่งจะรวม mesh ด้วย `Batcher` ให้เรนเดอร์เร็ว ตัวอย่าง: `episodes/dayfall/` |
+| `lib/npc.js` | **ตัวละครประกอบแบบบล็อก** (`createNPC({ preset })`: waiter, oldMan, townMan, townWoman, baker, child, farmer, lady) ใช้ข้อต่อและท่าทางชุดเดียวกับโอม มี `setOpacity` (ค่อย ๆ หายไป) และ `setTint` |
+| `assets/fonts/` | ฟอนต์ไทยฟรี (Kanit, Chonburi, สัญญา OFL ใช้เชิงพาณิชย์ได้) |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `shots/` | ตัวอย่าง: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า), `demo_forest_walk.js` (เดินในป่ากลางคืน) |
 
