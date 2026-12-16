@@ -7,7 +7,7 @@ export default {
     scene.background.set(0xa8e0d0); scene.fog.color.set(0xb8e8d8); scene.fog.near = 30; scene.fog.far = 120;
     lights.key.position.set(8, 16, 10);
     const main = W.floatingIsland(scene, 0, -0.6, 0, { w: 12, seed: 1 });
-    W.floatingIsland(scene, -16, 5, -22, { w: 16, seed: 2 });
+    W.floatingIsland(scene, -16, 5, -22, { w: 26, seed: 2 });
     const cs = W.castle(scene, -16, -22, { wall: 0xe8f0e0, roof: 0x3a9a6a, flag: 0x9affc0, s: 0.8 }); cs.group.position.y = 5.6;
     const isl = [[18, -6, -18, 7], [14, 10, -30, 5], [-20, -8, 6, 6], [22, 2, 8, 4]].map(([x, y, z, w], i) => W.floatingIsland(scene, x, y, z, { w, seed: i + 5 }));
     for (let i = 0; i < 3; i++) lib.tree(scene, -3 + i * 3, -3.5, { h: 3, color: 0x4aa060, seed: i });

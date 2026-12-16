@@ -6,7 +6,7 @@ export default {
   setup({ scene, createOhm, lib, lights }) {
     lights.key.position.set(-6, 16, -20); lights.key.intensity = 2.4;
     W.forest(scene, lib, { seed: 18, zMin: -10, zMax: 30, path: 7 });
-    const r = lib.rng(4); for (let i = 0; i < 40; i++) { const x = (r() - 0.5) * 90, z = -30 - r() * 40; if (Math.abs(x) > 16) lib.tree(scene, x, z, { h: 7 + r() * 6, color: 0x1f4f2e, seed: i + 300 }); }
+    const r = lib.rng(4); for (let i = 0; i < 40; i++) { const x = (r() - 0.5) * 90, z = -30 - r() * 40; if (Math.abs(x) > 26) lib.tree(scene, x, z, { h: 7 + r() * 6, color: 0x1f4f2e, seed: i + 300 }); }
     const T = W.temple(scene, { x: 0, z: -34, s: 1 });
     const ohm = createOhm(); ohm.root.rotation.y = Math.PI; scene.add(ohm.root);
     const flies = lib.particles(scene, { count: 200, area: 40, height: 8, color: 0xd8f0ff, size: 0.12, seed: 18 });

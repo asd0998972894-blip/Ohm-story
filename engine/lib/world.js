@@ -209,7 +209,7 @@ function flagCloth(color) {
   return m;
 }
 export function castle(scene, x, z, { wall = 0x8a8a92, roof = 0xb03020, flag = 0xff4020, s = 1, seed = 1, windowGlow = 0xffc070 } = {}) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s);
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s * 2);   // x2: castles tower over the characters
   const W = N.envMat('brick', wall), Wd = N.envMat('brick', shade(wall, -0.06)), R = N.envMat('roof', roof), wood = N.envMat('wood', 0x4a3220);
   const M = (geo, m) => N.mesh(geo, m);
   // curtain walls around a courtyard
@@ -245,19 +245,21 @@ export function castle(scene, x, z, { wall = 0x8a8a92, roof = 0xb03020, flag = 0
 }
 
 export function house(scene, x, z, { wall = 0xc8b48a, roof = 0x8a3a2a, s = 1, ry = 0, lit = true } = {}) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s); g.rotation.y = ry;
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s * 2.6); g.rotation.y = ry;   // door ≈ character height
   const P = N.envMat('plaster', wall), T = N.envMat('wood', 0x4a3020);
-  g.add(at(N.mesh(new THREE.BoxGeometry(4, 2.8, 3.6), P), 0, 1.7, 0));
-  g.add(at(N.mesh(new THREE.BoxGeometry(4.2, 0.5, 3.8), N.envMat('rock', 0x7a7468)), 0, 0.25, 0));                 // stone footing
-  for (const [px, pz] of [[-2, 1.8], [2, 1.8], [-2, -1.8], [2, -1.8]]) g.add(at(N.mesh(new THREE.BoxGeometry(0.22, 2.8, 0.22), T), px, 1.7, pz)); // timber frame
-  for (const pz of [1.82, -1.82]) g.add(at(N.mesh(new THREE.BoxGeometry(4.1, 0.18, 0.12), T), 0, 3.0, pz));
-  const rf = N.gableRoof(4, 3.6, 2.1, N.envMat('roof', roof), P, 0.4); g.add(at(rf, 0, 3.1, 0));
-  g.add(at(N.mesh(new THREE.BoxGeometry(0.6, 1.6, 0.6), N.envMat('brick', 0x7a6a5a)), 1.1, 4.4, -0.6));               // chimney
-  g.add(at(N.mesh(new THREE.BoxGeometry(0.95, 1.75, 0.12), T), 0, 1.37, 1.82));
+  g.add(at(N.mesh(new THREE.BoxGeometry(4, 3, 3.6), P), 0, 1.8, 0));
+  g.add(at(N.mesh(new THREE.BoxGeometry(4.2, 0.3, 3.8), N.envMat('rock', 0x7a7468)), 0, 0.15, 0));                 // stone footing
+  g.add(at(N.mesh(new THREE.BoxGeometry(1.5, 0.15, 0.5), N.envMat('rock', 0x7a7468)), 0, 0.08, 2.05));             // door step
+  for (const [px, pz] of [[-2, 1.8], [2, 1.8], [-2, -1.8], [2, -1.8]]) g.add(at(N.mesh(new THREE.BoxGeometry(0.2, 3, 0.2), T), px, 1.8, pz)); // timber frame
+  for (const pz of [1.82, -1.82]) g.add(at(N.mesh(new THREE.BoxGeometry(4.1, 0.16, 0.12), T), 0, 3.25, pz));
+  const rf = N.gableRoof(4, 3.6, 2.1, N.envMat('roof', roof), P, 0.4); g.add(at(rf, 0, 3.3, 0));
+  g.add(at(N.mesh(new THREE.BoxGeometry(0.55, 1.6, 0.55), N.envMat('brick', 0x7a6a5a)), 1.1, 4.6, -0.6));               // chimney
+  g.add(at(N.mesh(new THREE.BoxGeometry(1.1, 2.2, 0.12), T), 0, 1.4, 1.82));                                       // door
+  g.add(at(N.mesh(new THREE.SphereGeometry(0.06, 10, 8), mat(0xb09040, { metal: 0.8, rough: 0.3 })), 0.38, 1.35, 1.9));
   for (const s2 of [-1, 1]) {
-    g.add(at(N.mesh(new THREE.BoxGeometry(0.75, 0.75, 0.08), lit ? glowMat(0xffb060, 1.4) : mat(0x1a1a1a, { rough: 0.2 })), s2 * 1.25, 1.95, 1.83));
-    g.add(at(N.mesh(new THREE.BoxGeometry(0.95, 0.12, 0.16), T), s2 * 1.25, 1.52, 1.86));
-    g.add(at(N.mesh(new THREE.BoxGeometry(0.06, 0.75, 0.1), T), s2 * 1.25, 1.95, 1.86));
+    g.add(at(N.mesh(new THREE.BoxGeometry(0.7, 0.7, 0.08), lit ? glowMat(0xffb060, 1.4) : mat(0x1a1a1a, { rough: 0.2 })), s2 * 1.3, 2.1, 1.83));
+    g.add(at(N.mesh(new THREE.BoxGeometry(0.9, 0.1, 0.16), T), s2 * 1.3, 1.7, 1.86));
+    g.add(at(N.mesh(new THREE.BoxGeometry(0.05, 0.7, 0.1), T), s2 * 1.3, 2.1, 1.86));
   }
   scene.add(g); return g;
 }
@@ -492,7 +494,7 @@ export function throne(scene, { x = 0, z = 0, color = 0x7a140c, gold = 0xd4af37,
 
 // Ancient temple exterior (for the forest reveal)
 export function temple(scene, { x = 0, z = 0, s = 1, stone = 0x8a8a7a, moss = 0x3a6a3a, glow = 0xdde8ff } = {}) {
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s);
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.scale.setScalar(s * 1.8);   // x1.8: door taller than the characters
   const S = N.envMat('brick', stone), Sd = N.envMat('brick', shade(stone, -0.08)), Mo = N.envMat('leaves', moss);
   for (let i = 0; i < 4; i++) g.add(at(N.mesh(new THREE.BoxGeometry(18 - i * 1.6, 0.7, 12 - i * 1.2), i % 2 ? S : Sd), 0, 0.35 + i * 0.7, 0));   // steps
   for (let i = 0; i < 6; i++) {
@@ -612,23 +614,23 @@ export function shake(t, amount = 0.2) {
 
 // ---------- whole-set builders (reused across episodes) ----------
 // Village: ring of houses around a dirt square, trees outside. burning:true puts fire on some roofs.
-export function village(scene, lib, { burning = false, seed = 21, radius = 16, n = 9 } = {}) {
+export function village(scene, lib, { burning = false, seed = 21, radius = 27, n = 10 } = {}) {
   const r = rng(seed), fires = [];
-  N.ground(scene, { size: 200, color: 0x4a6a32, dirt: [{ x: 0, z: 0, r: radius - 1 }], tuftArea: 70 });
+  N.ground(scene, { size: 200, color: 0x4a6a32, dirt: [{ x: 0, z: 0, r: radius - 4 }], tuftArea: 90, size: 260 });
   const walls = [0xc8b48a, 0xb89a70, 0xd8c8a0, 0xa88a60], roofs = [0x8a3a2a, 0x5a4a3a, 0x6a2a1a, 0x7a5a30];
   for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2 + 0.2, rr = radius + r() * 4;
+    const a = (i / n) * Math.PI * 2 + 0.2, rr = radius + r() * 5;
     const x = Math.sin(a) * rr, z = Math.cos(a) * rr;
-    if (z > radius * 0.6 && Math.abs(x) < 8) continue; // keep the camera side open
+    if (Math.abs(z) > radius * 0.6 && Math.abs(x) < 10) continue; // keep the camera side and the road open
     const s = 0.9 + r() * 0.3;
     house(scene, x, z, { wall: walls[i % 4], roof: roofs[(i + 1) % 4], ry: a + Math.PI, s, lit: !burning || i % 2 === 0 });
-    if (burning && i % 3 !== 1) fires.push(fire(scene, { x: x * 0.97, y: 3.6 * s, z: z * 0.97, n: 16, size: 1.5, h: 4.5, spread: 2.4, light: 10, seed: i + 3 }));
+    if (burning && i % 3 !== 1) fires.push(fire(scene, { x: x * 0.98, y: 9.5 * s, z: z * 0.98, n: 22, size: 3, h: 9, spread: 5, light: 14, seed: i + 3 }));
     // barrels and a fence piece beside some houses
-    if (i % 2 === 0) { const b = N.mesh(new THREE.CylinderGeometry(0.4, 0.45, 0.9, 16), N.envMat('wood', 0x6a4a2a)); b.position.set(x * 0.86 + Math.cos(a) * 2.6, 0.45, z * 0.86 - Math.sin(a) * 2.6); scene.add(b); }
+    if (i % 2 === 0) { const b = N.mesh(new THREE.CylinderGeometry(0.4, 0.45, 0.9, 16), N.envMat('wood', 0x6a4a2a)); b.scale.setScalar(1.6); b.position.set(x * 0.78 + Math.cos(a) * 4, 0.72, z * 0.78 - Math.sin(a) * 4); scene.add(b); }
   }
   for (let i = 0; i < 46; i++) {
-    const a = r() * Math.PI * 2, rr = radius + 10 + r() * 30;
-    N.tree(scene, Math.sin(a) * rr, Math.cos(a) * rr, { h: 5 + r() * 4, color: 0x2f6a34, seed: i + 50 });
+    const a = r() * Math.PI * 2, rr = radius + 16 + r() * 34;
+    N.tree(scene, Math.sin(a) * rr, Math.cos(a) * rr, { h: 7 + r() * 5, color: 0x2f6a34, seed: i + 50 });
   }
   for (let i = 0; i < 10; i++) { const a = r() * 6.28, rr = radius + 4 + r() * 12; lib.rock(scene, Math.sin(a) * rr, Math.cos(a) * rr, { s: 0.6 + r() * 0.8, seed: i + 3, color: 0x7a786e }); }
   return { fires, update(t, k = 1) { fires.forEach((f) => f.update(t, k)); } };
@@ -639,9 +641,9 @@ export function forest(scene, lib, { seed = 7, n = 120, zMin = -60, zMax = 40, p
   N.ground(scene, { size: 220, color: groundColor, path: path * 0.8, dirtColor: 0x3a3226, tuftArea: 70 });
   const r = rng(seed);
   for (let i = 0; i < n * 1.2; i++) {
-    const x = (r() - 0.5) * 80, z = zMin + r() * (zMax - zMin);
-    if (Math.abs(x) < path) continue;
-    N.tree(scene, x, z, { h: 7 + r() * 8, color: r() < 0.3 ? shade(color, 0.04) : color, seed: i, kind: r() < 0.55 ? 'conifer' : 'broad', trunk: 0x3a2a1e });
+    const x = (r() - 0.5) * 100, z = zMin + r() * (zMax - zMin), h = 7 + r() * 8;
+    if (Math.abs(x) - h * 1.5 * 0.45 < path + 1) continue;   // keep canopies off the path / camera
+    N.tree(scene, x, z, { h, color: r() < 0.3 ? shade(color, 0.04) : color, seed: i, kind: r() < 0.55 ? 'conifer' : 'broad', trunk: 0x3a2a1e });
   }
   for (let i = 0; i < 18; i++) lib.rock(scene, (r() < 0.5 ? -1 : 1) * (path * 0.6 + r() * 16), zMin + r() * (zMax - zMin), { s: 0.6 + r() * 1.2, seed: i, color: 0x5a6a5a });
   for (let i = 0; i < 6; i++) { // fallen logs

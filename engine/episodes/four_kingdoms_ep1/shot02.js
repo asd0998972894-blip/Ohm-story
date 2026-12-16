@@ -24,7 +24,7 @@ export default {
     const castles = K.map((k, i) => {
       const y = H(k.x, k.z);
       W.nature.rockPlatform(scene, { x: k.x, z: k.z, r: 14, h: 0.9, color: 0x8a8478, seed: i + 1 }).position.y = y;
-      const c = W.castle(scene, k.x, k.z, { ...k.castle, s: 2.6, seed: i }); c.group.position.y = y + 0.9; return c;
+      const c = W.castle(scene, k.x, k.z, { ...k.castle, s: 1.3, seed: i }); c.group.position.y = y + 0.9; return c;
     });
     // roads from the treaty stone to every kingdom + river to the western sea
     const segs = [];
@@ -49,7 +49,7 @@ export default {
     }
     W.instancedTrees(scene, green, { color: 0x3a8a3e }); W.instancedTrees(scene, dark, { color: 0x24602e }); W.instancedTrees(scene, dead, { color: 0x3a2a22, trunk: 0x2a1a14 });
     [[-40, 40], [35, 45], [-30, -60], [40, -70], [-60, 70], [60, 60], [20, -30], [-55, -45]].forEach(([vx, vz], j) => {
-      for (let h = 0; h < 4; h++) { const x = vx + (h % 2) * 9 - 4, z = vz + Math.floor(h / 2) * 9 - 4; const hs = W.house(scene, x, z, { s: 1.4, ry: j + h, wall: [0xd8c8a0, 0xc8b48a][h % 2], roof: [0x8a3a2a, 0x5a4a3a][j % 2] }); hs.position.y = H(x, z) - 0.2; }
+      for (let h = 0; h < 4; h++) { const x = vx + (h % 2) * 9 - 4, z = vz + Math.floor(h / 2) * 9 - 4; const hs = W.house(scene, x, z, { s: 0.6, ry: j + h, wall: [0xd8c8a0, 0xc8b48a][h % 2], roof: [0x8a3a2a, 0x5a4a3a][j % 2] }); hs.position.y = H(x, z) - 0.2; }
     });
     // treaty stone at the centre
     const ts = W.nature.mesh(new THREE.CylinderGeometry(5, 6, 3, 40), W.nature.envMat('marble', 0xdcd8cc)); ts.position.set(0, H(0, 0) + 1, 0); scene.add(ts);

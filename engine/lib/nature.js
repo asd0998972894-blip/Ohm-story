@@ -350,6 +350,7 @@ export function tree(scene, x, z, { h = 4, color = 0x2f7a3a, seed = 1, kind, tru
   const P = treeProto(kind, seed % 5), g = new THREE.Group();
   const col = new THREE.Color(color).offsetHSL((r() - 0.5) * 0.03, 0, (r() - 0.5) * 0.06).getHex();
   g.add(mesh(P.trunk, envMat('bark', trunk)), mesh(P.leaves, envMat('leaves', col)));
+  h *= 1.5;   // trees stand well above the characters
   g.position.set(x, y, z); g.scale.set(h * (0.9 + r() * 0.2), h, h * (0.9 + r() * 0.2)); g.rotation.y = r() * 6.28;
   scene.add(g); return g;
 }
