@@ -24,12 +24,24 @@ const q = new URLSearchParams(location.search);
 const shotPath = q.get('shot');
 const W = +(q.get('w') || 1080), H = +(q.get('h') || 1920);
 const shot = (await import('/' + shotPath)).default;
-const stage = createStage(document.getElementById('c'), { width: W, height: H, bloom: shot.bloom ?? 0.35 });
+const stage = createStage(document.getElementById('c'), { width: W, height: H, bloom: shot.bloom ?? 0.35, ao: shot.ao ?? true, dof: shot.dof !== false });
 const lights = applyMood(stage, shot.mood || 'mystery');
 const ctx = { THREE, stage, scene: stage.scene, camera: stage.camera, lights, createOhm, actions, lib: stageLib };
 const state = (await shot.setup?.(ctx)) || {};
 window.__duration = shot.duration;
-window.__renderAt = (t) => { shot.update?.(t, ctx, state); stage.render(); return true; };
+const focusOn = shot.focusOn ? (t) => shot.focusOn(t, ctx, state) : null;
+const hero = state.ohm || state.king || null;
+const _v = new THREE.Vector3();
+window.__renderAt = (t) => {
+  shot.update?.(t, ctx, state);
+  if (stage.bokehPass) {   // auto-focus on the hero's head (or the shot's own focus point)
+    let p = focusOn ? focusOn(t) : null;
+    if (!p && hero) { hero.joints.head.getWorldPosition(_v); _v.y += 0.6; p = _v; }
+    const u = stage.bokehPass.uniforms;
+    if (p) { u.focus.value = stage.camera.position.distanceTo(p); u.aperture.value = shot.aperture ?? 0.0018; } else u.aperture.value = 0;
+  }
+  stage.render(); return true;
+};
 window.__ready = true;
 if (q.get('preview')) { const t0 = performance.now(); const loop = () => { window.__renderAt(((performance.now() - t0) / 1000) % shot.duration); requestAnimationFrame(loop); }; loop(); }
 </script>

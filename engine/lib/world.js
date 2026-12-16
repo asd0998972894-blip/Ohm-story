@@ -636,3 +636,61 @@ export function blendLights(scene, lights, A, B, k) {
   lights.key.color.copy(c(A.key, B.key)); lights.key.intensity = A.ki + (B.ki - A.ki) * k;
   lights.rim.color.copy(c(A.rim, B.rim));
 }
+
+// ---------- continent: one connected land with a biome around each kingdom ----------
+// kingdoms: [{ x, z, biome: 'volcano'|'coast'|'highland'|'mountains', color }]. Returns { height(x,z), sea, update(t) }.
+function vnoise(x, z) { // smooth value-ish noise from sines (deterministic)
+  return Math.sin(x * 0.021 + 1.3) * Math.cos(z * 0.017 - 0.7) * 0.5 + Math.sin(x * 0.057 - z * 0.043 + 2.1) * 0.3
+    + Math.sin(x * 0.13 + z * 0.11) * Math.cos(z * 0.09 - x * 0.05) * 0.2;
+}
+export function continent(scene, { size = 460, seg = 150, kingdoms = [], grass = 0x5a9a44, seaLevel = 0, seaColor = 0x1f6ac0 } = {}) {
+  const K = kingdoms.map((k) => ({ ...k, c: new THREE.Color(k.color) }));
+  const G = new THREE.Color(grass), sand = new THREE.Color(0xd8c890), tmp = new THREE.Color();
+  const edge = size * 0.46;
+  function weights(x, z) { return K.map((k) => Math.exp(-Math.pow(Math.hypot(x - k.x, z - k.z) / (k.r || 70), 2))); }
+  function height(x, z) {
+    let h = 4.5 + vnoise(x, z) * 2.8;
+    const w = weights(x, z);
+    K.forEach((k, i) => {
+      const d = Math.hypot(x - k.x, z - k.z);
+      if (k.biome === 'volcano') { const v = Math.max(0, 1 - Math.hypot(x - k.x - (k.vx || 0), z - k.z - (k.vz || -38)) / 42); h += Math.pow(v, 1.3) * 46 - Math.pow(Math.max(0, v - 0.85) / 0.15, 2) * 8; }
+      if (k.biome === 'coast') { const s = Math.max(0, 1 - Math.hypot(x - k.x - (k.sx || -55), z - k.z - (k.sz || 0)) / 75); h -= s * 14; }
+      if (k.biome === 'highland') h += w[i] * 7 + w[i] * Math.abs(vnoise(x * 2, z * 2)) * 4;
+      if (k.biome === 'mountains') h += w[i] * (10 + Math.abs(Math.sin(x * 0.09) * Math.cos(z * 0.07)) * 30 + Math.abs(vnoise(x * 3, z * 3)) * 14) * Math.min(1, d / 18);
+    });
+    const e = Math.max(Math.abs(x), Math.abs(z)); if (e > edge) h -= (e - edge) * 0.6;  // continent shore falls into the ocean
+    return h;
+  }
+  const geo = new THREE.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI / 2);
+  const p = geo.attributes.position, cols = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) {
+    const x = p.getX(i), z = p.getZ(i), h = height(x, z); p.setY(i, h);
+    const w = weights(x, z); tmp.copy(G).offsetHSL(0, 0, vnoise(z, x) * 0.04);
+    let sw = 0; w.forEach((wi) => { sw += wi; });
+    K.forEach((k, j) => tmp.lerp(k.c, Math.min(1, w[j] * 1.25)));
+    if (h < seaLevel + 1.6) tmp.lerp(sand, 0.8);
+    if (h > 34) tmp.lerp(new THREE.Color(0xe8e4dc), Math.min(1, (h - 34) / 10) * 0.8 * (K.some((k, j) => k.biome === 'mountains' && w[j] > 0.3) ? 1 : 0));
+    cols[i * 3] = tmp.r; cols[i * 3 + 1] = tmp.g; cols[i * 3 + 2] = tmp.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(cols, 3)); geo.computeVertexNormals();
+  const land = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.92 }));
+  land.receiveShadow = true; scene.add(land);
+  const sea = water(scene, { w: size * 2.2, d: size * 2.2, seg: 60, color: seaColor, y: seaLevel, amp: 0.5, opacity: 0.95 });
+  return { land, sea, height, weights, update(t) { sea.update(t, { a: 0.5, flow: 0.8 }); } };
+}
+
+// Many simple blocky trees in one draw call each for trunks and leaves (for big landscapes).
+export function instancedTrees(scene, spots, { color = 0x2f7a3a, trunk = 0x5a3a22, s = 1 } = {}) {
+  const n = spots.length; if (!n) return null;
+  const tg = new THREE.BoxGeometry(0.9, 3, 0.9), lg = new THREE.BoxGeometry(3.4, 3.4, 3.4);
+  const T = new THREE.InstancedMesh(tg, mat(trunk), n), L = new THREE.InstancedMesh(lg, mat(color), n);
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+  spots.forEach(([x, y, z, k = 1], i) => {
+    const ss = s * k;
+    q.setFromEuler(e.set(0, (x * 13.7 + z * 7.1) % 6.28, 0));
+    m.compose(v.set(x, y + 1.5 * ss, z), q, sc.set(ss, ss, ss)); T.setMatrixAt(i, m);
+    m.compose(v.set(x, y + 4.2 * ss, z), q, sc.set(ss, ss * 1.1, ss)); L.setMatrixAt(i, m);
+  });
+  T.castShadow = L.castShadow = true; T.receiveShadow = L.receiveShadow = true;
+  scene.add(T, L); return { trunks: T, leaves: L };
+}

@@ -6,6 +6,8 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { progress, ease, lerp } from './actions.js';
 
 // deterministic random
@@ -14,7 +16,7 @@ export function rng(seed = 1) {
   return () => ((s = (s * 16807) % 2147483647) / 2147483647);
 }
 
-export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 } = {}) {
+export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35, ao = true, dof = true } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
   renderer.setSize(width, height, false);
@@ -30,23 +32,61 @@ export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 
   const composer = new EffectComposer(renderer);
   composer.setSize(width, height);
   composer.addPass(new RenderPass(scene, camera));
+  // ambient occlusion: soft contact shadows where blocks meet -> much stronger sense of depth
+  let aoPass = null;
+  if (ao) {
+    aoPass = new GTAOPass(scene, camera, width, height);
+    aoPass.output = GTAOPass.OUTPUT.Default; aoPass.blendIntensity = 0.85;
+    aoPass.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.4, thickness: 1.5, scale: 1.2, samples: 12 });
+    aoPass.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 });
+    composer.addPass(aoPass);
+  }
+  // depth of field (focus set per frame by the runner: on Ohm / the main character)
+  let bokehPass = null;
+  if (dof) { bokehPass = new BokehPass(scene, camera, { focus: 10, aperture: 0, maxblur: 0.006 }); composer.addPass(bokehPass); }
   const bloomPass = new UnrealBloomPass(new THREE.Vector2(width / 2, height / 2), bloom, 0.6, 0.85);
   composer.addPass(bloomPass);
   // cinematic grade: vignette + slight contrast + warm/cool split
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, vignette: { value: 0.35 }, contrast: { value: 1.06 }, tint: { value: new THREE.Vector3(1.0, 1.0, 1.0) } },
+    uniforms: { tDiffuse: { value: null }, vignette: { value: 0.38 }, contrast: { value: 1.1 }, saturation: { value: 1.14 }, tint: { value: new THREE.Vector3(1.0, 1.0, 1.0) } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette; uniform float contrast; uniform vec3 tint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette; uniform float contrast; uniform float saturation; uniform vec3 tint; varying vec2 vUv;
       void main(){ vec4 c = texture2D(tDiffuse, vUv);
-        c.rgb = (c.rgb - 0.5) * contrast + 0.5; c.rgb *= tint;
+        float l = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+        c.rgb = mix(vec3(l), c.rgb, saturation);
+        c.rgb = max(c.rgb, 0.0);
+        c.rgb *= mix(vec3(0.96, 1.0, 1.08), vec3(1.05, 1.01, 0.95), smoothstep(0.05, 0.6, l)); // cool shadows, warm highlights (multiplicative: never negative)
+        c.rgb = pow(c.rgb / 0.18, vec3(contrast)) * 0.18; c.rgb *= tint;   // contrast around mid-grey in linear light
+        c.rgb = max(c.rgb, 0.0);
         vec2 d = vUv - 0.5; d.x *= 0.75; float v = smoothstep(0.85, 0.2, length(d) * (1.0 + vignette));
         c.rgb *= mix(1.0 - vignette, 1.0, v); gl_FragColor = c; }`,
   });
   composer.addPass(grade);
   composer.addPass(new OutputPass());
 
+  // gradient sky dome: colours follow scene.background / fog each frame, so every shot gets a sky with depth
+  const skyMat = new THREE.ShaderMaterial({
+    uniforms: { top: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, bottom: { value: new THREE.Color() } },
+    vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform vec3 top; uniform vec3 horizon; uniform vec3 bottom; varying vec3 vP;
+      void main(){ float y = vP.y; vec3 c = y > 0.0 ? mix(horizon, top, pow(smoothstep(0.0, 0.75, y), 0.8)) : mix(horizon, bottom, smoothstep(0.0, 0.3, -y));
+        gl_FragColor = vec4(c, 1.0); }`,
+    side: THREE.BackSide, depthWrite: false, fog: false,
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(450, 32, 16), skyMat); sky.renderOrder = -1; sky.frustumCulled = false;
+  const tmpC = new THREE.Color();
+  sky.onBeforeRender = () => {
+    sky.position.copy(camera.position);
+    const bg = scene.background && scene.background.isColor ? scene.background : tmpC.set(0x101020);
+    const fogC = scene.fog ? scene.fog.color : bg;
+    skyMat.uniforms.top.value.copy(bg).multiplyScalar(0.55);
+    skyMat.uniforms.horizon.value.copy(fogC).lerp(new THREE.Color(1, 1, 1), 0.12);
+    skyMat.uniforms.bottom.value.copy(fogC);
+  };
+  scene.add(sky);
+
   return {
-    renderer, scene, camera, composer, bloomPass, grade,
+    renderer, scene, camera, composer, bloomPass, grade, aoPass, bokehPass, sky,
     render() { composer.render(); },
   };
 }
