@@ -2,7 +2,8 @@
   "enabledPlugins": {
     "superpowers@superpowers-dev": true,
     "impeccable@impeccable": true,
-    "task-observer@one-skill-to-rule-them-all": true
+    "task-observer@one-skill-to-rule-them-all": true,
+    "hyperframes@hyperframes": true
   },
   "extraKnownMarketplaces": {
     "superpowers-dev": {
@@ -21,6 +22,12 @@
       "source": {
         "source": "github",
         "repo": "rebelytics/one-skill-to-rule-them-all"
+      }
+    },
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
       }
     }
   }

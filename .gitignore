@@ -1,0 +1,7 @@
+# large render outputs (keep sources, plans and reports in git)
+episodes/**/renders/
+episodes/**/*.mp4
+!episodes/**/final.mp4
+node_modules/
+__pycache__/
+.DS_Store
