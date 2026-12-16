@@ -6,3 +6,8 @@ node_modules/
 __pycache__/
 .DS_Store
 node_modules/
+
+# regenerable audio (rebuild with audio/make_audio.py + ohm-audio-mix)
+episodes/**/audio/music.wav
+episodes/**/audio/sfx/
+episodes/**/mix.wav
