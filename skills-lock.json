@@ -1,5 +1,21 @@
 {
   "skills": {
+    "behind-the-person": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "d165ca3c03db8807fc2a84222840a1ed22a7434cef5b602527e2e26b5d38516e",
+      "installMode": "copy",
+      "skillPath": "skills/behind-the-person/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
+      "sourceType": "github"
+    },
+    "explainer": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "8039a09e22fba65ed6df8d5fa8219006d1171bd1452b8a34305c7fb88d7074b6",
+      "installMode": "copy",
+      "skillPath": "skills/explainer/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
+      "sourceType": "github"
+    },
     "huashu-motion": {
       "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
       "computedHash": "82bef6c4bb4d044667ae86f5ddc91ee7f7866e84c3691558b9ff7cfa85539cbd",
@@ -16,12 +32,36 @@
       "source": "JamesDimachkie/make-the-film",
       "sourceType": "github"
     },
+    "orbit-reel": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "7d7c97ad61b56b113a21edb140639523b344b35cd10dffe26d0fefab90778d73",
+      "installMode": "copy",
+      "skillPath": "skills/orbit-reel/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
+      "sourceType": "github"
+    },
+    "picture-stack": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "4f4acc4a4377c7e931d63a416a9706aa9a7f9222c8c10477612e37ead730ca85",
+      "installMode": "copy",
+      "skillPath": "skills/picture-stack/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
+      "sourceType": "github"
+    },
     "procedural-landscapes": {
       "commit": "f7c147a8ee3daaa2863b5cdae331ab2bb7b8f569",
       "computedHash": "76710d7297dd5bcbc2c1b8cf556b4147545f611345af8a8086ddb5581edf691c",
       "installMode": "copy",
       "skillPath": "SKILL.md",
       "source": "CK42BB/procedural-landscapes-threejs",
+      "sourceType": "github"
+    },
+    "ranking-list": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "b12d3511fc8fc0014fff6d41f1c76036e5d5b3152d1aa631333313a7ace16f11",
+      "installMode": "copy",
+      "skillPath": "skills/ranking-list/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
       "sourceType": "github"
     },
     "reanimate": {
@@ -38,6 +78,38 @@
       "installMode": "copy",
       "skillPath": "SKILL.md",
       "source": "rossark0/rossark-motion-skill",
+      "sourceType": "github"
+    },
+    "scene-switch": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "2be6a10347090703fa8dbcfa3719a955aea5d454ed8a48f18977526ff542d097",
+      "installMode": "copy",
+      "skillPath": "skills/scene-switch/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
+      "sourceType": "github"
+    },
+    "shape-shift": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "ebbf93622572a5ed56099ddbc0093944529b6860e6c7c50d6b7f8d0d49c17447",
+      "installMode": "copy",
+      "skillPath": "skills/shape-shift/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
+      "sourceType": "github"
+    },
+    "split-screen": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "beeb891b3dd576910ce665bc49e3a59bb6ca71c39b2e08817aac2a05303f5721",
+      "installMode": "copy",
+      "skillPath": "skills/split-screen/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
+      "sourceType": "github"
+    },
+    "storytelling": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "f296b773cad9265b340dc7261b20e1dc3fe37da9c00e04d3c46006a0d4a2c285",
+      "installMode": "copy",
+      "skillPath": "skills/storytelling/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
       "sourceType": "github"
     },
     "take-one": {
@@ -152,12 +224,28 @@
       "source": "cloudai-x/threejs-skills",
       "sourceType": "github"
     },
+    "trial-reels": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "002ed760842a959a4d89a8d23173188c3ed81f54605281d4d8a704627d60238d",
+      "installMode": "copy",
+      "skillPath": "skills/trial-reels/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
+      "sourceType": "github"
+    },
     "video-director": {
       "commit": "4ea7a14f5ef164587c39447387d270cd56a5c88b",
       "computedHash": "97169e09c861d14742213a4d44523586470f7b70b7607424999bb02a2f25b3c5",
       "installMode": "copy",
       "skillPath": "video-director/SKILL.md",
       "source": "win4r/video-director",
+      "sourceType": "github"
+    },
+    "visual-notes": {
+      "commit": "beff6b868a8c1bdfad8661bd8a298497e75568a3",
+      "computedHash": "10223af8e23b179802cc9f44baa0c1c8e2ee5570c80183b842047266754ededc",
+      "installMode": "copy",
+      "skillPath": "skills/visual-notes/SKILL.md",
+      "source": "artemnovitckii/claude-editing-skills",
       "sourceType": "github"
     }
   },

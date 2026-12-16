@@ -1,0 +1,1 @@
+Source: https://github.com/artemnovitckii/claude-editing-skills @ beff6b868a8c1bdfad8661bd8a298497e75568a3 (kit/ only; sample photos in assets/ deliberately not copied: no redistribution licence)

@@ -55,6 +55,11 @@ repo นี้คือระบบผลิตวิดีโอของช่
 - Skills วิดีโอจากชุด "8 สกิลฟรี": video-director (กำกับ/ตรวจ), take-one (ทีมโปรดักชันจำลอง),
   huashu-motion, rossark-motion-skill (ทำให้ภาพขยับ), explainroo, reanimate, argo, earshot (ฟังและตรวจเสียง), taste-skill, make-the-film (หนังสั้นจากโค้ด)
 - Skills ฉาก 3D: `threejs-*` 13 ตัว จาก cloudai-x/threejs-skills (lighting, materials, textures, shaders, postprocessing ฯลฯ) และ `procedural-landscapes` (ภูเขา น้ำ ท้องฟ้า พืชพรรณ)
+- Skills ตัดต่อวิดีโอที่ถ่ายจากกล้องจริง (คนพูดหน้ากล้อง) **ไม่ใช่สำหรับแอนิเมชันโอม**: `video-use` (ถอดเสียง ตัดช่วงเงียบ/คำผิด ใส่กราฟิกซ้อนและซับ, browser-use/video-use),
+  `manim-video` (แอนิเมชันอธิบายแบบคณิตศาสตร์), และ 11 สไตล์รีลจาก artemnovitckii/claude-editing-skills
+  (`trial-reels`, `behind-the-person`, `explainer`, `split-screen`, `ranking-list`, `storytelling`, `shape-shift`, `picture-stack`, `scene-switch`, `visual-notes`, `orbit-reel`; ใช้โค้ดกลางใน `.claude/kit/`)
+  - ข้อจำกัด: การถอดเสียงต้องใช้ ElevenLabs (video-use) หรือ Groq (kit) ซึ่งต้องมี API key และเครื่อง cloud นี้ยังเข้า host เหล่านั้นไม่ได้ ต้องขอผู้ใช้ก่อน
+  - ภาพตัวอย่างของสไตล์ภาพถ่าย (`assets/style-showcase`) ไม่ได้นำมา เพราะไม่มีสิทธิ์เผยแพร่ ให้ใช้ภาพของผู้ใช้เองหรือภาพที่มีสิทธิ์
 
 > **ลำดับความสำคัญ:** ถ้าวิธีการของ Skill ใดขัดกับ "กฎที่ห้ามละเมิด" ด้านบน ให้ทำตามกฎของ OHM STORY เสมอ
 > เช่น take-one, explainroo, argo และ make-the-film สร้างเสียงพากย์ได้ แต่ OHM ใช้**เสียงบรรยายไทยที่ผู้ใช้ส่งมาเท่านั้น**

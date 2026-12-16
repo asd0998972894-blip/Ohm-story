@@ -32,5 +32,7 @@
 | make-the-film | หนังสั้นจากโค้ด: ร่างทั้งเรื่องก่อน ทำช็อตยากก่อน วางเสียงตรงจังหวะ ตรวจไฟล์จริง | https://github.com/JamesDimachkie/make-the-film |
 | threejs-* (13 ตัว) | ความรู้ three.js: แสง วัสดุ ลวดลายผิว shader ภาพหลังเรนเดอร์ ฯลฯ ใช้ทำฉากหลังให้สวย | https://github.com/cloudai-x/threejs-skills |
 | procedural-landscapes | สร้างภูมิประเทศด้วยโค้ด: ภูเขา น้ำ ท้องฟ้า ต้นไม้หญ้า | https://github.com/CK42BB/procedural-landscapes-threejs |
+| video-use (+ manim-video) | ตัดต่อวิดีโอคนพูดหน้ากล้องด้วยการคุย: ถอดเสียง ตัดช่วงเงียบ กราฟิก ซับ | https://github.com/browser-use/video-use |
+| claude-editing-skills (11 สไตล์) | รีลคนพูดหลายสไตล์: ซับคาราโอเกะ ตัวหนังสือหลังตัวคน แบ่งจอ tier list ฯลฯ | https://github.com/artemnovitckii/claude-editing-skills |
 
 คู่มือการทำงานทั้งหมดอยู่ใน `CLAUDE.md`
