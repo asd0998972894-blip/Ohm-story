@@ -6,3 +6,13 @@
 - `characters/ohm/`: ตัวละครหลัก "โอม" (ใช้ทุกเรื่อง)
   - `ohm_reference_turnaround.png`: ภาพอ้างอิงหลัก
   - `ohm_character_bible.md`: กฎและรายละเอียดตัวละคร
+
+## Skills ที่ติดตั้งไว้ (โหลดอัตโนมัติเมื่อเปิดเซสชันกับ repo นี้)
+ตั้งค่าไว้ใน `.claude/settings.json` (plugins) และ `.claude/skills/`
+
+| Skill | หน้าที่ | ที่มา |
+|---|---|---|
+| Superpowers | บังคับวางแผนก่อนลงมือ, ตรวจงานก่อนบอกว่าเสร็จ | https://github.com/obra/superpowers |
+| Impeccable | งานดีไซน์หน้าเว็บ/UI ให้สวยและไม่ซ้ำแบบ | https://github.com/pbakaus/impeccable |
+| Task Observer | สังเกตการแก้งานซ้ำๆ แล้วเสนอปรับปรุง Skill (ต้องอนุมัติก่อน) | https://github.com/rebelytics/one-skill-to-rule-them-all |
+| Find Skills | ช่วยค้นหาและติดตั้ง Skill ใหม่ | https://github.com/vercel-labs/skills |
