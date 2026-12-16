@@ -30,5 +30,7 @@
 | earshot | ให้ AI "ฟัง" เสียง ตรวจเพลง/SFX ว่าตรงจังหวะภาพไหม (รันบน CPU) | https://github.com/Leonxlnx/earshot |
 | taste-skill | ช่วยเรื่องรสนิยมงานดีไซน์ ภาพอ้างอิง และตรวจในเบราว์เซอร์ | https://github.com/Leonxlnx/taste-skill |
 | make-the-film | หนังสั้นจากโค้ด: ร่างทั้งเรื่องก่อน ทำช็อตยากก่อน วางเสียงตรงจังหวะ ตรวจไฟล์จริง | https://github.com/JamesDimachkie/make-the-film |
+| threejs-* (13 ตัว) | ความรู้ three.js: แสง วัสดุ ลวดลายผิว shader ภาพหลังเรนเดอร์ ฯลฯ ใช้ทำฉากหลังให้สวย | https://github.com/cloudai-x/threejs-skills |
+| procedural-landscapes | สร้างภูมิประเทศด้วยโค้ด: ภูเขา น้ำ ท้องฟ้า ต้นไม้หญ้า | https://github.com/CK42BB/procedural-landscapes-threejs |
 
 คู่มือการทำงานทั้งหมดอยู่ใน `CLAUDE.md`
