@@ -28,5 +28,6 @@
 | video-director | Claude เป็นผู้กำกับ มีกฎเหล็ก ฮุก 3 วิ ตรวจก่อน-หลัง | https://github.com/win4r/video-director |
 | earshot | ให้ AI "ฟัง" เสียง ตรวจเพลง/SFX ว่าตรงจังหวะภาพไหม (รันบน CPU) | https://github.com/Leonxlnx/earshot |
 | taste-skill | ช่วยเรื่องรสนิยมงานดีไซน์ ภาพอ้างอิง และตรวจในเบราว์เซอร์ | https://github.com/Leonxlnx/taste-skill |
+| make-the-film | หนังสั้นจากโค้ด: ร่างทั้งเรื่องก่อน ทำช็อตยากก่อน วางเสียงตรงจังหวะ ตรวจไฟล์จริง | https://github.com/JamesDimachkie/make-the-film |
 
 คู่มือการทำงานทั้งหมดอยู่ใน `CLAUDE.md`

@@ -8,6 +8,14 @@
       "source": "alchaincyf/huashu-motion",
       "sourceType": "github"
     },
+    "make-the-film": {
+      "commit": "04f6df4952349a4f6a3abfb4e542f7e1d3817f78",
+      "computedHash": "b83a501ba253f4fb10d15891bfe680adb7bc95a3854f2848401abf5fe5e5cbbf",
+      "installMode": "copy",
+      "skillPath": "skills/make-the-film/SKILL.md",
+      "source": "JamesDimachkie/make-the-film",
+      "sourceType": "github"
+    },
     "reanimate": {
       "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
       "computedHash": "5c7f0f2362037d5a45ae799c54ae427631d797c2b8ce0c32cdfde111883b3e1c",
