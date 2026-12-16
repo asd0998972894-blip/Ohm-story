@@ -5,3 +5,4 @@ episodes/**/*.mp4
 node_modules/
 __pycache__/
 .DS_Store
+node_modules/

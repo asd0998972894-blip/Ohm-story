@@ -1,0 +1,12 @@
+{
+  "name": "ohm-engine",
+  "private": true,
+  "type": "module",
+  "description": "OHM STORY code-made 3D animation engine (three.js + headless Chromium + FFmpeg)",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  }
+}

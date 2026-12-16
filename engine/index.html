@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>OHM engine</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/node_modules/three/build/three.module.js",
+  "three/addons/": "/node_modules/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { createStage, applyMood } from '/lib/stage.js';
+import { createOhm } from '/lib/ohm.js';
+import * as actions from '/lib/actions.js';
+import * as stageLib from '/lib/stage.js';
+
+const q = new URLSearchParams(location.search);
+const shotPath = q.get('shot');
+const W = +(q.get('w') || 1080), H = +(q.get('h') || 1920);
+const shot = (await import('/' + shotPath)).default;
+const stage = createStage(document.getElementById('c'), { width: W, height: H, bloom: shot.bloom ?? 0.35 });
+const lights = applyMood(stage, shot.mood || 'mystery');
+const ctx = { THREE, stage, scene: stage.scene, camera: stage.camera, lights, createOhm, actions, lib: stageLib };
+const state = (await shot.setup?.(ctx)) || {};
+window.__duration = shot.duration;
+window.__renderAt = (t) => { shot.update?.(t, ctx, state); stage.render(); return true; };
+window.__ready = true;
+if (q.get('preview')) { const t0 = performance.now(); const loop = () => { window.__renderAt(((performance.now() - t0) / 1000) % shot.duration); requestAnimationFrame(loop); }; loop(); }
+</script>
+</body>
+</html>
