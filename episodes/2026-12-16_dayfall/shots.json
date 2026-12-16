@@ -1,0 +1,356 @@
+{
+ "episode": "2026-12-16_dayfall",
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "total": 170,
+ "shots": [
+  {
+   "id": "s01",
+   "start": 0,
+   "end": 6.65,
+   "duration": 6.65,
+   "narration_lines": [
+    "L01",
+    "L02"
+   ],
+   "description": "Hook: tower clock ticks then stops, pull back to the town at sunset",
+   "file": "engine/episodes/dayfall/s01.js"
+  },
+  {
+   "id": "s02",
+   "start": 6.65,
+   "end": 12.45,
+   "duration": 5.8,
+   "narration_lines": [
+    "L03"
+   ],
+   "description": "Aerial over the rooftops at sunset, crane down toward the street",
+   "file": "engine/episodes/dayfall/s02.js"
+  },
+  {
+   "id": "s03",
+   "start": 12.45,
+   "end": 21,
+   "duration": 8.55,
+   "narration_lines": [
+    "L04",
+    "L05"
+   ],
+   "description": "Ohm walks up the road and through the town gate (sign: เดย์ฟอลล์)",
+   "file": "engine/episodes/dayfall/s03.js"
+  },
+  {
+   "id": "s04",
+   "start": 21,
+   "end": 28.75,
+   "duration": 7.75,
+   "narration_lines": [
+    "L06"
+   ],
+   "description": "Ohm notices the big notice board, over-shoulder push-in",
+   "file": "engine/episodes/dayfall/s04.js"
+  },
+  {
+   "id": "s05",
+   "start": 28.75,
+   "end": 34.15,
+   "duration": 5.4,
+   "narration_lines": [
+    "L07"
+   ],
+   "description": "Board close-up, rule 1 lights up",
+   "file": "engine/episodes/dayfall/s05.js"
+  },
+  {
+   "id": "s06",
+   "start": 34.15,
+   "end": 43.25,
+   "duration": 9.1,
+   "narration_lines": [
+    "L08",
+    "L09"
+   ],
+   "description": "Rule 2, tilt up to the sun sinking behind the roofs (sunset -> dusk)",
+   "file": "engine/episodes/dayfall/s06.js"
+  },
+  {
+   "id": "s07",
+   "start": 43.25,
+   "end": 47.45,
+   "duration": 4.2,
+   "narration_lines": [
+    "L10"
+   ],
+   "description": "Rule 3 on the board",
+   "file": "engine/episodes/dayfall/s07.js"
+  },
+  {
+   "id": "s08",
+   "start": 47.45,
+   "end": 51.1,
+   "duration": 3.65,
+   "narration_lines": [
+    "L11"
+   ],
+   "description": "Ohm close-up reading; townspeople hurry home behind him",
+   "file": "engine/episodes/dayfall/s08.js"
+  },
+  {
+   "id": "s09",
+   "start": 51.1,
+   "end": 57.35,
+   "duration": 6.25,
+   "narration_lines": [
+    "L12"
+   ],
+   "description": "Rule 4, dolly back to Ohm small in front of the board (dusk)",
+   "file": "engine/episodes/dayfall/s09.js"
+  },
+  {
+   "id": "s10",
+   "start": 57.35,
+   "end": 63.5,
+   "duration": 6.15,
+   "narration_lines": [
+    "L13"
+   ],
+   "description": "Ohm shrugs it off and walks away; street lamps come on",
+   "file": "engine/episodes/dayfall/s10.js"
+  },
+  {
+   "id": "s11",
+   "start": 63.5,
+   "end": 71.45,
+   "duration": 7.95,
+   "narration_lines": [
+    "L14",
+    "L15"
+   ],
+   "description": "Restaurant at night: warm, diners, Ohm eating, waiter comes over",
+   "file": "engine/episodes/dayfall/s11.js"
+  },
+  {
+   "id": "s12",
+   "start": 71.45,
+   "end": 75.15,
+   "duration": 3.7,
+   "narration_lines": [
+    "L16"
+   ],
+   "description": "Ohm casually says the forbidden line to the waiter",
+   "file": "engine/episodes/dayfall/s12.js"
+  },
+  {
+   "id": "s13",
+   "start": 75.15,
+   "end": 79.7,
+   "duration": 4.55,
+   "narration_lines": [
+    "L17"
+   ],
+   "description": "Everyone freezes and turns to look at Ohm; light goes cold",
+   "file": "engine/episodes/dayfall/s13.js"
+  },
+  {
+   "id": "s14",
+   "start": 79.7,
+   "end": 87.4,
+   "duration": 7.7,
+   "narration_lines": [
+    "L18",
+    "L19"
+   ],
+   "description": "The waiter slowly turns and whispers",
+   "file": "engine/episodes/dayfall/s14.js"
+  },
+  {
+   "id": "s15",
+   "start": 87.4,
+   "end": 91.95,
+   "duration": 4.55,
+   "narration_lines": [
+    "L20"
+   ],
+   "description": "Wall clocks: pendulums and second hands stop together",
+   "file": "engine/episodes/dayfall/s15.js"
+  },
+  {
+   "id": "s16",
+   "start": 91.95,
+   "end": 94.55,
+   "duration": 2.6,
+   "narration_lines": [
+    "L21"
+   ],
+   "description": "Ohm runs through the night street",
+   "file": "engine/episodes/dayfall/s16.js"
+  },
+  {
+   "id": "s17",
+   "start": 94.55,
+   "end": 99.3,
+   "duration": 4.75,
+   "narration_lines": [
+    "L22"
+   ],
+   "description": "Hotel room: Ohm at the window, over-shoulder push",
+   "file": "engine/episodes/dayfall/s17.js"
+  },
+  {
+   "id": "s18",
+   "start": 99.3,
+   "end": 104.15,
+   "duration": 4.85,
+   "narration_lines": [
+    "L22"
+   ],
+   "description": "High angle: the whole town standing frozen in the street",
+   "file": "engine/episodes/dayfall/s18.js"
+  },
+  {
+   "id": "s19",
+   "start": 104.15,
+   "end": 108.7,
+   "duration": 4.55,
+   "narration_lines": [
+    "L23"
+   ],
+   "description": "The bell swings and tolls, red flash",
+   "file": "engine/episodes/dayfall/s19.js"
+  },
+  {
+   "id": "s20",
+   "start": 108.7,
+   "end": 114.4,
+   "duration": 5.7,
+   "narration_lines": [
+    "L24"
+   ],
+   "description": "An old man comes into the room",
+   "file": "engine/episodes/dayfall/s20.js"
+  },
+  {
+   "id": "s21",
+   "start": 114.4,
+   "end": 118.45,
+   "duration": 4.05,
+   "narration_lines": [
+    "L25"
+   ],
+   "description": "The old man explains (30 years in the same day)",
+   "file": "engine/episodes/dayfall/s21.js"
+  },
+  {
+   "id": "s22",
+   "start": 118.45,
+   "end": 125.3,
+   "duration": 6.85,
+   "narration_lines": [
+    "L26"
+   ],
+   "description": "Time loop: the same day spins past the clock tower, then stops",
+   "file": "engine/episodes/dayfall/s22.js"
+  },
+  {
+   "id": "s23",
+   "start": 125.3,
+   "end": 130.15,
+   "duration": 4.85,
+   "narration_lines": [
+    "L27"
+   ],
+   "description": "A frozen townsperson fades away (erased from tomorrow)",
+   "file": "engine/episodes/dayfall/s23.js"
+  },
+  {
+   "id": "s24",
+   "start": 130.15,
+   "end": 138.15,
+   "duration": 8,
+   "narration_lines": [
+    "L28",
+    "L29"
+   ],
+   "description": "Ohm asks how to fix the town; the old man looks down",
+   "file": "engine/episodes/dayfall/s24.js"
+  },
+  {
+   "id": "s25",
+   "start": 138.15,
+   "end": 142.3,
+   "duration": 4.15,
+   "narration_lines": [
+    "L30"
+   ],
+   "description": "Old man close-up: someone must stay for everyone",
+   "file": "engine/episodes/dayfall/s25.js"
+  },
+  {
+   "id": "s26",
+   "start": 142.3,
+   "end": 145.1,
+   "duration": 2.8,
+   "narration_lines": [],
+   "description": "Ohm at the window decides: closes his eyes, nods",
+   "file": "engine/episodes/dayfall/s26.js"
+  },
+  {
+   "id": "s27",
+   "start": 145.1,
+   "end": 149.05,
+   "duration": 3.95,
+   "narration_lines": [
+    "L31"
+   ],
+   "description": "Dawn: the tower clock starts moving again",
+   "file": "engine/episodes/dayfall/s27.js"
+  },
+  {
+   "id": "s28",
+   "start": 149.05,
+   "end": 153,
+   "duration": 3.95,
+   "narration_lines": [
+    "L32"
+   ],
+   "description": "Morning: people pour out of their houses, cheering",
+   "file": "engine/episodes/dayfall/s28.js"
+  },
+  {
+   "id": "s29",
+   "start": 153,
+   "end": 157.85,
+   "duration": 4.85,
+   "narration_lines": [
+    "L33"
+   ],
+   "description": "Guest book: Ohm's name fades from the page",
+   "file": "engine/episodes/dayfall/s29.js"
+  },
+  {
+   "id": "s30",
+   "start": 157.85,
+   "end": 161,
+   "duration": 3.15,
+   "narration_lines": [
+    "L34"
+   ],
+   "description": "Ohm alone in a grey frozen street; bright ghosts of tomorrow walk past",
+   "file": "engine/episodes/dayfall/s30.js"
+  },
+  {
+   "id": "s31",
+   "start": 161,
+   "end": 170,
+   "duration": 9,
+   "narration_lines": [
+    "L35"
+   ],
+   "description": "Final: Ohm on the clock tower, camera pulls away; clock stops",
+   "file": "engine/episodes/dayfall/s31.js"
+  }
+ ]
+}

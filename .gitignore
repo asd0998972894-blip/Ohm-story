@@ -8,3 +8,6 @@ __pycache__/
 node_modules/
 .claude/kit/.venv/
 .claude/kit/vendor/
+# audio that the episode scripts regenerate (make_narration.py, make_audio.py, ohm_mix.py)
+episodes/**/audio/**/*.wav
+episodes/**/mix.wav

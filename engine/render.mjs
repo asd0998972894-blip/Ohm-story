@@ -21,7 +21,7 @@ const fps = +opt('fps', 30), W = +opt('w', 1080), H = +opt('h', 1920);
 const shotRel = path.relative(ROOT, path.resolve(shotArg)).split(path.sep).join('/');
 if (shotRel.startsWith('..')) { console.error('shot file must be inside the engine folder (or a subfolder like episodes/...)'); process.exit(2); }
 
-const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const MIME = { '.js': 'text/javascript', '.mjs': 'text/javascript', '.html': 'text/html', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf', '.woff2': 'font/woff2' };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
