@@ -8,7 +8,7 @@ export default {
     scene.background.set(0x2a0a08); scene.fog.color.set(0x6a2010);
     W.ground2(scene, { color: 0x2e1610 });
     const r = lib.rng(3);
-    for (let i = 0; i < 14; i++) { const p = W.box(3 + r() * 4, 0.12, 2 + r() * 3, W.glowMat(0xff5a10, 1.8), 0.05); p.position.set((r() - 0.5) * 50, 0.05, -5 - r() * 30); scene.add(p); }
+    for (let i = 0; i < 14; i++) { const p = new W.THREE.Mesh(new W.THREE.CircleGeometry(1.5 + r() * 2, 24), W.glowMat(0xff5a10, 1.8)); p.rotation.x = -Math.PI / 2; p.scale.y = 0.5 + r() * 0.4; p.position.set((r() - 0.5) * 50, 0.06, -5 - r() * 30); scene.add(p); }
     for (let i = 0; i < 10; i++) lib.rock(scene, (r() - 0.5) * 40, -4 - r() * 25, { s: 1 + r() * 2, color: 0x2a1a14, seed: i });
     W.mountain(scene, -22, -40, { h: 24, w: 22, color: 0x3a2018, seed: 2 }); W.mountain(scene, 24, -45, { h: 30, w: 24, color: 0x341c16, seed: 3 });
     const cs = W.castle(scene, 0, -20, { wall: 0x5a2a22, roof: 0xc02010, flag: 0xff6020, s: 1.1 });

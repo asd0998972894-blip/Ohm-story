@@ -7,14 +7,15 @@ export default {
   duration: dur(10), mood: 'mystery', bloom: 0.4,
   setup({ scene, lib, lights }) {
     scene.background.set(0x2a3a5a); lights.key.position.set(-8, 14, 6); lights.key.intensity = 2.2;
-    lib.ground(scene, { size: 160, color: 0x3a5a40, studs: false });
-    const bed = W.box(14, 0.4, 160, W.mat(0x1a2a3a), 0.05); bed.position.set(0, -0.1, 0); scene.add(bed);
-    for (const s of [-1, 1]) { const bank = W.box(4, 1.2, 160, W.mat(0x5a6a4a), 0.3); bank.position.set(s * 8, 0.3, 0); scene.add(bank); }
+    lib.ground(scene, { size: 160, color: 0x3a5a40, tufts: false });
+    W.nature.grassTufts(scene, { area: 80, count: 4000, color: 0x4a6a48, keepOut: (x) => Math.abs(x) < 10.5 });
+    const bed = W.nature.mesh(new THREE.BoxGeometry(14, 0.4, 160), W.nature.envMat('dirt', 0x2a3a44)); bed.position.set(0, -0.1, 0); scene.add(bed);
+    for (const s of [-1, 1]) W.nature.mound(scene, { x: s * 8, z: 0, w: 6, d: 170, h: 1.0, kind: 'grass', color: 0x4a6a44, seed: 5 + s });
     const river = W.water(scene, { w: 12, d: 160, seg: 60, color: 0x1a5aa0, y: 0.35, amp: 0.5 });
     const r = lib.rng(6);
     for (let i = 0; i < 40; i++) { const s = r() < 0.5 ? -1 : 1; lib.tree(scene, s * (11 + r() * 25), (r() - 0.5) * 120, { h: 4 + r() * 4, color: 0x2a5a44, seed: i }); }
     const cs = W.castle(scene, -14, -50, { wall: 0xdde4ee, roof: 0x2a6ad8, flag: 0x4ad8ff, s: 1 });
-    const drops = []; for (let i = 0; i < 30; i++) { const d = W.box(0.25, 0.35, 0.25, W.mat(0x9ad8ff, { opacity: 0.85, rough: 0.1 }), 0.08); scene.add(d); drops.push({ d, x: (r() - 0.5) * 10, z: (r() - 0.5) * 30, ph: r() }); }
+    const drops = []; for (let i = 0; i < 30; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(0.15, 16, 12), W.mat(0x9ad8ff, { opacity: 0.85, rough: 0.05 })); d.scale.y = 1.3; scene.add(d); drops.push({ d, x: (r() - 0.5) * 10, z: (r() - 0.5) * 30, ph: r() }); }
     return { river, drops, cs };
   },
   update(t, { camera, actions: A }, { river, drops, cs }) {

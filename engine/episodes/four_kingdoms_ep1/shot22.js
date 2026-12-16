@@ -11,7 +11,7 @@ export default {
     const beam = new THREE.Mesh(new THREE.BoxGeometry(3, 300, 3), new THREE.MeshBasicMaterial({ color: 0xe8f0ff, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
     beam.position.set(0, 150, -1); scene.add(beam);
     const halo = W.haloSprite(0xdde8ff, 40); halo.position.set(0, 12, 0); scene.add(halo);
-    const ridge = W.box(40, 4, 10, W.mat(0x1a2420), 0.4); ridge.position.set(0, 1, 90); scene.add(ridge);
+    W.nature.mound(scene, { x: 0, z: 90, w: 46, d: 14, h: 3, kind: 'grass', color: 0x1a2a20, seed: 9 });
     const soldiers = [-6, -2, 2, 6].map((x, i) => { const s = W.createSoldier(i); s.root.position.set(x, 3, 90 - Math.abs(x) * 0.2); s.root.rotation.y = Math.PI; scene.add(s.root); const sp = W.spear(6.5); sp.position.y = -0.4; s.hands.R.add(sp); return s; });
     const red = new THREE.PointLight(0xdde8ff, 0, 60); red.position.set(0, 14, 70); scene.add(red);
     return { T, beam, halo, soldiers, red };

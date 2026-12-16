@@ -12,8 +12,8 @@ export default {
     const ohm = createOhm(); scene.add(ohm.root);
     const vortex = new THREE.Group(); vortex.position.set(0, 42, -30); scene.add(vortex);
     const r = lib.rng(12), vb = [];
-    for (let i = 0; i < 80; i++) { const rad = 2 + r() * 16, a = r() * 6.28; const b = W.box(1 + r() * 2.5, 0.6, 1 + r() * 2, i % 4 === 0 ? W.glowMat(0x9a3aff, 1.5) : W.mat(0x150a20, { opacity: 0.9 }), 0.2); vortex.add(b); vb.push({ b, rad, a, sp: 0.4 + (16 - rad) * 0.05 }); }
-    const eye = W.box(4, 4, 0.4, W.glowMat(0xc06aff, 2.5), 1); vortex.add(eye);
+    for (let i = 0; i < 80; i++) { const rad = 2 + r() * 16, a = r() * 6.28; const b = i % 4 === 0 ? new THREE.Mesh(new THREE.OctahedronGeometry(0.6 + r() * 0.6, 0), W.glowMat(0x9a3aff, 1.5)) : W.nature.mesh(W.nature.rockGeo(i), W.nature.envMat('rock', 0x1a0e24, { local: true })); if (i % 4) b.scale.set(1 + r() * 1.5, 0.6, 1 + r()); vortex.add(b); vb.push({ b, rad, a, sp: 0.4 + (16 - rad) * 0.05 }); }
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(2.2, 32, 20), W.glowMat(0xc06aff, 2.5)); eye.scale.z = 0.2; vortex.add(eye);
     const ohmVil = [0, 1, 2].map((i) => { const n = W.createVillager(i); n.root.position.set(-7 + i * 7, 0, -8 - (i % 2) * 3); n.root.rotation.y = (i - 1) * 0.3; scene.add(n.root); return n; });
     return { ohm, v, vortex, vb, eye, ohmVil };
   },

@@ -6,7 +6,7 @@ import { dur, setCam, billboard, fitWidth } from './common.js';
 const FOCUS = new THREE.Vector3(0, 5, -10);
 const K = [
   { name: 'ไฟ', col: '#ff6a2a', x: 0, z: -140, biome: 'volcano', color: 0x4a1e16, r: 62, vz: -32, castle: { wall: 0x5a2a22, roof: 0xc02010, flag: 0xff6020, windowGlow: 0xffa040 } },
-  { name: 'น้ำ', col: '#4ac8ff', x: -66, z: -10, biome: 'coast', sx: -50, color: 0xc8d8c8, r: 55, castle: { wall: 0xdde4ee, roof: 0x2a6ad8, flag: 0x4ad8ff } },
+  { name: 'น้ำ', col: '#4ac8ff', x: -66, z: -10, biome: 'coast', sx: -50, color: 0x6aaa84, r: 55, castle: { wall: 0xdde4ee, roof: 0x2a6ad8, flag: 0x4ad8ff } },
   { name: 'ลม', col: '#9affc0', x: 0, z: 118, biome: 'highland', color: 0x8ad078, r: 60, castle: { wall: 0xe8f0e0, roof: 0x3a9a6a, flag: 0x9affc0 } },
   { name: 'ดิน', col: '#ffc060', x: 68, z: -30, biome: 'mountains', color: 0x9a7a4a, r: 58, castle: { wall: 0x8a6a4a, roof: 0x5a4030, flag: 0xffb040 } },
 ];
@@ -23,15 +23,15 @@ export default {
     // castles on stone platforms
     const castles = K.map((k, i) => {
       const y = H(k.x, k.z);
-      const base = W.box(30, 10, 26, W.mat(0x8a8478), 0.6); base.position.set(k.x, y - 4, k.z); scene.add(base);
+      W.nature.rockPlatform(scene, { x: k.x, z: k.z, r: 14, h: 0.9, color: 0x8a8478, seed: i + 1 }).position.y = y;
       const c = W.castle(scene, k.x, k.z, { ...k.castle, s: 2.6, seed: i }); c.group.position.y = y + 0.9; return c;
     });
     // roads from the treaty stone to every kingdom + river to the western sea
     const segs = [];
     K.forEach((k) => { const L = Math.hypot(k.x, k.z); for (let d = 12; d < L - 18; d += 3.2) { const f = d / L, x = k.x * f + Math.sin(d * 0.05) * 5, z = k.z * f + Math.cos(d * 0.04) * 4; segs.push([x, H(x, z) + 0.25, z, Math.atan2(k.x, k.z), 0]); } });
     for (let d = 0; d < 150; d += 2.8) { const x = -20 - d * 0.95, z = 30 - d * 0.25 + Math.sin(d * 0.07) * 9; const y = H(x, z); if (y > 0.4) segs.push([x, Math.max(y, 0.5) + 0.2, z, 1.2, 1]); }
-    const road = new THREE.InstancedMesh(new THREE.BoxGeometry(4.2, 0.6, 3.6), W.mat(0xcdb88a), segs.length);
-    const river = new THREE.InstancedMesh(new THREE.BoxGeometry(6, 0.5, 3.4), W.mat(0x2a7ad0, { rough: 0.3 }), segs.length);
+    const road = new THREE.InstancedMesh(new THREE.CylinderGeometry(2.1, 2.1, 0.5, 20), W.nature.envMat('dirt', 0xcdb88a, { scale: 6 }), segs.length);
+    const river = new THREE.InstancedMesh(new THREE.CylinderGeometry(2.9, 2.9, 0.4, 20), new THREE.MeshStandardMaterial({ color: 0x2a7ad0, roughness: 0.1, metalness: 0.15 }), segs.length);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0);
     let nr = 0, nv = 0;
     segs.forEach(([x, y, z, a, isRiver]) => { m4.compose(v.set(x, y, z), q.setFromAxisAngle(up, a), one); if (isRiver) river.setMatrixAt(nv++, m4); else road.setMatrixAt(nr++, m4); });
@@ -52,12 +52,12 @@ export default {
       for (let h = 0; h < 4; h++) { const x = vx + (h % 2) * 9 - 4, z = vz + Math.floor(h / 2) * 9 - 4; const hs = W.house(scene, x, z, { s: 1.4, ry: j + h, wall: [0xd8c8a0, 0xc8b48a][h % 2], roof: [0x8a3a2a, 0x5a4a3a][j % 2] }); hs.position.y = H(x, z) - 0.2; }
     });
     // treaty stone at the centre
-    const ts = W.box(10, 4, 10, W.mat(0xdcd8cc), 0.8); ts.position.set(0, H(0, 0) + 1, 0); scene.add(ts);
-    const gem = W.box(3, 3, 3, W.glowMat(0xffffff, 1.6), 0.4); gem.position.set(0, H(0, 0) + 6, 0); scene.add(gem);
+    const ts = W.nature.mesh(new THREE.CylinderGeometry(5, 6, 3, 40), W.nature.envMat('marble', 0xdcd8cc)); ts.position.set(0, H(0, 0) + 1, 0); scene.add(ts);
+    const gem = new THREE.Mesh(new THREE.OctahedronGeometry(1.8, 0), W.glowMat(0xffffff, 1.1)); gem.scale.y = 1.6; gem.position.set(0, H(0, 0) + 6, 0); scene.add(gem);
     // kingdom effects
     const vy = H(0, -172);
     const fx = [W.fire(scene, { x: 0, y: vy - 4, z: -172, n: 26, size: 5, h: 22, spread: 6, light: 0, seed: 3 })];
-    for (let i = 0; i < 7; i++) { const x = (r() - 0.5) * 70, z = -110 - r() * 50; const p = W.box(6 + r() * 8, 0.3, 4 + r() * 6, W.glowMat(0xff5a10, 1.8), 0.1); p.position.set(x, H(x, z) + 0.2, z); scene.add(p); }
+    for (let i = 0; i < 7; i++) { const x = (r() - 0.5) * 70, z = -110 - r() * 50; const p = new THREE.Mesh(new THREE.CircleGeometry(3 + r() * 4, 24), W.glowMat(0xff5a10, 1.8)); p.rotation.x = -Math.PI / 2; p.scale.y = 0.6 + r() * 0.4; p.position.set(x, H(x, z) + 0.4, z); scene.add(p); }
     for (let i = 0; i < 4; i++) fx.push(W.fire(scene, { x: -22 + i * 15, y: H(-22 + i * 15, -118), z: -118, n: 12, size: 2, h: 8, spread: 2, light: 0, seed: i + 9 }));
     const swirl = W.windSwirl(scene, { x: 0, y: H(0, 112), z: 112, r: 30, h: 26, n: 140, color: 0xaaf0b0 }); swirl.group.scale.setScalar(1);
     const isl = [[-34, 34, 128, 16], [32, 40, 122, 13], [-8, 48, 150, 11]].map(([x, y, z, w], i) => W.floatingIsland(scene, x, y, z, { w, seed: i + 2 }));

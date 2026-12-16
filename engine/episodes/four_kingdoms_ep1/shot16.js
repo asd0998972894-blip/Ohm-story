@@ -10,7 +10,7 @@ export default {
     const ohm = createOhm(); ohm.root.position.set(0, 0, 2); scene.add(ohm.root);
     const pl = new THREE.PointLight(0xffa070, 10, 14, 1.3); pl.position.set(0.5, 3.2, 7); scene.add(pl);
     const vill = [[-6, -5, 0x0, 'fire'], [6, -6, 0x0, 'water']].map(([x, z, _, el], i) => { const n = W.createVillager(i + 1); n.root.position.set(x, 0, z); n.root.rotation.y = Math.PI + (i ? -0.4 : 0.4); scene.add(n.root); return { n, el }; });
-    const balls = vill.map(({ n, el }, i) => { const b = W.box(0.9, 0.9, 0.9, W.glowMat(el === 'fire' ? 0xff6a1a : 0x4ac8ff, 3), 0.3); scene.add(b); const h = W.haloSprite(el === 'fire' ? 0xff6a1a : 0x4ac8ff, 3); b.add(h); return b; });
+    const balls = vill.map(({ n, el }, i) => { const b = new W.THREE.Mesh(new W.THREE.SphereGeometry(0.5, 24, 16), W.glowMat(el === 'fire' ? 0xff6a1a : 0x4ac8ff, 3)); scene.add(b); const h = W.haloSprite(el === 'fire' ? 0xff6a1a : 0x4ac8ff, 3); b.add(h); return b; });
     const embers = lib.particles(scene, { count: 300, area: 30, height: 14, color: 0xff8a3a, size: 0.09, seed: 6 });
     return { v, ohm, vill, balls, embers };
   },

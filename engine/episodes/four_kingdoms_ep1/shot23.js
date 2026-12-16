@@ -10,7 +10,7 @@ export default {
     W.temple(scene, { x: 0, z: -26 });
     const ohm = createOhm(); scene.add(ohm.root);
     const hand = ohmHand(ohm, 'L');
-    const orb = W.box(0.35, 0.35, 0.35, W.glowMat(0xffffff, 4), 0.1); orb.position.set(0, -0.9, 0.2); hand.add(orb);
+    const orb = new W.THREE.Mesh(new W.THREE.SphereGeometry(0.2, 20, 14), W.glowMat(0xffffff, 4)); orb.position.set(0, -0.9, 0.2); hand.add(orb);
     const oh = W.haloSprite(0xdde8ff, 1.4); orb.add(oh);
     const ov = W.screenOverlay(scene, camera);
     const txt = fitWidth(W.textPlane('ติดตามตอนต่อไป', { color: '#ffffff', stroke: '#1a2050', strokeW: 12, glow: '#9ab8ff', sub: 'EP.2' }), 1.5);

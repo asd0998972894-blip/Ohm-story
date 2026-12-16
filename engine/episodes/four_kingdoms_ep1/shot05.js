@@ -12,7 +12,7 @@ export default {
     const isl = [[18, -6, -18, 7], [14, 10, -30, 5], [-20, -8, 6, 6], [22, 2, 8, 4]].map(([x, y, z, w], i) => W.floatingIsland(scene, x, y, z, { w, seed: i + 5 }));
     for (let i = 0; i < 3; i++) lib.tree(scene, -3 + i * 3, -3.5, { h: 3, color: 0x4aa060, seed: i });
     const r = lib.rng(4), clouds = [];
-    for (let i = 0; i < 16; i++) { const c = W.box(5 + r() * 6, 1.4, 3 + r() * 4, W.mat(0xffffff, { opacity: 0.9 }), 0.6); c.position.set((r() - 0.5) * 80, -10 + r() * 30, -10 - r() * 50); scene.add(c); clouds.push(c); }
+    for (let i = 0; i < 16; i++) { const c = W.nature.cloud(scene, { x: (r() - 0.5) * 80, y: -10 + r() * 30, z: -10 - r() * 50, s: 2.5 + r() * 2.5, seed: i }); clouds.push(c); }
     const king = W.createKing('wind'); king.root.position.y = 0; scene.add(king.root);
     const sw = W.windSwirl(scene, { r: 5, h: 8, n: 90, color: 0x9ae07a });
     return { king, sw, cs, isl, clouds };

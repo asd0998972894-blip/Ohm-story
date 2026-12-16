@@ -6,8 +6,8 @@ export default {
   setup({ scene, lib, lights }) {
     scene.background.set(0x7ab8f0); lights.key.position.set(-8, 14, 12);
     const sea = W.water(scene, { w: 160, d: 160, seg: 70, color: 0x1f6ac0, y: 0.3, amp: 0.45 });
-    const rockBase = W.box(9, 1.6, 8, W.mat(0x8a8a90), 0.3); rockBase.position.set(0, 0.2, 0); scene.add(rockBase);
-    const beach = W.box(60, 1, 18, W.mat(0xe8d8a8), 0.3); beach.position.set(-10, 0.1, -24); scene.add(beach);
+    W.nature.rockPlatform(scene, { x: 0, z: 0, r: 4.3, h: 1.0, color: 0x8a8a90, seed: 3 });
+    W.nature.mound(scene, { x: -10, z: -24, w: 70, d: 22, h: 1.1, kind: 'sand', color: 0xe8d8a8, seed: 4 });
     const cs = W.castle(scene, -5, -24, { wall: 0xdde4ee, roof: 0x2a6ad8, flag: 0x4ad8ff, s: 1.1 });
     const king = W.createKing('water'); king.root.position.set(0, 1, 0); scene.add(king.root);
     const spouts = [[-6, 3], [6, 2], [-9, -6], [10, -8]].map(([x, z], i) => W.fire(scene, { x, z, y: 0.2, n: 18, size: 1.3, h: 7, spread: 1.2, light: 0, seed: i + 20, c1: 0xdaf4ff, c2: 0x2a8ad8, speed: 0.8 }));

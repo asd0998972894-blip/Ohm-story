@@ -6,15 +6,18 @@ export const SIT = { hipL: [-1.5, 0, 0.08], hipR: [-1.5, 0, -0.08], kneeL: [1.5,
 export function throneRoom(scene, lib, lights) {
   lights.key.castShadow = true; lights.key.intensity = 1.6; lights.hemi.intensity = 0.6; lights.key.position.set(4, 14, 10);
   scene.background.set(0x0c0806); scene.fog.color.set(0x0c0806);
-  W.ground2(scene, { color: 0x2a2224 });
-  const carpet = W.box(5, 0.1, 40, W.mat(0x5a0e0a), 0.03); carpet.position.set(0, 0.05, 4); scene.add(carpet);
+  W.ground2(scene, { color: 0x3a3234, kind: 'tiles', hills: 0 });
+  const carpet = W.nature.mesh(new THREE.BoxGeometry(5, 0.08, 40), W.nature.envMat('fabric', 0x5a0e0a)); carpet.position.set(0, 0.05, 4); scene.add(carpet);
   W.throne(scene, { x: 0, z: -6 });
+  const wallM = W.nature.envMat('brick', 0x4a3a36);
+  const back = W.nature.mesh(new THREE.BoxGeometry(26, 20, 1), wallM); back.position.set(0, 10, -11); scene.add(back);
+  for (const s of [-1, 1]) { const side = W.nature.mesh(new THREE.BoxGeometry(1, 20, 50), wallM); side.position.set(s * 11, 10, 8); scene.add(side); }
   const torches = [];
   for (let i = 0; i < 4; i++) for (const s of [-1, 1]) {
-    const z = -8 + i * 8; const p = W.box(1.8, 14, 1.8, W.mat(0x3a3034), 0.1); p.position.set(s * 8, 7, z); scene.add(p);
+    const z = -8 + i * 8; const p = W.nature.column(14, 0.9, { color: 0x4a4044, kind: 'marble' }); p.position.set(s * 8, 0, z); scene.add(p);
     torches.push(W.fire(scene, { x: s * 6.9, y: 5.5, z, n: 10, size: 0.6, h: 1.6, light: 6, seed: i * 2 + (s > 0) }));
   }
-  const ban = W.box(4, 7, 0.1, W.mat(0x8a1a10, { emissive: 0x3a0800, ei: 0.4 }), 0.03); ban.position.set(0, 9, -9.5); scene.add(ban);
+  const ban = W.nature.mesh(new THREE.PlaneGeometry(4, 7), W.nature.envMat('fabric', 0x8a1a10, { emissive: 0x3a0800, ei: 0.4 })); ban.position.set(0, 9, -9.5); scene.add(ban);
   const king = W.createKing('fire'); king.root.position.set(0, 1, -5.9); scene.add(king.root);
   const pl = new THREE.PointLight(0xffa060, 14, 18, 1.4); pl.position.set(0, 7, 0); scene.add(pl);
   return { torches, king };

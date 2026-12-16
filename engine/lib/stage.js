@@ -9,6 +9,16 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { progress, ease, lerp } from './actions.js';
+import * as N from './nature.js';
+
+// sprites / soft particles must not write into the ambient-occlusion depth (they would cast dark halos)
+GTAOPass.prototype.overrideVisibility = function () {
+  const cache = this._visibilityCache;
+  this.scene.traverse((o) => {
+    cache.set(o, o.visible);
+    if (o.isPoints || o.isLine || o.isSprite || (o.material && o.material.transparent && o.material.depthWrite === false)) o.visible = false;
+  });
+};
 
 // deterministic random
 export function rng(seed = 1) {
@@ -122,7 +132,7 @@ export function applyMood(stage, name = 'mystery') {
   return { hemi, key, rim, fill };
 }
 
-// ---------- environment pieces (blocky / brick-toy world) ----------
+// ---------- environment pieces (realistic world; characters stay blocky) ----------
 const envMat = {};
 function emat(color, rough = 0.8, metal = 0) {
   const k = `${color}-${rough}-${metal}`;
@@ -134,63 +144,42 @@ function blk(w, h, d, color, r = 0.08) {
   m.castShadow = true; m.receiveShadow = true; return m;
 }
 
-// Studded baseplate ground (brick-toy look). Studs are instanced, so it stays fast.
-export function ground(scene, { size = 60, color = 0x4a7a3a, studs = true, studArea = 24 } = {}) {
-  const base = new THREE.Mesh(new THREE.BoxGeometry(size, 0.4, size), emat(color, 0.85));
-  base.position.y = -0.2; base.receiveShadow = true; scene.add(base);
-  if (studs) {
-    const n = Math.floor(studArea);
-    const geo = new THREE.CylinderGeometry(0.28, 0.28, 0.16, 16);
-    const inst = new THREE.InstancedMesh(geo, emat(color, 0.6), n * n);
-    const m4 = new THREE.Matrix4(); let i = 0;
-    for (let x = 0; x < n; x++) for (let z = 0; z < n; z++) {
-      m4.makeTranslation(x - n / 2 + 0.5, 0.08, z - n / 2 + 0.5); inst.setMatrixAt(i++, m4);
-    }
-    inst.receiveShadow = true; inst.castShadow = false; scene.add(inst);
-  }
-  return base;
-}
+// Realistic surroundings (characters stay blocky): see nature.js
+export function ground(scene, o = {}) { return N.ground(scene, o); }
 
-export function tree(scene, x, z, { h = 4, color = 0x2f7a3a, seed = 1 } = {}) {
-  const g = new THREE.Group(); g.position.set(x, 0, z);
-  g.add(placed(blk(0.8, h * 0.45, 0.8, 0x5a3a22), 0, h * 0.22, 0));
-  const r = rng(seed * 97);
-  for (let i = 0; i < 3; i++) {
-    const s = (1.0 - i * 0.25) * h * 0.55;
-    const leaf = blk(s, h * 0.28, s, i % 2 ? color : new THREE.Color(color).offsetHSL(0, 0, 0.05).getHex(), 0.15);
-    leaf.position.set((r() - 0.5) * 0.3, h * 0.5 + i * h * 0.2, (r() - 0.5) * 0.3); leaf.rotation.y = r() * 1.5;
-    g.add(leaf);
-  }
-  scene.add(g); return g;
-}
+export function tree(scene, x, z, o = {}) { return N.tree(scene, x, z, o); }
 
 export function building(scene, x, z, { w = 6, d = 6, h = 12, color = 0x6b6f7a, windowColor = 0xffd27a, lit = 0.5, seed = 3 } = {}) {
   const g = new THREE.Group(); g.position.set(x, 0, z);
-  const b = blk(w, h, d, color, 0.15); b.position.y = h / 2; g.add(b);
+  const b = N.mesh(new THREE.BoxGeometry(w, h, d), N.envMat('plaster', color)); b.position.y = h / 2; g.add(b);
   const r = rng(seed * 31);
   const winMatOn = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: windowColor, emissiveIntensity: 1.6 });
-  const winMatOff = emat(0x1a1d24, 0.3, 0.4);
+  const winMatOff = emat(0x1a1d24, 0.15, 0.6);
   for (let y = 1.5; y < h - 1; y += 1.6) for (let xx = -w / 2 + 1; xx <= w / 2 - 1; xx += 1.3) {
     for (const face of [1, -1]) {
       const win = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.06), r() < lit ? winMatOn : winMatOff);
       win.position.set(xx, y, face * (d / 2 + 0.02)); g.add(win);
     }
   }
-  g.add(placed(blk(w + 0.3, 0.4, d + 0.3, new THREE.Color(color).offsetHSL(0, 0, -0.08).getHex()), 0, h + 0.2, 0));
+  g.add(placed(N.mesh(new THREE.BoxGeometry(w + 0.3, 0.4, d + 0.3), N.envMat('brick', new THREE.Color(color).offsetHSL(0, 0, -0.08).getHex())), 0, h + 0.2, 0));
   scene.add(g); return g;
 }
 
 export function rock(scene, x, z, { s = 1, color = 0x777a80, seed = 5 } = {}) {
   const r = rng(seed * 13);
-  const m = blk(s * (1 + r()), s * (0.6 + r() * 0.6), s * (1 + r()), color, 0.2);
-  m.position.set(x, s * 0.3, z); m.rotation.y = r() * 3; scene.add(m); return m;
+  const m = N.rockMesh(color, seed);
+  m.scale.set(s * (0.6 + r() * 0.5), s * (0.5 + r() * 0.5), s * (0.6 + r() * 0.5));
+  m.position.set(x, 0, z); m.rotation.y = r() * 3; scene.add(m); return m;
 }
 
 export function lamp(scene, x, z, { h = 4, color = 0xffd08a, intensity = 6 } = {}) {
   const g = new THREE.Group(); g.position.set(x, 0, z);
-  g.add(placed(blk(0.25, h, 0.25, 0x2a2a30), 0, h / 2, 0));
-  const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.4, 0.6), new THREE.MeshStandardMaterial({ color: 0x222222, emissive: color, emissiveIntensity: 3 }));
+  const iron = emat(0x1e1e22, 0.45, 0.8);
+  g.add(placed(N.mesh(new THREE.CylinderGeometry(0.07, 0.12, h, 12), iron), 0, h / 2, 0));
+  g.add(placed(N.mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.3, 12), iron), 0, 0.15, 0));
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.26, 20, 14), new THREE.MeshStandardMaterial({ color: 0x222222, emissive: color, emissiveIntensity: 3 }));
   bulb.position.y = h; g.add(bulb);
+  g.add(placed(N.mesh(new THREE.ConeGeometry(0.38, 0.3, 16), iron), 0, h + 0.36, 0));
   const pl = new THREE.PointLight(color, intensity, 12, 1.6); pl.position.y = h - 0.3; pl.castShadow = false; g.add(pl);
   scene.add(g); return g;
 }
