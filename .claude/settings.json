@@ -3,7 +3,11 @@
     "superpowers@superpowers-dev": true,
     "impeccable@impeccable": true,
     "task-observer@one-skill-to-rule-them-all": true,
-    "hyperframes@hyperframes": true
+    "hyperframes@hyperframes": true,
+    "argo-guide@argo-video": true,
+    "explainroo@explainroo": true,
+    "earshot@earshot": true,
+    "taste-skill@taste-skill": true
   },
   "extraKnownMarketplaces": {
     "superpowers-dev": {
@@ -28,6 +32,30 @@
       "source": {
         "source": "github",
         "repo": "heygen-com/hyperframes"
+      }
+    },
+    "argo-video": {
+      "source": {
+        "source": "github",
+        "repo": "shreyaskarnik/argo"
+      }
+    },
+    "explainroo": {
+      "source": {
+        "source": "github",
+        "repo": "vincentsch/explainroo"
+      }
+    },
+    "earshot": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/earshot"
+      }
+    },
+    "taste-skill": {
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/taste-skill"
       }
     }
   }

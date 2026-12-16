@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "huashu-motion": {
+      "commit": "eae3d7ff7195b03eba2c386e9c5f163696abc28e",
+      "computedHash": "82bef6c4bb4d044667ae86f5ddc91ee7f7866e84c3691558b9ff7cfa85539cbd",
+      "installMode": "copy",
+      "skillPath": "skills/huashu-motion/SKILL.md",
+      "source": "alchaincyf/huashu-motion",
+      "sourceType": "github"
+    },
+    "reanimate": {
+      "commit": "3f7a55a2986a84ca2173e86ee9127eefe31d046d",
+      "computedHash": "5c7f0f2362037d5a45ae799c54ae427631d797c2b8ce0c32cdfde111883b3e1c",
+      "installMode": "copy",
+      "skillPath": "skills/reanimate/SKILL.md",
+      "source": "NiazMorshed2007/reanimate",
+      "sourceType": "github"
+    },
+    "rossark-motion-skill": {
+      "commit": "a64ec1782915f14fd8c31ee08df1d2574d81b0d1",
+      "computedHash": "afc5b8216f1481ee901fae908333dab6d75af54779dfc15c8f505b355e788e98",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "rossark0/rossark-motion-skill",
+      "sourceType": "github"
+    },
+    "take-one": {
+      "commit": "501b38e12119852efd52f7b66c2bb457f4bffe57",
+      "computedHash": "0b4ee89ac3e4fce06f630fe455045ecf6f0068c07aef78c7206765fae4518c31",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "talsiach/take-one",
+      "sourceType": "github"
+    },
+    "video-director": {
+      "commit": "4ea7a14f5ef164587c39447387d270cd56a5c88b",
+      "computedHash": "97169e09c861d14742213a4d44523586470f7b70b7607424999bb02a2f25b3c5",
+      "installMode": "copy",
+      "skillPath": "video-director/SKILL.md",
+      "source": "win4r/video-director",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -19,5 +19,14 @@
 | HyperFrames | ตัดต่อ, Motion Graphics, Infographic (HTML → MP4) | https://github.com/heygen-com/hyperframes |
 | ohm-audio-mix | มิกซ์เสียงบรรยาย + เพลง (ducking อัตโนมัติ) + SFX ที่ −14 LUFS | สร้างเองใน repo นี้ |
 | ohm-qc-export | Export 9:16 + ตรวจคุณภาพ + contact sheet ตรวจโอม | สร้างเองใน repo นี้ |
+| huashu-motion | Motion graphics / explainer เป็นโค้ด แก้ทีละเฟรม | https://github.com/alchaincyf/huashu-motion |
+| rossark-motion-skill | ทำให้ภาพ/SVG ขยับแบบมีชีวิต (กะพริบตา หายใจ ท่าทาง) | https://github.com/rossark0/rossark-motion-skill |
+| take-one | ทีมโปรดักชันจำลอง 12 ตำแหน่ง บท→Storyboard→เพลง→ตัดต่อ→รีวิว | https://github.com/talsiach/take-one |
+| reanimate | แกะแอนิเมชันจากต้นแบบทีละเฟรมแล้วเทียบให้เหมือน | https://github.com/NiazMorshed2007/reanimate |
+| argo | ทำวิดีโอเดโมจาก Playwright + เสียงพากย์ + overlay | https://github.com/shreyaskarnik/argo |
+| explainroo | วิดีโออธิบาย (explainer) ภาพตรงจังหวะคำพูด | https://github.com/vincentsch/explainroo |
+| video-director | Claude เป็นผู้กำกับ มีกฎเหล็ก ฮุก 3 วิ ตรวจก่อน-หลัง | https://github.com/win4r/video-director |
+| earshot | ให้ AI "ฟัง" เสียง ตรวจเพลง/SFX ว่าตรงจังหวะภาพไหม (รันบน CPU) | https://github.com/Leonxlnx/earshot |
+| taste-skill | ช่วยเรื่องรสนิยมงานดีไซน์ ภาพอ้างอิง และตรวจในเบราว์เซอร์ | https://github.com/Leonxlnx/taste-skill |
 
 คู่มือการทำงานทั้งหมดอยู่ใน `CLAUDE.md`

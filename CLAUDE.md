@@ -43,6 +43,13 @@ repo นี้คือระบบผลิตวิดีโอของช่
 - `ohm-qc-export`: export 9:16 และตรวจคุณภาพ รวมถึงตรวจจับช็อตที่เป็นภาพนิ่ง
 - HyperFrames: ตัดต่อ, motion graphics, infographic (HTML → MP4) เรนเดอร์ได้ในเครื่องนี้ด้วย Chromium
 - Superpowers, Impeccable, Task Observer, Find Skills: ตัวช่วยการทำงานทั่วไป
+- Skills วิดีโอจากชุด "8 สกิลฟรี": video-director (กำกับ/ตรวจ), take-one (ทีมโปรดักชันจำลอง),
+  huashu-motion, rossark-motion-skill (ทำให้ภาพขยับ), explainroo, reanimate, argo, earshot (ฟังและตรวจเสียง), taste-skill
+
+> **ลำดับความสำคัญ:** ถ้าวิธีการของ Skill ใดขัดกับ "กฎที่ห้ามละเมิด" ด้านบน ให้ทำตามกฎของ OHM STORY เสมอ
+> เช่น take-one, explainroo และ argo สร้างเสียงพากย์ได้ แต่ OHM ใช้**เสียงบรรยายไทยที่ผู้ใช้ส่งมาเท่านั้น**
+> และไม่ใส่ซับ ยกเว้นผู้ใช้ขอ; Skill ที่ทำ motion graphics แบบเว็บ/แบรนด์ ให้ใช้เป็นส่วนเสริม (infographic, title)
+> ไม่ใช่แทนภาพแอนิเมชันตัวละครโอม
 
 ## ข้อจำกัดของเครื่อง cloud
 - ไม่มี GPU และเครือข่ายเปิดให้แค่ GitHub, npm และ PyPI
