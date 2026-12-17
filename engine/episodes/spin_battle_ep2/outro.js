@@ -24,6 +24,7 @@ const R = new THREE.Vector3(-2.3, ARENA_TOP, -1.8);        // Red sits behind hi
 const Q = new THREE.Vector3(0, ARENA_TOP, 1.0);            // the "?" viewer, in the dark
 const RED_BACK = 2.15;                                       // Red pulls back together from jelly here
 
+export const TIMING = () => ({ T, SHOT_B, SHOT_C, RED_BACK });
 const waveL = (up) => ({ shoulderL: [-0.3, 0, up ? 2.4 : 2.0], elbowL: [up ? -0.9 : -0.5, 0, 0] });
 
 // a dark silhouette of a viewer (same build as every viewer), with the accent lines glowing and a "?" tag

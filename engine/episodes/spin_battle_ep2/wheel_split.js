@@ -29,6 +29,8 @@ const T = {
   pity: at('r5c'),                          // "...การันตี!": Red's wheel flips to the rare-only face
   merge: cue.r5e.t,                         // "สู้!"
 };
+// for the audio build (episodes/.../audio/build_audio.py reads these)
+export const TIMING = () => ({ BANNER, REL_KAO, REL_RED, STOP_RED, STOP_KAO, T, PICKS });
 const LANDS = { kao: [0.35, -0.3, 0.45, 0.72, -0.2], red: [-0.25, 0.4, 0.1, -0.5, 0.15] };
 const BURST_COLOR = { kao: [0x7ee052, 0xa050ff, KAO_COLOR, 0xffb020, KAO_COLOR], red: [0x5cff7a, 0xd0904a, 0xffe14a, 0xffffff, 0xff3a1a] };
 

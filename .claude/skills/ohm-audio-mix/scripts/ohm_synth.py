@@ -407,3 +407,70 @@ def fanfare():
     place(out, brass([60, 64, 67, 72], 1.6), 0.42, 0.9)
     place(out, impact(1.0, 0.4), 0.42, 0.5)
     return norm(reverb(out, 1.3, 0.25)[: int(2.6 * SR)], 0.9)
+
+
+# ---------------------------------------------------------------- added for Spin Battle EP2 (reusable)
+def cluck(n=3, seed=5):
+    """Chicken: short nasal 'bok' notes (pitch-dropping square through a band filter)."""
+    r = np.random.default_rng(seed); out = np.zeros(int((0.16 * n + 0.3) * SR), dtype=np.float32)
+    for i in range(n):
+        d = 0.09 + 0.05 * (i == n - 1); f0 = 700 + 200 * r.random() + (250 if i == n - 1 else 0)
+        x = bandpass(square(glide(f0, f0 * 0.62, d), d, 0.35), 1300, 1.8) * adsr(int(d * SR), 0.004, 0.03, 0.6, 0.03)
+        place(out, x, i * 0.15 + 0.03 * r.random())
+    return norm(out, 0.7)
+
+
+def squish(dur=0.45):
+    """Slime: wet wobble (low sine with fast vibrato) + gloopy filtered noise."""
+    tt = t_(dur); f = 140 + 90 * np.sin(2 * np.pi * 11 * tt) * np.exp(-tt / 0.25) + 60 * tt
+    x = sine(f, dur) * env_exp(int(dur * SR), 0.15)
+    g = sweep_filter(noise(dur), lambda u: 300 + 900 * np.exp(-u / 0.1), 3) * env_exp(int(dur * SR), 0.08)
+    return norm(x + g * 0.5, 0.75)
+
+
+def stab(dur=0.35):
+    """Spear thrust: quick whoosh into a bright metallic tick."""
+    out = np.zeros(int(dur * SR) + SR // 4, dtype=np.float32)
+    place(out, whoosh(0.16, 900, 5000, 2.0), 0, 0.6)
+    ring = sum(a * sine(f, 0.25) for f, a in [(2650, 1), (3970, 0.5), (5300, 0.3)]) * env_exp(int(0.25 * SR), 0.04)
+    place(out, ring.astype(np.float32), 0.13, 0.5); place(out, kick(0.15, 220, 90) * 0.5, 0.13)
+    return norm(out, 0.85)
+
+
+def heartbeat(n=3, gap=0.75):
+    out = np.zeros(int((n * gap + 0.5) * SR), dtype=np.float32)
+    for i in range(n):
+        place(out, kick(0.25, 70, 38), i * gap, 0.9); place(out, kick(0.22, 65, 36), i * gap + 0.22, 0.6)
+    return norm(lowpass(out, 400), 0.85)
+
+
+def riser(dur=2.0, f0=200, f1=2400):
+    """Tension: rising noise + rising saw, ends abruptly (for a hit to land on)."""
+    tt = t_(dur); k = np.clip(tt / dur, 0, 1)
+    x = sweep_filter(noise(dur), lambda u: f0 * (f1 / f0) ** (u / dur), 2.0) * k ** 1.5
+    s = lowpass(saw(glide(f0 / 2, f1 / 3, dur), dur), 3000) * k ** 2 * 0.3
+    return norm(fade(x + s, 0.05, 0.01), 0.8)
+
+
+def meteor_fall(dur=3.0):
+    """Incoming fireball: falling roar (noise band sweeping down) with a rising sub rumble."""
+    tt = t_(dur); k = np.clip(tt / dur, 0, 1)
+    x = sweep_filter(noise(dur), lambda u: 5000 * (300 / 5000) ** (u / dur), 1.4) * (0.2 + 0.8 * k)
+    rum = lowpass(saw(glide(30, 60, dur), dur), 250) * k ** 1.5
+    return norm(fade(x + rum * 0.8 + roar(dur) * 0.4 * k, 0.1, 0.02), 0.85)
+
+
+def shout_blast(dur=1.2):
+    """Battle shout: distorted vowel-ish buzz with rings of air (scare / roar ultimate)."""
+    tt = t_(dur); f = 170 + 40 * np.sin(np.pi * np.clip(tt / dur, 0, 1))
+    v = saw(f, dur) + 0.5 * saw(f * 1.5, dur)
+    v = bandpass(v, 800, 1.2) + bandpass(v, 1300, 2.0) * 0.6
+    out = soft_clip(v * adsr(len(v), 0.03, 0.1, 0.85, 0.3), 2.5) + whoosh(dur, 300, 1500, 1.2) * 0.5
+    return norm(reverb(out, 1.2, 0.3)[: int((dur + 0.6) * SR)], 0.85)
+
+
+def drumroll(dur=1.5, start=0.2, end=1.0):
+    out = np.zeros(int((dur + 0.3) * SR), dtype=np.float32); t = 0.0; i = 0
+    while t < dur:
+        k = t / dur; place(out, snare(0.1), t, start + (end - start) * k); t += 0.07 - 0.035 * k; i += 1
+    return norm(out, 0.8)

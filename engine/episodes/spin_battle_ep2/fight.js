@@ -78,6 +78,8 @@ const POISONED = [[4.75, 20.5], [27.6, 56.6]];                   // Red is visib
 const SCARED = [30.9, 34.0];                                     // log: scared for 2 turns
 const T = { call: 41.6, meteorIn: cue.f14.t, meteorHit: cue.f16.t, down: cue.f16.t + 0.9, revive: cue.f19.t + 0.1, up: cue.f19.t + 1.2, jump: cue.f22.t + 0.1, ko: cue.f23.t + 0.05, win: cue.f23.t + 1.0 };
 const SLIPS = ev('slip').map((b) => b.t);
+// for the audio build (episodes/.../audio/build_audio.py reads these)
+export const TIMING = () => ({ B, T, SLIPS, SCARED, DOWN });
 const DOWN = [[SLIPS[0], 19.9], [SLIPS[1], 25.2], [T.meteorHit + 0.15, T.up]];   // Kao on the ground
 
 // HP over time

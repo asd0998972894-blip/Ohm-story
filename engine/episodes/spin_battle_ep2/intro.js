@@ -14,6 +14,7 @@ const DURATION = SHOT_LENGTH.intro;
 const cue = Object.fromEntries(CUES.intro.map((c) => [c.id, c]));
 const KAO_IN = cue.h2.t + cue.h2.rv, RED_IN = cue.h3.t + cue.h3.rv;
 
+export const TIMING = () => ({ KAO_IN, RED_IN });
 export default {
   duration: DURATION, mood: 'sunset', bloom: 0.5,
   setup({ scene, stage, lights }) {
