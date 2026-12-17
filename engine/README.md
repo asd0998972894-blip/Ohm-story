@@ -25,6 +25,11 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 | `lib/forms.js` | **ชุดแปลงร่าง** (เพิ่มชิ้นส่วนอย่างเดียว ไม่แตะหน้า ผม หรือชุดของโอม): `dragonKit` (เขา ปีก หาง), `robotKit`, `createAura` (ไฟ/น้ำที่มือและเท้า), `bananaKit`, `hammerKit`, `phoenixKit`, `wolfKit`, `createBurst` (แฟลชตอนแปลงร่าง), `createOrb`, `createParticles` |
 | `lib/arena.js` | ลานต่อสู้หินกลางหุบเขาตอนพลบค่ำ มีเสาและคบไฟ (`createArena`) ใช้ซ้ำทุกตอนของซีรีส์ |
 | `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma) |
+| `lib/town.js` | **เมืองแฟนตาซีแบบสมจริง** (`createTown({ sky: 'day'|'sunset' })`): ลานกลางเมืองมีแท่นปลุกคลาส (วงรูน) ที่จุดศูนย์กลาง ถนนหลักตามแกน z (x อยู่ในช่วง ±6) บ้านไม้ครึ่งปูน แผงขายของ โคมไฟ ธง ปราสาทไกล ๆ |
+| `lib/dungeon.js` | **ดันเจี้ยน** (`createDungeon({ kind })`): `'entrance'` ปากถ้ำหน้าผา, `'tunnel'` อุโมงค์ตามแกน z (กล้องต้องอยู่ที่ \|x\| < 5), `'chamber'` ห้องบอสโดมใหญ่มีรอยลาวาเรืองแสง (ฝั่ง +z เว้นไว้ให้กล้อง ห้ามวางกล้องเกิน z ≈ 30) |
+| `lib/villager.js` | **ชาวบ้าน/นักผจญภัย** (`createVillager`, `createCrowd`) ข้อต่อชื่อเดียวกับโอม ใช้ท่าใน `actions.js` ได้ มีคลาส `'sword'`, `'mage'`, `'assassin'` และสีหน้า laugh, bow, shout ฯลฯ |
+| `lib/monsters.js` | `createSlime()` สไลม์น่ารัก (บีบ/แช่แข็ง/ตาลาย) และ `createBoss()` บอสยักษ์หินลาวา สูง ~18 หน่วย มีข้อต่อ ตาเรืองแสง ขากรรไกร |
+| `lib/fx_sound.js` | **คลื่นเสียงที่มองเห็นได้**: `createSoundWaves` (วงแหวนตอนตะโกน) และ `createUltimateBeam` (ลำแสงกรวยสีทอง) |
 | `lib/stage.js` → `setViews()` | **แบ่งจอ**: เรนเดอร์หลายกล้องในเฟรมเดียว และขยับขนาดแต่ละช่องได้ทุกเฟรม |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `episodes/spin_battle_ep1/wheel_split.js` | สุ่มสู้ EP.1 ช่วงหมุนวงล้อ 5 วงแบบแบ่งจอ (ตัวอย่างการใช้ทุกอย่างข้างบนรวมกัน) |
