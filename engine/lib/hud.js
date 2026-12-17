@@ -93,3 +93,36 @@ export function createSubs(hud, cues, { y = 210, size = 50, maxW = 960, z = 9 } 
     }
   };
 }
+
+// HP bar for fights: name + bar + number. (x, y) = centre of the bar, in px from the bottom-left.
+// set(hp, t) each frame; the bar drops at once and a pale "damage" strip follows it down a moment later.
+// Pass hpLag (the hp a short time ago) for that strip, or leave it out to skip it.
+export function createHpBar(hud, { x, y, w = 440, h = 40, name = '', color = 0x22d3ff, max = 100, align = 'left', z = 6 } = {}) {
+  const frame = hud.bar({ x, y, w: w + 12, h: h + 12, color: 0x0b0d16, opacity: 0.85, z });
+  const back = hud.bar({ x, y, w, h, color: 0x2a2f3e, opacity: 1, z: z + 0.1 });
+  const lag = hud.bar({ x, y, w, h, color: 0xfff1c8, opacity: 0.95, z: z + 0.2 });
+  const fill = hud.bar({ x, y, w, h, color, opacity: 1, z: z + 0.3 });
+  const shine = hud.bar({ x, y: y + h * 0.28, w, h: h * 0.22, color: 0xffffff, opacity: 0.25, z: z + 0.4 });
+  const nameItem = name ? hud.add(textCanvas(name, { size: 46, color: '#ffffff', strokeWidth: 8, pad: 6 }), { x, y: y + h / 2 + 40, z: z + 0.5 }) : null;
+  let lastNum = null, numItem = null;
+  const left = x - w / 2, right = x + w / 2;
+  const place = (b, k) => { const kk = Math.max(1e-4, Math.min(1, k)); const cx = align === 'left' ? left + (w * kk) / 2 : right - (w * kk) / 2; b.set({ x: cx, sx: kk }); };
+  const col = new THREE.Color(), cLow = new THREE.Color(0xff3030);
+  function set(hp, t = 0, { hpLag = hp, opacity = 1, flash = 0 } = {}) {
+    const k = Math.max(0, hp) / max, kl = Math.max(0, hpLag) / max;
+    place(fill, k); place(lag, Math.max(k, kl)); place(shine, k);
+    col.set(color); if (k < 0.3) col.lerp(cLow, (0.3 - k) / 0.3 * (0.6 + 0.4 * Math.sin(t * 12)));
+    if (flash > 0) col.lerp(new THREE.Color(0xffffff), flash);
+    fill.mesh.material.color.copy(col);
+    for (const b of [frame, back, lag, fill, shine]) b.mesh.material.opacity = (b === shine ? 0.25 : b === frame ? 0.85 : 1) * opacity, b.mesh.visible = opacity > 0.003;
+    const n = Math.max(0, Math.round(hp));
+    if (n !== lastNum) {
+      lastNum = n; const cv = textCanvas(`${n}`, { size: 40, color: '#ffffff', strokeWidth: 7, pad: 4 });
+      if (numItem) numItem.replace(cv); else numItem = hud.add(cv, { x, y, z: z + 0.6 });
+      numItem.set({ x: align === 'left' ? right - cv.width / 2 - 6 : left + cv.width / 2 + 6, y: y + 2 });
+    }
+    numItem.set({ opacity });
+    if (nameItem) nameItem.set({ x: align === 'left' ? left + nameItem.canvas.width / 2 - 4 : right - nameItem.canvas.width / 2 + 4, opacity });
+  }
+  return { set, items: { frame, back, lag, fill, shine, nameItem } };
+}

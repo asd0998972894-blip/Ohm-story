@@ -67,8 +67,10 @@ export function glowSprite(color, size = 1) {
 
 // ---------------------------------------------------------------- element auras (fire / water) on both hands + feet
 const AURA = {
-  fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
-  water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
+  fire:   { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
+  water:  { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
+  earth:  { colors: [0xffe2a8, 0xd0904a, 0x8a5426], light: 0xffa050 },
+  poison: { colors: [0xeaffb0, 0x9cff3a, 0xb050ff], light: 0x8aff40 },
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -92,7 +94,7 @@ export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
       const A = AURA[kind];
       for (let j = 0; j < n && i < count; j++, i++) {
         const [p0, p1, p2, p3] = ph[i];
-        const life = kind === 'fire' ? 0.55 + p1 * 0.35 : 0.9 + p1 * 0.5;
+        const life = kind === 'fire' ? 0.55 + p1 * 0.35 : kind === 'poison' ? 1.4 + p1 * 0.8 : kind === 'earth' ? 1.1 + p1 * 0.6 : 0.9 + p1 * 0.5;
         const age = ((t / life + p0) % 1 + 1) % 1;
         const onFeet = p3 < 0.3;
         let x, y, z, size;
@@ -100,20 +102,30 @@ export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
           if (onFeet) { const a = p2 * 6.28 + t * 0.6; const rr = 1.7 * scale * (1 - age * 0.3); x = base.x + Math.cos(a) * rr; z = base.z + Math.sin(a) * rr; y = base.y + 0.1 + age * 2.2 * scale; size = (0.7 * (1 - age) + 0.15) * scale; }
           else { const h = p3 < 0.65 ? hp.L : hp.R; const sw = Math.sin(t * 7 + p2 * 20) * 0.12; x = h.x + (p2 - 0.5) * 0.45 + sw * age; z = h.z + (p1 - 0.5) * 0.45; y = h.y + age * 1.9 * scale; size = (0.85 * (1 - age) + 0.15) * scale; }
           cA.set(A.colors[0]); cB.set(A.colors[age < 0.4 ? 1 : 2]); c.copy(cA).lerp(cB, clamp01(age * 1.6));
+        } else if (kind === 'earth') {
+          // dust swirling up from the feet; small grit circling the fists
+          if (onFeet) { const a = p2 * 6.28 + t * 1.2; const rr = (1.3 + age * 0.9) * scale; x = base.x + Math.cos(a) * rr; z = base.z + Math.sin(a) * rr; y = base.y + 0.1 + age * 1.4 * scale; size = (0.55 + age * 0.5) * scale; }
+          else { const h = p3 < 0.65 ? hp.L : hp.R; const a = t * 4 + p2 * 6.28; const rr = (0.55 + p1 * 0.2) * scale; x = h.x + Math.cos(a) * rr; z = h.z + Math.sin(a) * rr; y = h.y + Math.sin(a * 2 + p1 * 4) * 0.25 * scale; size = (0.16 + p1 * 0.16) * scale; }
+          c.set(A.colors[p1 < 0.2 ? 0 : p1 < 0.65 ? 1 : 2]);
+        } else if (kind === 'poison') {
+          // bubbles and smoke rising slowly, wobbling, green turning purple as they rise
+          if (onFeet) { const a = p2 * 6.28 + t * 0.4; const rr = (1.2 + Math.sin(age * 3 + p1 * 6) * 0.3) * scale; x = base.x + Math.cos(a) * rr; z = base.z + Math.sin(a) * rr; y = base.y + 0.2 + age * 3.2 * scale; size = (0.5 + age * 0.4) * scale; }
+          else { const h = p3 < 0.65 ? hp.L : hp.R; x = h.x + (p2 - 0.5) * 0.5 + Math.sin(t * 3 + p1 * 9) * 0.15; z = h.z + (p1 - 0.5) * 0.5; y = h.y + age * 1.6 * scale; size = (0.3 + age * 0.45) * scale; }
+          cA.set(A.colors[1]); cB.set(A.colors[2]); c.copy(cA).lerp(cB, clamp01(age * 1.3)); if (p1 < 0.15) c.set(A.colors[0]);
         } else {
           if (onFeet) { const a = p2 * 6.28 + t * 2.2 + age * 4; const rr = 1.5 * scale; x = base.x + Math.cos(a) * rr; z = base.z + Math.sin(a) * rr; y = base.y + 0.2 + age * 4.5 * scale; size = 0.35 * scale * (1 - age * 0.5); }
           else { const h = p3 < 0.65 ? hp.L : hp.R; const a = t * 6 + p2 * 6.28; const rr = (0.45 + 0.2 * Math.sin(age * 6.28)) * scale; x = h.x + Math.cos(a) * rr; z = h.z + Math.sin(a) * rr; y = h.y + Math.sin(a * 1.5 + p1 * 5) * 0.35 * scale + (age - 0.5) * 0.3; size = (0.32 + p1 * 0.25) * scale; }
           c.set(A.colors[p1 < 0.25 ? 0 : p1 < 0.7 ? 1 : 2]);
         }
         const fade = Math.sin(Math.PI * Math.min(1, age * 1.15));
-        P.set(i, x, y, z, size * (0.6 + 0.4 * k), fade * k * (kind === 'fire' ? 0.9 : 0.8), c);
+        P.set(i, x, y, z, size * (0.6 + 0.4 * k), fade * k * (kind === 'fire' ? 0.9 : kind === 'poison' ? 0.6 : 0.8), c);
       }
     }
     for (; i < count; i++) P.hide(i);
     P.commit();
     // hand lights + ground ring take the strongest kind's colour
     const [mainKind, mainK] = list.sort((a, b) => b[1] - a[1])[0] || ['fire', 0];
-    lights.forEach((l, li) => { l.position.copy(li ? hp.R : hp.L); l.color.set(AURA[mainKind].light); l.intensity = mainK * (5 + Math.sin(t * 17 + li) * 1.2); });
+    lights.forEach((l, li) => { l.position.copy(li ? hp.R : hp.L); l.color.set(AURA[mainKind].light); l.intensity = mainK * (5 + Math.sin(t * 17 + li) * 1.2) * (mainKind === 'poison' ? 0.3 : 1); });
     ring.position.set(base.x, base.y + 0.06, base.z); ring.scale.setScalar(scale * (1 + 0.05 * Math.sin(t * 6)));
     ring.material.color.set(AURA[mainKind].colors[1]); ring.material.opacity = mainK * 0.35;
   }
@@ -271,10 +283,10 @@ export function hammerKit(fighter, side = 'R') {
 }
 
 // ---------------------------------------------------------------- pets
-export function phoenixKit(scene, fighter, { side = 1 } = {}) {
+export function phoenixKit(scene, fighter, { side = 1, home: homeAt = null, scale = 1.6 } = {}) {
   const g = new THREE.Group(); fighter.root.add(g);
   const body = std(0xff6a12, { emissive: 0xff5a00, ei: 0.9, rough: 0.5 }), wingM = std(0xffb020, { emissive: 0xff8a10, ei: 1.4, side: THREE.DoubleSide }), gold = std(0xffd35a, { metal: 0.6, rough: 0.3 }), eye = std(0x111111);
-  const bird = new THREE.Group(); bird.scale.setScalar(1.6); g.add(bird);
+  const bird = new THREE.Group(); bird.scale.setScalar(scale); g.add(bird);
   bird.add(rbox(0.62, 0.6, 1.0, body, 0.18));
   const head = new THREE.Group(); head.position.set(0, 0.45, 0.5); bird.add(head);
   head.add(rbox(0.5, 0.5, 0.5, body, 0.14));
@@ -287,7 +299,7 @@ export function phoenixKit(scene, fighter, { side = 1 } = {}) {
   const trail = createParticles(scene, 90);
   const r = rng(11), ph = Array.from({ length: 90 }, () => [r(), r()]);
   const c = new THREE.Color(), tailW = new THREE.Vector3();
-  const home = new THREE.Vector3(side * 2.9, 6.6, 0.8);
+  const home = new THREE.Vector3(...(homeAt || [side * 2.9, 6.6, 0.8]));   // local to the fighter; the shot may move it
   // k: arrival (0 = far up and away, 1 = hovering next to the fighter)
   function set(k, t) {
     g.visible = k > 0.001;
@@ -307,7 +319,7 @@ export function phoenixKit(scene, fighter, { side = 1 } = {}) {
     trail.commit();
   }
   set(0, 0);
-  return { set, group: g, bird };
+  return { set, group: g, bird, home };
 }
 
 export function wolfKit(fighter, { side = -1, pos = null, fur = 0x7d838f, belly = 0xc9cdd6, eyes = 0x7ad8ff } = {}) {
@@ -356,4 +368,191 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ================================================================ Spin Battle v2 (EP2) parts
+// ---------------------------------------------------------------- race: SLIME (a wobbling green jelly body; face and hair stay outside)
+export function slimeKit(scene, fighter, { color = 0x5cff7a, seed = 21 } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g);
+  const jelly = new THREE.MeshStandardMaterial({ color, roughness: 0.12, metalness: 0, transparent: true, opacity: 0.42, emissive: color, emissiveIntensity: 0.18, depthWrite: false });
+  const skin = new THREE.MeshStandardMaterial({ color: 0x9dffb0, roughness: 0.05, transparent: true, opacity: 0.22, emissive: 0x3aff6a, emissiveIntensity: 0.25, depthWrite: false, side: THREE.BackSide });
+  const body = new THREE.Group(); body.position.y = 2.35; g.add(body);
+  const blob = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), jelly); blob.scale.set(1.95, 2.45, 1.45); blob.renderOrder = 3; body.add(blob);
+  const rim = new THREE.Mesh(new THREE.SphereGeometry(1, 40, 28), skin); rim.scale.set(2.02, 2.52, 1.52); rim.renderOrder = 2; body.add(rim);
+  // a puddle around the feet, drips on the shoulders, bubbles inside
+  const puddle = new THREE.Mesh(new THREE.CylinderGeometry(2.3, 2.5, 0.22, 40), jelly); puddle.position.y = 0.1; puddle.renderOrder = 3; g.add(puddle);
+  const drips = [];
+  for (const [x, z, s] of [[-1.25, 0.45, 0.42], [1.3, 0.35, 0.36], [0.55, 0.72, 0.3], [-0.6, -0.6, 0.34]]) {
+    const d = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), jelly); d.scale.set(s, s * 1.35, s); d.position.set(x, 2.15, z); d.renderOrder = 3; body.add(d); drips.push({ d, s, y: 2.15 });
+  }
+  const bubM = new THREE.MeshBasicMaterial({ color: 0xd8ffe0, transparent: true, opacity: 0.6, depthWrite: false });
+  const r = rng(seed), bubbles = Array.from({ length: 14 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.08 + r() * 0.1, 10, 8), bubM); body.add(m); return { m, a: r() * 6.28, rr: 0.5 + r() * 1.0, sp: 0.25 + r() * 0.35, ph: r() }; });
+  const light = new THREE.PointLight(0x5cff7a, 0, 6, 1.6); light.position.set(0, 2.5, 2); g.add(light);
+  // squish: 0..1 extra squash (hit / heal pulse)
+  function set(k, t, { squish = 0 } = {}) {
+    const kk = popK(k); g.visible = k > 0.001; g.scale.setScalar(Math.max(1e-4, kk));
+    const w = Math.sin(t * 5.2) * 0.045 + squish * 0.18 * Math.sin(t * 24);
+    body.scale.set(1 + w, 1 - w, 1 + w * 0.8);
+    body.position.y = 2.35 - squish * 0.2;
+    drips.forEach(({ d, s, y }, i) => { const a = ((t * 0.35 + i * 0.27) % 1); d.position.y = y - a * 0.9; d.scale.set(s * (1 - a * 0.3), s * (1.35 + a * 0.6), s * (1 - a * 0.3)); });
+    for (const b of bubbles) { const a = ((t * b.sp + b.ph) % 1); b.m.position.set(Math.cos(b.a + t * 0.4) * b.rr, -2 + a * 3.8, Math.sin(b.a + t * 0.4) * b.rr * 0.6); b.m.visible = a < 0.95; }
+    light.intensity = kk * (2.5 + squish * 6);
+  }
+  set(0, 0);
+  return { set, group: g, material: jelly };
+}
+
+// ---------------------------------------------------------------- race: GOBLIN (long green ears out of the hood, two small fangs)
+// Small and quick: the shot can also shrink the fighter (root.scale ~0.88). The hood, emblem and accent stay.
+export function goblinKit(fighter, { ear = 0x7ee052, earIn = 0xe8907a } = {}) {
+  const J = fighter.joints;
+  const mEar = std(ear, { rough: 0.55 }), mIn = std(earIn, { rough: 0.6 }), mTooth = std(0xfffbea, { rough: 0.3 });
+  const ears = [];
+  for (const s of [-1, 1]) {
+    const pivot = new THREE.Group(); pivot.position.set(s * 1.0, 0.9, 0.3); J.head.add(pivot);
+    const e = new THREE.Group(); pivot.add(e);
+    const outer = new THREE.Mesh(new THREE.ConeGeometry(0.3, 1.15, 4), mEar); outer.scale.z = 0.35; outer.rotation.z = -s * Math.PI / 2; outer.position.x = s * 0.55; outer.castShadow = true; e.add(outer);
+    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.8, 4), mIn); inner.scale.z = 0.2; inner.rotation.z = -s * Math.PI / 2; inner.position.set(s * 0.46, 0, 0.07); e.add(inner);
+    e.rotation.z = s * 0.45;   // tips point up and out
+    ears.push({ pivot, e, s });
+  }
+  const fangs = new THREE.Group(); fangs.position.set(0, 0.2, 0.77); J.head.add(fangs);
+  for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.16, 4), mTooth); f.rotation.x = Math.PI; f.position.x = s * 0.1; fangs.add(f); }
+  function set(k, t) {
+    for (const { pivot, e, s } of ears) { showScaled(pivot, k, 1); e.rotation.z = s * (0.38 + Math.sin(t * 3.1 + s) * 0.05); }
+    showScaled(fangs, k, 1);
+  }
+  set(0, 0);
+  return { set };
+}
+
+// ---------------------------------------------------------------- weapon: SPEAR (held in the fist; the blade points out along the forearm)
+export function spearKit(fighter, side = 'R', { glow = 0x22d3ff } = {}) {
+  const hand = handOf(fighter, side);
+  const g = new THREE.Group(); g.position.set(0, -0.3, 0.05); hand.add(g);
+  const wood = std(0x6a4426, { rough: 0.7 }), wrap = std(0x1d2130, { rough: 0.9 }), steel = std(0xd9dee8, { metal: 0.9, rough: 0.22 }), acc = std(0x0a1a20, { emissive: glow, ei: 1.6 });
+  g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.085, 4.6, 10), wood), 0, -0.6, 0));
+  for (let i = 0; i < 3; i++) g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 10), wrap), 0, 0.2 - i * 0.2, 0));
+  const head = new THREE.Group(); head.position.y = -2.95; g.add(head);
+  head.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.1, 0.28, 10), acc), 0, 0.05, 0));
+  const blade = new THREE.Mesh(new THREE.OctahedronGeometry(0.5, 0), steel); blade.scale.set(0.55, 1.6, 0.16); blade.position.y = -0.75; head.add(blade);
+  const butt = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.3, 8), steel); butt.position.y = 1.75; g.add(butt);
+  const tipGlow = glowSprite(glow, 1.2); tipGlow.position.y = -0.9; head.add(tipGlow);
+  g.children.forEach((c) => { c.castShadow = true; });
+  g.scale.setScalar(1e-4);
+  // shine: 0..1 flash on the blade (a thrust)
+  return { set(k, t = 0, { shine = 0 } = {}) { showScaled(g, k, 1); tipGlow.material.opacity = 0.25 + shine * 0.75; tipGlow.scale.setScalar(1.2 + shine * 2.5); }, group: g, tip: head };
+}
+
+// ---------------------------------------------------------------- pet: CHICKEN (a small fierce blocky chicken on the ground)
+export function chickenKit(fighter, { side = 1, pos = null } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g); g.position.set(...(pos || [side * 2.4, 0, 1.4]));
+  const white = std(0xf6f2ea, { rough: 0.85 }), red = std(0xd8262e, { rough: 0.5 }), beak = std(0xffb21a, { rough: 0.45 }), eye = std(0x111111, { rough: 0.3 });
+  const body = new THREE.Group(); body.position.y = 1.05; g.add(body);
+  body.add(rbox(0.95, 0.9, 1.15, white, 0.25));
+  const tail = new THREE.Group(); tail.position.set(0, 0.25, -0.55); body.add(tail);
+  for (let i = 0; i < 3; i++) tail.add(at(rbox(0.16, 0.6, 0.12, white, 0.05), (i - 1) * 0.16, 0.25, -0.05, -0.5, 0, (i - 1) * 0.3));
+  const wings = [-1, 1].map((s) => { const w = new THREE.Group(); w.position.set(s * 0.5, 0.15, 0); body.add(w); w.add(at(rbox(0.12, 0.55, 0.8, white, 0.05), s * 0.04, -0.12, -0.05)); return { w, s }; });
+  const head = new THREE.Group(); head.position.set(0, 0.6, 0.45); body.add(head);
+  head.add(rbox(0.58, 0.62, 0.55, white, 0.16));
+  head.add(at(rbox(0.12, 0.3, 0.38, red, 0.05), 0, 0.42, 0));                          // comb
+  head.add(at(rbox(0.1, 0.2, 0.1, red, 0.04), 0, -0.25, 0.3));                          // wattle
+  head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.28, 4), beak), 0, 0.02, 0.38, Math.PI / 2));
+  for (const s of [-1, 1]) {
+    head.add(at(rbox(0.08, 0.1, 0.06, eye, 0.02), s * 0.17, 0.12, 0.28));
+    head.add(at(rbox(0.16, 0.04, 0.04, eye, 0.01), s * 0.17, 0.22, 0.29, 0, 0, s * 0.35));   // angry brow
+  }
+  const legs = [-1, 1].map((s) => { const l = new THREE.Group(); l.position.set(s * 0.22, -0.4, 0.05); body.add(l); l.add(at(rbox(0.08, 0.6, 0.08, beak, 0.03), 0, -0.3, 0)); l.add(at(rbox(0.3, 0.05, 0.36, beak, 0.02), 0, -0.6, 0.08)); return l; });
+  g.scale.setScalar(1e-4);
+  // peck 0..1 (head jabs forward), flap 0..1 (wings beat), hop 0..1 (jump arc), run 0..1 (legs)
+  function set(k, t, { peck = 0, flap = 0, hop = 0, run = 0 } = {}) {
+    showScaled(g, k, 1.15);
+    body.position.y = 1.05 + Math.abs(Math.sin(t * 5)) * 0.04 + Math.sin(Math.PI * clamp01(hop)) * 1.6;
+    body.rotation.x = peck * 0.5;
+    head.position.z = 0.45 + peck * 0.35; head.rotation.x = peck * 0.6 + Math.sin(t * 7) * 0.05 * (1 - peck);
+    for (const { w, s } of wings) w.rotation.z = s * (flap * (0.6 + Math.sin(t * 30) * 0.6));
+    legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 16 + i * Math.PI) * 0.7 * run; });
+    tail.rotation.x = Math.sin(t * 4) * 0.08;
+  }
+  set(0, 0);
+  return { set, group: g, head };
+}
+
+// ---------------------------------------------------------------- rocks orbiting the waist (EARTH power, with createAura 'earth')
+export function rockOrbitKit(fighter, { count = 6, seed = 41 } = {}) {
+  const g = new THREE.Group(); g.position.y = 3.0; fighter.root.add(g);
+  const m = std(0xb8875a, { rough: 0.9, emissive: 0xff8a30, ei: 0.08 }), m2 = std(0x9a7048, { rough: 0.9, emissive: 0xff8a30, ei: 0.08 });
+  const r = rng(seed), rocks = Array.from({ length: count }, (_, i) => { const s = 0.5 + r() * 0.35; const x = rbox(s, s * (0.7 + r() * 0.4), s, i % 2 ? m : m2, s * 0.2); g.add(x); return { x, a: (i / count) * 6.28, y: (r() - 0.5) * 1.6, sp: 0.8 + r() * 0.5, spin: r() * 3 }; });
+  // gather 0..1: rocks fly in to the fist (hand world position given) for a throw
+  function set(k, t) {
+    showScaled(g, k, 1);
+    for (const o of rocks) { const a = o.a + t * o.sp; o.x.position.set(Math.cos(a) * 2.3, o.y + Math.sin(t * 2 + o.a) * 0.2, Math.sin(a) * 1.8); o.x.rotation.set(t * o.spin, t * o.spin * 0.7, 0); }
+  }
+  set(0, 0);
+  return { set, group: g };
+}
+
+// ---------------------------------------------------------------- SHOUT: sound-wave rings travelling out from the mouth
+export function createShout(scene, { color = 0x22d3ff, rings = 6 } = {}) {
+  const list = Array.from({ length: rings }, () => {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.06, 8, 48), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+    scene.add(m); return m;
+  });
+  const q = new THREE.Quaternion(), zAxis = new THREE.Vector3(0, 0, 1), d = new THREE.Vector3();
+  // t0..t1 = shouting; from = mouth (Vector3), dir = facing (Vector3, normalised)
+  function update(t, t0, t1, from, dir, { reach = 9 } = {}) {
+    q.setFromUnitVectors(zAxis, d.copy(dir).normalize());
+    list.forEach((m, i) => {
+      const age = t0 == null ? -1 : ((t - t0) * 1.6 - i / rings);
+      const live = t0 != null && t >= t0 && t < t1 + 0.7 && age >= 0 && (t - i / rings / 1.6) < t1;
+      const a = live ? age % 1 : 0;
+      m.visible = live;
+      if (!live) return;
+      m.position.copy(from).addScaledVector(d, a * reach); m.quaternion.copy(q);
+      m.scale.setScalar(0.4 + a * 3.2); m.material.opacity = (1 - a) * 0.85;
+    });
+  }
+  update(0, null, 0, v3, zAxis);
+  return { update };
+}
+
+// ---------------------------------------------------------------- METEOR: a burning rock falling from the sky with a fire trail
+export function createMeteor(scene, { size = 2.2, seed = 51 } = {}) {
+  const g = new THREE.Group(); scene.add(g); g.visible = false;
+  const rockM = std(0x3a2a22, { rough: 0.9, emissive: 0xff4a10, ei: 0.55 });
+  const rock = new THREE.Mesh(new THREE.IcosahedronGeometry(size, 1), rockM); rock.castShadow = true; g.add(rock);
+  const pos = rock.geometry.attributes.position, r = rng(seed);
+  for (let i = 0; i < pos.count; i++) { const f = 0.82 + r() * 0.3; pos.setXYZ(i, pos.getX(i) * f, pos.getY(i) * f, pos.getZ(i) * f); }
+  rock.geometry.computeVertexNormals();
+  const halo = glowSprite(0xff7a20, size * 5); g.add(halo);
+  const light = new THREE.PointLight(0xff6a20, 0, 40, 1.4); g.add(light);
+  const N = 220, P = createParticles(scene, N), ph = Array.from({ length: N }, () => [r(), r(), r()]);
+  const c = new THREE.Color(), p = new THREE.Vector3(), dir = new THREE.Vector3();
+  // target ring on the ground (warning)
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.85, 1, 64), new THREE.MeshBasicMaterial({ color: 0xff3a1a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  ring.rotation.x = -Math.PI / 2; scene.add(ring);
+  // tStart..tHit: falls from `from` to `to` (Vector3s, world). After tHit it is hidden (use createBurst for the blast).
+  function update(t, tStart, tHit, from, to) {
+    const on = tStart != null && t >= tStart && t < tHit;
+    g.visible = on;
+    const warn = tStart != null && t >= tStart - 0.6 && t < tHit;
+    ring.visible = warn;
+    if (warn) { const w = clamp01((t - tStart + 0.6) / (tHit - tStart + 0.6)); ring.position.set(to.x, to.y + 0.07, to.z); ring.scale.setScalar(2 + w * 4); ring.material.opacity = (0.35 + 0.35 * Math.sin(t * 20)) * (0.4 + w * 0.6); }
+    if (!on) { light.intensity = 0; for (let i = 0; i < N; i++) P.hide(i); P.commit(); return; }
+    const k = ease.in(clamp01((t - tStart) / (tHit - tStart)));
+    g.position.copy(from).lerp(to, k); g.position.y += size * 0.6;
+    rock.rotation.set(t * 2.2, t * 1.4, 0);
+    dir.copy(from).sub(to).normalize();
+    light.intensity = 25 + k * 60; halo.material.opacity = 0.9;
+    for (let i = 0; i < N; i++) {
+      const [a, b, s] = ph[i], age = ((t * 2.4 + a) % 1);
+      p.copy(g.position).addScaledVector(dir, age * (6 + 10 * k) * (0.6 + s * 0.6));
+      p.x += (b - 0.5) * size * 1.6 * (0.4 + age); p.z += (s - 0.5) * size * 1.6 * (0.4 + age); p.y += (a - 0.5) * size * 0.8;
+      c.set(age < 0.2 ? 0xfff0b0 : age < 0.55 ? 0xff8a20 : 0x8a2a10);
+      P.set(i, p.x, p.y, p.z, size * (1.3 * (1 - age) + 0.3), (1 - age) * 0.9, c);
+    }
+    P.commit();
+  }
+  update(0, null, 0, v3, v3);
+  return { update, group: g };
 }

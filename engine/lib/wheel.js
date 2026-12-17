@@ -184,3 +184,103 @@ export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight =
   update(0);
   return { root, update, setFace, radius: R, standHeight, faces, wedge };
 }
+
+// ================================================================ Spin Battle v2: weighted 10-slot wheel
+// Same stand, rim bulbs and flapper as createWheel, but each slice is as wide as its real odds
+// (drawWeightedFace in wheel_face.js). faces = [{ key, title, slots: [{ label, icon, tier, weight }] }].
+// A "pity" face (rare + legendary slots only) is just another face: pass it in the list.
+import { drawWeightedFace, slotArc } from './wheel_face.js';
+
+// angle that stops slot `idx` of `slots` under the pointer after at least `turns` clockwise turns from startAngle
+export function weightedStopAngle(startAngle, slots, idx, { turns = 4, land = 0 } = {}) {
+  const [a0, a1] = slotArc(slots, idx), target = (a0 + a1) / 2 + land * (a1 - a0) / 2;
+  const k = Math.floor((startAngle - turns * TAU - target) / TAU);
+  return target + k * TAU;
+}
+
+export function createWeightedWheel({ faces, radius = 2.2, standHeight = 4.2, rimColor = 0xffc94a, stand = true } = {}) {
+  const root = new THREE.Group();
+  const gold = new THREE.MeshStandardMaterial({ color: rimColor, metalness: 0.85, roughness: 0.28 });
+  const darkMetal = new THREE.MeshStandardMaterial({ color: 0x2a2630, metalness: 0.6, roughness: 0.45 });
+  const red = new THREE.MeshStandardMaterial({ color: 0xd8262e, metalness: 0.3, roughness: 0.4 });
+  const R = radius;
+  const base = new THREE.Mesh(new RoundedBoxGeometry(R * 1.3, 0.35, 1.4, 2, 0.1), darkMetal); base.position.y = 0.17; base.castShadow = base.receiveShadow = true; root.add(base); base.visible = stand;
+  for (const s of [-1, 1]) {
+    const leg = new THREE.Mesh(new RoundedBoxGeometry(0.28, standHeight, 0.28, 2, 0.06), darkMetal);
+    leg.position.set(s * R * 0.3, standHeight / 2, -0.35); leg.rotation.z = -s * 0.14; leg.castShadow = true; root.add(leg); leg.visible = stand;
+  }
+  const flip = new THREE.Group(); flip.position.y = standHeight; root.add(flip);
+  const spin = new THREE.Group(); flip.add(spin);
+  const back = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.3, 64), darkMetal); back.rotation.x = Math.PI / 2; back.castShadow = true; spin.add(back);
+  const tex = faces.map((f) => {
+    const c = document.createElement('canvas'); c.width = c.height = 1024;
+    drawWeightedFace(c, f.slots, { font: THAI_FONT, title: f.title });
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  });
+  const faceMat = new THREE.MeshStandardMaterial({ map: tex[0], roughness: 0.42, metalness: 0.05, emissive: 0xffffff, emissiveMap: tex[0], emissiveIntensity: 0.24 });
+  const face = new THREE.Mesh(new THREE.CircleGeometry(R * 0.985, 96), faceMat); face.position.z = 0.16; spin.add(face);
+  const face2 = new THREE.Mesh(new THREE.CircleGeometry(R * 0.985, 96), faceMat); face2.position.z = -0.16; face2.rotation.y = Math.PI; spin.add(face2);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.13, 12, 96), gold); rim.castShadow = true; spin.add(rim);
+  // pegs on the slice borders (one set per face; only the current face's set is shown)
+  const pegSets = faces.map((f) => {
+    const g = new THREE.Group(); g.visible = false; spin.add(g);
+    f.slots.forEach((_, i) => {
+      const b = slotArc(f.slots, i)[0], a = Math.PI / 2 - b;
+      const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.3, 8), gold);
+      peg.rotation.x = Math.PI / 2; peg.position.set(Math.cos(a) * (R - 0.12), Math.sin(a) * (R - 0.12), 0.3); g.add(peg);
+    });
+    return g;
+  });
+  const glowMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const glow = new THREE.Mesh(new THREE.CircleGeometry(R * 0.97, 8), glowMat); glow.position.z = 0.18; spin.add(glow);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.34, 0.2, 32), gold); hub.rotation.x = Math.PI / 2; hub.position.z = 0.26; spin.add(hub);
+  const outer = new THREE.Mesh(new THREE.TorusGeometry(R + 0.34, 0.2, 12, 96), red); outer.position.y = standHeight; outer.castShadow = true; root.add(outer);
+  const bulbs = [], NB = 24;
+  for (let i = 0; i < NB; i++) {
+    const a = (i / NB) * TAU, m = new THREE.MeshStandardMaterial({ color: 0x332200, emissive: 0xffe9a0, emissiveIntensity: 1 });
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), m); b.position.set(Math.cos(a) * (R + 0.34), standHeight + Math.sin(a) * (R + 0.34), 0.2); root.add(b); bulbs.push(m);
+  }
+  const pointerPivot = new THREE.Group(); pointerPivot.position.set(0, standHeight + R + 0.62, 0.42); root.add(pointerPivot);
+  const shape = new THREE.Shape(); shape.moveTo(-0.36, 0); shape.lineTo(0.36, 0); shape.lineTo(0, -0.95); shape.closePath();
+  const pointer = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.16, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 }), red);
+  pointer.position.z = -0.08; pointer.castShadow = true; pointerPivot.add(pointer);
+  const pointerCap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.3, 20), gold); pointerCap.rotation.x = Math.PI / 2; pointerPivot.add(pointerCap);
+  const winLight = new THREE.PointLight(0xffe08a, 0, 9, 1.5); winLight.position.set(0, standHeight + R * 0.6, 1.6); root.add(winLight);
+
+  let curFace = -1, curGlow = '';
+  function setFace(i) {
+    if (i === curFace) return; curFace = i;
+    faceMat.map = tex[i]; faceMat.emissiveMap = tex[i]; faceMat.needsUpdate = true;
+    pegSets.forEach((g, k) => { g.visible = k === i; });
+  }
+  setFace(0);
+  function update(t, { angle = 0, speed = 0, winner = -1, win = 0, face: fi = curFace, flipK = 1, show = 1 } = {}) {
+    root.scale.setScalar(Math.max(1e-4, show)); root.visible = show > 0.002;
+    spin.rotation.z = angle;
+    flip.rotation.y = flipK < 1 ? flipK * TAU : 0;
+    if (flipK >= 0.25) setFace(fi);
+    const slots = faces[curFace].slots, n = slots.length;
+    // pointer: distance (as a fraction of an average slice) since the last border passed under it
+    const th = ((angle % TAU) + TAU) % TAU;
+    let d = TAU;
+    for (let i = 0; i < n; i++) { const b = slotArc(slots, i)[0]; d = Math.min(d, (((b - th) % TAU) + TAU) % TAU); }
+    const u = d / (TAU / n);
+    pointerPivot.rotation.z = -(Math.exp(-u * 9) * Math.min(1, speed / 3) * 0.55 + Math.max(0, 0.12 - u) * (speed < 0.3 ? 1.5 : 0));
+    for (let i = 0; i < NB; i++) {
+      const chase = Math.sin(t * 9 - i * 0.9) > 0.2 ? 1 : 0.15, flash = 0.25 + 0.75 * (Math.sin(t * 22) > 0 ? 1 : 0);
+      bulbs[i].emissiveIntensity = (1 - win) * (0.4 + chase * 1.6) + win * flash * 2.6;
+    }
+    if (winner >= 0) {
+      const key = curFace + ':' + winner;
+      if (key !== curGlow) {
+        curGlow = key; const [a0, a1] = slotArc(slots, winner);
+        glow.geometry.dispose(); glow.geometry = new THREE.CircleGeometry(R * 0.97, 32, Math.PI / 2 - (a1 - a0) / 2, a1 - a0);
+        glow.rotation.z = -(a0 + a1) / 2;
+      }
+    }
+    glowMat.opacity = winner >= 0 ? win * (0.2 + 0.12 * Math.sin(t * 14)) : 0;
+    winLight.intensity = win * 14;
+  }
+  update(0);
+  return { root, update, setFace, radius: R, standHeight, faces };
+}
