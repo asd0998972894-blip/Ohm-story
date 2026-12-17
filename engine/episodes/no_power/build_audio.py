@@ -11,8 +11,8 @@ A = f"{EP}/audio"
 MIX = "/home/user/Ohm-story/.claude/skills/ohm-audio-mix/scripts/ohm_mix.py"
 DER = f"{A}/derived"
 # narration: Ohm's voice = take 2 run through ElevenLabs Voice Changer (timing identical to take 2).
-# choose with  NARR=<file> python3 build_audio.py   (default: voice A, Manoon)
-NARR = os.environ.get("NARR", f"{A}/narration_ohmA_manoon.mp3")
+# choose with  NARR=<file> python3 build_audio.py   (default: "Ohm - Thai Storyteller & Explainer", user-chosen)
+NARR = os.environ.get("NARR", f"{A}/narration_ohm_voice.mp3")
 os.makedirs(DER, exist_ok=True)
 
 def run(*c):
@@ -71,12 +71,12 @@ CUES = [
 # ---- SFX: hit time, file, dB
 SFX = [
     # S01-S03 hook
-    (0.45, S("whoosh_v4"), -13), (1.70, S("whoosh_v4"), -15), (0.62, S("zap_v4"), -24), (0.20, S("fire_whoomp_v2"), -18),
+    (0.45, S("whoosh_v4"), -17), (1.70, S("whoosh_v4"), -15), (0.62, S("zap_v4"), -24), (0.20, S("fire_whoomp_v2"), -18),
     (3.15, S("whoosh_v2"), -20), (4.85, S("whoosh_v1"), -24),
     # 5.68 "ไม่มี": deliberately NOTHING - music cuts to silence so the word lands alone
     # S05-S10 ceremony
     (6.80, murmur, -14),
-    (10.02, S("crystal_chime_v2"), -10), (10.45, S("fire_whoomp_v2"), -9), (10.60, cheer, -15),
+    (10.02, S("crystal_chime_v2"), -13), (10.45, S("fire_whoomp_v2"), -9), (10.60, cheer, -15),
     (11.70, S("crystal_chime_v2"), -12), (11.75, S("whoosh_v4"), -14),
     (13.00, S("crystal_chime_v2"), -13), (13.35, S("zap_v4"), -11), (14.00, S("zap_v1"), -16),
     (14.90, S("stone_steps_v4"), -12),

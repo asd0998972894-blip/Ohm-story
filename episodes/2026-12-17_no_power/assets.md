@@ -15,11 +15,12 @@
 
 | ไฟล์ | เสียงจากคลัง ElevenLabs | ความสูงเสียงเฉลี่ย |
 |---|---|---|
-| `audio/narration_ohmA_manoon.mp3` (**ใช้อยู่**) | Manoon - Stable Neutral (`WCHVWs3r01wsWsx6kpey`) | 158 Hz |
+| `audio/narration_ohm_voice.mp3` (**ใช้ในฉบับจริง ผู้ใช้เลือก**) | **Ohm - Thai Storyteller & Explainer** (`tKtPl8obOBs5uPMei6yN`) | 119 Hz |
+| `audio/narration_ohmA_manoon.mp3` (ตัวเลือก) | Manoon - Stable Neutral (`WCHVWs3r01wsWsx6kpey`) | 158 Hz |
 | `audio/narration_ohmB_jjstyle.mp3` | JJStyle - Thai Friendly (`6DkDUtuKZc2pLzQEnMQi`) | 144 Hz |
 | `audio/narration_ohmC_tinnapob.mp3` | Tinnapob - Calm (`nfciuQZRcRZPE4LdmCw4`) | 120 Hz |
 
-เสียงเดิม (Fee) 120 Hz · ค่าใช้จ่ายประมาณ 476 เครดิตต่อเสียง รวมประมาณ 1,430 เครดิต · สิทธิ์: แพ็กเกจ Starter ใช้เชิงพาณิชย์ได้
+**เสียงโอมประจำช่อง:** ใช้ voice id `tKtPl8obOBs5uPMei6yN` ทุกตอนต่อไป · เสียงเดิม (Fee) 120 Hz · ค่าใช้จ่ายประมาณ 476 เครดิตต่อเสียง รวม 4 เสียงประมาณ 1,900 เครดิต · สิทธิ์: แพ็กเกจ Starter ใช้เชิงพาณิชย์ได้
 
 ## เพลงและเอฟเฟกต์เสียง (SFX)
 ทุกไฟล์สร้างด้วย **ElevenLabs** ในบัญชีของผู้ใช้ (แพ็กเกจ Starter แบบเสียเงิน **อนุญาตให้ใช้เชิงพาณิชย์**)
