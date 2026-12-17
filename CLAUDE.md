@@ -79,6 +79,15 @@ repo นี้คือระบบผลิตวิดีโอของช่
   - ข้อจำกัด: การถอดเสียงต้องใช้ ElevenLabs (video-use) หรือ Groq (kit) ซึ่งต้องมี API key และเครื่อง cloud นี้ยังเข้า host เหล่านั้นไม่ได้ ต้องขอผู้ใช้ก่อน
   - ภาพตัวอย่างของสไตล์ภาพถ่าย (`assets/style-showcase`) ไม่ได้นำมา เพราะไม่มีสิทธิ์เผยแพร่ ให้ใช้ภาพของผู้ใช้เองหรือภาพที่มีสิทธิ์
 
+- Skills คอนเทนต์และโซเชียล (MIT, ติดตั้ง 2026-12-17 รายละเอียดใน `.claude/skill-packs/README.md`):
+  - **Creator Skills (novincode)** 20 ตัว: `creator` (หัวหน้าทีม พาไปทีละขั้น), `story-craft`, `hook-craft`, `script-writing`, `storyboarding`, `voice-direction`, `sound-design`, `motion-design`, `art-direction` ฯลฯ
+  - **Vyral Content Skills** 7 ตัว: `viral-hooks`, `viral-short-form`, `viral-youtube-shorts`, `viral-tiktok-content`, `viral-captions-and-ctas` ฯลฯ
+  - **Meshcode AI Video Skills** 3 ตัว: `video-script` (บท+จุดรักษาคนดู), `video-shorts`, `video-packaging` (ปก/ชื่อคลิป)
+  - **Social Media Skills** 106 ตัว: เช่น `youtube-shorts`, `tiktok-growth`, `caption-writer`, `hashtag-strategy`, `content-calendar`, `thumbnail-design`, `analytics-and-reporting`
+  - ใช้ช่วยคิดไอเดีย hook บท ชื่อคลิป แคปชัน และวางแผนโพสต์ **แต่บทต้องผ่านสไตล์ใน `ohm_sound_style.md` เสมอ**
+  - สกิลที่พาไปใช้บริการภายนอก (AI video เช่น `kling` `veo-3` `runway` `luma` `heygen` `synthesia`, เพลง AI `suno` `ai-music-and-sound`, รูป AI `flux` `ideogram` `nano-banana`, `ai-voiceover`) **ห้ามใช้แทนวิธีผลิตหลัก** ของช่อง และมีค่าใช้จ่าย ต้องขอผู้ใช้ก่อน
+    `voice-direction` / `ai-voiceover` ใช้ได้แค่เป็นแนวคิดการกำกับ ห้ามเปลี่ยนเสียงหรือโมเดลที่ล็อกไว้
+
 > **ลำดับความสำคัญ:** ถ้าวิธีการของ Skill ใดขัดกับ "กฎที่ห้ามละเมิด" ด้านบน ให้ทำตามกฎของ OHM STORY เสมอ
 > เช่น take-one, explainroo, argo และ make-the-film สร้างเสียงพากย์ได้ แต่ OHM ใช้**เสียงประจำช่อง "Ohm - Thai Storyteller & Explainer" เท่านั้น** (สกิล `ohm-voice`)
 > และไม่ใส่ซับ ยกเว้นผู้ใช้ขอ; Skill ที่ทำ motion graphics แบบเว็บ/แบรนด์ ให้ใช้เป็นส่วนเสริม (infographic, title)
