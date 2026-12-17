@@ -212,7 +212,7 @@ def main():
     (AUD / 'sfx.csv').write_text(f'# time,file,volume_db\n0,{AUD / "sfx_bed.wav"},-5\n')
     mix = ROOT / '.claude/skills/ohm-audio-mix/scripts/ohm_mix.py'
     subprocess.run([sys.executable, str(mix), '--narration', str(AUD / 'narration.wav'), '--music-cues', str(AUD / 'music_cues.csv'),
-                    '--sfx', str(AUD / 'sfx.csv'), '--out', str(AUD / 'mix.wav')], check=True)
+                    '--sfx', str(AUD / 'sfx.csv'), '--tp', '-3', '--out', str(AUD / 'mix.wav')], check=True)
 
 
 if __name__ == '__main__':
