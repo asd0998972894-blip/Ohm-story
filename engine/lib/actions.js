@@ -88,6 +88,15 @@ export function walk(t, { speed = 1.1, amount = 1, run = false } = {}) {
   return amount >= 1 ? pose : blendPose({}, pose, amount);
 }
 
+// Facial expression track, so Ohm's face follows the story beat by beat.
+// track = [[time, 'expr'], ...] sorted by time, e.g. [[0,'thinking'],[2.4,'surprised'],[3.1,'scared']].
+// Returns the expression for time t (switches at each key; blinks stay separate via isBlinking).
+export function exprAt(track, t) {
+  let e = track[0][1];
+  for (const [t0, x] of track) { if (t >= t0) e = x; else break; }
+  return e;
+}
+
 // Automatic blinks every few seconds (deterministic).
 export function isBlinking(t, seed = 0) {
   const period = 3.3 + (seed % 3) * 0.4;

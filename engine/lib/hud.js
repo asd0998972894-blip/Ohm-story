@@ -75,18 +75,48 @@ export function popScale(t, t0, { dur = 0.35, tOut = null, outDur = 0.25 } = {})
   return Math.max(0, s);
 }
 
-// Subtitles: one small pill per narration cue, kept low on the screen (y from the bottom, in px).
+// Split narration text into subtitle chunks of at most `maxWords` words (channel rule: 3).
+// Thai has no spaces, so words come from Intl.Segmenter('th'). Put "|" in the text to choose the breaks yourself
+// (each part must still be 3 words or fewer). Punctuation and spaces stay attached to the word before them.
+export function splitSubWords(text, maxWords = 3) {
+  if (text.includes('|')) return text.split('|').map((s) => s.trim()).filter(Boolean);
+  let words;
+  if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+    words = [];
+    for (const s of new Intl.Segmenter('th', { granularity: 'word' }).segment(text)) {
+      if (s.isWordLike || !words.length) words.push(s.segment); else words[words.length - 1] += s.segment;
+    }
+  } else words = text.split(/(?<=\s)/);
+  const chunks = [];
+  for (let i = 0; i < words.length; i += maxWords) chunks.push(words.slice(i, i + maxWords).join('').trim());
+  return chunks.filter(Boolean);
+}
+
+// Subtitles: small pills kept low on the screen (y from the bottom, in px), NEVER more than 3 words at a time.
 // cues = [{ t, d, text, noSub? }]; returns update(t). Lines that already appear as big titles use noSub.
-// Size is kept modest so faces and action stay clear; text is not split or animated word by word.
-export function createSubs(hud, cues, { y = 210, size = 50, maxW = 960, z = 9 } = {}) {
-  const items = cues.filter((c) => !c.noSub).map((c) => {
+// Each cue is split into chunks of <= maxWords words and its duration is shared by character count.
+export function createSubs(hud, cues, { y = 210, size = 50, maxW = 960, z = 9, maxWords = 3 } = {}) {
+  const parts = [];
+  for (const c of cues.filter((c) => !c.noSub)) {
+    const chunks = splitSubWords(c.text, maxWords);
+    const total = chunks.reduce((n, s) => n + s.length, 0) || 1;
+    let t = c.t;
+    for (const text of chunks) {
+      const d = c.d * (text.length / total);
+      parts.push({ t, d, text });
+      t += d;
+    }
+  }
+  const items = parts.map((c, i) => {
     const canvas = textCanvas(c.text, { size, color: '#ffffff', stroke: '#000000', strokeWidth: 8, bg: 'rgba(8,6,16,0.55)', pad: 16, radius: 22 });
     const fit = Math.min(1, maxW / canvas.width);
-    return { c, fit, item: hud.add(canvas, { x: 540, y, z, opacity: 0 }) };
+    const next = parts[i + 1];
+    const end = next && next.t - 0.05 < c.t + c.d + 0.25 ? next.t - 0.05 : c.t + c.d + 0.25;   // never overlap the next chunk
+    return { c: { ...c, end }, fit, item: hud.add(canvas, { x: 540, y, z, opacity: 0 }) };
   });
   return function update(t, { y: yNow = y, hide = false } = {}) {
     for (const { c, fit, item } of items) {
-      const t0 = c.t - 0.05, t1 = c.t + c.d + 0.25;
+      const t0 = c.t - 0.05, t1 = c.end;
       const on = !hide && t >= t0 && t < t1;
       const fade = on ? Math.min(1, (t - t0) / 0.08, (t1 - t) / 0.12) : 0;
       item.set({ x: 540, y: yNow, scale: fit * (0.94 + 0.06 * Math.min(1, (t - t0) / 0.12)), opacity: fade });

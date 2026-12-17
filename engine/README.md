@@ -17,14 +17,14 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `lib/ohm.js` | โมเดลโอม (ชุดล็อกตาม character bible), rig ข้อต่อ, สีหน้า 9 แบบ, นาฬิกาเป็นตัวเลือก (`createOhm({ watch: true })`) |
-| `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk`), การหายใจ (`idle`), กะพริบตา, easing, keyframe |
+| `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk`), การหายใจ (`idle`), กะพริบตา, easing, keyframe, **สีหน้าตามเวลา (`exprAt`)** |
 | `lib/stage.js` | renderer, mood แสง (`mystery`, `day`, `sunset`, `danger`, `interior`, `studio`), พื้นแบบ baseplate, ต้นไม้, ตึก, หิน, ไฟถนน, ฝุ่นลอย, กล้อง (`cameraAt`, `SHOTS`), bloom, vignette |
 | `lib/nature.js` | **ฉากธรรมชาติแบบสมจริง (ไม่ใช่บล็อก)**: ท้องฟ้าไล่สี+ดวงอาทิตย์ (`sky`), พื้นดินเป็นเนินพร้อมทางเดิน (`terrain` → `heightAt`, `pathAt`, `isPath`), ป่าต้นไม้ใบกลม/สน (`forest`), หญ้าไหวตามลม (`grassField`), ดอกไม้ (`flowers`), หินมีมอส (`rocks`), ลำแสง (`lightShafts`) ต้องเรียก `tick(t)` ทุกเฟรมเพื่อให้ลมพัด ตัวอย่าง: `shots/test_nature_forest.js` |
 | `lib/rival.js` | **เรด** คู่แข่งประจำซีรีส์ "สุ่มสู้" (`createRival()`) ใช้ข้อต่อชื่อเดียวกับโอม ท่าใน `actions.js` จึงใช้กับเรดได้ทั้งหมด มีสีหน้าเพิ่มคือ `smirk` |
 | `lib/wheel.js` | **วงล้อสุ่ม 3D** 8 ช่อง (`createWheel`) มีภาษาไทย + อีโมจิ ช่องหายากสีทอง ไฟรอบวง และเข็มที่กระดิกเมื่อผ่านหมุด; วงทั้ง 5 ของซีรีส์อยู่ใน `BATTLE_WHEELS`; ใช้ `stopAngle()` + `spinAngle()` กำหนดว่าจะหยุดที่ช่องไหน |
 | `lib/forms.js` | **ชุดแปลงร่าง** (เพิ่มชิ้นส่วนอย่างเดียว ไม่แตะหน้า ผม หรือชุดของโอม): `dragonKit` (เขา ปีก หาง), `robotKit`, `createAura` (ไฟ/น้ำที่มือและเท้า), `bananaKit`, `hammerKit`, `phoenixKit`, `wolfKit`, `createBurst` (แฟลชตอนแปลงร่าง), `createOrb`, `createParticles` |
 | `lib/arena.js` | ลานต่อสู้หินกลางหุบเขาตอนพลบค่ำ มีเสาและคบไฟ (`createArena`) ใช้ซ้ำทุกตอนของซีรีส์ |
-| `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma) |
+| `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma); ซับ `createSubs` ขึ้นครั้งละไม่เกิน 3 คำ (ตัดคำไทยอัตโนมัติ หรือใส่ `|` กำหนดเอง) |
 | `lib/stage.js` → `setViews()` | **แบ่งจอ**: เรนเดอร์หลายกล้องในเฟรมเดียว และขยับขนาดแต่ละช่องได้ทุกเฟรม |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `episodes/spin_battle_ep1/wheel_split.js` | สุ่มสู้ EP.1 ช่วงหมุนวงล้อ 5 วงแบบแบ่งจอ (ตัวอย่างการใช้ทุกอย่างข้างบนรวมกัน) |
@@ -43,7 +43,8 @@ export default {
   },
   update(t, { camera, actions: A, lib }, { ohm }) {
     ohm.setPose(A.addPose(A.poseAt([[0, 'relaxed'], [2, 'pointFwd'], [4, 'victory']], t), A.idle(t)));
-    ohm.setExpression(t < 2 ? 'serious' : 'happy', A.isBlinking(t));
+    // สีหน้าเปลี่ยนตามเหตุการณ์: [เวลา, สีหน้า] ผูกกับจังหวะเสียงบรรยาย
+    ohm.setExpression(A.exprAt([[0, 'thinking'], [1.2, 'surprised'], [2, 'happy']], t), A.isBlinking(t));
     lib.cameraAt(camera, [[0, lib.SHOTS.full()], [5, lib.SHOTS.medium()]], t);
   },
 };
