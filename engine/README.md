@@ -20,7 +20,7 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 | `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk`), การหายใจ (`idle`), กะพริบตา, easing, keyframe |
 | `lib/stage.js` | renderer, mood แสง (`mystery`, `day`, `sunset`, `danger`, `interior`, `studio`), พื้นแบบ baseplate, ต้นไม้, ตึก, หิน, ไฟถนน, ฝุ่นลอย, กล้อง (`cameraAt`, `SHOTS`), bloom, vignette |
 | `lib/nature.js` | ฉากแบบสมจริง (ตัวละครยังเป็นบล็อก): texture ทำเอง (หญ้า ดิน หิน อิฐ ไม้ กระเบื้อง ผ้า หินอ่อน) แบบ triplanar + bump, พื้น `ground`, ต้นไม้ `tree`/`instancedTrees`, หิน `rockMesh`/`rockPlatform`, `mountain`, `floatingIsland`, `mound`, `cloud`, `column`, `gableRoof`, หญ้า `grassTufts` |
-| `lib/world.js` | ตัวละครอื่น (กษัตริย์ ทหาร ชาวบ้าน), ปราสาท บ้าน วิหาร, เอฟเฟกต์ธาตุ (ไฟแบบ sprite, น้ำ, พายุฝุ่น, รอยแยก), ชุดฉาก `village`/`forest`/`continent` |
+| `lib/world.js` | ตัวละครอื่น (กษัตริย์ ทหาร ชาวบ้าน), ปราสาท บ้าน วิหาร, เอฟเฟกต์ธาตุ (ไฟแบบ sprite, น้ำ, พายุฝุ่น, รอยแยก), ชุดฉาก `village`/`forest`/`continent`; เพิ่มใน EP.2: `createCommander` (ผู้นำกองทัพ), `createHooded` (นายท่าน), `createKeeper`, `setOpacity` (ร่างสลาย), `fireball`, `shieldBurst`, `smoke`, `elementOrb`, `ruinedVillage`, `darkHall` |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `shots/` | ตัวอย่าง: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า), `demo_forest_walk.js` (เดินในป่ากลางคืน) |
 
