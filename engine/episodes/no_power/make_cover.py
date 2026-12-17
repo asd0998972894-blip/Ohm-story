@@ -38,5 +38,5 @@ vf = ("[0:v]split[a][b];[a]scale=1080:1920,boxblur=30:3,eq=brightness=-0.15[bg];
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', str(frame), '-filter_complex', vf, '-map', '[v]',
                 '-frames:v', '1', str(OUT / 'cover.png')], check=True)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(OUT / 'cover.png'), '-q:v', '2', str(OUT / 'cover.jpg')], check=True)
-frame.unlink()
+frame.unlink(); ass.unlink()
 print('OK', OUT / 'cover.png')
