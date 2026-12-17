@@ -5,7 +5,7 @@ import { createRival } from '../lib/rival.js';
 export default {
   duration: 4, mood: 'studio',
   setup({ scene, createOhm, lib }) {
-    lib.ground(scene, { color: 0x3a3a48, studs: false });
+    lib.ground(scene, { color: 0x3a3a48 });
     const wheel = createWheel(); wheel.root.position.set(2.2, 0, 0); scene.add(wheel.root);
     const ohm = createOhm(); ohm.root.position.set(-3.2, 0, 0.5); scene.add(ohm.root);
     const red = createRival(); red.root.position.set(-6.8, 0, -1); scene.add(red.root);

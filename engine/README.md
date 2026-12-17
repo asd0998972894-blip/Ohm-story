@@ -18,17 +18,17 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 |---|---|
 | `lib/ohm.js` | โมเดลโอม (ชุดล็อกตาม character bible), rig ข้อต่อ, สีหน้า 9 แบบ, นาฬิกาเป็นตัวเลือก (`createOhm({ watch: true })`) |
 | `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk`), การหายใจ (`idle`), กะพริบตา, easing, keyframe |
-| `lib/stage.js` | renderer, mood แสง (`mystery`, `day`, `sunset`, `danger`, `interior`, `studio`), พื้นแบบ baseplate, ต้นไม้, ตึก, หิน, ไฟถนน, ฝุ่นลอย, กล้อง (`cameraAt`, `SHOTS`), bloom, vignette |
-| `lib/nature.js` | **ฉากธรรมชาติแบบสมจริง (ไม่ใช่บล็อก)**: ท้องฟ้าไล่สี+ดวงอาทิตย์ (`sky`), พื้นดินเป็นเนินพร้อมทางเดิน (`terrain` → `heightAt`, `pathAt`, `isPath`), ป่าต้นไม้ใบกลม/สน (`forest`), หญ้าไหวตามลม (`grassField`), ดอกไม้ (`flowers`), หินมีมอส (`rocks`), ลำแสง (`lightShafts`) ต้องเรียก `tick(t)` ทุกเฟรมเพื่อให้ลมพัด ตัวอย่าง: `shots/test_nature_forest.js` |
+| `lib/stage.js` | renderer, mood แสง (`mystery`, `day`, `sunset`, `danger`, `interior`, `studio`), พื้นเรียบสำหรับช็อตทดสอบ/ไลน์อัป (`ground`), กล้อง (`cameraAt`, `SHOTS`), bloom, vignette |
+| `lib/toonworld.js` | **ฉากมาตรฐานของช่อง: Toon World** (ใช้กับทุกฉาก ดู `docs/style/toon_world_style.md`) สเกลโลก `WORLD = 3` (ประตูสูงกว่าตัวละครนิดหน่อยแบบ Roblox): แสง `toonLighting` (night/day/dusk), ฟ้า `toonSky`, พื้น `toonGround`, ภูเขา `mountains`, ถนนเมือง `street` (ถนนยางมะตอย เส้นจราจร ทางม้าลาย ทางเท้า บ้านสองฝั่ง รถจอด), รถ `car` (sedan/hatch/pickup/van/taxi/police), ปราสาท `castle`, เมือง `village`, ลาน `plaza`, ถนนหิน `roads`, เสาไฟ `lampPosts`, ต้นไม้ `toonTrees`, พุ่มไม้ `bushes`, ฉากสำเร็จรูป `kingdom`, วัสดุ `stoneMat` `roofMat` `cobbleMat`, บรรยากาศ `groundMist` `floaters` `cinematicDOF`, เอฟเฟกต์ `magicCircle` `energyBeam` `vortex` `rift` `lightning` `toonFire` `glowSprite`; ต้องเรียก `tick(t)` ทุกเฟรม ตัวอย่าง: `shots/test_toon_castle_night.js`, `shots/test_toon_village_day.js`, `shots/test_toon_street_day.js`, `shots/test_toon_arena.js` |
 | `lib/rival.js` | **เรด** คู่แข่งประจำซีรีส์ "สุ่มสู้" (`createRival()`) ใช้ข้อต่อชื่อเดียวกับโอม ท่าใน `actions.js` จึงใช้กับเรดได้ทั้งหมด มีสีหน้าเพิ่มคือ `smirk` |
 | `lib/wheel.js` | **วงล้อสุ่ม 3D** 8 ช่อง (`createWheel`) มีภาษาไทย + อีโมจิ ช่องหายากสีทอง ไฟรอบวง และเข็มที่กระดิกเมื่อผ่านหมุด; วงทั้ง 5 ของซีรีส์อยู่ใน `BATTLE_WHEELS`; ใช้ `stopAngle()` + `spinAngle()` กำหนดว่าจะหยุดที่ช่องไหน |
 | `lib/forms.js` | **ชุดแปลงร่าง** (เพิ่มชิ้นส่วนอย่างเดียว ไม่แตะหน้า ผม หรือชุดของโอม): `dragonKit` (เขา ปีก หาง), `robotKit`, `createAura` (ไฟ/น้ำที่มือและเท้า), `bananaKit`, `hammerKit`, `phoenixKit`, `wolfKit`, `createBurst` (แฟลชตอนแปลงร่าง), `createOrb`, `createParticles` |
-| `lib/arena.js` | ลานต่อสู้หินกลางหุบเขาตอนพลบค่ำ มีเสาและคบไฟ (`createArena`) ใช้ซ้ำทุกตอนของซีรีส์ |
+| `lib/arena.js` | ลานต่อสู้หินตอนพลบค่ำ สไตล์ Toon World (สร้างจาก `toonworld.js`) มีเสาและคบไฟ ป่าสน ภูเขา (`createArena`) ใช้ซ้ำทุกตอนของซีรีส์ |
 | `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma) |
 | `lib/stage.js` → `setViews()` | **แบ่งจอ**: เรนเดอร์หลายกล้องในเฟรมเดียว และขยับขนาดแต่ละช่องได้ทุกเฟรม |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `episodes/spin_battle_ep1/wheel_split.js` | สุ่มสู้ EP.1 ช่วงหมุนวงล้อ 5 วงแบบแบ่งจอ (ตัวอย่างการใช้ทุกอย่างข้างบนรวมกัน) |
-| `shots/` | `test_wheel.js`, `test_forms.js` (ดูชุดแปลงร่างทั้งหมด) และตัวอย่างเดิม: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า), `demo_forest_walk.js` (เดินในป่ากลางคืน) |
+| `shots/` | `test_wheel.js`, `test_forms.js` (ดูชุดแปลงร่างทั้งหมด) และตัวอย่างเดิม: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า); ฉาก Toon World: `test_toon_castle_night.js`, `test_toon_village_day.js`, `test_toon_street_day.js`, `test_toon_arena.js` |
 
 ## เขียนช็อตใหม่
 หนึ่งช็อตคือหนึ่งไฟล์ JS ที่ export `duration`, `mood`, `setup()` และ `update(t)`

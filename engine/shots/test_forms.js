@@ -4,7 +4,7 @@ import { createRival } from '../lib/rival.js';
 export default {
   duration: 3, mood: 'mystery', bloom: 0.5,
   setup({ scene, createOhm, lib }) {
-    lib.ground(scene, { color: 0x3a3a48, studs: false });
+    lib.ground(scene, { color: 0x3a3a48 });
     const ohm = createOhm(); ohm.root.position.set(-3.5, 0, 0); ohm.root.rotation.y = 0.5; scene.add(ohm.root);
     const red = createRival(); red.root.position.set(3.5, 0, 0); red.root.rotation.y = -0.5; scene.add(red.root);
     const k = {

@@ -3,7 +3,7 @@ export default {
   duration: 4,
   mood: 'studio',
   setup({ scene, createOhm, lib }) {
-    lib.ground(scene, { size: 80, color: 0x1a1c24, studs: false });
+    lib.ground(scene, { size: 80, color: 0x1a1c24 });
     const ohms = [0, -0.9, Math.PI].map((ry, i) => {
       const o = createOhm();
       o.root.position.set((i - 1) * 4.2, 0, 0);
