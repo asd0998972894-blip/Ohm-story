@@ -216,6 +216,16 @@ def big_bell(f=98, d=5.0):
         y += a * np.sin(2 * np.pi * f * p * t + p) * np.exp(-t / dec)
     y += 0.3 * fft_filter(noise(d), lo=1500) * np.exp(-t / 0.02)
     return y * env(len(t), 0.002, 0.3)
+def alarm_bell(f=294, d=4.5):
+    # bright bronze alarm bell: energy at 300-2400 Hz so it carries on phone speakers (98 Hz body alone did not)
+    t = t_(d); y = np.zeros_like(t)
+    for p, a, dec in ((0.5, 0.35, 3.0), (1.0, 1.0, 2.4), (1.2, 0.7, 1.9), (1.5, 0.5, 1.5), (2.0, 0.9, 1.6),
+                      (2.5, 0.35, 0.9), (2.67, 0.45, 0.8), (3.0, 0.3, 0.6), (4.0, 0.22, 0.4), (5.33, 0.12, 0.25)):
+        for det, w in ((0.0, 1.0), (0.6 + p * 0.25, 0.6)):   # paired partials -> the warble of a real bell
+            y += w * a * np.sin(2 * np.pi * (f * p + det) * t + p * 3.1) * np.exp(-t / dec)
+    y += 0.9 * fft_filter(noise(d), lo=1500, hi=7000) * np.exp(-t / 0.012)   # clapper strike
+    y += 0.5 * np.sin(2 * np.pi * 3150 * t) * np.exp(-t / 0.04)              # metal clank
+    return y * env(len(t), 0.001, 0.4)
 def clang(f=820, d=1.4):
     t = t_(d); y = sum(a * np.sin(2 * np.pi * f * p * t) * np.exp(-t / dc) for p, a, dc in ((1, 1, 0.5), (1.47, 0.6, 0.35), (2.09, 0.5, 0.25), (2.83, 0.35, 0.18), (3.9, 0.25, 0.1)))
     return y + 0.5 * fft_filter(noise(d), lo=2000) * np.exp(-t / 0.015)
@@ -238,7 +248,7 @@ tg = t_(2.6); groan = fft_filter(noise(2.6), lo=80, hi=600) * (0.5 + 0.5 * np.si
 groan += 0.4 * np.sin(2 * np.pi * np.cumsum(70 + 25 * np.sin(tg * 2.3)) / SR) * env(len(tg), 0.3, 0.8)
 gate = np.zeros(int(3.6 * SR)); place(gate, drum(55, 26, 3.0, 1.0, 0.8, 1.0), 0.0); place(gate, groan * 0.6, 0.15)
 sfx['gate'] = norm(reverb(gate, 2.5, 0.45))
-sfx['bell'] = norm(reverb(big_bell(98, 5.0), 3.0, 0.35))
+sfx['bell'] = norm(reverb(alarm_bell(294, 4.5) + 0.4 * big_bell(98, 4.5), 3.0, 0.35))
 sfx['magic'] = norm(whoosh(1.5, 600, 6000) * 0.6 + sum(bell(note(n), 1.5, 0.3) for n in (88, 91, 95)) * 0.5)
 sfx['shimmer'] = norm(sum(bell(note(n), 2.0, 0.3) for n in (86, 90, 93, 98)) + 0.3 * sweep_filter(noise(2.0), 4000, 12000) * np.exp(-t_(2.0) / 0.8))
 sfx['sting'] = norm(reverb(pad([note(n) for n in (37, 43, 49, 55)], 1.5, 0.01, 1.2, 12) + drum(90, 40, 1.5, 1.0, 0.5, 0.4), 2.0, 0.4))
@@ -263,7 +273,7 @@ CUES = [  # time, sfx, dB  (on the EP.3 narration timeline)
     (50.95, 'darkfire', -13), (55.05, 'dark', -14), (58.5, 'steps', -18), (59.6, 'darkfire', -11), (59.75, 'riser', -12),
     (61.22, 'flash', 0), (61.22, 'pillar', -3), (62.9, 'fireroar', -10), (64.9, 'shimmer', -12),
     (66.4, 'crackle', -24), (68.6, 'crackle', -25), (69.25, 'cloth', -16), (70.1, 'stomp', -15), (72.0, 'kneel', -17),
-    (75.88, 'bell', -12), (77.08, 'bell', -16), (78.25, 'bell', -20),
+    (75.70, 'bell', -6), (76.92, 'bell', -10), (78.06, 'bell', -9), (79.28, 'bell', -17),  # strikes on the tower's camera-shake hits / voice gaps
     (80.9, 'ignite', -11), (82.25, 'sting', -14), (84.15, 'wind', -18), (86.35, 'cloth', -12), (86.45, 'dark', -14),
     (88.94, 'sting', -14), (88.94, 'hit', -16),
 ]
