@@ -44,4 +44,4 @@ CUES = [
     (57.66, 58.70, "ก็เริ่มกลัวผม", "low"),
 ]
 # vertical centre of each band on a 1080x1920 frame
-BAND_Y = {"top": 360, "low": 1310}
+BAND_Y = {"top": 420, "low": 1380}  # user: nudged down a little (was 360 / 1310)
