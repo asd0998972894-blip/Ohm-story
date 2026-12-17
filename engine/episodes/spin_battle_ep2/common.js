@@ -85,3 +85,12 @@ export function kf(t, keys, e = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-
 }
 // most recent key at or before t (for expressions): keys = [[t, value], ...]
 export function stepAt(t, keys) { let v = keys[0][1]; for (const [tk, val] of keys) if (t >= tk) v = val; return v; }
+
+// ---- a spotlight from above: soft cone + floor disc + a point light on the face. set(pos, k) with k = 0..1
+export function spotBeam(scene, color) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 3.2, 22, 32, 1, true), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  scene.add(m); const disc = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+  disc.rotation.x = -Math.PI / 2; scene.add(disc);
+  const light = new THREE.PointLight(color, 0, 14, 1.4); scene.add(light);
+  return { set(pos, k) { m.position.set(pos.x, 11 + ARENA_TOP, pos.z); m.material.opacity = 0.1 * k; disc.position.set(pos.x, ARENA_TOP + 0.03, pos.z); disc.material.opacity = 0.22 * k; light.position.set(pos.x, 9, pos.z + (pos.z > 0 ? -1.5 : 1.5)); light.intensity = 5 * k; }, beam: m, disc, light };
+}

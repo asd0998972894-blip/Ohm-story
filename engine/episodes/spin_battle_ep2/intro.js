@@ -8,19 +8,11 @@ import { createHud, textCanvas, popScale, createSubs } from '../../lib/hud.js';
 import * as F from '../../lib/forms.js';
 import { setViews } from '../../lib/stage.js';
 import { CUES, SHOT_LENGTH } from './vo_cues.js';
-import { KAO_AT, RED_AT, arenaLights, buildCast, track, kf, stepAt } from './common.js';
+import { KAO_AT, RED_AT, arenaLights, buildCast, track, kf, stepAt, spotBeam } from './common.js';
 
 const DURATION = SHOT_LENGTH.intro;
 const cue = Object.fromEntries(CUES.intro.map((c) => [c.id, c]));
 const KAO_IN = cue.h2.t + cue.h2.rv, RED_IN = cue.h3.t + cue.h3.rv;
-
-function spotBeam(scene, color) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 3.2, 22, 32, 1, true), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
-  scene.add(m); const disc = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40), new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
-  disc.rotation.x = -Math.PI / 2; scene.add(disc);
-  const light = new THREE.PointLight(color, 0, 14, 1.4); scene.add(light);
-  return { set(pos, k) { m.position.set(pos.x, 11 + ARENA_TOP, pos.z); m.material.opacity = 0.1 * k; disc.position.set(pos.x, ARENA_TOP + 0.03, pos.z); disc.material.opacity = 0.22 * k; light.position.set(pos.x, 9, pos.z + (pos.z > 0 ? -1.5 : 1.5)); light.intensity = 5 * k; } };
-}
 
 export default {
   duration: DURATION, mood: 'sunset', bloom: 0.5,
