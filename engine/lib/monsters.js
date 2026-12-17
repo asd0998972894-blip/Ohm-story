@@ -262,3 +262,113 @@ export function dragon(scene, { scale = 1.6, seed = 7, scales = 0x1c1a24, belly 
     get state() { return state; },
   };
 }
+
+// ---------------------------------------------------------------- stone golem (dungeon boss, rank A)
+// Blocky mossy stone body, glowing cyan rune cracks, a glowing magic core in the chest (its weak point).
+// update(t, { smash, step, core, hurt, collapse })   smash 0..1 raises both fists then slams; core 0..1 glow
+// g.coreWorld(v), g.fistWorld(v) ; faces +z ; feet on y = 0 ; ~3x Ohm's height at scale 1
+export function golem(scene, { scale = 1, stone = 0x7a7484, moss = 0x4a7a3a, rune = 0x48e0ff, coreColor = 0xff8a2a, seed = 3 } = {}) {
+  const r = rng(seed);
+  const M = {
+    stone: flat(stone, { rough: 0.95 }), dark: flat(new THREE.Color(stone).multiplyScalar(0.7).getHex(), { rough: 0.95 }), moss: flat(moss, { rough: 1 }),
+    rune: new THREE.MeshBasicMaterial({ color: new THREE.Color(rune).multiplyScalar(2), toneMapped: false }),
+    core: new THREE.MeshBasicMaterial({ color: new THREE.Color(coreColor).multiplyScalar(2.5), toneMapped: false }),
+    eye: new THREE.MeshBasicMaterial({ color: new THREE.Color(rune).multiplyScalar(3), toneMapped: false }),
+  };
+  const rock = (w, h, d, m = M.stone) => { const g = new THREE.BoxGeometry(w, h, d, 2, 2, 2); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) { const k = 1 + (r() - 0.5) * 0.12; p.setXYZ(i, p.getX(i) * k, p.getY(i) * (1 + (r() - 0.5) * 0.08), p.getZ(i) * k); }
+    g.computeVertexNormals(); const x = new THREE.Mesh(g, m); x.castShadow = true; x.receiveShadow = true; return x; };
+  const root = new THREE.Group(); root.scale.setScalar(scale); scene.add(root);
+  const hips = new THREE.Group(); hips.position.y = 6; root.add(hips);
+  const torso = new THREE.Group(); hips.add(torso);
+  torso.add(rock(7, 6, 4.4).translateY(3.4));
+  torso.add(rock(5, 2, 3.6, M.dark).translateY(0.4));
+  torso.add(rock(7.4, 1.2, 4.8, M.moss).translateY(6.5));                         // moss on the shoulders
+  // rune cracks + chest core
+  for (const [x, y, rz, l] of [[-2, 4.5, 0.6, 2.2], [2.2, 2.4, -0.5, 1.8], [-1.6, 1.8, -0.9, 1.5], [1.4, 5.2, 0.9, 1.6]]) {
+    const c = new THREE.Mesh(new THREE.BoxGeometry(l, 0.14, 0.1), M.rune); c.position.set(x, y, 2.25); c.rotation.z = rz; torso.add(c);
+  }
+  const core = new THREE.Group(); core.position.set(0, 3.6, 2.2); torso.add(core);
+  core.add(new THREE.Mesh(new THREE.IcosahedronGeometry(0.9, 1), M.core));
+  const coreGlow = glow(coreColor, 4); coreGlow.position.z = 0.5; core.add(coreGlow);
+  const coreLight = new THREE.PointLight(coreColor, 10, 18, 1.6); coreLight.position.z = 1.2; core.add(coreLight);
+  const head = new THREE.Group(); head.position.set(0, 6.6, 0.8); torso.add(head);
+  head.add(rock(2.8, 2.2, 2.6).translateY(1.0));
+  head.add(rock(3.2, 0.8, 2.9, M.dark).translateY(2.1));                          // brow slab
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.25, 0.1), M.eye); e.position.set(s * 0.7, 1.35, 1.32); head.add(e); }
+  const eyeGlow = glow(rune, 3); eyeGlow.position.set(0, 1.35, 1.6); head.add(eyeGlow);
+  const arms = [];
+  for (const s of [-1, 1]) {
+    const sh = new THREE.Group(); sh.position.set(s * 4.4, 5.6, 0); torso.add(sh);
+    sh.add(rock(2.6, 2.4, 2.8, M.dark));
+    sh.add(rock(2.0, 3.6, 2.2).translateY(-2.6));
+    const el = new THREE.Group(); el.position.y = -4.4; sh.add(el);
+    el.add(rock(2.2, 3.2, 2.4).translateY(-1.6));
+    const fist = rock(3.0, 2.6, 3.0, M.dark); fist.position.y = -3.9; el.add(fist);
+    const rn = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.0, 0.1), M.rune); rn.position.set(0, -1.6, 1.22); el.add(rn);
+    arms.push({ sh, el, fist, s });
+  }
+  const legs = [];
+  for (const s of [-1, 1]) {
+    const hp = new THREE.Group(); hp.position.set(s * 2.0, 0, 0); hips.add(hp);
+    hp.add(rock(2.6, 3.4, 2.8).translateY(-1.8));
+    const kn = new THREE.Group(); kn.position.y = -3.4; hp.add(kn);
+    kn.add(rock(2.8, 2.6, 3.4, M.dark).translateY(-1.3));
+    legs.push({ hp, kn, s });
+  }
+  // dust burst on the slam
+  const dust = []; for (let i = 0; i < 10; i++) { const d = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5 + r() * 0.6, 0), M.dark); d.visible = false; root.add(d); dust.push({ d, a: r() * Math.PI * 2, v: 3 + r() * 5, up: 4 + r() * 5 }); }
+  function update(t, { smash = 0, smashT = 0, walk = 0, core: coreOn = 0.6, hurt = 0, collapse = 0, lookYaw = 0, swing = 0 } = {}) {
+    const raise = smash < 0.6 ? ease.out(smash / 0.6) : 1 - ease.in((smash - 0.6) / 0.4);
+    const col = ease.inOut(clamp01(collapse));
+    hips.position.y = 6 - col * 4.2 + Math.sin(t * 1.4) * 0.08 + (smash > 0.6 && smash < 1 ? -0.4 : 0);
+    torso.rotation.set(-raise * 0.25 + (smash > 0.6 ? 0.35 * Math.sin(Math.PI * (smash - 0.6) / 0.4) : 0) + hurt * -0.2 + col * 0.5, lookYaw + swing * 0.6, Math.sin(t * 0.9) * 0.03 + hurt * 0.1);
+    arms.forEach(({ sh, el, s }) => {
+      sh.rotation.set(-raise * 2.6 + Math.sin(t * 1.2 + s) * 0.05 - swing * 1.2 * (s > 0 ? 1 : 0.2), 0, s * (0.15 + raise * 0.2) + col * s * 0.5);
+      el.rotation.set(-raise * 0.4 - 0.2, 0, 0);
+    });
+    const wk = Math.sin(t * 3) * 0.35 * walk;
+    legs.forEach(({ hp, kn, s }, i) => { hp.rotation.x = (i ? wk : -wk) - col * 1.1; kn.rotation.x = Math.max(0, (i ? -wk : wk)) * 0.8 + col * 1.6; });
+    head.rotation.set(-raise * 0.2 + col * 0.5, Math.sin(t * 0.5) * 0.1, 0);
+    const pulse = 0.8 + 0.2 * Math.sin(t * 5);
+    M.core.color.set(coreColor).multiplyScalar(2.5 * Math.max(0.1, coreOn) * pulse); coreGlow.material.color.set(coreColor).multiplyScalar(coreOn * pulse * 1.4); coreLight.intensity = coreOn * 14 * pulse;
+    M.eye.color.set(rune).multiplyScalar(3 * (1 - col)); eyeGlow.material.color.set(rune).multiplyScalar(1.5 * (1 - col));
+    const dk = smash > 0.62 ? clamp01((smash - 0.62) / 0.38) : 0;
+    dust.forEach((p) => { p.d.visible = dk > 0 && dk < 1; const dd = p.v * dk * 2; p.d.position.set(Math.cos(p.a) * dd, Math.max(0.3, p.up * dk * (1 - dk) * 3), 6 + Math.sin(p.a) * dd); });
+  }
+  update(0);
+  return { root, update, coreWorld: (o = V()) => core.getWorldPosition(o), headWorld: (o = V()) => head.getWorldPosition(o), fistWorld: (o = V(), s = 1) => arms[s > 0 ? 1 : 0].fist.getWorldPosition(o) };
+}
+
+// ---------------------------------------------------------------- small dungeon monsters (montage)
+// slime: bouncy translucent jelly with eyes. update(t, { hop, squash, pop }) pop 0..1 bursts it into sparkles.
+export function slime(scene, { color = 0x5ae05a, scale = 1 } = {}) {
+  const root = new THREE.Group(); root.scale.setScalar(scale); scene.add(root);
+  const body = new THREE.Group(); root.add(body);
+  const jm = new THREE.MeshStandardMaterial({ color, roughness: 0.15, metalness: 0, transparent: true, opacity: 0.85, emissive: color, emissiveIntensity: 0.25 });
+  const blobM = new THREE.Mesh(new THREE.SphereGeometry(1.6, 16, 12), jm); blobM.scale.set(1, 0.75, 1); blobM.position.y = 1.2; blobM.castShadow = true; body.add(blobM);
+  const eyeM = new THREE.MeshBasicMaterial({ color: 0x101010 });
+  for (const s of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), eyeM); e.scale.set(1, 1.5, 0.6); e.position.set(s * 0.5, 1.5, 1.45); body.add(e); }
+  const parts = []; for (let i = 0; i < 14; i++) { const p = new THREE.Mesh(new THREE.IcosahedronGeometry(0.25, 0), jm); p.visible = false; root.add(p); parts.push([p, i * 2.399, 2 + (i % 4)]); }
+  return { root, update(t, { hop = 1, pop = 0 } = {}) {
+    const ph = (t * 1.6) % 1, h = hop * Math.sin(Math.PI * ph) * 1.4, sq = ph < 0.12 || ph > 0.9 ? 0.75 : 1.08;
+    body.position.y = h; body.scale.set(2 - sq, sq, 2 - sq); body.visible = pop < 0.05;
+    parts.forEach(([p, a, v]) => { p.visible = pop > 0.05 && pop < 1; p.position.set(Math.cos(a) * v * pop, 1 + Math.sin(a * 3) * v * pop * 0.6 + pop * 2, Math.sin(a) * v * pop); });
+  } };
+}
+// bat: dark winged critter that swoops. update(t, { flap, pop })
+export function bat(scene, { scale = 1, color = 0x3a2a4a, eye = 0xff3a3a } = {}) {
+  const root = new THREE.Group(); root.scale.setScalar(scale); scene.add(root);
+  const bm = flat(color, { rough: 0.7 }), wm = flat(0x5a3a6a, { side: THREE.DoubleSide, rough: 0.8 });
+  const body = blob(0.8, bm, 1, 1.1, 1); root.add(body);
+  for (const s of [-1, 1]) { const ear = cone(0.25, 0.6, bm, 4); ear.position.set(s * 0.4, 0.8, 0); root.add(ear); const e = new THREE.Mesh(new THREE.SphereGeometry(0.12, 6, 4), new THREE.MeshBasicMaterial({ color: new THREE.Color(eye).multiplyScalar(2.5), toneMapped: false })); e.position.set(s * 0.3, 0.25, 0.72); root.add(e); }
+  const wings = [-1, 1].map((s) => { const g = new THREE.Group(); g.position.x = s * 0.6; root.add(g);
+    const sh = new THREE.Shape(); sh.moveTo(0, 0); sh.lineTo(2.4, 0.6); sh.lineTo(2.0, -0.3); sh.lineTo(1.4, 0.1); sh.lineTo(0.9, -0.5); sh.lineTo(0, -0.4);
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), wm); m.scale.x = s; m.rotation.x = -Math.PI / 2 + 0.2; g.add(m); return { g, s }; });
+  const sparks = []; for (let i = 0; i < 10; i++) { const p = glow(0x9a6aff, 0.8); p.visible = false; root.add(p); sparks.push([p, i * 0.628]); }
+  return { root, update(t, { flap = 1, pop = 0 } = {}) {
+    wings.forEach(({ g, s }) => { g.rotation.z = s * Math.sin(t * 22) * 0.8 * flap; });
+    [body, ...wings.map((w) => w.g)].forEach((o) => { o.visible = pop < 0.05; }); root.children.forEach((o) => { if (o.isMesh && o !== body) o.visible = pop < 0.05; });
+    sparks.forEach(([p, a]) => { p.visible = pop > 0.05 && pop < 1; p.position.set(Math.cos(a) * 3 * pop, Math.sin(a) * 3 * pop, 0); });
+  } };
+}

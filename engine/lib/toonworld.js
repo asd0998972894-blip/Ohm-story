@@ -109,6 +109,22 @@ export function toonLighting(stage, lights, mode = 'night') {
     scene.fog = new THREE.FogExp2(PALETTE.storm.fog, 0.004 / WORLD);
     renderer.toneMappingExposure = 1.45;
     grade.uniforms.tint.value.set(1.04, 0.98, 1.02);
+  } else if (mode === 'interior') {        // warm torch/chandelier-lit hall (guildHall)
+    lights.hemi.color.set(0xffe0b8); lights.hemi.groundColor.set(0x3a2a1e); lights.hemi.intensity = 1.0;
+    lights.key.color.set(0xffd8a0); lights.key.intensity = 2.2; lights.key.position.set(-12, 30, 10);
+    lights.rim.color.set(0x7ab8ff); lights.rim.intensity = 1.6; lights.rim.position.set(8, 14, -30);
+    lights.fill.color.set(0x8a6a50); lights.fill.intensity = 0.8;
+    scene.fog = new THREE.FogExp2(0x2a2018, 0.003 / WORLD);
+    renderer.toneMappingExposure = 1.2;
+    grade.uniforms.tint.value.set(1.04, 1.0, 0.95);
+  } else if (mode === 'dungeon') {         // cold blue cave (dungeonGate night / dungeonHall)
+    lights.hemi.color.set(0x8aa8ff); lights.hemi.groundColor.set(0x1a1a2a); lights.hemi.intensity = 0.9;
+    lights.key.color.set(0xa8c0ff); lights.key.intensity = 1.6; lights.key.position.set(-10, 30, 12);
+    lights.rim.color.set(0x7a5aff); lights.rim.intensity = 2.0; lights.rim.position.set(10, 10, -16);
+    lights.fill.color.set(0x4a5a8a); lights.fill.intensity = 0.9;
+    scene.fog = new THREE.FogExp2(0x0a0e1e, 0.006 / WORLD);
+    renderer.toneMappingExposure = 1.4;
+    grade.uniforms.tint.value.set(0.96, 1.0, 1.08);
   } else {
     lights.hemi.color.set(0xd2ecff); lights.hemi.groundColor.set(0x6aa040); lights.hemi.intensity = 1.25;
     lights.key.color.set(0xfff0d4); lights.key.intensity = 3.2; lights.key.position.set(16, 30, 14);
@@ -118,7 +134,7 @@ export function toonLighting(stage, lights, mode = 'night') {
     renderer.toneMappingExposure = 1.05;
     grade.uniforms.tint.value.set(1.02, 1.0, 0.98);
   }
-  grade.uniforms.contrast.value = mode === 'storm' ? 1.0 : 1.1;     // dark scenes: no contrast crush (it clips dark hues to pure green)
+  grade.uniforms.contrast.value = (mode === 'storm' || mode === 'dungeon') ? 1.0 : 1.1;     // dark scenes: no contrast crush (it clips dark hues to pure green)
   Object.assign(lights.key.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 200 });
   lights.key.shadow.camera.updateProjectionMatrix();
   stage.camera.far = 4000; stage.camera.updateProjectionMatrix();     // the world is big (WORLD scale)
@@ -872,15 +888,15 @@ export function lightning(scene, { from = [0, 60, 0], to = [0, 0, 0], color = 0x
 }
 
 // Stylized fire: flickering additive flame cones + a warm light. update(t).
-export function toonFire(scene, { x = 0, z = 0, y = 0, scale = 1, seed = 2 } = {}) {
+export function toonFire(scene, { x = 0, z = 0, y = 0, scale = 1, seed = 2, colors = [0xff5a10, 0xffc020, 0xff8a30] } = {}) {
   const r = rng(seed), g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(scale);
   const flames = [];
   for (let i = 0; i < 5; i++) {
     const geo = new THREE.ConeGeometry(0.6 - i * 0.05, 2.2 - i * 0.2, 6); geo.translate(0, (2.2 - i * 0.2) / 2, 0);
-    const m = new THREE.Mesh(geo, glowMat(i < 2 ? 0xff5a10 : 0xffc020, 1.8, 0.85));
+    const m = new THREE.Mesh(geo, glowMat(i < 2 ? colors[0] : colors[1], 1.8, 0.85));
     m.position.set((r() - 0.5) * 0.8, 0, (r() - 0.5) * 0.8); m.userData.ph = r() * 6.28; g.add(m); flames.push(m);
   }
-  const light = new THREE.PointLight(0xff8a30, 12 * scale, 10 * scale, 1.6); light.position.y = 1.5; g.add(light);
+  const light = new THREE.PointLight(colors[2], 12 * scale, 10 * scale, 1.6); light.position.y = 1.5; g.add(light);
   scene.add(g);
   return {
     group: g,
@@ -896,9 +912,9 @@ export function toonFire(scene, { x = 0, z = 0, y = 0, scale = 1, seed = 2 } = {
 // Castle on the north side, round plaza at the origin (Ohm's stage) on the avenue to the gate, cobble ring
 // roads and spokes with street lamps, a dense town, forest and bushes, mountains on the horizon, ground mist.
 // Example: shots/test_toon_castle_night.js
-export function kingdom(scene, { mode = 'night', seed = 1, castleZ = -62, houses = 380, trees = 420, kind, mist = true, scale = WORLD } = {}) {
+export function kingdom(scene, { mode = 'night', seed = 1, castleZ = -62, houses = 380, trees = 420, kind, mist = true, scale = WORLD, sky = true } = {}) {
   const root = scene; scene = new THREE.Group(); scene.scale.setScalar(scale); root.add(scene);
-  toonSky(root, { mode, swirl: mode === 'night' ? 0.6 : 0.15, swirlDir: [0, 0.9, -0.5], cloudCover: mode === 'night' ? 0.55 : 0.38 });
+  if (sky) toonSky(root, { mode, swirl: mode === 'night' ? 0.6 : 0.15, swirlDir: [0, 0.9, -0.5], cloudCover: mode === 'night' ? 0.55 : 0.38 });
   mountains(scene, { mode, seed: seed + 2 });
   const ground = toonGround(scene, { mode, seed: seed + 1 });
   const rd = roads(scene, { mode, rings: [62, 108], spokes: 8, spokeFrom: 22, spokeTo: 150, extra: [[0, -16, 0, castleZ + 19, 7]] });
@@ -1032,13 +1048,15 @@ export function street(scene, { mode = 'day', length = 260, lane = 3.6, lanes = 
 // Keep-clear corridor: |x| < clearX metres for z between clearZ[0] and clearZ[1] (camera behind Ohm, foe in front);
 // keepClear: extra [x, z, radius] circles in metres (camera spots) with no props.
 // Example: episodes/weakest_class_dragon/shot01.js
-export function ruinedPeak(scene, { mode = 'storm', seed = 3, scale = WORLD, clearX = 7, clearZ = [-14, 46], keepClear = [], swirl = 0.8 } = {}) {
+export function ruinedPeak(scene, { mode = 'storm', seed = 3, scale = WORLD, clearX = 7, clearZ = [-14, 46], keepClear = [], swirl = 0.8, lowerMountains = true } = {}) {
   const root = scene; scene = new THREE.Group(); scene.scale.setScalar(scale); root.add(scene);
   const P = PALETTE[mode] || PALETTE.storm, r = rng(seed), noise = createNoise2D(seed);
   toonSky(root, { mode, swirl, swirlDir: [0, 0.8, 1], cloudCover: 0.62, speed: 1.6, stars: false });
   const lower = new THREE.Group(); lower.position.y = -55; scene.add(lower);
-  mountains(lower, { mode, radius: 170, count: 16, height: [60, 120], seed: seed + 1 });
-  mountains(lower, { mode, radius: 300, count: 20, height: [80, 150], seed: seed + 2 });
+  if (lowerMountains) {      // off when a town far below must be seen (ending shots)
+    mountains(lower, { mode, radius: 170, count: 16, height: [60, 120], seed: seed + 1 });
+    mountains(lower, { mode, radius: 300, count: 20, height: [80, 150], seed: seed + 2 });
+  }
   // plateau: flat in the middle, dropping away like a peak beyond ~40 m
   const heightAt = (x, z) => {
     const d = Math.hypot(x, z * 0.85), n = fbm(noise, x * 0.05, z * 0.05, 4);
@@ -1140,4 +1158,208 @@ export function ruinedPeak(scene, { mode = 'storm', seed = 3, scale = WORLD, cle
     heightAt: (x, z) => heightAt(x / scale, z / scale) * scale,
     tick(t) { fires.forEach((f) => f.update(t)); embers.update(t); crackMat.color.set(0xff5a18).multiplyScalar(1.8 + 0.5 * Math.sin(t * 1.7)); },
   };
+}
+
+
+// ---------- magic crystal (class awakening, dungeon light) ----------
+// Tall floating faceted crystal with an inner glow, slow spin and bob. update(t, { color, power })  power 0..1+
+export function crystal(scene, { x = 0, y = 0, z = 0, scale = 1, color = 0x5ad8ff } = {}) {
+  const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(scale); scene.add(g);
+  const geo = new THREE.OctahedronGeometry(1, 0); geo.scale(1, 2.2, 1);
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.88, emissive: color, emissiveIntensity: 0.8, flatShading: true });
+  const body = new THREE.Mesh(geo, m); body.castShadow = true; g.add(body);
+  const core = new THREE.Mesh(new THREE.OctahedronGeometry(0.45, 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffffff).multiplyScalar(2), toneMapped: false })); core.scale.y = 2; g.add(core);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, transparent: true })); halo.scale.set(7, 9, 1); g.add(halo);
+  const small = [0, 1, 2, 3].map((i) => { const s = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), m); s.scale.y = 1.8; g.add(s); return s; });
+  const light = new THREE.PointLight(color, 30, 30, 1.5); g.add(light);
+  const c = new THREE.Color();
+  return { group: g, update(t, { color: col = color, power = 1 } = {}) {
+    c.set(col); m.color.copy(c); m.emissive.copy(c); m.emissiveIntensity = 0.15 + power * 0.45;
+    body.rotation.y = t * 0.6; body.position.y = Math.sin(t * 1.4) * 0.15; core.rotation.y = -t;
+    halo.material.color.copy(c).multiplyScalar(0.12 + power * 0.5); halo.scale.set(5 + power * 4, 7 + power * 5, 1);
+    light.color.copy(c); light.intensity = 6 + power * 14;
+    small.forEach((s, i) => { const a = t * 0.9 + i * Math.PI / 2; s.position.set(Math.cos(a) * 1.9, Math.sin(t * 2 + i) * 0.5, Math.sin(a) * 1.9); s.rotation.y = t * 2; });
+  } };
+}
+
+// ---------- adventurer guild hall (interior) ----------
+// Long stone hall: pillars, tall glowing windows, hanging banners, chandeliers, long wooden tables; a raised dais
+// with a magic circle at the far end (z = -dais). Ohm's mark spot is the dais front (0, 0, -dais + 6) in metres.
+// Returns { root, scale, crystalPos (world), daisFront (world), tick(t) }.  Use with mood 'interior'.
+export function guildHall(scene, { scale = WORLD, length = 44, width = 26, height = 15, dais = 16, seed = 6 } = {}) {
+  const root = scene; scene = new THREE.Group(); scene.scale.setScalar(scale); root.add(scene);
+  const r = rng(seed), B = new Batch(), P = PALETTE.night;
+  const floor = cobbleMat(0xb8a890, width / 2.5, length / 2.5), wallM = stoneMat(0xc8b8a0, length / 3, height / 2.6), dark = mat(0x4a3a2c, { rough: 0.85 });
+  B.add(new THREE.BoxGeometry(width, 0.3, length), floor, M4(0, -0.15, 0));
+  B.add(new THREE.BoxGeometry(width - 4, 0.12, length - 6), mat(0x8a2a2a, { rough: 0.95 }), M4(0, 0.06, 2));                           // long red carpet
+  for (const s of [-1, 1]) B.add(new THREE.BoxGeometry(0.8, height, length), wallM, M4(s * width / 2, height / 2, 0));
+  B.add(new THREE.BoxGeometry(width, height, 0.8), wallM, M4(0, height / 2, -length / 2));
+  B.add(new THREE.BoxGeometry(width, height, 0.8), wallM, M4(0, height / 2, length / 2));
+  // windows (glowing warm, pointed) along both walls
+  const pane = mat(0x111111, { emissive: 0xffcf7a, ei: 1.3 }), frame = mat(0x6a5a4a, { rough: 0.85 });
+  for (let z = -length / 2 + 6; z < length / 2 - 3; z += 7) for (const s of [-1, 1])
+    windowInto(B, new THREE.Matrix4().compose(new THREE.Vector3(s * (width / 2 - 0.42), 4.5, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), -s * Math.PI / 2), new THREE.Vector3(1, 1, 1)), { w: 2.2, h: 6, pointed: true, pane, frame });
+  windowInto(B, M4(0, 7, -length / 2 + 0.42), { w: 5, h: 7, pointed: true, pane: mat(0x111111, { emissive: 0x7ad0ff, ei: 0.8 }), frame });     // big rose window behind the dais
+  // pillars + beams
+  for (let z = -length / 2 + 3; z < length / 2; z += 7) for (const s of [-1, 1]) {
+    B.add(new THREE.CylinderGeometry(0.8, 0.9, height, 10), stoneMat(0xd8c8b0, 2, height / 2.6), M4(s * (width / 2 - 2.6), height / 2, z));
+    B.add(new THREE.BoxGeometry(2.2, 0.8, 2.2), dark, M4(s * (width / 2 - 2.6), 0.4, z));
+    B.add(new THREE.BoxGeometry(width, 0.8, 0.8), dark, M4(0, height - 0.5, z));
+  }
+  // dais with steps
+  B.add(new THREE.BoxGeometry(width - 2, 1.0, 10), stoneMat(0xd8ccb8, 8, 3), M4(0, 0.5, -length / 2 + 5));
+  B.add(new THREE.BoxGeometry(10, 0.5, 1.2), stoneMat(0xd8ccb8, 3, 1), M4(0, 0.25, -length / 2 + 10.6));
+  B.add(new THREE.CylinderGeometry(0.8, 1.05, 2.0, 8), stoneMat(0xe8dcc8, 2, 1), M4(0, 2.0, -length / 2 + 4));                          // crystal pedestal
+  // long tables with benches and mugs along the sides
+  for (const s of [-1, 1]) for (let z = -6; z <= 12; z += 9) {
+    B.add(new THREE.BoxGeometry(2.2, 0.25, 6.5), mat(0x7a5232, { rough: 0.8 }), M4(s * 7.2, 1.15, z));
+    for (const lz of [-2.8, 2.8]) for (const lx of [-0.8, 0.8]) B.add(new THREE.BoxGeometry(0.25, 1.1, 0.25), dark, M4(s * 7.2 + lx, 0.55, z + lz));
+    for (const bx of [-1.7, 1.7]) B.add(new THREE.BoxGeometry(0.6, 0.6, 6.0), mat(0x6a4428, { rough: 0.85 }), M4(s * 7.2 + bx, 0.3, z));
+    for (let i = 0; i < 4; i++) B.add(new THREE.CylinderGeometry(0.16, 0.14, 0.4, 8), mat(0xb08a4a, { rough: 0.5 }), M4(s * 7.2 + (r() - 0.5) * 1.2, 1.47, z + (r() - 0.5) * 5));
+  }
+  B.build(scene);
+  // banners hanging between pillars (cloth with a gold stripe)
+  const banner = (color) => canvasTex(128, (g, S) => { g.fillStyle = '#' + new THREE.Color(color).getHexString(); g.fillRect(0, 0, S, S); g.fillStyle = '#e8c050'; g.fillRect(0, S * 0.08, S, S * 0.06); g.beginPath(); g.arc(S / 2, S * 0.5, S * 0.18, 0, 7); g.fill(); });
+  const banners = [];
+  for (let z = -length / 2 + 6.5; z < length / 2 - 3; z += 7) for (const s of [-1, 1]) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 5.5, 1, 6), new THREE.MeshStandardMaterial({ map: banner(s > 0 ? 0x2a4ab0 : 0xb02a2a), side: THREE.DoubleSide, roughness: 0.9 }));
+    m.position.set(s * (width / 2 - 0.6), height - 4.5, z); m.rotation.y = -s * Math.PI / 2; scene.add(m); banners.push(m);
+  }
+  // chandeliers: ring + candle glows + warm light
+  const chand = [];
+  for (const z of [-8, 4, 15]) {
+    const g = new THREE.Group(); g.position.set(0, height - 3.5, z); scene.add(g);
+    g.add(new THREE.Mesh(new THREE.TorusGeometry(2.2, 0.12, 6, 20), dark).rotateX(Math.PI / 2));
+    for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: new THREE.Color(0xffb040).multiplyScalar(2), blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })); sp.scale.setScalar(0.9); sp.position.set(Math.cos(a) * 2.2, 0.35, Math.sin(a) * 2.2); g.add(sp); }
+    const l = new THREE.PointLight(0xffb060, 60, 40, 1.4); l.position.y = -0.5; g.add(l); chand.push(g);
+  }
+  const ceil = new THREE.Mesh(new THREE.BoxGeometry(width, 0.6, length), mat(0x3a2a1e, { rough: 0.9 })); ceil.position.y = height + 0.3; ceil.castShadow = false; scene.add(ceil);
+  const circle = magicCircle(scene, { x: 0, z: -length / 2 + 4, y: 1.04, radius: 4.5, color: 0x5ad8ff, intensity: 1.6 });
+  const dust = floaters(scene, { count: 160, center: [0, 0, 0], area: 22, height: 12, color: 0xffd890, size: 0.08, rise: 0.05 });
+  const W = (x, y, z) => new THREE.Vector3(x * scale, y * scale, z * scale);
+  return {
+    root: scene, scale, circle, crystalPos: W(0, 5.2, -length / 2 + 4), daisFront: W(0, 1.0, -length / 2 + 8.2), floorY: 0,
+    tick(t, { circleOn = 1 } = {}) { dust.update(t); circle.update(t, { on: circleOn, spin: 0.3 }); chand.forEach((g, i) => { g.rotation.y = Math.sin(t * 0.4 + i) * 0.05; }); banners.forEach((b, i) => { b.rotation.z = Math.sin(t * 0.8 + i) * 0.02; }); },
+  };
+}
+
+// ---------- ancient dungeon gate (exterior) ----------
+// A cliff of big low-poly rocks with a huge carved stone doorway (dark inside), wide steps, blue-flame braziers,
+// guardian statues, dead trees, mist. Night, cold blue. The doorway centre is (0, 0, -gateZ) metres.
+export function dungeonGate(scene, { scale = WORLD, gateZ = 26, seed = 8 } = {}) {
+  const root = scene; scene = new THREE.Group(); scene.scale.setScalar(scale); root.add(scene);
+  const r = rng(seed), B = new Batch(), P = PALETTE.night;
+  toonSky(root, { mode: 'night', swirl: 0.3, cloudCover: 0.6, stars: true });
+  toonGround(scene, { mode: 'night', seed, flatRadius: 60, hill: 18 });
+  mountains(scene, { mode: 'night', seed: seed + 1 });
+  const rockM = mat(0x5a5870, { rough: 0.95, flat: true }), rockD = mat(0x3e3c52, { rough: 0.95, flat: true });
+  // cliff wall
+  for (let i = 0; i < 70; i++) {
+    const x = (r() - 0.5) * 120, z = -gateZ - 4 - r() * 14, s = 5 + r() * 9;
+    if (Math.abs(x) < 9 && z > -gateZ - 8) continue;
+    const g = new THREE.IcosahedronGeometry(s, 0); g.scale(1, 1.2 + r() * 0.8, 0.8);
+    B.add(g, r() < 0.5 ? rockM : rockD, M4(x, s * 0.7 + (Math.abs(x) < 14 ? 10 : r() * 8), z, r() * 6));
+  }
+  // the doorway: huge blocks framing a dark opening + lintel with runes
+  const st = stoneMat(0x8a88a0, 3, 5), stD = mat(0x2a2838, { rough: 0.9 });
+  for (const s of [-1, 1]) { B.add(new THREE.BoxGeometry(4, 16, 4), st, M4(s * 7, 8, -gateZ)); B.add(new THREE.BoxGeometry(5, 2, 5), stD, M4(s * 7, 1, -gateZ)); }
+  B.add(new THREE.BoxGeometry(19, 3.5, 4.5), st, M4(0, 17.5, -gateZ));
+  B.add(new THREE.ConeGeometry(4, 4, 4), st, M4(0, 21, -gateZ, Math.PI / 4));
+  B.add(new THREE.BoxGeometry(10.2, 15.6, 6), new THREE.MeshBasicMaterial({ color: 0x010103, fog: false }), M4(0, 7.8, -gateZ - 3.2));
+  for (let i = 0; i < 5; i++) B.add(new THREE.BoxGeometry(20 - i * 1.2, 0.5, 2.2), stoneMat(0x7a7890, 6, 1), M4(0, 0.25 + i * 0.0, -gateZ + 3.5 + (4 - i) * 2.0 - 8));
+  for (let i = 0; i < 4; i++) B.add(new THREE.BoxGeometry(16 - i * 1.5, 0.45, 1.8), stoneMat(0x7a7890, 5, 1), M4(0, 0.22 + i * 0.45, -gateZ + 6 - i * 1.6));
+  // guardian statues (blocky knights with swords)
+  for (const s of [-1, 1]) {
+    const x = s * 12.5, z = -gateZ + 3;
+    B.add(new THREE.BoxGeometry(3, 1.4, 3), stD, M4(x, 0.7, z));
+    B.add(new THREE.BoxGeometry(2.0, 3.0, 1.4), st, M4(x, 3.4, z)); B.add(new THREE.BoxGeometry(1.4, 1.4, 1.4), st, M4(x, 5.6, z));
+    B.add(new THREE.BoxGeometry(0.3, 4.4, 0.3), st, M4(x, 3.6, z + 1.0));
+  }
+  // dead trees
+  for (let i = 0; i < 16; i++) { const x = (r() - 0.5) * 80, z = -gateZ + 8 + r() * 40; if (Math.abs(x) < 14) continue; B.add(new THREE.CylinderGeometry(0.15, 0.4, 7, 5), mat(0x2e2620, { rough: 1, flat: true }), M4(x, 3.5, z, r() * 3)); B.add(new THREE.CylinderGeometry(0.06, 0.15, 3, 4).rotateZ(0.9), mat(0x2e2620), M4(x + 0.9, 5.5, z, r() * 3)); }
+  for (let i = 0; i < 40; i++) { const x = (r() - 0.5) * 70, z = -gateZ + 4 + r() * 45; if (Math.abs(x) < 6) continue; const s = 0.4 + r() * 1.4; B.add(new THREE.IcosahedronGeometry(s, 0), rockD, M4(x, s * 0.3, z, r() * 6)); }
+  B.build(scene);
+  // blue braziers + floating wisps + rune glow on the lintel
+  const blue = [0x2a6aff, 0x7ad8ff, 0x4a9aff];
+  const fires = [[-4.5, -gateZ + 7], [4.5, -gateZ + 7], [-9.6, -gateZ + 1], [9.6, -gateZ + 1]].map(([x, z], i) => {
+    const bb = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.5, 1.4, 8), mat(0x3a3848, { rough: 0.6 })); bb.position.set(x, z > -gateZ + 4 ? 2.3 : 0.7, z); scene.add(bb);
+    new THREE.Mesh(); const st2 = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, z > -gateZ + 4 ? 1.6 : 0, 6), mat(0x3a3848)); st2.position.set(x, 0.8, z); scene.add(st2);
+    return toonFire(scene, { x, z, y: bb.position.y + 0.6, scale: 0.6, seed: i + 3, colors: blue });
+  });
+  const runes = new THREE.Mesh(new THREE.PlaneGeometry(14, 1.6), new THREE.MeshBasicMaterial({ map: canvasTex(512, (g, S) => { g.fillStyle = '#fff'; const rr = rng(4); for (let i = 0; i < 14; i++) { const x = 18 + i * 34; g.fillRect(x, S * 0.42, 6, S * 0.16); g.fillRect(x - 8 + rr() * 16, S * 0.42 + rr() * 30, 18, 5); } }), color: new THREE.Color(0x5ad8ff).multiplyScalar(2), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  runes.position.set(0, 17.5, -gateZ + 2.3); scene.add(runes);
+  const wisps = floaters(scene, { count: 160, center: [0, 0, -gateZ + 10], area: 40, height: 14, color: 0x7ad8ff, size: 0.25, rise: 0.25, seed: seed + 3 });
+  groundMist(scene, { mode: 'night', opacity: 0.1, color: 0x6a8ac8, center: [0, -gateZ + 10], radius: 90 });
+  const W = (x, y, z) => new THREE.Vector3(x * scale, y * scale, z * scale);
+  return { root: scene, scale, door: W(0, 0, -gateZ + 1), stepsFront: W(0, 0, -gateZ + 10), tick(t) { fires.forEach((f) => f.update(t)); wisps.update(t); } };
+}
+
+// ---------- dungeon hall (interior chamber) ----------
+// Round underground chamber: cracked stone floor, block walls with blue torches and glowing wall crystals, broken
+// pillars and rubble, darkness above. Centre at the origin. Use with mood 'mystery'.
+export function dungeonHall(scene, { scale = WORLD, radius = 26, seed = 9, torchColor = [0x2a6aff, 0x7ad8ff, 0x4a9aff], crystalColor = 0x7a5aff } = {}) {
+  const root = scene; scene = new THREE.Group(); scene.scale.setScalar(scale); root.add(scene);
+  const r = rng(seed), B = new Batch();
+  root.background = new THREE.Color(0x05060c);
+  B.add(new THREE.CylinderGeometry(radius + 4, radius + 4, 0.3, 40), cobbleMat(0x6a6a7e, radius / 2.5, radius / 2.5), M4(0, -0.15, 0));
+  const wallM = stoneMat(0x5a5a70, 3, 6), wallD = mat(0x2e2e3e, { rough: 0.9 });
+  const N = 28;
+  for (let i = 0; i < N; i++) {
+    const a = i / N * Math.PI * 2, x = Math.cos(a) * radius, z = Math.sin(a) * radius;
+    B.add(new THREE.BoxGeometry(6.4, 22, 3), wallM, M4(x, 11, z, -a + Math.PI / 2));
+    if (i % 4 === 0) B.add(new THREE.BoxGeometry(2.4, 22, 2.4), wallD, M4(Math.cos(a) * (radius - 1.8), 11, Math.sin(a) * (radius - 1.8), -a));
+  }
+  // broken pillars inside
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2 + 0.2, R = radius * 0.62, x = Math.cos(a) * R, z = Math.sin(a) * R, h = [9, 3, 6, 2.5, 8, 4, 2, 7][i];
+    B.add(new THREE.CylinderGeometry(1.0, 1.1, h, 8), stoneMat(0x7a7a90, 2, h / 2.6), M4(x, h / 2, z, r()));
+    B.add(new THREE.BoxGeometry(2.6, 0.6, 2.6), wallD, M4(x, 0.3, z));
+  }
+  for (let i = 0; i < 60; i++) { const a = r() * Math.PI * 2, d = 13 + r() * (radius - 15), s = 0.3 + r() * 1.1; B.add(new THREE.IcosahedronGeometry(s, 0), r() < 0.5 ? wallD : mat(0x4a4a5e, { rough: 0.95, flat: true }), M4(Math.cos(a) * d, s * 0.3, Math.sin(a) * d, r() * 6)); }
+  // cracks with faint blue glow on the floor
+  B.build(scene);
+  const crackT = canvasTex(1024, (g, S) => { const rr = rng(seed + 2); g.strokeStyle = '#fff'; g.lineCap = 'round'; for (let k = 0; k < 18; k++) { let x = rr() * S, y = rr() * S, a = rr() * 6.28; g.lineWidth = 1.5 + rr() * 3; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 8; j++) { a += (rr() - 0.5) * 1.2; x += Math.cos(a) * 24; y += Math.sin(a) * 24; g.lineTo(x, y); } g.stroke(); } });
+  const cm = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), new THREE.MeshBasicMaterial({ map: crackT, color: new THREE.Color(0x3a8aff).multiplyScalar(0.9), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  cm.rotation.x = -Math.PI / 2; cm.position.y = 0.03; scene.add(cm);
+  const fires = [], gems = [];
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * Math.PI * 2 + 0.15, x = Math.cos(a) * (radius - 2.2), z = Math.sin(a) * (radius - 2.2);
+    const br = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.2, 0.5), mat(0x2a2a34)); br.position.set(x, 5.4, z); scene.add(br);
+    fires.push(toonFire(scene, { x, z, y: 6.0, scale: 0.6, seed: i + 1, colors: torchColor }));
+  }
+  for (let i = 0; i < 14; i++) {
+    const a = r() * Math.PI * 2, x = Math.cos(a) * (radius - 1.5), z = Math.sin(a) * (radius - 1.5);
+    const c = new THREE.Mesh(new THREE.OctahedronGeometry(0.6 + r() * 0.8, 0), new THREE.MeshStandardMaterial({ color: crystalColor, emissive: crystalColor, emissiveIntensity: 1.2, flatShading: true, roughness: 0.2 }));
+    c.scale.y = 2; c.position.set(x, 0.8 + r() * 9, z); c.rotation.set(r(), r(), r()); scene.add(c); gems.push(c);
+  }
+  const motes = floaters(scene, { count: 220, area: radius * 1.7, height: 14, color: 0x8ab8ff, size: 0.12, rise: 0.12, seed: seed + 4 });
+  groundMist(scene, { mode: 'night', opacity: 0.18, color: 0x4a6ab0, radius: radius * 1.2 });
+  return { root: scene, scale, tick(t) { fires.forEach((f) => f.update(t)); motes.update(t); } };
+}
+
+// ---------- volcano (dragon's lair) ----------
+// Big low-poly cone with a glowing crater, lava streams down the sides and a smoke column. Position in metres
+// inside a WORLD-scaled group (or pass scale). update(t, { erupt }) erupt 0..1 brightens and shakes the glow.
+export function volcano(scene, { x = 0, z = -300, height = 120, radius = 150, scale = WORLD, seed = 5 } = {}) {
+  const g = new THREE.Group(); g.position.set(x * scale, 0, z * scale); g.scale.setScalar(scale); scene.add(g);
+  const r = rng(seed);
+  const geo = new THREE.CylinderGeometry(radius * 0.16, radius, height, 18, 6, true); const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const k = 1 + (r() - 0.5) * 0.14; p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); }
+  geo.computeVertexNormals();
+  const cone = new THREE.Mesh(geo, mat(0x2a2028, { rough: 1, flat: true })); cone.position.y = height / 2 - 4; g.add(cone);
+  const crater = new THREE.Mesh(new THREE.CircleGeometry(radius * 0.16, 18), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff5a10).multiplyScalar(2.5), toneMapped: false }));
+  crater.rotation.x = -Math.PI / 2; crater.position.y = height - 4.5; g.add(crater);
+  const glowS = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: new THREE.Color(0xff6a20).multiplyScalar(2), blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+  glowS.position.y = height + 6; glowS.scale.set(radius * 0.9, radius * 0.6, 1); g.add(glowS);
+  // lava streams: emissive ribbons down the slope
+  const lavaM = new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff4a10).multiplyScalar(2), toneMapped: false });
+  for (let i = 0; i < 7; i++) {
+    const a = i / 7 * Math.PI * 2 + r() * 0.4, pts = [];
+    for (let k = 0; k <= 10; k++) { const tt = k / 10, rr = radius * (0.16 + 0.84 * tt) * 1.01, aa = a + Math.sin(tt * 6 + i) * 0.06; pts.push(new THREE.Vector3(Math.cos(aa) * rr, height - 4 - tt * height, Math.sin(aa) * rr)); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 30, 1.4 - i * 0.08, 5), lavaM));
+  }
+  const light = new THREE.PointLight(0xff5a20, 4000, radius * 6, 1.6); light.position.y = height + 10; g.add(light);
+  return { group: g, top: new THREE.Vector3(x * scale, (height - 4) * scale, z * scale), update(t, { erupt = 0 } = {}) {
+    const f = 0.8 + 0.2 * Math.sin(t * 7) + erupt * 0.8; glowS.material.color.set(0xff6a20).multiplyScalar(1.4 * f); light.intensity = 3000 * f;
+  } };
 }
