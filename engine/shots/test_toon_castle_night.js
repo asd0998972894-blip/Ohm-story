@@ -16,11 +16,14 @@ export default {
     rift.mesh.rotation.y = 0.6;
     const bolt = T.lightning(scene, { from: [70, 90, -60], to: [52, 0, -40], seed: 4 });
     const fires = [[-40, 46], [34, 58], [-58, -8], [60, 10]].map(([x, z], i) => T.toonFire(scene, { x, z, scale: 2.2, seed: i + 1 }));
+    const dust = T.floaters(scene, { center: [0, 0, 4], area: 34, height: 10, color: 0xffc880, size: 0.12, count: 220 });
+    const dof = T.cinematicDOF(stage, { focus: 120, aperture: 0.0002, maxblur: 0.02 });
     const ohm = createOhm(); ohm.root.position.set(0, 0, 2); scene.add(ohm.root);
-    return { ohm, beam, circle, rift, bolt, fires };
+    return { ohm, beam, circle, rift, bolt, fires, dust, dof };
   },
-  update(t, { camera, actions: A, lib }, { ohm, beam, circle, rift, bolt, fires }) {
+  update(t, { camera, actions: A, lib }, { ohm, beam, circle, rift, bolt, fires, dust, dof }) {
     T.tick(t);
+    dust.update(t);
     beam.update(t, { grow: A.progress(t, 0.3, 1.6, A.ease.out) });
     circle.update(t, { on: A.progress(t, 3.0, 3.6, A.ease.out) });
     rift.open = A.progress(t, 3.6, 4.6, A.ease.out);
@@ -36,5 +39,9 @@ export default {
       [2.8, { pos: [5, 4, 24], look: [0, 9, -30], fov: 38 }],
       [6, { pos: [3.5, 1.6, 13], look: [0, 6.5, 0], fov: 34 }],
     ], t);
+    // depth of field: deep focus in the aerial, then focus on Ohm with the castle softly blurred
+    const near = A.progress(t, 2.0, 3.2);
+    dof.focus = A.lerp(150, camera.position.distanceTo(ohm.root.position) , near);
+    dof.aperture = A.lerp(0.00015, 0.012, near);
   },
 };

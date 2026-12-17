@@ -1,28 +1,32 @@
 // Toon world: the channel's stylized "Roblox-cinematic" world (chosen by the user from a reference clip).
-// Low-poly, saturated, toy-like buildings and trees, smooth soft lighting, glowing windows,
-// swirling painterly sky, and big glowing magic VFX (magic circles, beams, vortex, rift, lightning, fire).
+// Low-poly, saturated, toy-like buildings and trees with real surface detail (bevelled stone blocks, roof tiles,
+// framed windows), soft cinematic light, glowing windows and lamps, painterly swirling sky with stars and moon,
+// ground mist, depth of field, and big glowing magic VFX (magic circles, beams, vortex, rift, lightning, fire).
 // Style guide: docs/style/toon_world_style.md. Example shots: shots/test_toon_castle_night.js, shots/test_toon_village_day.js
 //
 // Everything is deterministic: pass seeds, and drive animation only from t.
-// Call toon.tick(t) once per frame (sky clouds, vortex, rift and magic circles read the shared time).
+// Call toon.tick(t) once per frame (sky, flags, mist, vortex, rift and magic circles read the shared time).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { rng } from './stage.js';
 import { createNoise2D, fbm } from './nature.js';
 
 // ---------- palette ----------
 export const PALETTE = {
   night: {
-    skyTop: 0x0f1236, skyHorizon: 0x3c3f86, cloud: 0x7174b8, cloudDark: 0x262a5c,
-    stone: 0x9a98a8, stoneDark: 0x64627a, roof: 0x272d66, window: 0xffcf3a,
-    grass: 0x1f4a2a, grassVary: 0x2f6a34, plaza: 0xb4b0c4, houseWall: 0x8a5a4a, houseRoof: 0x8a2622,
-    fog: 0x2a2c5a, magic: 0xff2a3a,
+    skyTop: 0x0c0f30, skyHorizon: 0x3c3f86, cloud: 0x7477bc, cloudDark: 0x23275a,
+    stone: 0xa3a1b3, stoneDark: 0x66647c, roof: 0x2a3172, window: 0xffcf3a, lamp: 0xffc860,
+    grass: 0x1d4428, grassVary: 0x2f6634, plaza: 0xb8b4c8, road: 0x8e8a9e,
+    walls: [0xe8dcc4, 0xc9a07a, 0xb8b0a8, 0x9a6a50], roofs: [0x8a2622, 0x6a2a3a, 0x3a3f6a, 0x7a3a22],
+    mountain: 0x2c2f66, fog: 0x2a2c5a, mist: 0x6a6cb0, magic: 0xff2a3a,
   },
   day: {
-    skyTop: 0x5aa8f5, skyHorizon: 0xdff2ff, cloud: 0xffffff, cloudDark: 0xbcd8f2,
-    stone: 0xd8cfc0, stoneDark: 0xa89c8a, roof: 0x3a4aa8, window: 0x9fd8ff,
-    grass: 0x5cc04a, grassVary: 0x8ad656, plaza: 0xe6d3a0, houseWall: 0xf1e6cf, houseRoof: 0xc83a32,
-    fog: 0xcfe8ff, magic: 0x40e8ff,
+    skyTop: 0x4f9ef2, skyHorizon: 0xdcf0ff, cloud: 0xffffff, cloudDark: 0xc4dcf2,
+    stone: 0xdcd3c4, stoneDark: 0xa89c8a, roof: 0x3a4ab0, window: null, lamp: 0xffe2a0,
+    grass: 0x5cc04a, grassVary: 0x92d858, plaza: 0xe8d6a4, road: 0xcdb98e,
+    walls: [0xf4ead4, 0xe8c898, 0xd8d0c4, 0xc8946a], roofs: [0xc83a32, 0xd86a2a, 0x3a5ab0, 0x9a3a2a],
+    mountain: 0x6f9ac8, fog: 0xcfe6ff, mist: 0xffffff, magic: 0x40e8ff,
   },
 };
 
@@ -36,81 +40,179 @@ export function toonLighting(stage, lights, mode = 'night') {
   const { scene, renderer, grade } = stage;
   if (mode === 'night') {
     lights.hemi.color.set(0xa4a6e0); lights.hemi.groundColor.set(0x2e2a3a); lights.hemi.intensity = 1.1;
-    lights.key.color.set(0xe2e4ff); lights.key.intensity = 2.6; lights.key.position.set(-14, 26, 16);
-    lights.rim.color.set(0xa07cff); lights.rim.intensity = 2.0; lights.rim.position.set(12, 10, -16);
-    lights.fill.color.set(0x6a6a90); lights.fill.intensity = 0.6;
-    scene.fog = new THREE.FogExp2(PALETTE.night.fog, 0.0045);
+    lights.key.color.set(0xe2e4ff); lights.key.intensity = 2.8; lights.key.position.set(-14, 26, 16);
+    lights.rim.color.set(0xa07cff); lights.rim.intensity = 2.2; lights.rim.position.set(12, 10, -16);
+    lights.fill.color.set(0x6a6a90); lights.fill.intensity = 0.55;
+    scene.fog = new THREE.FogExp2(PALETTE.night.fog, 0.0042);
     renderer.toneMappingExposure = 1.25;
     grade.uniforms.tint.value.set(0.98, 0.97, 1.06);
   } else {
-    lights.hemi.color.set(0xd2ecff); lights.hemi.groundColor.set(0x6aa040); lights.hemi.intensity = 1.3;
-    lights.key.color.set(0xfff0d4); lights.key.intensity = 3.0; lights.key.position.set(16, 30, 14);
-    lights.rim.color.set(0xffffff); lights.rim.intensity = 0.7; lights.rim.position.set(-10, 8, -14);
-    lights.fill.color.set(0xa0c4ff); lights.fill.intensity = 0.5;
-    scene.fog = new THREE.FogExp2(PALETTE.day.fog, 0.0035);
+    lights.hemi.color.set(0xd2ecff); lights.hemi.groundColor.set(0x6aa040); lights.hemi.intensity = 1.25;
+    lights.key.color.set(0xfff0d4); lights.key.intensity = 3.2; lights.key.position.set(16, 30, 14);
+    lights.rim.color.set(0xffffff); lights.rim.intensity = 0.8; lights.rim.position.set(-10, 8, -14);
+    lights.fill.color.set(0xa0c4ff); lights.fill.intensity = 0.45;
+    scene.fog = new THREE.FogExp2(PALETTE.day.fog, 0.0032);
     renderer.toneMappingExposure = 1.05;
     grade.uniforms.tint.value.set(1.02, 1.0, 0.98);
   }
-  grade.uniforms.contrast.value = 1.08;
-  // widen the shadow box: toon scenes are big
+  grade.uniforms.contrast.value = 1.1;
   Object.assign(lights.key.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 140 });
   lights.key.shadow.camera.updateProjectionMatrix();
 }
 
+// Film-style depth of field. Returns { pass, focus, aperture } (set focus = distance to the subject every frame).
+// Transparent no-depth VFX (glows, mist, magic) are hidden from the depth render so they don't leave hard edges.
+export function cinematicDOF(stage, { focus = 15, aperture = 0.0025, maxblur = 0.006 } = {}) {
+  const pass = new BokehPass(stage.scene, stage.camera, { focus, aperture, maxblur });
+  const orig = pass.render.bind(pass);
+  pass.render = (...a) => {
+    const hidden = [];
+    stage.scene.traverse((o) => { const m = o.material; if (o.visible && m && m.transparent && m.depthWrite === false) { o.visible = false; hidden.push(o); } });
+    orig(...a);
+    hidden.forEach((o) => { o.visible = true; });
+  };
+  const i = stage.composer.passes.indexOf(stage.renderPass);
+  stage.composer.insertPass(pass, i + 1);
+  return {
+    pass,
+    set focus(d) { pass.uniforms.focus.value = d; }, get focus() { return pass.uniforms.focus.value; },
+    set aperture(a) { pass.uniforms.aperture.value = a; },
+  };
+}
+
 // ---------- materials & textures ----------
 const cache = {};
-export function mat(color, { rough = 0.75, flat = false, emissive = 0x000000, ei = 0, map = null } = {}) {
-  const k = [color, rough, flat, emissive, ei, map?.uuid].join('|');
-  return cache[k] || (cache[k] = new THREE.MeshStandardMaterial({ color, roughness: rough, flatShading: flat, emissive, emissiveIntensity: ei, map }));
+export function mat(color, { rough = 0.75, flat = false, emissive = 0x000000, ei = 0, map = null, bump = null, bumpScale = 1, side } = {}) {
+  const k = [color, rough, flat, emissive, ei, map?.uuid, bump?.uuid, bumpScale, side].join('|');
+  return cache[k] || (cache[k] = new THREE.MeshStandardMaterial({ color, roughness: rough, flatShading: flat, emissive, emissiveIntensity: ei, map, bumpMap: bump, bumpScale, side: side ?? THREE.FrontSide }));
 }
 function glowMat(color, intensity = 2, opacity = 1) {
   const c = new THREE.Color(color).multiplyScalar(intensity);
   return new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
 }
-function canvasTex(size, draw, { repeat = [1, 1] } = {}) {
+function canvasTex(size, draw, { repeat = [1, 1], color = true } = {}) {
   const c = document.createElement('canvas'); c.width = c.height = size;
   draw(c.getContext('2d'), size);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat);
-  t.anisotropy = 4;
+  return texFrom(c, { repeat, color });
+}
+function texFrom(canvas, { repeat = [1, 1], color = true, rotation = 0 } = {}) {
+  const t = new THREE.CanvasTexture(canvas);
+  if (color) t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...repeat); t.rotation = rotation; t.anisotropy = 8;
   return t;
 }
-// Stone-block texture (white-ish; tinted by material colour). Cached per repeat.
-const brickCache = {};
-function brickTex(rx, ry) {
-  const k = `${rx.toFixed(1)}x${ry.toFixed(1)}`;
-  if (brickCache[k]) return brickCache[k];
-  const base = brickCache.base || (brickCache.base = canvasTex(256, (g, s) => {
-    const r = rng(77);
-    g.fillStyle = '#c9c6d2'; g.fillRect(0, 0, s, s);
-    const rows = 8, bh = s / rows;
-    for (let y = 0; y < rows; y++) {
-      const off = (y % 2) * 0.5, bw = s / 4;
-      for (let x = -1; x < 5; x++) {
-        const v = 200 + Math.floor(r() * 40);
-        g.fillStyle = `rgb(${v},${v - 4},${v + 8})`;
-        g.fillRect((x + off) * bw + 2, y * bh + 2, bw - 4, bh - 4);
-      }
-    }
-  }));
-  const t = base.clone(); t.needsUpdate = true; t.repeat.set(rx, ry);
-  return (brickCache[k] = t);
+// Paired colour + height canvases, drawn once, then shared by every material that repeats them differently.
+function pairCanvases(key, size, draw) {
+  if (cache[key]) return cache[key];
+  const col = document.createElement('canvas'), hgt = document.createElement('canvas');
+  col.width = col.height = hgt.width = hgt.height = size;
+  draw(col.getContext('2d'), hgt.getContext('2d'), size);
+  return (cache[key] = { col, hgt });
 }
-const tileTex = () => cache.tile || (cache.tile = canvasTex(512, (g, s) => {
-  const r = rng(31);
-  g.fillStyle = '#9d99ab'; g.fillRect(0, 0, s, s);
-  const n = 8, w = s / n;
-  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-    const v = 215 + Math.floor(r() * 30);
-    g.fillStyle = `rgb(${v},${v - 2},${v + 6})`;
-    g.fillRect(x * w + 3, y * w + 3, w - 6, w - 6);
+function bevelBlock(g, h, x, y, w, hh, fill, r) {
+  g.fillStyle = fill; g.fillRect(x, y, w, hh);
+  g.fillStyle = 'rgba(255,255,255,0.22)'; g.fillRect(x, y, w, 4); g.fillRect(x, y, 4, hh);
+  g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x, y + hh - 5, w, 5); g.fillRect(x + w - 5, y, 5, hh);
+  for (let i = 0; i < 10; i++) {                 // speckles and chips
+    g.fillStyle = r() < 0.5 ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.08)';
+    g.fillRect(x + r() * (w - 8), y + r() * (hh - 8), 3 + r() * 9, 2 + r() * 6);
   }
-}));
+  h.fillStyle = '#9a9a9a'; h.fillRect(x, y, w, hh);
+  h.fillStyle = '#d0d0d0'; h.fillRect(x + 3, y + 3, w - 6, hh - 6);
+  h.fillStyle = '#ffffff'; h.fillRect(x + 6, y + 6, w - 12, hh - 12);
+}
+// Stone blocks of mixed widths with bevels and chips.
+const stoneC = () => pairCanvases('stoneC', 512, (g, h, S) => {
+  const r = rng(77);
+  g.fillStyle = '#77748a'; g.fillRect(0, 0, S, S); h.fillStyle = '#000'; h.fillRect(0, 0, S, S);
+  const rows = 6, bh = S / rows;
+  for (let y = 0; y < rows; y++) {
+    let x = -r() * S / 4;
+    while (x < S) {
+      const w = S / 7 + r() * S / 5, v = 185 + Math.floor(r() * 50);
+      const fill = `rgb(${v},${v - 3},${v + 7})`;
+      for (const ox of [0, -S]) bevelBlock(g, h, x + ox + 2, y * bh + 2, w - 4, bh - 4, fill, r);
+      x += w;
+    }
+  }
+});
+// Overlapping roof tiles (rows run along the texture's x axis).
+const roofC = () => pairCanvases('roofC', 256, (g, h, S) => {
+  const r = rng(13);
+  g.fillStyle = '#5a5a5a'; g.fillRect(0, 0, S, S); h.fillStyle = '#000'; h.fillRect(0, 0, S, S);
+  const rows = 8, th = S / rows, tw = S / 8;
+  for (let y = 0; y < rows; y++) for (let x = -1; x < 9; x++) {
+    const px = (x + (y % 2) * 0.5) * tw, py = y * th, v = 200 + Math.floor(r() * 45);
+    const gr = g.createLinearGradient(0, py, 0, py + th);
+    gr.addColorStop(0, `rgb(${v - 50},${v - 50},${v - 50})`); gr.addColorStop(1, `rgb(${v},${v},${v})`);
+    g.fillStyle = gr; g.beginPath(); g.moveTo(px + 1, py); g.lineTo(px + tw - 1, py); g.lineTo(px + tw - 1, py + th * 0.7);
+    g.quadraticCurveTo(px + tw / 2, py + th * 1.15, px + 1, py + th * 0.7); g.closePath(); g.fill();
+    const hg = h.createLinearGradient(0, py, 0, py + th); hg.addColorStop(0, '#202020'); hg.addColorStop(1, '#ffffff');
+    h.fillStyle = hg; h.fillRect(px + 1, py, tw - 2, th);
+  }
+});
+// Cobblestones for roads and the plaza.
+const cobbleC = () => pairCanvases('cobbleC', 512, (g, h, S) => {
+  const r = rng(31);
+  g.fillStyle = '#6e6a7c'; g.fillRect(0, 0, S, S); h.fillStyle = '#000'; h.fillRect(0, 0, S, S);
+  const n = 10, w = S / n;
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const v = 200 + Math.floor(r() * 45), jx = (r() - 0.5) * 6, jy = (r() - 0.5) * 6;
+    bevelBlock(g, h, x * w + 3 + jx, y * w + 3 + jy, w - 6, w - 6, `rgb(${v},${v - 2},${v + 6})`, r);
+  }
+});
+// Half-timbered / plank / brick / plaster house walls (one face of a box shows the whole texture).
+const wallC = (style) => pairCanvases('wall_' + style, 256, (g, h, S) => {
+  const r = rng(5 + style.length);
+  h.fillStyle = '#808080'; h.fillRect(0, 0, S, S);
+  if (style === 'timber' || style === 'plaster') {
+    g.fillStyle = '#f2f2f2'; g.fillRect(0, 0, S, S);
+    for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(0,0,0,${0.02 + r() * 0.03})`; g.fillRect(r() * S, r() * S, 2 + r() * 6, 2 + r() * 6); }
+    if (style === 'timber') {
+      g.fillStyle = '#4a3020'; h.fillStyle = '#ffffff';
+      const beam = (x, y, w, hh) => { g.fillRect(x, y, w, hh); h.fillRect(x, y, w, hh); };
+      beam(0, 0, S, 14); beam(0, S - 14, S, 14); beam(0, S * 0.48, S, 12); beam(0, 0, 14, S); beam(S - 14, 0, 14, S); beam(S / 2 - 6, 0, 12, S);
+      g.lineWidth = 11; h.lineWidth = 11; g.strokeStyle = '#4a3020'; h.strokeStyle = '#fff';
+      for (const [a, b, c, d] of [[14, S * 0.48, S / 2 - 6, 14], [S / 2 + 6, 14, S - 14, S * 0.48]]) { g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); h.beginPath(); h.moveTo(a, b); h.lineTo(c, d); h.stroke(); }
+    }
+  } else if (style === 'plank') {
+    const n = 8, w = S / n;
+    for (let i = 0; i < n; i++) { const v = 175 + Math.floor(r() * 50); g.fillStyle = `rgb(${v},${v - 20},${v - 45})`; g.fillRect(i * w, 0, w - 3, S); h.fillStyle = '#fff'; h.fillRect(i * w + 2, 0, w - 7, S); }
+  } else {   // brick
+    g.fillStyle = '#d8d0c8'; g.fillRect(0, 0, S, S);
+    const rows = 16, bh = S / rows, bw = S / 6;
+    for (let y = 0; y < rows; y++) for (let x = -1; x < 7; x++) {
+      const v = 190 + Math.floor(r() * 50);
+      bevelBlock(g, h, (x + (y % 2) * 0.5) * bw + 1, y * bh + 1, bw - 2, bh - 2, `rgb(${v},${v - 8},${v - 14})`, r);
+    }
+  }
+});
+const texCache = {};
+function pairTex(kind, canv, rx, ry, rotation = 0) {
+  const k = `${kind}|${rx.toFixed(2)}|${ry.toFixed(2)}|${rotation}`;
+  return texCache[k] || (texCache[k] = { map: texFrom(canv.col, { repeat: [rx, ry], rotation }), bump: texFrom(canv.hgt, { repeat: [rx, ry], rotation, color: false }) });
+}
+export function stoneMat(color, rx = 1, ry = 1) { const t = pairTex('stone', stoneC(), Math.max(1, Math.round(rx)), Math.max(1, Math.round(ry))); return mat(color, { rough: 0.9, map: t.map, bump: t.bump, bumpScale: 3 }); }
+export function roofMat(color, rx = 1, ry = 1, rotation = 0) { const t = pairTex('roof', roofC(), Math.max(1, Math.round(rx)), Math.max(1, Math.round(ry)), rotation); return mat(color, { rough: 0.6, map: t.map, bump: t.bump, bumpScale: 2.5 }); }
+export function cobbleMat(color, rx = 1, ry = 1) { const t = pairTex('cobble', cobbleC(), rx, ry); return mat(color, { rough: 0.9, map: t.map, bump: t.bump, bumpScale: 2.5 }); }
+function wallMat(style, color) { const t = pairTex('wall_' + style, wallC(style), 1, 1); return mat(color, { rough: 0.9, map: t.map, bump: t.bump, bumpScale: 1.5 }); }
 const glowTex = () => cache.glow || (cache.glow = canvasTex(128, (g, s) => {
   const gr = g.createRadialGradient(s / 2, s / 2, 0, s / 2, s / 2, s / 2);
   gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.25, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = gr; g.fillRect(0, 0, s, s);
 }));
+// Cloth that waves in the wind (flags and banners); uses the shared time.
+function flagMat(color) {
+  const k = 'flag' + color;
+  if (cache[k]) return cache[k];
+  const m = new THREE.MeshStandardMaterial({ color, roughness: 0.8, side: THREE.DoubleSide });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = uTime;
+    sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      transformed += objectNormal * sin(uTime * 5.0 + uv.x * 7.0 + position.y * 0.6) * 0.22 * uv.x;`);
+  };
+  return (cache[k] = m);
+}
 
 // ---------- geometry batching (few draw calls for big towns) ----------
 class Batch {
@@ -136,17 +238,44 @@ class Batch {
 }
 const M4 = (x = 0, y = 0, z = 0, ry = 0, s = 1) => new THREE.Matrix4().compose(
   new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry), new THREE.Vector3(s, s, s));
+const local = (base, x, y, z) => base.clone().multiply(new THREE.Matrix4().makeTranslation(x, y, z));
 
-function archGeo(w, h) {
+function archShape(w, h, pointed) {
   const s = new THREE.Shape();
-  s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, h - w / 2);
-  s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false); s.lineTo(-w / 2, 0);
-  return new THREE.ShapeGeometry(s, 6);
+  s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0);
+  if (pointed) { s.lineTo(w / 2, h - w * 0.55); s.quadraticCurveTo(w / 2, h - w * 0.1, 0, h); s.quadraticCurveTo(-w / 2, h - w * 0.1, -w / 2, h - w * 0.55); }
+  else { s.lineTo(w / 2, h - w / 2); s.absarc(0, h - w / 2, w / 2, 0, Math.PI, false); }
+  s.lineTo(-w / 2, 0);
+  return s;
 }
+function archGeo(w, h, pointed = false) { return new THREE.ShapeGeometry(archShape(w, h, pointed), 6); }
+// Framed window: stone frame (extruded), glowing or glass pane, cross bars and a sill. `base` faces +z.
+const winGeoCache = {};
+function windowGeos(w, h, pointed) {
+  const k = `${w}|${h}|${pointed}`;
+  if (winGeoCache[k]) return winGeoCache[k];
+  const fw = 0.22, outer = archShape(w + fw * 2, h + fw * 1.6, pointed), inner = archShape(w, h, pointed);
+  const hole = new THREE.Path(inner.getPoints(10).map((p) => new THREE.Vector2(p.x, p.y + fw * 0.4)));
+  outer.holes.push(hole);
+  const frame = new THREE.ExtrudeGeometry(outer, { depth: 0.16, bevelEnabled: false, curveSegments: 6 });
+  frame.translate(0, -fw * 0.4, 0);
+  const pane = new THREE.ShapeGeometry(inner, 6);
+  return (winGeoCache[k] = { frame, pane, barV: new THREE.BoxGeometry(0.09, h * 0.95, 0.06), barH: new THREE.BoxGeometry(w, 0.09, 0.06), sill: new THREE.BoxGeometry(w + 0.6, 0.16, 0.34) });
+}
+function windowInto(B, base, { w = 1, h = 2, pointed = true, pane, frame, bars = 0x2a2230 }) {
+  const G = windowGeos(w, h, pointed);
+  B.add(G.frame, frame, base);
+  B.add(G.pane, pane, local(base, 0, 0, 0.02));
+  B.add(G.barV, mat(bars, { rough: 0.8 }), local(base, 0, h * 0.48, 0.07));
+  B.add(G.barH, mat(bars, { rough: 0.8 }), local(base, 0, h * 0.55, 0.07));
+  B.add(G.sill, frame, local(base, 0, -0.12, 0.12));
+}
+const paneMat = (win, ei = 2.4) => (win == null ? mat(0x2a3a5c, { rough: 0.25 }) : mat(0x111111, { emissive: win, ei }));
 
 // ---------- sky ----------
-// Gradient dome + animated painterly clouds. swirl > 0 turns the clouds around `swirlDir` (a storm vortex).
-export function toonSky(scene, { mode = 'night', swirl = 0, swirlDir = [0, 0.6, -1], cloudCover = 0.5, speed = 1 } = {}) {
+// Gradient dome + animated painterly clouds (+ stars and a moon at night). swirl > 0 turns the clouds around
+// `swirlDir` (a storm vortex).
+export function toonSky(scene, { mode = 'night', swirl = 0, swirlDir = [0, 0.6, -1], cloudCover = 0.5, speed = 1, moonDir = [-0.45, 0.42, -0.78], stars = mode === 'night' } = {}) {
   const P = PALETTE[mode] || PALETTE.night;
   const m = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
@@ -155,17 +284,25 @@ export function toonSky(scene, { mode = 'night', swirl = 0, swirlDir = [0, 0.6, 
       cloud: { value: new THREE.Color(P.cloud) }, cloudDark: { value: new THREE.Color(P.cloudDark) },
       swirl: { value: swirl }, swirlDir: { value: new THREE.Vector3(...swirlDir).normalize() },
       cover: { value: cloudCover }, speed: { value: speed },
+      moonDir: { value: new THREE.Vector3(...moonDir).normalize() }, night: { value: stars ? 1 : 0 },
     },
     vertexShader: 'varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform float uTime, swirl, cover, speed; uniform vec3 top, horizon, cloud, cloudDark, swirlDir; varying vec3 vDir;
+    fragmentShader: `uniform float uTime, swirl, cover, speed, night; uniform vec3 top, horizon, cloud, cloudDark, swirlDir, moonDir; varying vec3 vDir;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
         return mix(mix(h(i), h(i+vec2(1,0)), u.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), u.x), u.y); }
-      float fb(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ s += a*n(p); p = p*2.03 + 1.7; a *= 0.5; } return s; }
+      float fb(vec2 p){ float s = 0.0, a = 0.5; for (int i = 0; i < 6; i++){ s += a*n(p); p = p*2.03 + 1.7; a *= 0.5; } return s; }
       void main(){
         vec3 d = normalize(vDir); float y = d.y;
-        vec3 c = mix(horizon, top, pow(clamp(y, 0.0, 1.0), 0.6));
+        vec3 c = mix(horizon, top, pow(clamp(y, 0.0, 1.0), 0.55));
         if (y < 0.0) c = horizon * 0.8;
+        // stars (fixed to the sky, twinkling) and the moon with a soft halo
+        vec2 sp = vec2(atan(d.z, d.x) * 60.0, asin(clamp(y, -1.0, 1.0)) * 60.0);
+        vec2 cell = floor(sp); vec2 fr = fract(sp) - 0.5;
+        float star = step(0.985, h(cell)) * smoothstep(0.18, 0.0, length(fr)) * (0.6 + 0.4 * sin(uTime * 3.0 + h(cell + 3.1) * 40.0));
+        c += vec3(0.9, 0.92, 1.0) * star * night * smoothstep(0.05, 0.3, y) * 1.4;
+        float md = dot(d, moonDir);
+        c += night * (vec3(1.0, 0.97, 0.88) * smoothstep(0.9993, 0.9996, md) * 2.5 + vec3(0.55, 0.6, 1.0) * pow(max(md, 0.0), 60.0) * 0.6);
         // clouds on a plane above the camera
         vec2 p = d.xz / (max(y, 0.02) + 0.25) * 1.4;
         vec2 sc = swirlDir.xz / (max(swirlDir.y, 0.02) + 0.25) * 1.4;
@@ -174,11 +311,13 @@ export function toonSky(scene, { mode = 'night', swirl = 0, swirlDir = [0, 0.6, 
         q = mat2(cos(ang), -sin(ang), sin(ang), cos(ang)) * q;
         p = q + sc + vec2(uTime * 0.03 * speed, 0.0);
         float f = fb(p * 0.9);
-        float cl = smoothstep(1.0 - cover - 0.1, 1.0 - cover + 0.25, f);
-        float lit = smoothstep(0.35, 0.8, fb(p * 0.9 + vec2(0.15, 0.25)));
-        vec3 cc = mix(cloud, cloudDark, lit * 0.8);
-        float fade = smoothstep(0.0, 0.25, y);
-        c = mix(c, cc, cl * fade * 0.9);
+        float cl = smoothstep(1.0 - cover - 0.1, 1.0 - cover + 0.22, f);
+        float shade = smoothstep(0.35, 0.8, fb(p * 0.9 + vec2(0.12, 0.2)));
+        float rim = smoothstep(0.0, 0.25, cl) * (1.0 - smoothstep(0.25, 0.7, cl));     // bright cloud edges
+        vec3 cc = mix(cloud, cloudDark, shade * 0.85) + cloud * rim * 0.35;
+        cc += night * vec3(0.5, 0.55, 0.9) * pow(max(md, 0.0), 8.0) * 0.5;               // moonlit side
+        float fade = smoothstep(0.0, 0.22, y);
+        c = mix(c, cc, cl * fade * 0.92);
         gl_FragColor = vec4(c, 1.0); }`,
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(380, 48, 24), m);
@@ -188,9 +327,9 @@ export function toonSky(scene, { mode = 'night', swirl = 0, swirlDir = [0, 0.6, 
   return sky;
 }
 
-// ---------- ground ----------
+// ---------- ground, mountains, mist ----------
 // Flat grass ground with gentle low-poly hills that rise only beyond `flatRadius` (so the town stays level).
-export function toonGround(scene, { mode = 'night', size = 700, seg = 120, flatRadius = 150, hill = 28, seed = 2 } = {}) {
+export function toonGround(scene, { mode = 'night', size = 760, seg = 140, flatRadius = 150, hill = 30, seed = 2 } = {}) {
   const P = PALETTE[mode] || PALETTE.night;
   const noise = createNoise2D(seed);
   const geo = new THREE.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI / 2);
@@ -199,7 +338,7 @@ export function toonGround(scene, { mode = 'night', size = 700, seg = 120, flatR
   for (let i = 0; i < pos.count; i++) {
     const x = pos.getX(i), z = pos.getZ(i), r = Math.hypot(x, z);
     const k = Math.min(1, Math.max(0, (r - flatRadius) / 120));
-    pos.setY(i, k * k * hill * (0.6 + fbm(noise, x * 0.008, z * 0.008, 4)) );
+    pos.setY(i, k * k * hill * (0.6 + fbm(noise, x * 0.008, z * 0.008, 4)));
     c.copy(a).lerp(b, 0.5 + 0.5 * fbm(noise, x * 0.03 + 9, z * 0.03, 3));
     col.set([c.r, c.g, c.b], i * 3);
   }
@@ -209,154 +348,330 @@ export function toonGround(scene, { mode = 'night', size = 700, seg = 120, flatR
   m.receiveShadow = true; scene.add(m);
   return m;
 }
-
-// Round stone-tile plaza with a raised rim (the "arena" ring in front of the castle).
-export function plaza(scene, { x = 0, z = 0, radius = 16, mode = 'night', ring = true } = {}) {
+// Ring of big low-poly mountains on the horizon (they fade into the fog for depth).
+export function mountains(scene, { mode = 'night', radius = 360, count = 18, height = [38, 85], seed = 6 } = {}) {
   const P = PALETTE[mode] || PALETTE.night;
-  const g = new THREE.Group(); g.position.set(x, 0, z);
-  const t = tileTex().clone(); t.needsUpdate = true; t.repeat.set(radius / 7, radius / 7);
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 64), mat(P.plaza, { rough: 0.85, map: t }));
-  disc.rotation.x = -Math.PI / 2; disc.position.y = 0.03; disc.receiveShadow = true; g.add(disc);
-  if (ring) {
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.35, 6, 64), mat(P.stoneDark, { rough: 0.8 }));
-    rim.rotation.x = -Math.PI / 2; rim.position.y = 0.1; rim.receiveShadow = true; rim.castShadow = true; g.add(rim);
+  const r = rng(seed), B = new Batch();
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + r() * 0.3, d = radius + r() * 40, hh = height[0] + r() * (height[1] - height[0]);
+    const geo = new THREE.ConeGeometry(hh * (0.9 + r() * 0.5), hh, 7, 3);
+    const p = geo.attributes.position;
+    for (let v = 0; v < p.count; v++) if (p.getY(v) < hh / 2 - 0.01) { p.setX(v, p.getX(v) * (0.85 + r() * 0.3)); p.setZ(v, p.getZ(v) * (0.85 + r() * 0.3)); p.setY(v, p.getY(v) + (r() - 0.5) * hh * 0.08); }
+    B.add(geo, mat(new THREE.Color(P.mountain).offsetHSL(0, 0, (r() - 0.5) * 0.06).getHex(), { rough: 1, flat: true }), M4(Math.cos(a) * d, hh / 2 - 8, Math.sin(a) * d, r() * 6));
+  }
+  const g = new THREE.Group(); B.build(g, { castShadow: false }); scene.add(g);
+  return g;
+}
+// Low drifting mist layers (soft, animated). Keep opacity low; it is strongest in low-angle shots.
+export function groundMist(scene, { mode = 'night', layers = 3, radius = 200, y = 0.6, gap = 1.4, opacity = 0.22, color, center = [0, 0] } = {}) {
+  const P = PALETTE[mode] || PALETTE.night;
+  const g = new THREE.Group();
+  for (let i = 0; i < layers; i++) {
+    const m = new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false, fog: false, side: THREE.DoubleSide,
+      uniforms: { uTime, color: { value: new THREE.Color(color ?? P.mist) }, op: { value: opacity * (1 - i * 0.25) }, seed: { value: i * 17.3 }, R: { value: radius } },
+      vertexShader: 'varying vec2 vP; void main(){ vP = (modelMatrix * vec4(position,1.0)).xz; gl_Position = projectionMatrix * viewMatrix * modelMatrix * vec4(position,1.0); }',
+      fragmentShader: `uniform float uTime, op, seed, R; uniform vec3 color; varying vec2 vP;
+        float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
+        float n(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
+          return mix(mix(h(i), h(i+vec2(1,0)), u.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), u.x), u.y); }
+        void main(){ vec2 p = vP * 0.035 + vec2(uTime * 0.04, seed);
+          float f = n(p) * 0.6 + n(p * 2.3 + 4.0) * 0.3 + n(p * 5.1) * 0.1;
+          float a = smoothstep(0.35, 0.8, f) * op * (1.0 - smoothstep(R * 0.6, R, length(vP)));
+          gl_FragColor = vec4(color, a); }`,
+    });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2), m);
+    mesh.rotation.x = -Math.PI / 2; mesh.position.set(center[0], y + i * gap, center[1]); mesh.renderOrder = 5;
+    g.add(mesh);
   }
   scene.add(g);
   return g;
 }
+// Floating dust / embers / fireflies (additive glowing points). update(t).
+export function floaters(scene, { count = 500, center = [0, 0, 0], area = 40, height = 12, color = 0xffd890, size = 0.18, seed = 9, rise = 0.15 } = {}) {
+  const r = rng(seed), pos = new Float32Array(count * 3), base = [];
+  for (let i = 0; i < count; i++) base.push([(r() - 0.5) * area, r() * height, (r() - 0.5) * area, r() * 6.28]);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.PointsMaterial({ map: glowTex(), color: new THREE.Color(color).multiplyScalar(2), size, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
+  const pts = new THREE.Points(geo, m); pts.position.set(...center); pts.frustumCulled = false; scene.add(pts);
+  return {
+    points: pts,
+    update(t) {
+      for (let i = 0; i < count; i++) {
+        const [x, y, z, ph] = base[i];
+        pos[i * 3] = x + Math.sin(t * 0.6 + ph) * 0.6;
+        pos[i * 3 + 1] = ((y + t * rise * (0.5 + (ph % 1))) % height + height) % height;
+        pos[i * 3 + 2] = z + Math.cos(t * 0.5 + ph * 1.3) * 0.6;
+      }
+      geo.attributes.position.needsUpdate = true;
+    },
+  };
+}
+
+// ---------- roads & lamps ----------
+// Cobblestone ring roads and straight spokes. Returns isRoad(x,z,margin) and lamp spots along the roads.
+export function roads(scene, { mode = 'night', center = [0, 0], rings = [60, 105], ringWidth = 6, spokes = 8, spokeFrom = 20, spokeTo = 150, width = 6, extra = [], lampEvery = 14, seed = 3 } = {}) {
+  const P = PALETTE[mode] || PALETTE.night;
+  const g = new THREE.Group(); g.position.set(center[0], 0.04, center[1]);
+  const lamps = [];
+  for (const R of rings) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(R - ringWidth / 2, R + ringWidth / 2, 128, 1), cobbleMat(P.road, R / 2, 1));
+    m.rotation.x = -Math.PI / 2; m.receiveShadow = true; g.add(m);
+    const n = Math.floor((2 * Math.PI * R) / lampEvery);
+    for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; for (const s of [-1, 1]) lamps.push([center[0] + Math.cos(a) * (R + s * (ringWidth / 2 + 0.8)), center[1] + Math.sin(a) * (R + s * (ringWidth / 2 + 0.8))]); }
+  }
+  const segs = [];
+  for (let i = 0; i < spokes; i++) {
+    const a = (i / spokes) * Math.PI * 2 + Math.PI / spokes;
+    segs.push([center[0] + Math.cos(a) * spokeFrom, center[1] + Math.sin(a) * spokeFrom, center[0] + Math.cos(a) * spokeTo, center[1] + Math.sin(a) * spokeTo, width]);
+  }
+  for (const e of extra) segs.push([...e.slice(0, 4), e[4] ?? width]);
+  for (const [x1, z1, x2, z2, w] of segs) {
+    const len = Math.hypot(x2 - x1, z2 - z1), ang = Math.atan2(x2 - x1, z2 - z1);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, len), cobbleMat(P.road, 1, len / w));
+    m.rotation.x = -Math.PI / 2; m.rotation.z = ang; m.position.set((x1 + x2) / 2 - center[0], 0.01, (z1 + z2) / 2 - center[1]); m.receiveShadow = true; g.add(m);
+    const n = Math.floor(len / lampEvery);
+    for (let i = 1; i < n; i++) { const k = i / n, x = x1 + (x2 - x1) * k, z = z1 + (z2 - z1) * k; for (const s of [-1, 1]) lamps.push([x + Math.cos(ang) * s * (w / 2 + 0.8), z - Math.sin(ang) * s * (w / 2 + 0.8)]); }
+  }
+  scene.add(g);
+  const isRoad = (x, z, margin = 1) => {
+    const dx = x - center[0], dz = z - center[1], d = Math.hypot(dx, dz);
+    if (rings.some((R) => Math.abs(d - R) < ringWidth / 2 + margin)) return true;
+    return segs.some(([x1, z1, x2, z2, w]) => {
+      const vx = x2 - x1, vz = z2 - z1, L2 = vx * vx + vz * vz, k = Math.max(0, Math.min(1, ((x - x1) * vx + (z - z1) * vz) / L2));
+      return Math.hypot(x - (x1 + vx * k), z - (z1 + vz * k)) < w / 2 + margin;
+    });
+  };
+  return { group: g, isRoad, lamps };
+}
+// Street lamps (pole + glowing lantern). Batched, no real lights (the glow + bloom does the work).
+export function lampPosts(scene, { positions, mode = 'night', height = 4.2 } = {}) {
+  const P = PALETTE[mode] || PALETTE.night;
+  const B = new Batch(), iron = mat(0x24222c, { rough: 0.5 });
+  const glass = mode === 'night' ? mat(0x111111, { emissive: P.lamp, ei: 3.2 }) : mat(0xfff2d0, { emissive: P.lamp, ei: 0.3 });
+  for (const [x, z] of positions) {
+    B.add(new THREE.CylinderGeometry(0.09, 0.14, height, 6), iron, M4(x, height / 2, z));
+    B.add(new THREE.BoxGeometry(0.42, 0.55, 0.42), glass, M4(x, height + 0.25, z));
+    B.add(new THREE.ConeGeometry(0.38, 0.3, 4), iron, M4(x, height + 0.68, z, Math.PI / 4));
+  }
+  const g = new THREE.Group(); B.build(g); scene.add(g);
+  return g;
+}
+
+// Round plaza (the stage in front of the castle): cobbles, a raised stone rim and a ring of lamps.
+export function plaza(scene, { x = 0, z = 0, radius = 16, mode = 'night', ring = true, lamps = 10 } = {}) {
+  const P = PALETTE[mode] || PALETTE.night;
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 96), cobbleMat(P.plaza, radius / 5, radius / 5));
+  disc.rotation.x = -Math.PI / 2; disc.position.y = 0.05; disc.receiveShadow = true; g.add(disc);
+  const inner = new THREE.Mesh(new THREE.RingGeometry(radius * 0.45, radius * 0.47, 96), mat(P.stoneDark, { rough: 0.8 }));
+  inner.rotation.x = -Math.PI / 2; inner.position.y = 0.07; g.add(inner);
+  if (ring) {
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.4, 6, 96), stoneMat(P.stoneDark, 24, 1));
+    rim.rotation.x = -Math.PI / 2; rim.position.y = 0.12; rim.receiveShadow = true; rim.castShadow = true; g.add(rim);
+  }
+  scene.add(g);
+  if (lamps) lampPosts(scene, { mode, positions: Array.from({ length: lamps }, (_, i) => { const a = (i / lamps) * Math.PI * 2 + 0.3; return [x + Math.cos(a) * (radius + 1.4), z + Math.sin(a) * (radius + 1.4)]; }) });
+  return g;
+}
 
 // ---------- castle ----------
-function towerInto(B, { x, z, r, h, stone, roof, win, seed, roofH = 1.4, windows = true }) {
+function flagInto(B, { x, y, z, color, pole = 3, size = 1.6 }) {
+  B.add(new THREE.CylinderGeometry(0.06, 0.06, pole, 5), mat(0x2a2830, { rough: 0.5 }), M4(x, y + pole / 2, z));
+  B.add(new THREE.SphereGeometry(0.14, 6, 4), mat(0xd8b040, { rough: 0.3 }), M4(x, y + pole + 0.1, z));
+  const fg = new THREE.PlaneGeometry(size * 1.5, size * 0.9, 8, 2); fg.translate(size * 0.75, 0, 0);
+  B.add(fg, flagMat(color), M4(x + 0.06, y + pole - size * 0.5, z, 0.5));
+}
+function towerInto(B, P, { x, z, r, h, stone, roof, win, seed, roofH = 1.4, windows = true, flag = 0xc8282a }) {
   const rr = rng(seed);
-  const wallM = mat(stone, { rough: 0.85, map: brickTex(Math.max(1, Math.round(r * 2)), Math.max(1, Math.round(h / 2.5))) });
-  B.add(new THREE.CylinderGeometry(r, r * 1.04, h, 12), wallM, M4(x, h / 2, z));
-  B.add(new THREE.CylinderGeometry(r * 1.15, r * 1.15, 0.9, 12), mat(stone, { rough: 0.85 }), M4(x, h + 0.2, z));   // cornice
-  B.add(new THREE.ConeGeometry(r * 1.32, r * roofH * 2.2, 12), mat(roof, { rough: 0.6, flat: true }), M4(x, h + 0.6 + r * roofH * 1.1, z));
+  const wallM = stoneMat(stone, r * 2.2, h / 2.6);
+  B.add(new THREE.CylinderGeometry(r, r * 1.04, h, 16), wallM, M4(x, h / 2, z));
+  B.add(new THREE.CylinderGeometry(r * 1.14, r * 1.2, 1.6, 16), stoneMat(P.stoneDark, r * 2.4, 1), M4(x, 0.8, z));          // plinth
+  B.add(new THREE.CylinderGeometry(r * 1.06, r * 1.06, 0.35, 16), mat(P.stoneDark, { rough: 0.8 }), M4(x, h * 0.55, z));    // band
+  B.add(new THREE.CylinderGeometry(r * 1.2, r * 1.2, 1.1, 16), stoneMat(stone, r * 2.6, 1), M4(x, h + 0.25, z));            // cornice
+  const n = Math.max(8, Math.round(r * 4));
+  for (let i = 0; i < n; i++) {                                                                                                // corbels
+    const a = (i / n) * Math.PI * 2;
+    B.add(new THREE.BoxGeometry(0.45, 0.6, 0.4), mat(P.stoneDark, { rough: 0.85 }), M4(x + Math.sin(a) * r * 1.08, h - 0.5, z + Math.cos(a) * r * 1.08, a));
+  }
+  const coneH = r * roofH * 2.2;
+  B.add(new THREE.ConeGeometry(r * 1.34, coneH, 16), roofMat(roof, 10, 6), M4(x, h + 0.8 + coneH / 2, z));
+  flagInto(B, { x, y: h + 0.8 + coneH - 0.2, z, color: flag, pole: 2.6, size: 1.2 });
   if (!windows) return;
-  const winM = win == null ? mat(0x2a3550, { rough: 0.3 }) : mat(0x111111, { emissive: win, ei: 2.2 });
-  for (let y = 3.5; y < h - 2; y += 4.2) {
+  const frame = mat(P.stoneDark, { rough: 0.85 }), pane = paneMat(win);
+  for (let y = 3.6; y < h - 2.5; y += 4.4) {
     for (let k = 0; k < 4; k++) {
-      if (rr() < 0.25) continue;
+      if (rr() < 0.22) continue;
       const a = (k / 4) * Math.PI * 2 + rr() * 0.6;
-      B.add(archGeo(0.9, 1.9), winM, M4(x + Math.sin(a) * (r + 0.03), y, z + Math.cos(a) * (r + 0.03), a));
+      windowInto(B, M4(x + Math.sin(a) * (r + 0.04), y, z + Math.cos(a) * (r + 0.04), a), { w: 0.85, h: 1.8, pointed: true, pane, frame });
     }
   }
 }
-function wallInto(B, { x1, z1, x2, z2, h, t = 1.6, stone }) {
+function wallInto(B, P, { x1, z1, x2, z2, h, t = 1.8, stone }) {
   const len = Math.hypot(x2 - x1, z2 - z1), ang = Math.atan2(x2 - x1, z2 - z1);
   const cx = (x1 + x2) / 2, cz = (z1 + z2) / 2;
-  const m = mat(stone, { rough: 0.85, map: brickTex(Math.max(1, Math.round(len / 3)), Math.max(1, Math.round(h / 2.5))) });
-  const box = new THREE.BoxGeometry(t, h, len); B.add(box, m, M4(cx, h / 2, cz, ang));
-  const mm = mat(stone, { rough: 0.85 });
-  for (let s = -len / 2 + 0.6; s <= len / 2 - 0.6; s += 1.6) {           // crenellations
-    B.add(new THREE.BoxGeometry(t + 0.2, 0.9, 0.8), mm, M4(cx + Math.sin(ang) * s, h + 0.45, cz + Math.cos(ang) * s, ang));
+  B.add(new THREE.BoxGeometry(t, h, len), stoneMat(stone, len / 3, h / 2.6), M4(cx, h / 2, cz, ang));
+  B.add(new THREE.BoxGeometry(t + 0.5, 0.5, len), mat(P.stoneDark, { rough: 0.85 }), M4(cx, h - 0.1, cz, ang));            // walkway lip
+  const mm = stoneMat(stone, 1, 1);
+  for (let s = -len / 2 + 0.7; s <= len / 2 - 0.7; s += 1.7) {                                                                 // crenellations
+    for (const side of [-1, 1]) B.add(new THREE.BoxGeometry(0.5, 1.0, 0.9), mm, M4(cx + Math.sin(ang) * s + Math.cos(ang) * side * (t / 2), h + 0.6, cz + Math.cos(ang) * s - Math.sin(ang) * side * (t / 2), ang));
   }
 }
-// A big fairy-tale castle: curtain wall with corner towers, a keep, and a tall spire tower.
+// A big fairy-tale castle: curtain wall with corner towers, gatehouse with portcullis, a keep and a tall spire.
 // About 3.3 Ohm-heights per 20 units; default footprint ~36 x 36.
 export function castle(scene, { x = 0, z = 0, rotY = 0, scale = 1, mode = 'night', seed = 4, stone, roof, window: win } = {}) {
   const P = PALETTE[mode] || PALETTE.night;
   stone = stone ?? P.stone; roof = roof ?? P.roof;
-  if (win === undefined) win = mode === 'night' ? P.window : null;   // null = dark glass (daytime)
+  if (win === undefined) win = P.window;            // null = dark glass (daytime)
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = rotY; g.scale.setScalar(scale);
   const B = new Batch();
-  const S = 18;   // half side of the curtain wall
+  const S = 18;
   const corners = [[-S, -S], [S, -S], [S, S], [-S, S]];
-  corners.forEach(([cx, cz], i) => towerInto(B, { x: cx, z: cz, r: 3, h: 14, stone, roof, win, seed: seed + i }));
+  corners.forEach(([cx, cz], i) => towerInto(B, P, { x: cx, z: cz, r: 3.2, h: 15, stone, roof, win, seed: seed + i, flag: i % 2 ? 0x2a4ac8 : 0xc8282a }));
   for (let i = 0; i < 4; i++) {
     const [ax, az] = corners[i], [bx, bz] = corners[(i + 1) % 4];
-    wallInto(B, { x1: ax, z1: az, x2: bx, z2: bz, h: 8, stone });
+    wallInto(B, P, { x1: ax, z1: az, x2: bx, z2: bz, h: 8.5, stone });
   }
-  // gate house on the front (+z) wall
-  B.add(new THREE.BoxGeometry(8, 11, 3), mat(stone, { rough: 0.85, map: brickTex(3, 4) }), M4(0, 5.5, S));
-  B.add(archGeo(4, 6), mat(0x1a1622, { rough: 0.9 }), M4(0, 0, S + 1.52));
+  // gatehouse: two small towers, arch, portcullis, wooden doors, lanterns
+  B.add(new THREE.BoxGeometry(9, 12, 3.4), stoneMat(stone, 3, 4.5), M4(0, 6, S));
+  for (const sx of [-5, 5]) towerInto(B, P, { x: sx, z: S + 0.6, r: 1.9, h: 13.5, stone, roof, win, seed: seed + 20 + sx, windows: false });
+  const archFrame = new THREE.ExtrudeGeometry((() => { const o = archShape(5.4, 7.2, false); o.holes.push(new THREE.Path(archShape(4.4, 6.6, false).getPoints(12))); return o; })(), { depth: 0.3, bevelEnabled: false });
+  B.add(archFrame, stoneMat(P.stoneDark, 2, 2), M4(0, 0, S + 1.7));
+  B.add(archGeo(4.4, 6.6), mat(0x3a2416, { rough: 0.9 }), M4(0, 0, S + 1.72));
+  for (let i = -2; i <= 2; i++) B.add(new THREE.BoxGeometry(0.14, 5.6, 0.12), mat(0x1a1820, { rough: 0.5 }), M4(i * 0.8, 3.4, S + 1.85));
+  for (let j = 0; j < 4; j++) B.add(new THREE.BoxGeometry(4.2, 0.14, 0.12), mat(0x1a1820, { rough: 0.5 }), M4(0, 1.6 + j * 1.3, S + 1.86));
+  const lantern = mode === 'night' ? mat(0x111111, { emissive: P.lamp, ei: 3 }) : mat(0xfff2d0, { emissive: P.lamp, ei: 0.3 });
+  for (const sx of [-3.3, 3.3]) B.add(new THREE.BoxGeometry(0.45, 0.65, 0.45), lantern, M4(sx, 4.6, S + 1.95));
   // keep
-  B.add(new THREE.BoxGeometry(16, 20, 12), mat(stone, { rough: 0.85, map: brickTex(6, 8) }), M4(0, 10, -2));
-  const roofG = new THREE.CylinderGeometry(1, 1, 12.6, 3); roofG.rotateX(-Math.PI / 2); roofG.scale(16.8 / 2 / 0.866, 7 / 1.5, 1);
-  B.add(roofG, mat(roof, { rough: 0.6, flat: true }), M4(0, 20 + 0.5 * 7 / 1.5, -2));
-  const winM = win == null ? mat(0x2a3550, { rough: 0.3 }) : mat(0x111111, { emissive: win, ei: 2.2 });
+  const frame = mat(P.stoneDark, { rough: 0.85 }), pane = paneMat(win);
+  B.add(new THREE.BoxGeometry(16, 20, 12), stoneMat(stone, 6, 8), M4(0, 10, -2));
+  B.add(new THREE.BoxGeometry(16.6, 0.6, 12.6), mat(P.stoneDark, { rough: 0.85 }), M4(0, 20, -2));
+  B.add(new THREE.BoxGeometry(16.6, 0.4, 12.6), mat(P.stoneDark, { rough: 0.85 }), M4(0, 10.5, -2));
+  const roofG = new THREE.CylinderGeometry(1, 1, 12.8, 3); roofG.rotateX(-Math.PI / 2); roofG.scale(17.2 / 2 / 0.866, 7.5 / 1.5, 1);
+  B.add(roofG, roofMat(roof, 6, 8, Math.PI / 2), M4(0, 20.3 + 0.5 * 7.5 / 1.5, -2));
+  for (const [gx, gy, gw, gh] of [[0, 21.2, 1.3, 2.6], [-3.4, 20.9, 0.8, 1.4], [3.4, 20.9, 0.8, 1.4]]) windowInto(B, M4(gx, gy, 4.42), { w: gw, h: gh, pointed: true, pane, frame });   // gable windows
   const rr = rng(seed * 7);
-  for (let y = 4; y < 18; y += 4.5) for (let xx = -6; xx <= 6; xx += 3) {
-    if (rr() < 0.3) continue;
-    B.add(archGeo(1.1, 2.3), winM, M4(xx, y, 4.03));
+  for (let y = 3; y < 18; y += 4.8) for (let xx = -6; xx <= 6; xx += 3) {
+    if (rr() < 0.25) continue;
+    windowInto(B, M4(xx, y, 4.0), { w: 1.1, h: 2.3, pointed: true, pane, frame });
   }
-  towerInto(B, { x: -6, z: 4, r: 2.4, h: 26, stone, roof, win, seed: seed + 11 });
-  towerInto(B, { x: 6.5, z: -6, r: 3.2, h: 38, stone, roof, win, seed: seed + 12, roofH: 1.9 });   // spire
-  towerInto(B, { x: 7, z: 4.5, r: 1.8, h: 24, stone, roof, win, seed: seed + 13 });
+  for (let y = 3; y < 18; y += 4.8) for (const zz of [-5, 1]) for (const sx of [-1, 1]) {
+    if (rr() < 0.35) continue;
+    windowInto(B, M4(sx * 8.0, y, zz - 2 + 3, sx * Math.PI / 2), { w: 1.1, h: 2.3, pointed: true, pane, frame });
+  }
+  towerInto(B, P, { x: -6, z: 4, r: 2.4, h: 27, stone, roof, win, seed: seed + 11 });
+  towerInto(B, P, { x: 6.5, z: -6, r: 3.3, h: 39, stone, roof, win, seed: seed + 12, roofH: 1.9, flag: 0xd8a020 });   // spire
+  towerInto(B, P, { x: 7.2, z: 4.6, r: 1.8, h: 24, stone, roof, win, seed: seed + 13, flag: 0x2a4ac8 });
+  towerInto(B, P, { x: -7.5, z: -7, r: 2.0, h: 30, stone, roof, win, seed: seed + 14 });
   B.build(g);
   scene.add(g);
-  // useful anchor points (world space, before scale changes)
-  const spireTop = new THREE.Vector3(6.5, 38 + 0.6 + 3.2 * 1.9 * 2.2, -6).multiplyScalar(scale).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY).add(new THREE.Vector3(x, 0, z));
-  return { group: g, spireTop, gate: new THREE.Vector3(0, 0, S * scale).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY).add(new THREE.Vector3(x, 0, z)) };
+  const toWorld = (v) => v.multiplyScalar(scale).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY).add(new THREE.Vector3(x, 0, z));
+  return { group: g, spireTop: toWorld(new THREE.Vector3(6.5, 39 + 0.8 + 3.3 * 1.9 * 2.2, -6)), gate: toWorld(new THREE.Vector3(0, 0, S + 1.8)) };
 }
 
 // ---------- village ----------
+const WALL_STYLES = ['timber', 'plaster', 'brick', 'plank'];
 function houseInto(B, P, r, { x, z, ry, lit, kind }) {
-  if (kind === 'hut') {           // round hut with a thatched cone roof (day villages)
-    const rad = 1.8 + r() * 0.8, hh = 2.4 + r();
-    B.add(new THREE.CylinderGeometry(rad, rad, hh, 9), mat(0xc79a62, { rough: 0.9, flat: true }), M4(x, hh / 2, z, ry));
-    B.add(new THREE.ConeGeometry(rad * 1.45, rad * 1.5, 9), mat(0xe0b24a, { rough: 0.9, flat: true }), M4(x, hh + rad * 0.75, z, ry));
-    B.add(new THREE.BoxGeometry(0.9, 1.6, 0.1), mat(0x4a3020), M4(x + Math.sin(ry) * rad, 0.8, z + Math.cos(ry) * rad, ry));
-    return;
-  }
-  const w = 4 + r() * 2.5, d = 4 + r() * 2, h = 3.2 + r() * 2.8, rh = 2.2 + r() * 1.4;
   const rot = new THREE.Matrix4().makeRotationY(ry);
   const at = (lx, ly, lz) => { const v = new THREE.Vector3(lx, ly, lz).applyMatrix4(rot); return [x + v.x, ly, z + v.z]; };
-  const wall = new THREE.Color(P.houseWall).offsetHSL((r() - 0.5) * 0.04, 0, (r() - 0.5) * 0.12).getHex();
-  const roofC = new THREE.Color(P.houseRoof).offsetHSL((r() - 0.5) * 0.04, 0, (r() - 0.5) * 0.12).getHex();
-  B.add(new THREE.BoxGeometry(w, h, d), mat(wall, { rough: 0.9 }), M4(x, h / 2, z, ry));
-  const roof = new THREE.CylinderGeometry(1, 1, d + 0.6, 3); roof.rotateX(-Math.PI / 2); roof.scale((w + 0.8) / 2 / 0.866, rh / 1.5, 1);
-  B.add(roof, mat(roofC, { rough: 0.7, flat: true }), M4(x, h + 0.5 * rh / 1.5, z, ry));
-  B.add(new THREE.BoxGeometry(0.7, 2, 0.7), mat(0x5a4a44, { rough: 0.9 }), M4(...at(w * 0.25, h + rh * 0.6, -d * 0.2), ry));   // chimney
-  const winM = lit ? mat(0x111111, { emissive: P.window, ei: 2.0 }) : mat(0x2a3a5a, { rough: 0.3 });
-  for (const side of [1, -1]) for (const wx of [-w * 0.25, w * 0.25]) {
-    if (r() < 0.2) continue;
-    B.add(new THREE.PlaneGeometry(0.8, 1.0), winM, M4(...at(wx, h * 0.55, side * (d / 2 + 0.02)), ry + (side < 0 ? Math.PI : 0)));
+  if (kind === 'hut') {           // round hut with a thatched cone roof and a skirt (day villages)
+    const rad = 1.9 + r() * 0.9, hh = 2.3 + r() * 0.8;
+    B.add(new THREE.CylinderGeometry(rad, rad * 1.05, hh, 12), wallMat('plank', 0xe0c090), M4(x, hh / 2, z, ry));
+    B.add(new THREE.ConeGeometry(rad * 1.55, rad * 1.45, 12, 2), mat(0xe6b84a, { rough: 0.95, flat: true }), M4(x, hh + rad * 0.68, z, ry));
+    B.add(new THREE.CylinderGeometry(rad * 1.58, rad * 1.62, 0.25, 12), mat(0xc8962e, { rough: 0.95 }), M4(x, hh + 0.02, z, ry));
+    B.add(new THREE.BoxGeometry(0.9, 1.6, 0.12), mat(0x4a3020), M4(...at(0, 0.8, rad + 0.02), ry));
+    return;
   }
-  B.add(new THREE.BoxGeometry(1.0, 1.8, 0.08), mat(0x3a2418), M4(...at(0, 0.9, d / 2 + 0.03), ry));
+  const style = WALL_STYLES[Math.floor(r() * WALL_STYLES.length)];
+  const wallC = P.walls[Math.floor(r() * P.walls.length)], roofCol = P.roofs[Math.floor(r() * P.roofs.length)];
+  const two = r() < 0.4;
+  const w = 4.2 + r() * 2.2, d = 4 + r() * 1.8, h1 = 3.2 + r() * 0.8, h2 = two ? 2.8 : 0, h = h1 + h2, rh = 2.4 + r() * 1.4;
+  B.add(new THREE.BoxGeometry(w, h1, d), wallMat(style, wallC), M4(x, h1 / 2, z, ry));
+  if (two) B.add(new THREE.BoxGeometry(w + 0.5, h2, d + 0.5), wallMat(style === 'brick' ? 'timber' : style, wallC), M4(x, h1 + h2 / 2, z, ry));   // jettied upper floor
+  const ow = two ? w + 0.5 : w, od = two ? d + 0.5 : d;
+  B.add(new THREE.BoxGeometry(ow + 0.2, 0.35, od + 0.2), mat(0x3a2a20, { rough: 0.9 }), M4(x, 0.17, z, ry));                // foundation
+  const roof = new THREE.CylinderGeometry(1, 1, od + 0.8, 3); roof.rotateX(-Math.PI / 2); roof.scale((ow + 1.0) / 2 / 0.866, rh / 1.5, 1);
+  B.add(roof, roofMat(roofCol, 3, 2, Math.PI / 2), M4(x, h + 0.5 * rh / 1.5, z, ry));
+  B.add(new THREE.BoxGeometry(0.8, 2.4, 0.8), wallMat('brick', 0xb08070), M4(...at(ow * 0.25, h + rh * 0.55, -od * 0.18), ry));   // chimney
+  const pane = lit ? mat(0x111111, { emissive: P.window ?? 0xffcf3a, ei: 2.2 }) : mat(0x2a3a5c, { rough: 0.25 });
+  const trim = mat(0xf0e8d8, { rough: 0.8 });
+  for (const side of [1, -1]) {
+    const face = ry + (side < 0 ? Math.PI : 0);
+    for (const [wx, wy, dd] of [[-w * 0.27, h1 * 0.5, d], [w * 0.27, h1 * 0.5, d], ...(two ? [[-ow * 0.25, h1 + h2 * 0.45, od], [ow * 0.25, h1 + h2 * 0.45, od]] : [])]) {
+      if (side > 0 && wy < h1 && Math.abs(wx) < 0.9) continue;
+      if (r() < 0.15) continue;
+      const base = M4(...at(wx, wy, side * (dd / 2 + 0.01)), face);
+      B.add(new THREE.BoxGeometry(1.05, 1.25, 0.12), trim, base);
+      B.add(new THREE.PlaneGeometry(0.8, 1.0), pane, local(base, 0, 0, 0.07));
+      B.add(new THREE.BoxGeometry(0.06, 1.0, 0.05), trim, local(base, 0, 0, 0.09));
+      B.add(new THREE.BoxGeometry(0.8, 0.06, 0.05), trim, local(base, 0, 0, 0.09));
+    }
+  }
+  const doorBase = M4(...at(0, 0, d / 2 + 0.01), ry);
+  B.add(new THREE.BoxGeometry(1.4, 2.25, 0.12), trim, local(doorBase, 0, 1.12, 0));
+  B.add(new THREE.BoxGeometry(1.1, 2.0, 0.1), mat(0x5a3420, { rough: 0.9 }), local(doorBase, 0, 1.0, 0.06));
+  if (lit) B.add(new THREE.BoxGeometry(0.3, 0.4, 0.3), mat(0x111111, { emissive: P.lamp, ei: 2.6 }), local(doorBase, 0.95, 2.3, 0.2));   // door lantern
 }
-// Scatter houses in a ring (or rectangle) around a centre. `avoid(x,z)` returns true to keep a spot empty.
-// kind: 'house' | 'hut' | 'mix'. lit: fraction of houses with glowing windows (night).
-export function village(scene, { center = [0, 0], inner = 50, outer = 140, count = 160, mode = 'night', kind = 'house', lit = 0.8, avoid = () => false, seed = 5 } = {}) {
+// Scatter houses in a ring around a centre. `avoid(x,z)` returns true to keep a spot empty.
+// kind: 'house' | 'hut' | 'mix'. lit: fraction of houses with glowing windows (night). spacing: min distance.
+export function village(scene, { center = [0, 0], inner = 50, outer = 140, count = 160, mode = 'night', kind = 'house', lit = 0.8, avoid = () => false, spacing = 8, faceTo, seed = 5 } = {}) {
   const P = PALETTE[mode] || PALETTE.night;
   const r = rng(seed), B = new Batch(), spots = [];
+  const grid = new Map(), key = (x, z) => `${Math.floor(x / spacing)},${Math.floor(z / spacing)}`;
+  const near = (x, z) => { const gx = Math.floor(x / spacing), gz = Math.floor(z / spacing);
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const [sx, sz] of grid.get(`${gx + i},${gz + j}`) || []) if (Math.hypot(sx - x, sz - z) < spacing) return true; return false; };
   let tries = 0;
-  while (spots.length < count && tries++ < count * 20) {
+  while (spots.length < count && tries++ < count * 30) {
     const a = r() * Math.PI * 2, d = Math.sqrt(inner * inner + r() * (outer * outer - inner * inner));
     const x = center[0] + Math.cos(a) * d, z = center[1] + Math.sin(a) * d;
-    if (avoid(x, z) || spots.some(([sx, sz]) => Math.hypot(sx - x, sz - z) < 8)) continue;
-    spots.push([x, z]);
-    const k = kind === 'mix' ? (r() < 0.5 ? 'hut' : 'house') : kind;
-    houseInto(B, P, r, { x, z, ry: Math.atan2(center[0] - x, center[1] - z) + (r() - 0.5) * 0.6, lit: r() < lit, kind: k });
+    if (avoid(x, z) || near(x, z)) continue;
+    spots.push([x, z]); const k0 = key(x, z); if (!grid.has(k0)) grid.set(k0, []); grid.get(k0).push([x, z]);
+    const k = kind === 'mix' ? (r() < 0.45 ? 'hut' : 'house') : kind;
+    const ry = faceTo ? faceTo(x, z) : Math.atan2(center[0] - x, center[1] - z) + (r() - 0.5) * 0.6;
+    houseInto(B, P, r, { x, z, ry, lit: r() < lit, kind: k });
   }
   const g = new THREE.Group(); B.build(g); scene.add(g);
   return { group: g, spots };
 }
 
-// ---------- trees ----------
-// Low-poly instanced trees. kind: 'cone' (stacked cones, the signature look) or 'round'.
-export function toonTrees(scene, { positions, kind = 'cone', mode = 'night', scale = [0.8, 1.5], seed = 8, heightAt = () => 0 } = {}) {
-  const P = PALETTE[mode] || PALETTE.night;
+// ---------- trees & bushes ----------
+// Low-poly instanced trees. kind: 'cone' (stacked cones), 'pine' (three tiers), 'round' (puffy) or 'autumn' (round, red/orange).
+export function toonTrees(scene, { positions, kind = 'cone', mode = 'night', scale = [0.8, 1.5], seed = 8, heightAt = () => 0, colors } = {}) {
   const r = rng(seed), n = positions.length;
+  if (!n) return null;
   let foliage;
-  if (kind === 'cone') {
-    const a = new THREE.ConeGeometry(2.2, 4, 7); a.translate(0, 3.2, 0);
-    const b = new THREE.ConeGeometry(1.6, 3.2, 7); b.translate(0, 5.4, 0);
-    foliage = mergeGeometries([a.toNonIndexed(), b.toNonIndexed()]);
-  } else { foliage = new THREE.IcosahedronGeometry(2.2, 0); foliage.translate(0, 3.6, 0); }
-  const trunk = new THREE.CylinderGeometry(0.3, 0.4, 1.8, 6); trunk.translate(0, 0.9, 0);
-  const leafCol = mode === 'night' ? [0x1d5a34, 0x2a7040] : [0x2f9a4a, 0x56c25a];
+  const cone = (rad, h, y) => { const g = new THREE.ConeGeometry(rad, h, 8); g.translate(0, y, 0); return g.toNonIndexed(); };
+  if (kind === 'cone') foliage = mergeGeometries([cone(2.2, 4, 3.2), cone(1.6, 3.2, 5.4)]);
+  else if (kind === 'pine') foliage = mergeGeometries([cone(2.4, 3.4, 2.9), cone(1.9, 3.0, 4.6), cone(1.3, 2.6, 6.2)]);
+  else {
+    const blobs = [[0, 3.6, 0, 2.1], [1.1, 3.1, 0.4, 1.4], [-1.0, 3.2, -0.3, 1.5], [0.2, 4.6, -0.2, 1.4]].map(([x, y, z, s]) => { const g = new THREE.IcosahedronGeometry(s, 1); g.translate(x, y, z); return g.toNonIndexed(); });
+    foliage = mergeGeometries(blobs);
+  }
+  const trunk = new THREE.CylinderGeometry(0.28, 0.42, 2.2, 6); trunk.translate(0, 1.1, 0);
+  const pal = colors ?? (kind === 'autumn' ? [0xd8402a, 0xf09a2a] : mode === 'night' ? [0x1b5232, 0x2c7442] : [0x2f9a4a, 0x62c85a]);
   const fM = new THREE.InstancedMesh(foliage, new THREE.MeshStandardMaterial({ roughness: 0.8, flatShading: true }), n);
   const tM = new THREE.InstancedMesh(trunk, mat(0x6a4a30, { rough: 0.9 }), n);
   const m4 = new THREE.Matrix4(), c = new THREE.Color();
   positions.forEach(([x, z], i) => {
     const s = scale[0] + r() * (scale[1] - scale[0]);
-    m4.compose(new THREE.Vector3(x, heightAt(x, z), z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), r() * 6.28), new THREE.Vector3(s, s, s));
+    m4.compose(new THREE.Vector3(x, heightAt(x, z), z), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), r() * 6.28), new THREE.Vector3(s, s * (0.9 + r() * 0.25), s));
     fM.setMatrixAt(i, m4); tM.setMatrixAt(i, m4);
-    fM.setColorAt(i, c.set(leafCol[0]).lerp(new THREE.Color(leafCol[1]), r()));
+    fM.setColorAt(i, c.set(pal[0]).lerp(new THREE.Color(pal[1]), r()));
   });
   for (const m of [fM, tM]) { m.castShadow = true; m.receiveShadow = true; scene.add(m); }
   return { foliage: fM, trunks: tM };
+}
+// Small round bushes (instanced) to fill gaps along roads and walls.
+export function bushes(scene, { positions, mode = 'night', seed = 4, scale = [0.6, 1.3] } = {}) {
+  const r = rng(seed), n = positions.length;
+  if (!n) return null;
+  const geo = new THREE.IcosahedronGeometry(1, 1); geo.scale(1.2, 0.8, 1.2); geo.translate(0, 0.5, 0);
+  const pal = mode === 'night' ? [0x1d4a2e, 0x2a6a3c] : [0x3aa84a, 0x7acc5a];
+  const m = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({ roughness: 0.85, flatShading: true }), n);
+  const m4 = new THREE.Matrix4(), c = new THREE.Color();
+  positions.forEach(([x, z], i) => { const s = scale[0] + r() * (scale[1] - scale[0]); m4.compose(new THREE.Vector3(x, 0, z), new THREE.Quaternion(), new THREE.Vector3(s, s, s)); m.setMatrixAt(i, m4); m.setColorAt(i, c.set(pal[0]).lerp(new THREE.Color(pal[1]), r())); });
+  m.castShadow = true; m.receiveShadow = true; scene.add(m);
+  return m;
 }
 
 // ---------- VFX ----------
@@ -396,7 +711,7 @@ export function magicCircle(scene, { x = 0, z = 0, y = 0.08, radius = 6, color =
     update(t, { on = 1, spin = 0.4 } = {}) {
       mesh.rotation.z = t * spin; mesh.scale.setScalar(0.6 + 0.4 * on);
       const pulse = 0.85 + 0.15 * Math.sin(t * 6);
-      m.color.copy(base).multiplyScalar(on * pulse); light.intensity = on * pulse * 6;
+      m.color.copy(base).multiplyScalar(on * pulse); light.intensity = on * pulse * 1.2;
       mesh.visible = on > 0.001;
     },
   };
@@ -512,25 +827,31 @@ export function toonFire(scene, { x = 0, z = 0, y = 0, scale = 1, seed = 2 } = {
   };
 }
 
+
 // ---------- ready-made set: castle town ----------
-// Castle on the north side, round plaza at the origin (Ohm's stage), town ring and forest around, hills far away.
-// Returns handles for VFX anchors. Example: shots/test_toon_castle_night.js
-export function kingdom(scene, { mode = 'night', seed = 1, castleZ = -62, houses = 170, trees = 260, kind } = {}) {
-  toonSky(scene, { mode, swirl: mode === 'night' ? 0.6 : 0, swirlDir: [0, 0.9, -0.5], cloudCover: mode === 'night' ? 0.55 : 0.35 });
+// Castle on the north side, round plaza at the origin (Ohm's stage) on the avenue to the gate, cobble ring
+// roads and spokes with street lamps, a dense town, forest and bushes, mountains on the horizon, ground mist.
+// Example: shots/test_toon_castle_night.js
+export function kingdom(scene, { mode = 'night', seed = 1, castleZ = -62, houses = 380, trees = 420, kind, mist = true } = {}) {
+  toonSky(scene, { mode, swirl: mode === 'night' ? 0.6 : 0.15, swirlDir: [0, 0.9, -0.5], cloudCover: mode === 'night' ? 0.55 : 0.38 });
+  mountains(scene, { mode, seed: seed + 2 });
   const ground = toonGround(scene, { mode, seed: seed + 1 });
+  const rd = roads(scene, { mode, rings: [62, 108], spokes: 8, spokeFrom: 22, spokeTo: 150, extra: [[0, -16, 0, castleZ + 19, 7]] });
   const pl = plaza(scene, { radius: 16, mode });
   const c = castle(scene, { z: castleZ, mode, seed: seed + 3 });
-  const inCastle = (x, z) => Math.abs(x) < 32 && z > castleZ - 30 && z < castleZ + 26;
-  const onRoad = (x, z) => Math.abs(x) < 6 && z > castleZ && z < 60;
-  const avoid = (x, z) => inCastle(x, z) || onRoad(x, z) || Math.hypot(x, z) < 24;
-  const town = village(scene, { inner: 26, outer: 135, count: houses, mode, kind: kind ?? (mode === 'night' ? 'house' : 'mix'), avoid, seed: seed + 5 });
-  const r = rng(seed + 9), pos = [];
-  while (pos.length < trees) {
-    const a = r() * 6.28, d = 140 + r() * 110;
-    pos.push([Math.cos(a) * d, Math.sin(a) * d]);
-  }
-  // a few trees close to the plaza for foreground depth
-  for (let i = 0; i < 14; i++) { const a = r() * 6.28, d = 30 + r() * 18, x = Math.cos(a) * d, z = Math.sin(a) * d; if (!avoid(x, z)) pos.push([x, z]); }
-  const forest = toonTrees(scene, { positions: pos, kind: 'cone', mode, seed: seed + 11, heightAt: (x, z) => 0 });
-  return { ground, plaza: pl, castle: c, town, forest, avoid };
+  const inCastle = (x, z) => Math.abs(x) < 30 && z > castleZ - 28 && z < castleZ + 25;
+  const avoid = (x, z) => inCastle(x, z) || rd.isRoad(x, z, 3.2) || Math.hypot(x, z) < 23;
+  lampPosts(scene, { mode, positions: rd.lamps.filter(([x, z]) => !inCastle(x, z) && Math.hypot(x, z) > 19) });
+  const town = village(scene, { inner: 25, outer: 138, count: houses, mode, kind: kind ?? (mode === 'night' ? 'house' : 'mix'), avoid, spacing: 7.2, seed: seed + 5,
+    faceTo: (x, z) => { const a = Math.atan2(-x, -z); return Math.round(a / (Math.PI / 4)) * (Math.PI / 4); } });
+  const r = rng(seed + 9), pos = [], round = [], bush = [];
+  while (pos.length < trees) { const a = r() * 6.28, d = 142 + r() * 120; pos.push([Math.cos(a) * d, Math.sin(a) * d]); }
+  for (let i = 0; i < 60; i++) { const a = r() * 6.28, d = 26 + r() * 110, x = Math.cos(a) * d, z = Math.sin(a) * d; if (!avoid(x, z) && !town.spots.some(([sx, sz]) => Math.hypot(sx - x, sz - z) < 5)) round.push([x, z]); }
+  for (let i = 0; i < 260; i++) { const a = r() * 6.28, d = 18 + r() * 125, x = Math.cos(a) * d, z = Math.sin(a) * d; if (!inCastle(x, z) && !rd.isRoad(x, z, 0.6) && Math.hypot(x, z) > 17.5 && !town.spots.some(([sx, sz]) => Math.hypot(sx - x, sz - z) < 4.2)) bush.push([x, z]); }
+  const forest = toonTrees(scene, { positions: pos, kind: 'pine', mode, seed: seed + 11, scale: [1.0, 1.9] });
+  toonTrees(scene, { positions: round.filter((_, i) => i % 3), kind: 'round', mode, seed: seed + 12, scale: [0.7, 1.1] });
+  toonTrees(scene, { positions: round.filter((_, i) => !(i % 3)), kind: mode === 'day' ? 'autumn' : 'round', mode, seed: seed + 13, scale: [0.7, 1.1] });
+  bushes(scene, { positions: bush, mode, seed: seed + 14 });
+  if (mist) groundMist(scene, { mode, opacity: mode === 'night' ? 0.2 : 0.12 });
+  return { ground, plaza: pl, castle: c, town, forest, roads: rd, avoid };
 }
