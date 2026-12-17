@@ -18,6 +18,7 @@ export default {
     stage.renderer.toneMappingExposure = 1.1;
     scene.fog = new THREE.FogExp2(0xb08a7a, 0.006);
     N.sky(scene, { top: 0x2a3f7a, horizon: 0xff9a5c, ground: 0x4a3a30, sunDir: SUN, glow: 0.8 });
+    A.environment(stage, { kind: 'sky', top: 0x2a3f7a, horizon: 0xff9a5c, ground: 0x3a3a2a, sun: SUN, sunColor: 0xffc890, intensity: 0.55 });
 
     A.lawn(scene, { size: 140 });
     const home = A.house(scene, { x: 0, z: -6, w: 8.5, d: 7, floors: 2, roof: 'gable', lit: 0.8, wallColor: 0xeadfc8, roofColor: 0x7a3426, chimney: true, seed: 3 });

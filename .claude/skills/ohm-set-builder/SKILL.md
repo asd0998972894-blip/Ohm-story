@@ -23,7 +23,7 @@ description: Build the 3D sets and props an OHM STORY script needs (houses, room
 ## ขั้นที่ 2: ใช้ของที่มีก่อน (`engine/lib/`)
 | ไฟล์ | มีอะไร |
 |---|---|
-| `architecture.js` | `house` (หลังคา `gable`/`flat`/`thai`, 1–N ชั้น, ใต้ถุน `stilts`, ไฟหน้าต่าง `lit`, ประตูเปิดได้), `room` (ห้องเปิดด้านหน้าให้กล้องมอง, หน้าต่าง, ประตู, วิวนอกหน้าต่าง), `wallPanel`, `windowUnit`, `doorUnit`, เฟอร์นิเจอร์ `table` `chair` `bed` `sofa` `shelf` `rug` `ceilingLamp` `tableLamp` `plant` `tv`, ภายนอก `fence` `streetLamp` `road` `street` `lawn`, วัสดุ `surface(kind, color)` (planks bricks plaster tiles roof asphalt concrete fabric) และ `plain(color)` |
+| `architecture.js` | **ความสมจริง:** `environment(stage, { kind: 'sky' \| 'room' })` ใส่แสงสะท้อนรอบตัว (เรียกครั้งเดียวใน setup ทุกช็อตที่มีฉาก, ไม่กระทบโอม), วัสดุมี normal/roughness map + คราบโคนผนัง (`surface(kind, color, { grime, varnish })`), ขอบมน (`box(..., { bevel })`), เงาสัมผัส `contactShadow` และเงามุมห้องอัตโนมัติ, หลังคาเป็นแถวกระเบื้อง + รางน้ำ, หน้าต่างมีผ้าม่าน · `house` (หลังคา `gable`/`flat`/`thai`, 1–N ชั้น, ใต้ถุน `stilts`, ไฟหน้าต่าง `lit`, ประตูเปิดได้), `room` (ห้องเปิดด้านหน้าให้กล้องมอง, หน้าต่าง, ประตู, วิวนอกหน้าต่าง), `wallPanel`, `windowUnit`, `doorUnit`, เฟอร์นิเจอร์ `table` `chair` `bed` `sofa` `shelf` `rug` `ceilingLamp` `tableLamp` `plant` `tv`, ภายนอก `fence` `streetLamp` `road` `street` `lawn`, วัสดุ `surface(kind, color)` (planks bricks plaster tiles roof asphalt concrete fabric) และ `plain(color)` |
 | `nature.js` | ท้องฟ้า, พื้นเนิน+ทางเดิน, ป่า, หญ้าไหว, ดอกไม้, หิน, ลำแสง (เรียก `N.tick(t)` ทุกเฟรม) |
 | `stage.js` | mood แสง, กล้อง (`cameraAt`, `SHOTS`), ฝุ่น/ฝน/หิมะ (`particles`), ของโลกบล็อก |
 
@@ -40,7 +40,7 @@ description: Build the 3D sets and props an OHM STORY script needs (houses, room
 2. **รูปแบบฟังก์ชัน** `export function thing(parent, { x = 0, z = 0, rotY = 0, ...ตัวเลือก } = {})`
    สร้าง `THREE.Group` ในหน่วยเมตร แล้วจบด้วย `return attach(parent, g, { x, z, rotY })` (จะย่อ/ขยายเป็นหน่วยโลกให้เอง และวางซ้อนใน `room`/`house` ได้)
    ด้านหน้าของวัตถุหันไปทาง +z
-3. **สมจริง ไม่ใช่บล็อก**: ใช้ `surface()` ให้มีพื้นผิว (ลายไม้ อิฐ ปูน กระเบื้อง) ใช้ขอบมน/ทรงกระบอก/`ExtrudeGeometry`/`LatheGeometry`
+3. **สมจริง ไม่ใช่บล็อก** (แผนและผลทดสอบ: `docs/superpowers/plans/2026-12-17-realistic-sets.md`): เรียก `A.environment()` ทุกช็อต, ของใหม่ทุกชิ้นใส่ `bevel` เล็ก ๆ และ `contactShadow` ใต้ของที่วางบนพื้น, ใช้ `surface()` ให้มีพื้นผิว (ลายไม้ อิฐ ปูน กระเบื้อง) ใช้ขอบมน/ทรงกระบอก/`ExtrudeGeometry`/`LatheGeometry`
    สำหรับของโค้ง (โอ่ง แจกัน เสา) และใส่รายละเอียดเล็ก ๆ ที่บอกว่า "มีคนใช้" (ขอบบัว มือจับ ชายคา ขอบหน้าต่าง)
    ถ้าต้องการพื้นผิวใหม่ ให้เพิ่ม painter ใน `PAINTERS` (วาดบน canvas) ห้ามดาวน์โหลดรูปจากเว็บที่ไม่มีสิทธิ์
 4. **ขยับได้**: ของที่บทต้องใช้ให้มี pivot และฟังก์ชันใน `userData` เช่น `door.userData.setOpen(k)`
