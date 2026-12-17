@@ -20,8 +20,15 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 | `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk`), การหายใจ (`idle`), กะพริบตา, easing, keyframe |
 | `lib/stage.js` | renderer, mood แสง (`mystery`, `day`, `sunset`, `danger`, `interior`, `studio`), พื้นแบบ baseplate, ต้นไม้, ตึก, หิน, ไฟถนน, ฝุ่นลอย, กล้อง (`cameraAt`, `SHOTS`), bloom, vignette |
 | `lib/nature.js` | **ฉากธรรมชาติแบบสมจริง (ไม่ใช่บล็อก)**: ท้องฟ้าไล่สี+ดวงอาทิตย์ (`sky`), พื้นดินเป็นเนินพร้อมทางเดิน (`terrain` → `heightAt`, `pathAt`, `isPath`), ป่าต้นไม้ใบกลม/สน (`forest`), หญ้าไหวตามลม (`grassField`), ดอกไม้ (`flowers`), หินมีมอส (`rocks`), ลำแสง (`lightShafts`) ต้องเรียก `tick(t)` ทุกเฟรมเพื่อให้ลมพัด ตัวอย่าง: `shots/test_nature_forest.js` |
+| `lib/rival.js` | **เรด** คู่แข่งประจำซีรีส์ "สุ่มสู้" (`createRival()`) ใช้ข้อต่อชื่อเดียวกับโอม ท่าใน `actions.js` จึงใช้กับเรดได้ทั้งหมด มีสีหน้าเพิ่มคือ `smirk` |
+| `lib/wheel.js` | **วงล้อสุ่ม 3D** 8 ช่อง (`createWheel`) มีภาษาไทย + อีโมจิ ช่องหายากสีทอง ไฟรอบวง และเข็มที่กระดิกเมื่อผ่านหมุด; วงทั้ง 5 ของซีรีส์อยู่ใน `BATTLE_WHEELS`; ใช้ `stopAngle()` + `spinAngle()` กำหนดว่าจะหยุดที่ช่องไหน |
+| `lib/forms.js` | **ชุดแปลงร่าง** (เพิ่มชิ้นส่วนอย่างเดียว ไม่แตะหน้า ผม หรือชุดของโอม): `dragonKit` (เขา ปีก หาง), `robotKit`, `createAura` (ไฟ/น้ำที่มือและเท้า), `bananaKit`, `hammerKit`, `phoenixKit`, `wolfKit`, `createBurst` (แฟลชตอนแปลงร่าง), `createOrb`, `createParticles` |
+| `lib/arena.js` | ลานต่อสู้หินกลางหุบเขาตอนพลบค่ำ มีเสาและคบไฟ (`createArena`) ใช้ซ้ำทุกตอนของซีรีส์ |
+| `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma) |
+| `lib/stage.js` → `setViews()` | **แบ่งจอ**: เรนเดอร์หลายกล้องในเฟรมเดียว และขยับขนาดแต่ละช่องได้ทุกเฟรม |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
-| `shots/` | ตัวอย่าง: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า), `demo_forest_walk.js` (เดินในป่ากลางคืน) |
+| `episodes/spin_battle_ep1/wheel_split.js` | สุ่มสู้ EP.1 ช่วงหมุนวงล้อ 5 วงแบบแบ่งจอ (ตัวอย่างการใช้ทุกอย่างข้างบนรวมกัน) |
+| `shots/` | `test_wheel.js`, `test_forms.js` (ดูชุดแปลงร่างทั้งหมด) และตัวอย่างเดิม: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า), `demo_forest_walk.js` (เดินในป่ากลางคืน) |
 
 ## เขียนช็อตใหม่
 หนึ่งช็อตคือหนึ่งไฟล์ JS ที่ export `duration`, `mood`, `setup()` และ `update(t)`

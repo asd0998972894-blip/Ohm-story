@@ -1,0 +1,76 @@
+// HUD: flat 2D overlay (titles, result labels, name tags) drawn on top of the 3D views.
+// Coordinates are in output pixels: (0,0) = bottom-left, (W,H) = top-right.
+// Text uses the Thai font Loma + Noto Color Emoji, drawn on canvases (works headless).
+import * as THREE from 'three';
+import { ease, clamp01 } from './actions.js';
+
+export const THAI_FONT = '"Loma", "Noto Color Emoji", sans-serif';
+
+// Make a texture with text: { text, size, color, stroke, strokeWidth, bg, bgColor, pad, radius, emoji }
+export function textCanvas(text, { size = 96, color = '#ffffff', stroke = '#000000', strokeWidth = 10, weight = 'bold',
+  bg = null, pad = 28, radius = 26, border = null, borderWidth = 6, shadow = true } = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d');
+  const font = `${weight} ${size}px ${THAI_FONT}`;
+  g.font = font;
+  const m = g.measureText(text);
+  const w = Math.ceil(m.width + pad * 2 + strokeWidth * 2), h = Math.ceil(size * 1.5 + pad * 2);
+  c.width = w; c.height = h;
+  g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  if (bg) {
+    g.fillStyle = bg;
+    roundRect(g, borderWidth, borderWidth, w - borderWidth * 2, h - borderWidth * 2, radius); g.fill();
+    if (border) { g.lineWidth = borderWidth; g.strokeStyle = border; g.stroke(); }
+  }
+  const y = h / 2 + size * 0.06;
+  if (shadow) { g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = size * 0.18; g.shadowOffsetY = size * 0.06; }
+  if (stroke && strokeWidth > 0) { g.lineWidth = strokeWidth; g.strokeStyle = stroke; g.strokeText(text, w / 2, y); }
+  g.shadowColor = 'transparent';
+  g.fillStyle = color; g.fillText(text, w / 2, y);
+  return c;
+}
+
+export function roundRect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+
+// The HUD scene + orthographic camera. add(canvas) returns an item you can move / scale / fade each frame.
+export function createHud(width = 1080, height = 1920) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(0, width, height, 0, -10, 10);
+  // the post chain applies ACES tone mapping to everything, so HUD colours are lifted a little to stay bright
+  const LIFT = 1.25;
+  function add(canvas, { x = width / 2, y = height / 2, scale = 1, opacity = 1, z = 0 } = {}) {
+    const tex = new THREE.CanvasTexture(canvas); tex.colorSpace = THREE.SRGBColorSpace;
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, opacity });
+    mat.color.setScalar(LIFT);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(canvas.width, canvas.height), mat);
+    mesh.position.set(x, y, z); mesh.scale.setScalar(scale); mesh.renderOrder = 10 + z;
+    scene.add(mesh);
+    const item = {
+      mesh, canvas,
+      set({ x: nx = mesh.position.x, y: ny = mesh.position.y, scale: s = mesh.scale.x, opacity: o = mat.opacity, rot = mesh.rotation.z } = {}) {
+        mesh.position.x = nx; mesh.position.y = ny; mesh.scale.setScalar(Math.max(1e-4, s)); mat.opacity = o; mesh.rotation.z = rot;
+        mesh.visible = o > 0.003 && s > 0.003; return item;
+      },
+      replace(newCanvas) { tex.image = newCanvas; tex.needsUpdate = true; mesh.geometry.dispose(); mesh.geometry = new THREE.PlaneGeometry(newCanvas.width, newCanvas.height); },
+    };
+    return item;
+  }
+  // a plain coloured bar (divider, panels)
+  function bar({ x, y, w, h, color = 0xffffff, opacity = 1, z = 0 }) {
+    const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthTest: false, depthWrite: false });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); mesh.position.set(x, y, z); mesh.renderOrder = 10 + z; scene.add(mesh);
+    return { mesh, set({ x: nx = mesh.position.x, y: ny = mesh.position.y, sx = mesh.scale.x, sy = mesh.scale.y, opacity: o = mat.opacity } = {}) { mesh.position.set(nx, ny, mesh.position.z); mesh.scale.set(Math.max(1e-4, sx), Math.max(1e-4, sy), 1); mat.opacity = o; mesh.visible = o > 0.003; } };
+  }
+  return { scene, camera, add, bar, width, height };
+}
+
+// "pop" animation: 0 before t0, overshoots to ~1.15 then settles at 1; fades out at tOut if given
+export function popScale(t, t0, { dur = 0.35, tOut = null, outDur = 0.25 } = {}) {
+  if (t < t0) return 0;
+  let s = ease.back(clamp01((t - t0) / dur));
+  if (tOut !== null && t > tOut) s *= 1 - ease.in(clamp01((t - tOut) / outDur));
+  return Math.max(0, s);
+}

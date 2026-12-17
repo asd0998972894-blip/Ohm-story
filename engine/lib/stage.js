@@ -6,6 +6,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Pass } from 'three/addons/postprocessing/Pass.js';
 import { progress, ease, lerp } from './actions.js';
 
 // deterministic random
@@ -29,7 +30,8 @@ export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 
 
   const composer = new EffectComposer(renderer);
   composer.setSize(width, height);
-  composer.addPass(new RenderPass(scene, camera));
+  const renderPass = new RenderPass(scene, camera);
+  composer.addPass(renderPass);
   const bloomPass = new UnrealBloomPass(new THREE.Vector2(width / 2, height / 2), bloom, 0.6, 0.85);
   composer.addPass(bloomPass);
   // cinematic grade: vignette + slight contrast + warm/cool split
@@ -46,9 +48,51 @@ export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 
   composer.addPass(new OutputPass());
 
   return {
-    renderer, scene, camera, composer, bloomPass, grade,
+    renderer, scene, camera, composer, bloomPass, grade, renderPass, width, height,
     render() { composer.render(); },
   };
+}
+
+// ---------- split screen / several cameras in one frame ----------
+// Renders several views (each its own camera, optionally its own scene) into one frame, before bloom
+// and grading, so the whole frame gets the same look. rect = [x, y, w, h] in 0..1, y measured from the bottom.
+// A view with overlay:true is drawn on top without clearing colour (used for the HUD).
+class MultiViewPass extends Pass {
+  constructor(scene, views) { super(); this.scene = scene; this.views = views; this.needsSwap = false; this.clearColor = new THREE.Color(0x000000); }
+  render(renderer, writeBuffer, readBuffer) {
+    const rt = this.renderToScreen ? null : readBuffer;
+    const W = rt ? rt.width : renderer.domElement.width, H = rt ? rt.height : renderer.domElement.height;
+    const autoClear = renderer.autoClear;
+    renderer.setRenderTarget(rt);
+    renderer.setClearColor(this.clearColor, 1);
+    renderer.clear();
+    renderer.autoClear = false;
+    for (const v of this.views) {
+      if (v.visible === false) continue;
+      const [rx, ry, rw, rh] = v.rect || [0, 0, 1, 1];
+      const x = Math.round(rx * W), y = Math.round(ry * H), w = Math.round(rw * W), h = Math.round(rh * H);
+      if (w <= 0 || h <= 0) continue;
+      if (rt) { rt.viewport.set(x, y, w, h); rt.scissor.set(x, y, w, h); rt.scissorTest = true; renderer.setRenderTarget(rt); }
+      else { renderer.setViewport(x, y, w, h); renderer.setScissor(x, y, w, h); renderer.setScissorTest(true); }
+      if (v.camera.isPerspectiveCamera && !v.keepAspect) { v.camera.aspect = w / h; v.camera.updateProjectionMatrix(); }
+      if (v.overlay) renderer.clearDepth(); else renderer.clear(true, true, true);
+      renderer.render(v.scene || this.scene, v.camera);
+    }
+    if (rt) { rt.viewport.set(0, 0, W, H); rt.scissor.set(0, 0, W, H); rt.scissorTest = false; }
+    else { renderer.setViewport(0, 0, W, H); renderer.setScissorTest(false); }
+    renderer.autoClear = autoClear;
+  }
+}
+
+// setViews(stage, [{ camera, rect }, { camera: cam2, rect }, { scene: hud.scene, camera: hud.camera, overlay: true }])
+// Returns the view list; change view.rect / view.visible every frame to animate a split.
+export function setViews(stage, views) {
+  const pass = new MultiViewPass(stage.scene, views);
+  const i = stage.composer.passes.indexOf(stage.renderPass);
+  stage.composer.passes[i] = pass;
+  stage.renderPass = pass;
+  pass.setSize?.(stage.width, stage.height);
+  return views;
 }
 
 // ---------- lighting moods ----------
