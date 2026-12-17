@@ -1,0 +1,20 @@
+{
+  "_note": "OHM STORY channel narration voice. LOCKED: do not change the voice, model or processing for any episode.",
+  "provider": "ElevenLabs (user's own account, paid plan: commercial use allowed)",
+  "voice_name": "Ohm - Thai Storyteller & Explainer",
+  "voice_id": "tKtPl8obOBs5uPMei6yN",
+  "model_id": "eleven_v4",
+  "language": "th",
+  "generations_count": 1,
+  "line_by_line": true,
+  "emotion_tags": ["[excited]", "[nervous]", "[surprised]", "[dramatically]", "[shouting]", "[mischievously]", "[laughs]", "[warmly]"],
+  "post_processing": {
+    "trim_silence_db": -45,
+    "atempo": 1.12,
+    "sample_rate": 48000,
+    "channels": 1,
+    "script": ".claude/skills/ohm-voice/scripts/ohm_vo_prep.py"
+  },
+  "reference_samples": ["sample_hook_excited.mp3", "sample_nervous.mp3", "sample_outro_warm.mp3"],
+  "first_used": "episodes/2026-12-17_spin_battle_ep1"
+}
