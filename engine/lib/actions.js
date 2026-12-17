@@ -30,7 +30,40 @@ export const POSES = {
   sitGround:  { hipL: [-1.55, 0, 0.15], hipR: [-1.55, 0, -0.15], kneeL: [0.25, 0, 0], kneeR: [0.25, 0, 0], shoulderL: [0.3, 0, 0.2], shoulderR: [0.3, 0, -0.2], hipsY: -1.85 },
   victory:    { shoulderL: [-0.2, 0, 2.6], shoulderR: [-0.2, 0, -2.6], elbowL: [-0.3, 0, 0], elbowR: [-0.3, 0, 0], head: [-0.2, 0, 0], torso: [-0.08, 0, 0] },
   sad:        { head: [0.45, 0, 0], torso: [0.15, 0, 0], shoulderL: [0.1, 0, 0.02], shoulderR: [0.1, 0, -0.02] },
+  // --- added for powers / crowd (episode "no_power") ---
+  fly:        { shoulderR: [-3.0, 0, -0.1], elbowR: [-0.05, 0, 0], shoulderL: [0.3, 0, 0.12], head: [-0.75, 0, 0], hipL: [0.05, 0, 0.03], hipR: [0.12, 0, -0.03], kneeR: [0.35, 0, 0], footL: [0.5, 0, 0], footR: [0.5, 0, 0] },
+  levitate:   { head: [-0.15, 0, 0], shoulderL: [0, 0, 0.5], shoulderR: [0, 0, -0.5], elbowL: [-0.25, 0, 0], elbowR: [-0.25, 0, 0], hipL: [-0.12, 0, 0.05], kneeL: [0.25, 0, 0], hipR: [-0.25, 0, -0.05], kneeR: [0.55, 0, 0], footL: [0.45, 0, 0], footR: [0.45, 0, 0] },
+  laughPoint: { torso: [-0.12, 0, 0], head: [-0.25, 0, 0], shoulderR: [-1.4, 0, -0.1], elbowR: [-0.1, 0, 0], shoulderL: [-0.4, 0, 0.15], elbowL: [-1.5, 0, 0] },
+  pity:       { head: [0.15, 0, 0.25], shoulderL: [-0.5, -0.3, 0.1], elbowL: [-1.2, 0, 0], shoulderR: [-0.5, 0.3, -0.1], elbowR: [-1.2, 0, 0] },
+  stepBack:   { torso: [-0.12, 0, 0], head: [-0.05, 0, 0], shoulderL: [-0.9, 0, 0.3], elbowL: [-1.3, 0, 0], shoulderR: [-0.9, 0, -0.3], elbowR: [-1.3, 0, 0], hipL: [0.35, 0, 0.08], kneeL: [0.3, 0, 0], hipR: [-0.2, 0, -0.08], hipsY: -0.1 },
+  knockedBack:{ torso: [-0.45, 0, 0], head: [-0.4, 0, 0], shoulderL: [-1.6, 0, 0.6], shoulderR: [-1.6, 0, -0.6], elbowL: [-0.2, 0, 0], elbowR: [-0.2, 0, 0], hipL: [-0.8, 0, 0], kneeL: [0.6, 0, 0], hipR: [-0.3, 0, 0], kneeR: [0.2, 0, 0] },
+  punchR:     { torso: [0.12, 0.35, 0], head: [-0.05, -0.3, 0], shoulderR: [-1.55, 0, -0.05], elbowR: [-0.05, 0, 0], shoulderL: [-1.0, 0, 0.3], elbowL: [-1.8, 0, 0], hipL: [-0.35, 0, 0.12], kneeL: [0.35, 0, 0], hipR: [0.3, 0, -0.12], kneeR: [0.2, 0, 0], hipsY: -0.18 },
+  punchL:     { torso: [0.12, -0.35, 0], head: [-0.05, 0.3, 0], shoulderL: [-1.55, 0, 0.05], elbowL: [-0.05, 0, 0], shoulderR: [-1.0, 0, -0.3], elbowR: [-1.8, 0, 0], hipL: [-0.35, 0, 0.12], kneeL: [0.35, 0, 0], hipR: [0.3, 0, -0.12], kneeR: [0.2, 0, 0], hipsY: -0.18 },
+  palmUp:     { head: [0.35, 0, 0], shoulderR: [-0.9, 0.2, -0.05], elbowR: [-1.3, 0, 0], shoulderL: [0.05, 0, 0.08] },
+  castFire:   { torso: [0.1, 0, 0], shoulderL: [-1.45, 0, 0.15], shoulderR: [-1.45, 0, -0.15], elbowL: [-0.1, 0, 0], elbowR: [-0.1, 0, 0], hipL: [-0.3, 0, 0.08], kneeL: [0.25, 0, 0], hipR: [0.25, 0, -0.08], hipsY: -0.1 },
+  fistUp:     { head: [0, -0.2, 0], shoulderR: [-1.0, 0, -0.4], elbowR: [-1.9, 0, 0], shoulderL: [0, 0, 0.15] },
+  touch:      { torso: [0.08, 0, 0], head: [-0.1, 0, 0], shoulderR: [-1.7, 0, -0.05], elbowR: [-0.1, 0, 0], shoulderL: [0.05, 0, 0.08] },
+  cower:      { torso: [-0.2, 0, 0], head: [-0.2, 0, 0], shoulderL: [-1.3, 0, 0.7], shoulderR: [-1.3, 0, -0.7], elbowL: [-0.2, 0, 0], elbowR: [-0.2, 0, 0], hipL: [-0.3, 0, 0.1], kneeL: [0.4, 0, 0], hipR: [-0.3, 0, -0.1], kneeR: [0.4, 0, 0], hipsY: -0.2 },
+  cheer:      { shoulderR: [-2.8, 0, -0.3], elbowR: [-0.3, 0, 0], shoulderL: [-0.2, 0, 0.2], head: [-0.1, 0, 0] },
+  pushHand:   { torso: [0, -0.1, 0], shoulderR: [-1.4, 0, -0.05], elbowR: [-0.3, 0, 0], shoulderL: [0.05, 0, 0.08] },
 };
+
+// Laughing bounce (shoulders + torso shake), add on top of a pose.
+export function laughBounce(t, amount = 1) {
+  const b = Math.abs(Math.sin(t * 13)) * amount;
+  return { torso: [-0.05 * b, 0, 0], head: [-0.06 * b, 0, 0], shoulderL: [0, 0, 0.05 * b], shoulderR: [0, 0, -0.05 * b], hipsY: 0.03 * b };
+}
+// Floating bob for flyers / levitation: use with root.position.y += hover(t).y
+export function hover(t, { amp = 0.25, speed = 1.3, phase = 0 } = {}) {
+  return { y: Math.sin(t * speed + phase) * amp, sway: Math.sin(t * speed * 0.7 + phase) * 0.06 };
+}
+// Training punch combo: fightReady -> punchR -> fightReady -> punchL ... (period seconds per punch)
+export function punchCombo(t, period = 0.55) {
+  const i = Math.floor(t / period), k = (t % period) / period;
+  const hit = i % 2 ? POSES.punchL : POSES.punchR;
+  const out = k < 0.35 ? blendPose(POSES.fightReady, hit, ease.out(k / 0.35)) : blendPose(hit, POSES.fightReady, ease.inOut((k - 0.35) / 0.65));
+  return out;
+}
 
 export function blendPose(a, b, k) {
   const out = {};
