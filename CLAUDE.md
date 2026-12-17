@@ -53,12 +53,13 @@ repo นี้คือระบบผลิตวิดีโอของช่
 
 ## วิธีผลิตหลัก: ทำทั้งหมดด้วยโค้ด (ผู้ใช้เลือกแล้ว ไม่ใช้ fal.ai หรือ AI สร้างวิดีโอ)
 - โอมเป็นโมเดล 3D ใน `engine/lib/ohm.js` ทำให้หน้าตาและชุดเหมือนเดิมทุกฉากโดยอัตโนมัติ
-- **สไตล์ฉาก (ผู้ใช้เลือกแล้ว):** ตัวละครเป็นบล็อกแบบ Roblox แต่**ฉากหลังเป็น 3D สมจริง ไม่ใช่บล็อก** ใช้ `engine/lib/nature.js` (ท้องฟ้า พื้นเนิน ป่า หญ้าไหว หิน ลำแสง หมอก)
-  ดูตัวอย่าง `engine/shots/test_nature_forest.js` และใช้สกิล `threejs-*` กับ `procedural-landscapes` ช่วยสร้างฉากใหม่ (เมือง ห้อง ทะเล ฯลฯ) ในสไตล์เดียวกัน
-  ฟังก์ชันบล็อกใน `stage.js` (ground studs, tree, building) ใช้เฉพาะเรื่องที่ตั้งใจให้เป็นโลกบล็อก
+- **สไตล์ฉาก (ผู้ใช้เลือกใหม่ 2026-12-17):** **"Toon World"** โลกของเล่น low-poly สีสด แสงนุ่ม bloom แรง หน้าต่างไฟเหลือง และเอฟเฟกต์เวทมนตร์เรืองแสง
+  คู่มือ `docs/style/toon_world_style.md` · โค้ด `engine/lib/toonworld.js` (ปราสาท เมือง ต้นไม้ ฟ้าเมฆหมุน วงเวท ลำแสง วังวน ประตูมิติ สายฟ้า ไฟ)
+  ตัวอย่าง `engine/shots/test_toon_castle_night.js`, `engine/shots/test_toon_village_day.js` ใช้สกิล `threejs-*` ช่วยสร้างฉากใหม่ในสไตล์เดียวกัน
+  ฉากธรรมชาติสมจริง (`engine/lib/nature.js`, ตัวอย่าง `test_nature_forest.js`) ใช้เมื่อผู้ใช้ขอเท่านั้น; ฟังก์ชันบล็อกมีปุ่มใน `stage.js` ใช้เฉพาะเรื่องที่ตั้งใจให้เป็นโลกบล็อก
 - กำหนดแสงตาม mood ของเรื่อง
 - ทุกช็อตต้องมีการเคลื่อนไหว: ตัวละครแสดงท่าทาง + กล้องเคลื่อน + idle เวลาโอมยืน
-- ถ้าเรื่องต้องการฉากหรือวัตถุที่ยังไม่มีใน `nature.js` / `stage.js` ให้สร้างเพิ่มเป็นฟังก์ชันใหม่ เพื่อนำกลับมาใช้ซ้ำในตอนต่อ ๆ ไป
+- ถ้าเรื่องต้องการฉากหรือวัตถุที่ยังไม่มีใน `toonworld.js` / `nature.js` / `stage.js` ให้สร้างเพิ่มเป็นฟังก์ชันใหม่ เพื่อนำกลับมาใช้ซ้ำในตอนต่อ ๆ ไป
 
 ถ้าขั้นไหนยังทำไม่ได้ (⛔) ให้บอกผู้ใช้ตรง ๆ ว่าขาดอะไร ห้ามแต่งผลลัพธ์ปลอม และให้ทำขั้นที่ทำได้ต่อไป
 
@@ -79,6 +80,8 @@ repo นี้คือระบบผลิตวิดีโอของช่
   - ข้อจำกัด: การถอดเสียงต้องใช้ ElevenLabs (video-use) หรือ Groq (kit) ซึ่งต้องมี API key และเครื่อง cloud นี้ยังเข้า host เหล่านั้นไม่ได้ ต้องขอผู้ใช้ก่อน
   - ภาพตัวอย่างของสไตล์ภาพถ่าย (`assets/style-showcase`) ไม่ได้นำมา เพราะไม่มีสิทธิ์เผยแพร่ ให้ใช้ภาพของผู้ใช้เองหรือภาพที่มีสิทธิ์
 
+- Skills ฉาก 3D สไตล์ toon/low-poly (ใช้ช่วยสร้างฉาก Toon World ใน `engine/lib/toonworld.js`): `generate-low-poly-model`, `procedural-scene-props`, `sky-box`, `world-environment`, `world-lighting`,
+  `game-visuals` (บรรยากาศ แสง อนุภาค), `shader-programming` (เอฟเฟกต์ shader), `camera-systems`, `game-feel` (กล้องสั่น hit-stop ให้ฉากต่อสู้มีแรงปะทะ), `roblox` (ไอเดียตัวละคร/พร็อพทรงบล็อก ห้ามรัน setup ของมัน)
 - Skills คอนเทนต์และโซเชียล (MIT, ติดตั้ง 2026-12-17 รายละเอียดใน `.claude/skill-packs/README.md`):
   - **Creator Skills (novincode)** 20 ตัว: `creator` (หัวหน้าทีม พาไปทีละขั้น), `story-craft`, `hook-craft`, `script-writing`, `storyboarding`, `voice-direction`, `sound-design`, `motion-design`, `art-direction` ฯลฯ
   - **Vyral Content Skills** 7 ตัว: `viral-hooks`, `viral-short-form`, `viral-youtube-shorts`, `viral-tiktok-content`, `viral-captions-and-ctas` ฯลฯ

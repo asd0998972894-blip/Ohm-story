@@ -1,0 +1,40 @@
+// Test: the toon world at night (lib/toonworld.js). Aerial crane over the castle town while a red beam
+// fires from the spire into a swirling sky, then down to Ohm on the plaza as a magic circle ignites under him.
+import * as T from '../lib/toonworld.js';
+
+export default {
+  duration: 6,
+  mood: 'mystery',
+  bloom: 0.7,
+  setup({ scene, stage, createOhm, lights }) {
+    T.toonLighting(stage, lights, 'night');
+    const K = T.kingdom(scene, { mode: 'night', seed: 1 });
+    const top = K.castle.spireTop;
+    const beam = T.energyBeam(scene, { from: [top.x, top.y - 2, top.z], to: [top.x - 6, 230, top.z - 60], color: 0xff3344, width: 0.9 });
+    const circle = T.magicCircle(scene, { x: 0, z: 2, radius: 7, color: 0xff2a3a });
+    const rift = T.rift(scene, { position: [-46, 26, -30], height: 26, width: 9 });
+    rift.mesh.rotation.y = 0.6;
+    const bolt = T.lightning(scene, { from: [70, 90, -60], to: [52, 0, -40], seed: 4 });
+    const fires = [[-40, 46], [34, 58], [-58, -8], [60, 10]].map(([x, z], i) => T.toonFire(scene, { x, z, scale: 2.2, seed: i + 1 }));
+    const ohm = createOhm(); ohm.root.position.set(0, 0, 2); scene.add(ohm.root);
+    return { ohm, beam, circle, rift, bolt, fires };
+  },
+  update(t, { camera, actions: A, lib }, { ohm, beam, circle, rift, bolt, fires }) {
+    T.tick(t);
+    beam.update(t, { grow: A.progress(t, 0.3, 1.6, A.ease.out) });
+    circle.update(t, { on: A.progress(t, 3.0, 3.6, A.ease.out) });
+    rift.open = A.progress(t, 3.6, 4.6, A.ease.out);
+    bolt.update(t, { on: t > 4.3 && t < 4.9 ? 1 : 0 });
+    fires.forEach((f) => f.update(t));
+    // Ohm: alert idle, then looks up at the sky when the circle lights
+    let pose = A.poseAt([[0, 'alert'], [3.2, 'alert'], [3.8, 'lookUp'], [5.2, 'lookUp'], [5.8, 'fightReady']], t);
+    ohm.setPose(A.addPose(pose, A.idle(t)));
+    ohm.setExpression(t < 3.3 ? 'serious' : t < 5.2 ? 'surprised' : 'determined', A.isBlinking(t));
+    // camera: aerial crane down over the town -> low angle on Ohm with the castle behind
+    lib.cameraAt(camera, [
+      [0, { pos: [70, 95, 130], look: [0, 18, -60], fov: 40 }],
+      [2.8, { pos: [5, 4, 24], look: [0, 9, -30], fov: 38 }],
+      [6, { pos: [3.5, 1.6, 13], look: [0, 6.5, 0], fov: 34 }],
+    ], t);
+  },
+};

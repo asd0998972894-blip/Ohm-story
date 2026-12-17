@@ -8,7 +8,8 @@
 - ตัวประกอบสร้างใหม่ตามเรื่องได้ (ทรงบล็อกเหมือนกัน) **ไม่ใช้เรด/คนดู** ของแนว Spin Battle เว้นแต่ผู้ใช้ขอ
 
 ## ฉากและภาพ
-- ฉากหลังสมจริงด้วย `engine/lib/nature.js` (ท้องฟ้า เนิน ป่า หญ้า หิน ลำแสง หมอก) ตัวอย่าง `engine/shots/test_nature_forest.js`
+- ฉากหลังสไตล์ **Toon World** ด้วย `engine/lib/toonworld.js` ตามคู่มือ `docs/style/toon_world_style.md` ตัวอย่าง `engine/shots/test_toon_castle_night.js`
+- ฉากธรรมชาติสมจริง (`engine/lib/nature.js`) ใช้เมื่อผู้ใช้ขอเท่านั้น
 - ฉากใหม่ (เมือง ห้อง ทะเล ฯลฯ) สร้างเป็นฟังก์ชันใหม่ไว้ใช้ซ้ำ ใช้สกิล `threejs-*` และ `procedural-landscapes` ช่วย
 - แสงตาม mood ทุกช็อตต้องขยับ (ตัวละคร + กล้อง + idle) ไม่ใช่สไลด์
 - Infographic ใช้เท่าที่จำเป็น (HyperFrames)
