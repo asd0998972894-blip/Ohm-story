@@ -110,7 +110,7 @@ export default {
     stage.renderer.toneMappingExposure = 1.1;
 
     const ohm = createOhm(); ohm.root.position.copy(O); ohm.root.rotation.y = Math.PI; scene.add(ohm.root);
-    const red = createRival(); red.root.position.copy(R); scene.add(red.root);
+    const red = createRival({ style: 'ep1' }); red.root.position.copy(R); scene.add(red.root);
 
     // cameras (one per half) and where each wheel goes (beside its fighter, facing that camera)
     const camO = new THREE.PerspectiveCamera(36, 1080 / 960, 0.1, 600);

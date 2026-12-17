@@ -1,17 +1,28 @@
 // RED (เรด): Ohm's recurring rival for the "spin battle" series.
 // Same blocky build and the SAME rig/joint names as Ohm (lib/ohm.js), so every pose in actions.js works on him.
-// Look: spiky black hair with red tips, red bomber jacket with white stripes, black tee, white headband,
-// dark jeans, red-and-white high-tops, amber eyes, cocky smirk. Ohm's file is not touched.
+// Two looks (same face, build and rig):
+//  'white' (DEFAULT from EP2 on, locked in characters/red/red_character_bible.md): Ohm's opposite pole.
+//     Ohm is black, Red is white: silver-white spiky hair with red tips, RED headband, white bomber with red stripes,
+//     charcoal tee, white cargo pants, red-and-white high-tops, amber eyes, cheek scar.
+//  'ep1': the first look (black hair, red bomber, white headband, dark jeans), kept so EP1 re-renders the same.
+// Ohm's file is not touched.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const RED_COLORS = {
-  skin: 0xe9b48c, hair: 0x15110f, hairTip: 0xc8262a, jacket: 0xb3202a, jacketDark: 0x7a141b, stripe: 0xf2f2f2,
-  tee: 0x141416, pants: 0x2a3142, shoe: 0xc8262a, sole: 0xf4f4f4, band: 0xf4f4f4, metal: 0xc9ccd4,
+export const RED_STYLES = {
+  ep1: {
+    skin: 0xe9b48c, hair: 0x15110f, hairTip: 0xc8262a, jacket: 0xb3202a, jacketDark: 0x7a141b, stripe: 0xf2f2f2,
+    tee: 0x141416, pants: 0x2a3142, shoe: 0xc8262a, sole: 0xf4f4f4, band: 0xf4f4f4, metal: 0xc9ccd4,
+  },
+  white: {
+    skin: 0xe9b48c, hair: 0xe4e6ec, hairTip: 0xd0222a, jacket: 0xeeeff2, jacketDark: 0xb9bcc6, stripe: 0xc8262a,
+    tee: 0x26262c, pants: 0xdcdee4, shoe: 0xc8262a, sole: 0xf4f4f4, band: 0xc8262a, metal: 0xc9ccd4,
+  },
 };
+export const RED_COLORS = RED_STYLES.white;
 
 const cache = {};
-function mat(name, color, { rough = 0.8, metal = 0, noise = 10 } = {}) {
+function matBase(name, color, { rough = 0.8, metal = 0, noise = 10 } = {}) {
   if (cache[name]) return cache[name];
   const c = document.createElement('canvas'); c.width = c.height = 64;
   const g = c.getContext('2d'); g.fillStyle = '#' + new THREE.Color(color).getHexString(); g.fillRect(0, 0, 64, 64);
@@ -29,8 +40,8 @@ function at(m, x, y, z, rx = 0, ry = 0, rz = 0) { m.position.set(x, y, z); m.rot
 
 const EXPRESSIONS = ['neutral', 'serious', 'angry', 'surprised', 'happy', 'sad', 'scared', 'determined', 'thinking', 'smirk'];
 
-function drawFace(g, W, H, expr, blink) {
-  g.fillStyle = '#' + new THREE.Color(RED_COLORS.skin).getHexString(); g.fillRect(0, 0, W, H);
+function drawFace(g, W, H, expr, blink, C) {
+  g.fillStyle = '#' + new THREE.Color(C.skin).getHexString(); g.fillRect(0, 0, W, H);
   const eyeY = H * 0.56, eyeDX = W * 0.21, eyeW = W * 0.13, eyeH = H * 0.075;
   const tilt = { neutral: 0.15, serious: 0.3, angry: 0.45, surprised: -0.25, happy: 0.05, sad: -0.3, scared: -0.3, determined: 0.35, thinking: 0.1, smirk: 0.25 }[expr] ?? 0.25;
   const open = blink ? 0.08 : ({ surprised: 1.3, scared: 1.25, happy: 0.6, smirk: 0.7, angry: 0.75 }[expr] ?? 1);
@@ -67,8 +78,9 @@ function drawFace(g, W, H, expr, blink) {
   }
 }
 
-export function createRival() {
-  const C = RED_COLORS;
+export function createRival({ style = 'white' } = {}) {
+  const C = RED_STYLES[style] || RED_STYLES.white;
+  const mat = (name, color, o) => matBase(`${style}-${name}`, color, o);
   const M = {
     skin: mat('r-skin', C.skin, { noise: 3, rough: 0.6 }), hair: mat('r-hair', C.hair, { noise: 12, rough: 0.6 }),
     tip: mat('r-tip', C.hairTip, { noise: 8, rough: 0.55 }), jacket: mat('r-jacket', C.jacket, { noise: 12, rough: 0.6 }),
@@ -149,7 +161,7 @@ export function createRival() {
   function setExpression(expr = 'smirk', blink = false) {
     if (!EXPRESSIONS.includes(expr)) expr = 'serious';
     if (expr === curE && blink === curB) return;
-    curE = expr; curB = blink; drawFace(g2, 512, 512, expr, blink); faceTex.needsUpdate = true;
+    curE = expr; curB = blink; drawFace(g2, 512, 512, expr, blink, C); faceTex.needsUpdate = true;
   }
   setExpression('smirk');
   const joints = {
@@ -164,5 +176,5 @@ export function createRival() {
     }
     hips.position.y = 2.45 + (pose.hipsY || 0);
   }
-  return { root, joints, hands: { L: armL.hand, R: armR.hand }, setPose, setExpression, expressions: EXPRESSIONS, height: 6.2, name: 'red' };
+  return { root, joints, hands: { L: armL.hand, R: armR.hand }, setPose, setExpression, expressions: EXPRESSIONS, height: 6.2, name: 'red', style };
 }

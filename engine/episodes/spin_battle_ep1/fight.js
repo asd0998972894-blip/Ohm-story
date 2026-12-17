@@ -108,7 +108,7 @@ export default {
     stage.renderer.toneMappingExposure = 1.1;
 
     const ohm = createOhm(); ohm.root.rotation.y = Math.PI; scene.add(ohm.root);
-    const red = createRival(); red.root.scale.setScalar(RED_SCALE); scene.add(red.root);
+    const red = createRival({ style: 'ep1' }); red.root.scale.setScalar(RED_SCALE); scene.add(red.root);
     const kit = {
       dragon: F.dragonKit(ohm), banana: F.bananaKit(ohm, 'R'), phoenix: F.phoenixKit(scene, ohm, { side: 1 }), auraO: F.createAura(scene, ohm, { seed: 4 }),
       robot: F.robotKit(red), hammer: F.hammerKit(red, 'R'), wolf: F.wolfKit(red, { side: -1, pos: [-1.3, 0, 2.8] }), auraR: F.createAura(scene, red, { seed: 8 }),
@@ -135,7 +135,7 @@ export default {
     const spot = new THREE.SpotLight(0xffffff, 0, 30, 0.35, 0.5, 1.2); scene.add(spot); scene.add(spot.target);
 
     // the "?" newcomer for the ending: a dark silhouette fighter
-    const ghost = createRival();
+    const ghost = createRival({ style: 'ep1' });
     const ghostMat = new THREE.MeshStandardMaterial({ color: 0x07060c, roughness: 0.4, metalness: 0.2, emissive: 0x2a1a5a, emissiveIntensity: 0.35 });
     ghost.root.traverse((o) => { if (o.isMesh) o.material = ghostMat; });
     const qc = textCanvas('?', { size: 300, color: '#ffe27a', stroke: '#6a3a00', strokeWidth: 16, shadow: false });
