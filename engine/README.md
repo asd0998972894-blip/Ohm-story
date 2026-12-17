@@ -6,7 +6,7 @@
 ## คำสั่ง
 ```bash
 cd engine && npm install            # ครั้งแรกครั้งเดียว (ติดตั้ง three.js)
-node render.mjs <shot.js> out.mp4 [--fps 30]       # เรนเดอร์ 1080x1920
+node render.mjs <shot.js> out.mp4 [--fps 30] [--stretch 1.05]  # เรนเดอร์ 1080x1920 (--stretch ยืด/หดเวลาช็อตให้พอดีเสียงใหม่)
 node render.mjs <shot.js> sheet.png --sheet 6      # พรีวิวเร็ว 6 เฟรม (ใช้เช็กมุมกล้องและแสงก่อนเรนเดอร์จริง)
 node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ วินาทีที่ 2.5
 ```

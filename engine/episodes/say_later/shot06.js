@@ -15,8 +15,8 @@ export default {
   },
   update(t, { camera, actions: A }, s) {
     tickRoom(s, t);
-    s.dim(1 - 0.85 * A.progress(t, 0.2, 3.2));
-    const ox = 1.5, oz = 3.0;
+    s.dim(1 - 0.7 * A.progress(t, 0.2, 3.2));
+    const ox = -2.4, oz = 0.2;
     s.ohm.root.position.set(ox, 0, oz); s.ohm.root.rotation.y = 0.15;
     const tense = A.progress(t, 1.0, 3.0);
     let pose = A.blendPose(A.POSES.relaxed, A.POSES.shocked, tense * 0.55);
@@ -24,21 +24,23 @@ export default {
     pose = A.addPose(pose, A.idle(t, 1));
     s.ohm.setPose(pose);
     s.ohm.setExpression(t < 1.2 ? 'serious' : 'sad', A.isBlinking(t + 4));
-    // orbiting items: the ring fills up and tightens
-    const R = A.lerp(5.0, 2.7, A.progress(t, 0, 5.45));
+    // orbiting items: a tilted ring swirling around Ohm, facing the camera, filling up and tightening
+    const R = A.lerp(5.0, 3.0, A.progress(t, 0, 5.45));
     s.items.forEach((it, i) => {
-      const n = s.items.length, a = (i / n) * Math.PI * 2 + t * (0.45 + (i % 3) * 0.08) * (i % 2 ? 1 : -1) * 0 + t * 0.5;
-      const h = 1.8 + ((i * 7) % 5) * 1.35;
-      const r = R + ((i * 3) % 4) * 0.35;
-      I.floatProp(it, t, { base: [ox + Math.cos(a) * r, h, oz + Math.sin(a) * r * 0.85], amp: 0.2, spin: 0.6, seed: i });
+      const n = s.items.length, a = (i / n) * Math.PI * 2 + t * 0.55;
+      const r = R * (1 + ((i * 3) % 4) * 0.08);
+      const rx = r * 0.62, ry = Math.min(r * 0.9, 3.1);
+      const depth = Math.sin(a) * 0.9 + (((i * 5) % 3) - 1) * 0.7;
+      I.floatProp(it, t, { base: [ox + Math.cos(a) * rx, 4.5 + Math.sin(a) * ry, oz + depth], amp: 0.2, spin: 0.6, seed: i });
       const appear = i < 6 ? 1 : popScale(t, 0.25 + (i - 6) * 0.28);
       it.scale.setScalar(it.userData.s * appear);
     });
-    // camera: high angle looking down -> slow crane down to a close-up
-    const k = A.progress(t, 0.3, 5.2, A.ease.inOut);
-    camera.position.set(A.lerp(4, 2.0, k), A.lerp(16, 5.5, k), A.lerp(13, 9.6, k));
-    camera.fov = A.lerp(44, 36, k); camera.updateProjectionMatrix();
-    camera.lookAt(ox, A.lerp(2.5, 4.9, k), oz);
+    // camera: low front-side angle (floor and the items' shadows visible below them), slow orbit, push to a medium shot
+    const k = A.progress(t, 0.2, 5.3, A.ease.inOut);
+    const ang = A.lerp(0.35, 0.08, k), d = A.lerp(13.0, 9.6, k);
+    camera.position.set(ox + Math.sin(ang) * d, A.lerp(3.8, 4.8, k), oz + Math.cos(ang) * d);
+    camera.fov = A.lerp(56, 48, k); camera.updateProjectionMatrix();
+    camera.lookAt(ox, A.lerp(4.6, 4.9, k), oz);
     camera.rotation.z += Math.sin(t * 1.3) * 0.003;
   },
 };

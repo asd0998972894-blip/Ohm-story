@@ -18,6 +18,8 @@ const opt = (name, def) => { const i = args.indexOf('--' + name); return i >= 0 
 const shotArg = args[0], out = args[1];
 if (!shotArg || !out) { console.error('usage: node render.mjs <shot.js> <out.mp4|png> [--fps 30] [--w 1080] [--h 1920] [--from s] [--to s] [--still t]'); process.exit(2); }
 const fps = +opt('fps', 30), W = +opt('w', 1080), H = +opt('h', 1920);
+// --stretch k: play the shot k times slower (k>1) or faster (k<1) by sampling time t = frame/(fps*k), so a shot can be re-fitted to new narration timing without duplicated frames
+const stretch = +opt('stretch', 1);
 const shotRel = path.relative(ROOT, path.resolve(shotArg)).split(path.sep).join('/');
 if (shotRel.startsWith('..')) { console.error('shot file must be inside the engine folder (or a subfolder like episodes/...)'); process.exit(2); }
 
@@ -61,12 +63,12 @@ if (sheet !== null) {
   console.log(`OK still t=${still}s -> ${out}`);
 } else {
   const t0 = +opt('from', 0), t1 = +opt('to', duration);
-  const frames = Math.round((t1 - t0) * fps);
+  const frames = Math.round((t1 - t0) * fps * stretch);
   const ff = spawn('ffmpeg', ['-y', '-v', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out], { stdio: ['pipe', 'inherit', 'inherit'] });
   const start = Date.now();
   for (let f = 0; f < frames; f++) {
-    await page.evaluate((t) => window.__renderAt(t), t0 + f / fps);
+    await page.evaluate((t) => window.__renderAt(t), t0 + f / (fps * stretch));
     const buf = await canvas.screenshot({ type: 'jpeg', quality: 95 });
     if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
     if (f % Math.max(1, Math.round(fps * 2)) === 0) process.stdout.write(`\rframe ${f + 1}/${frames}  (${((Date.now() - start) / 1000).toFixed(0)}s)`);
