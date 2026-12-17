@@ -20,6 +20,9 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 | `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk`), การหายใจ (`idle`), กะพริบตา, easing, keyframe |
 | `lib/stage.js` | renderer, mood แสง (`mystery`, `day`, `sunset`, `danger`, `interior`, `studio`), พื้นแบบ baseplate, ต้นไม้, ตึก, หิน, ไฟถนน, ฝุ่นลอย, กล้อง (`cameraAt`, `SHOTS`), bloom, vignette |
 | `lib/nature.js` | **ฉากธรรมชาติแบบสมจริง (ไม่ใช่บล็อก)**: ท้องฟ้าไล่สี+ดวงอาทิตย์ (`sky`), พื้นดินเป็นเนินพร้อมทางเดิน (`terrain` → `heightAt`, `pathAt`, `isPath`), ป่าต้นไม้ใบกลม/สน (`forest`), หญ้าไหวตามลม (`grassField`), ดอกไม้ (`flowers`), หินมีมอส (`rocks`), ลำแสง (`lightShafts`) ต้องเรียก `tick(t)` ทุกเฟรมเพื่อให้ลมพัด ตัวอย่าง: `shots/test_nature_forest.js` |
+| `lib/city.js` | **ฉากเมืองกลางคืนแบบสมจริง**: ลานยางมะตอยเปียกมีเส้นที่จอดและแอ่งน้ำสะท้อนไฟ (`asphalt`, ใส่หิมะบนพื้นได้), โกดังสังกะสี (`warehouse`), เสาไฟพร้อมลำแสง (`streetLamp`), รั้วตาข่าย (`fence`), ตึกไกล ๆ มีหน้าต่างเปิดไฟ (`skyline`), แบริเออร์และถังน้ำมัน (`barrier`, `drum`), หิมะตก (`snowfall`), หมอกพื้น (`groundMist`), แสงสีบนพื้น (`lightPool`), เงาสะท้อน (`nightEnvironment`) |
+| `lib/fighter.js` | **เงานักสู้**: ตัวบล็อกสีดำไม่มีหน้า มีแสงขอบตามสีประจำตัว ใช้แทนตัวละครอื่นโดยไม่ลอกแบบใคร `createFighter({ build: 'heavy' \| 'slim' \| 'compact', rim })` และเงาซ้อนตอนเคลื่อนที่เร็ว (`afterimages`) ใช้ rig เดียวกับโอม |
+| `lib/fight.js` | ท่าต่อสู้ (`FIGHT_POSES`: guard, brawler, loose, jab, punch, hook, slip, duck, uppercut, kick, staggered, braced, kneel, shrug, flex), จังหวะหมัด (`strike`), ลำดับท่า (`fightTrack`), เด้งตัว (`bounce`), กล้องสั่น (`shake`), สโลว์โมชันในช็อต (`slowmo`) ตัวอย่าง: `episodes/taiju_vs_izana/test_fight_moves.js` |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `shots/` | ตัวอย่าง: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า), `demo_forest_walk.js` (เดินในป่ากลางคืน) |
 
