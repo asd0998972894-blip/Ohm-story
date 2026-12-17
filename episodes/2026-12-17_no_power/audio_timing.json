@@ -1,0 +1,37 @@
+{
+  "audio": "audio/narration_take2.mp3",
+  "duration": 58.91,
+  "method": "ffmpeg silencedetect (noise=-38dB, d=0.22s) แล้วจับคู่ช่วงเสียงกับบทใน script.md ด้วยมือ",
+  "note": "confidence 'high' = ช่วงเงียบชัดและความยาวเข้ากับบท, 'medium' = ขอบประโยคอาจคลาดได้ประมาณ 0.5 วินาที ต้องยืนยันด้วย STT หรือฟังตอนตัดต่อ",
+  "sections": [
+    {"id": 1, "name": "hook",        "start": 0.00,  "end": 6.18},
+    {"id": 2, "name": "ceremony",    "start": 6.80,  "end": 20.29},
+    {"id": 3, "name": "powerless",   "start": 20.88, "end": 33.23},
+    {"id": 4, "name": "crisis",      "start": 33.67, "end": 44.08},
+    {"id": 5, "name": "climax",      "start": 44.53, "end": 54.68},
+    {"id": 6, "name": "ending",      "start": 55.34, "end": 58.62}
+  ],
+  "segments": [
+    {"section": 1, "start": 0.00,  "end": 2.66,  "text": "ในเมืองนี้ ทุกคนจะได้รับพลังวิเศษ", "confidence": "high"},
+    {"section": 1, "start": 3.05,  "end": 4.04,  "text": "ตอนอายุสิบห้า...", "confidence": "high"},
+    {"section": 1, "start": 4.76,  "end": 5.36,  "text": "แต่ผม...", "confidence": "high"},
+    {"section": 1, "start": 5.68,  "end": 6.18,  "text": "ไม่มี", "confidence": "high"},
+    {"section": 2, "start": 6.80,  "end": 14.83, "text": "วันเกิดสิบห้าปี ทุกคนต้องไปแตะคริสตัลกลางเมือง เพื่อนผมได้พลังไฟ อีกคนลอยได้ คนข้างหลังผมเรียกสายฟ้าได้", "confidence": "medium"},
+    {"section": 2, "start": 15.24, "end": 16.25, "text": "ถึงตาผม...", "confidence": "high"},
+    {"section": 2, "start": 16.58, "end": 17.78, "text": "ผมวางมือลงไป", "confidence": "high"},
+    {"section": 2, "start": 18.33, "end": 18.99, "text": "คริสตัล", "confidence": "high"},
+    {"section": 2, "start": 19.23, "end": 20.29, "text": "ไม่ส่องแสงเลย", "confidence": "high"},
+    {"section": 3, "start": 20.88, "end": 27.37, "text": "ตั้งแต่วันนั้น ผมกลายเป็นคนเดียวในเมือง ที่ไม่มีพลัง ทุกคนลอยผ่านหัวผมไป บางคนหัวเราะ", "confidence": "medium"},
+    {"section": 3, "start": 27.62, "end": 28.61, "text": "บางคนสงสาร", "confidence": "medium"},
+    {"section": 3, "start": 28.84, "end": 29.78, "text": "ผมเลยเลิกหวัง...", "confidence": "medium"},
+    {"section": 3, "start": 30.32, "end": 33.23, "text": "แล้วเรียนรู้ที่จะใช้ชีวิต ด้วยสองมือของตัวเอง", "confidence": "high"},
+    {"section": 4, "start": 33.67, "end": 42.75, "text": "จนวันหนึ่ง พลังไฟของเด็กคนหนึ่ง ควบคุมไม่ได้ ไฟลุกไปทั้งถนน คนที่มีพลังทุกคนพยายามหยุดมัน แต่ยิ่งใช้พลัง", "confidence": "medium"},
+    {"section": 4, "start": 43.13, "end": 44.08, "text": "ไฟก็ยิ่งแรงขึ้น", "confidence": "medium"},
+    {"section": 5, "start": 44.53, "end": 47.05, "text": "ผมเดินเข้าไป... และทุกที่ที่ผมเดินผ่าน", "confidence": "medium"},
+    {"section": 5, "start": 47.52, "end": 48.81, "text": "ไฟก็ดับลง", "confidence": "medium"},
+    {"section": 5, "start": 49.06, "end": 50.22, "text": "ตอนนั้นผมถึงเข้าใจ", "confidence": "medium"},
+    {"section": 5, "start": 50.65, "end": 54.68, "text": "ผมไม่ได้ไม่มีพลัง... พลังของผม คือ ทำให้พลังของทุกคน หายไป", "confidence": "medium"},
+    {"section": 6, "start": 55.34, "end": 56.33, "text": "และตั้งแต่วันนั้น...", "confidence": "high"},
+    {"section": 6, "start": 56.64, "end": 58.62, "text": "คนทั้งเมือง ก็เริ่มกลัวผม", "confidence": "high"}
+  ]
+}
