@@ -177,12 +177,12 @@ export function desk(scene, { x = 0, z = 0, rotY = 0, wood = 0xb08458 } = {}) {
   for (let i = 0; i < 3; i++) g.add(at(rbox(0.5, 0.06, 0.06, std({ color: 0x8a8a8a, metalness: 0.8, roughness: 0.3 }), 0.02), 1.55, 0.5 + i * 0.75, 1.03));
   for (const sz of [-1, 1]) g.add(at(rbox(0.12, 2.45, 0.12, white, 0.04), -2.25, 1.24, sz * 0.9));
   // chair
-  const chair = new THREE.Group(); chair.position.set(-0.6, 0, 1.6); chair.rotation.y = 0.3;
-  const seatMat = std({ color: 0x3d4a5c, roughness: 0.8 });
-  chair.add(at(rbox(1.5, 0.22, 1.4, seatMat, 0.08), 0, 1.55, 0));
-  chair.add(at(rbox(1.5, 1.6, 0.18, seatMat, 0.08), 0, 2.5, 0.65, 0.12));
-  chair.add(at(cyl(0.08, 0.08, 1.3, std({ color: 0x222222, metalness: 0.6, roughness: 0.4 }), 10), 0, 0.8, 0));
-  chair.add(at(cyl(0.65, 0.65, 0.08, std({ color: 0x222222, metalness: 0.6, roughness: 0.4 }), 5), 0, 0.12, 0));
+  // low round stool (seat top ~0.9) so Ohm can sit at the desk with POSES.sitSofa
+  const chair = new THREE.Group(); chair.position.set(-0.6, 0, 1.7);
+  const seatMat = std({ color: 0x3d4a5c, roughness: 0.8 }), chrome = std({ color: 0x222222, metalness: 0.6, roughness: 0.4 });
+  chair.add(at(cyl(0.75, 0.75, 0.2, seatMat, 24), 0, 0.8, 0));
+  chair.add(at(cyl(0.07, 0.07, 0.7, chrome, 10), 0, 0.4, 0));
+  chair.add(at(cyl(0.6, 0.6, 0.06, chrome, 24), 0, 0.05, 0));
   g.add(chair);
   // desk lamp (warm, emissive shade + point light)
   const lamp = new THREE.Group(); lamp.position.set(1.7, 2.63, -0.5);
@@ -196,8 +196,11 @@ export function desk(scene, { x = 0, z = 0, rotY = 0, wood = 0xb08458 } = {}) {
   g.add(lamp);
   scene.add(g);
   // world position of the desk top centre (for placing the homework notebook)
-  const topWorld = new THREE.Vector3(-0.6, 2.63, 0.2).applyAxisAngle(new THREE.Vector3(0, 1, 0), rotY).add(g.position);
-  return { group: g, top: topWorld, lamp: bulb };
+  const Y = new THREE.Vector3(0, 1, 0);
+  const topWorld = new THREE.Vector3(-0.6, 2.63, 0.2).applyAxisAngle(Y, rotY).add(g.position);
+  const seatWorld = new THREE.Vector3(-0.6, 0, 1.7).applyAxisAngle(Y, rotY).add(g.position);
+  // seat: where to put ohm.root (sitSofa pose); seatRotY: Ohm facing the desk
+  return { group: g, top: topWorld, seat: seatWorld, seatRotY: rotY + Math.PI, lamp: bulb };
 }
 
 export function bookshelf(scene, { x = 0, z = 0, rotY = 0, w = 4.2, h = 7.2, d = 1.2, wood = 0x5a3b24, seed = 5 } = {}) {
@@ -285,7 +288,7 @@ const curtainTime = { value: 0 };
 // ---------- the room ----------
 // Floor y = 0. Back wall at z = -8 (window on the left side of it), side walls at x = ±11, front wall z = 14.
 // time: 'evening' (default, warm low sun through the window) | 'day' | 'night'
-export function livingRoom(scene, { time = 'evening', lights = null, stage = null, wall = 0xefe4d0, accentWall = 0x86a3a6 } = {}) {
+export function livingRoom(scene, { time = 'evening', lights = null, stage = null, wall = 0xefe4d0, accentWall = 0x86a3a6, deskAt = { x: -9.2, z: 2.5, rotY: Math.PI / 2 } } = {}) {
   const W = 22, ZB = -8, ZF = 14, CH = 10;
   const group = new THREE.Group(); scene.add(group);
   const wallMat = std({ color: 0xffffff, map: plasterTexture(wall, 2, [3, 1.5]), roughness: 0.92 });
@@ -391,7 +394,7 @@ export function livingRoom(scene, { time = 'evening', lights = null, stage = nul
   rug.rotation.x = -Math.PI / 2; rug.position.set(1.5, 0.02, -1.5); rug.receiveShadow = true; group.add(rug);
   const sofaR = sofa(scene, { x: 1.5, z: -5.4 });
   const table = coffeeTable(scene, { x: 1.5, z: -0.6 });
-  const deskR = desk(scene, { x: -9.2, z: 2.5, rotY: Math.PI / 2 });
+  const deskR = desk(scene, deskAt);
   const shelf = bookshelf(scene, { x: 8.3, z: -7.3 });
   const plantR = plant(scene, { x: -1.2, z: -6.6, s: 1.1 });
   const lampR = floorLamp(scene, { x: 6.6, z: -6.2 });
@@ -468,6 +471,16 @@ export function prop(name, { color } = {}) {
   } else if (name === 'pillow') {
     const m = new THREE.Mesh(pillowGeo(1.2, 1.2, 0.3, 0.8), std({ color: 0xffffff, map: fabricTexture(color ?? 0xc0683f, 9, [2, 2]), roughness: 0.9 }));
     m.rotation.x = -Math.PI / 2; m.position.y = 0.25; g.add(m);
+  } else if (name === 'umbrella') {   // open umbrella, shaft along +y
+    const can = new THREE.Mesh(new THREE.ConeGeometry(1.6, 0.7, 8, 1, true), std({ color: color ?? 0x2a6fb0, roughness: 0.7, side: THREE.DoubleSide }));
+    can.position.y = 2.0; g.add(can);
+    g.add(at(cyl(0.035, 0.035, 2.4, std({ color: 0x333333, metalness: 0.6, roughness: 0.4 }), 6), 0, 1.15, 0));
+    g.add(at(new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.04, 6, 12, Math.PI), std({ color: 0x5a3a22, roughness: 0.6 })), 0.16, 0, 0, 0, 0, Math.PI));
+  } else if (name === 'letter') {   // envelope with a red stamp
+    g.add(at(bx(1.3, 0.04, 0.85, std({ color: 0xf3ead6, roughness: 0.9 })), 0, 0.02, 0));
+    const flap = new THREE.Mesh(new THREE.CircleGeometry(0.75, 3), std({ color: 0xe9dcc2, roughness: 0.9 }));
+    flap.rotation.x = -Math.PI / 2; flap.rotation.z = -Math.PI / 2; flap.scale.set(0.6, 1.0, 1); flap.position.set(0, 0.045, -0.1); g.add(flap);
+    g.add(at(bx(0.22, 0.01, 0.26, std({ color: 0xc23b3b, roughness: 0.7 })), 0.48, 0.05, -0.24));
   } else throw new Error('unknown prop: ' + name);
   g.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   return g;

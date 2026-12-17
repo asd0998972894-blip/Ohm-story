@@ -1,0 +1,72 @@
+{
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "start": 0.0,
+   "end": 3.5,
+   "scene": "street",
+   "desc": "Hook: city street morning, crossed-out \"เดี๋ยว\" sign, camera pushes from sign to Ohm walking"
+  },
+  {
+   "id": 2,
+   "start": 3.5,
+   "end": 8.4,
+   "scene": "street",
+   "desc": "Objects waiting in mid-air on the street (cup, umbrella, letter); Ohm walks past, glances up"
+  },
+  {
+   "id": 3,
+   "start": 8.4,
+   "end": 13.4,
+   "scene": "living_room evening",
+   "desc": "Ohm slumped on sofa, lazy wave \"เดี๋ยวทำ\" at 12.6"
+  },
+  {
+   "id": 4,
+   "start": 13.4,
+   "end": 17.2,
+   "scene": "living_room evening",
+   "desc": "Notebook lifts off desk (13.7), Ohm startled, walks away, notebook follows"
+  },
+  {
+   "id": 5,
+   "start": 17.2,
+   "end": 23.75,
+   "scene": "living_room evening",
+   "desc": "Ohm walks across room; plate 17.4, shirt 18.4, phone 19.3 pop in and join the floating train"
+  },
+  {
+   "id": 6,
+   "start": 23.75,
+   "end": 29.2,
+   "scene": "living_room night",
+   "desc": "Ohm surrounded by swirling objects, light dims, high angle -> close up worried"
+  },
+  {
+   "id": 7,
+   "start": 29.2,
+   "end": 32.2,
+   "scene": "living_room night",
+   "desc": "Ohm grabs the notebook (29.5), sits at desk and writes (31.2)"
+  },
+  {
+   "id": 8,
+   "start": 32.2,
+   "end": 37.5,
+   "scene": "living_room night->warm",
+   "desc": "Objects vanish in sparkles at 33.6, 35.4, 36.4; room brightens"
+  },
+  {
+   "id": 9,
+   "start": 37.5,
+   "end": 43.1,
+   "scene": "living_room evening",
+   "desc": "Ohm relaxed by the window at sunset, last floating glass: he takes it and drinks; camera slow pull back"
+  }
+ ]
+}

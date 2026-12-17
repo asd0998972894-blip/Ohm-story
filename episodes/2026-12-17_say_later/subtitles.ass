@@ -1,0 +1,39 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narr,Loma,94,&H00FFFFFF,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,2,80,80,540,222
+Style: Ohm,Loma,104,&H0033D6FF,&H00FFFFFF,&H00101010,&H96000000,-1,0,0,0,100,100,0,0,1,7,3,2,80,80,540,222
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.05,0:00:01.24,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ในเมืองนี้...
+Dialogue: 0,0:00:01.31,0:00:03.40,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ห้ามพูดคำว่า "เดี๋ยว"
+Dialogue: 0,0:00:03.74,0:00:05.73,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}เพราะถ้าพูดว่า "เดี๋ยว" กับอะไร...
+Dialogue: 0,0:00:05.90,0:00:08.24,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}สิ่งนั้นจะหยุดรอคุณจริง ๆ
+Dialogue: 0,0:00:08.69,0:00:11.25,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}เย็นวันหนึ่ง แม่บอกให้โอมทำการบ้าน
+Dialogue: 0,0:00:11.26,0:00:12.43,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}โอมตอบไปว่า...
+Dialogue: 0,0:00:12.51,0:00:13.37,Ohm,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}"เดี๋ยวทำ"
+Dialogue: 0,0:00:13.60,0:00:15.43,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}สมุดการบ้านลอยขึ้นจากโต๊ะ
+Dialogue: 0,0:00:15.41,0:00:17.17,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}แล้วลอยตามโอมไปทุกที่
+Dialogue: 0,0:00:17.33,0:00:18.32,Ohm,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}"เดี๋ยวล้างจาน"
+Dialogue: 0,0:00:18.30,0:00:19.21,Ohm,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}"เดี๋ยวเก็บห้อง"
+Dialogue: 0,0:00:19.19,0:00:20.36,Ohm,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}"เดี๋ยวตอบข้อความ"
+Dialogue: 0,0:00:20.38,0:00:23.72,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ทุกครั้งที่พูด ก็มีของลอยตามมาเพิ่มอีกหนึ่งชิ้น
+Dialogue: 0,0:00:23.95,0:00:24.90,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}จนวันหนึ่ง
+Dialogue: 0,0:00:24.88,0:00:26.82,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ของที่ลอยตามมันเยอะ...
+Dialogue: 0,0:00:26.82,0:00:29.18,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}จนโอมมองไม่เห็นทางข้างหน้าอีกต่อไป
+Dialogue: 0,0:00:29.37,0:00:31.14,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}โอมเลยหยิบของชิ้นแรกลงมา...
+Dialogue: 0,0:00:31.12,0:00:32.22,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}แล้วลงมือทำ
+Dialogue: 0,0:00:32.39,0:00:33.57,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ทำเสร็จหนึ่งอย่าง
+Dialogue: 0,0:00:33.55,0:00:35.31,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ของหนึ่งชิ้นก็หายไป
+Dialogue: 0,0:00:35.29,0:00:36.34,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ทีละชิ้น...
+Dialogue: 0,0:00:36.32,0:00:37.30,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ทีละชิ้น
+Dialogue: 0,0:00:37.73,0:00:38.86,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ในเมืองนี้
+Dialogue: 0,0:00:38.84,0:00:40.82,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}ไม่มีใครห้ามคุณพูดว่า "เดี๋ยว" หรอก...
+Dialogue: 0,0:00:40.89,0:00:43.04,Narr,,0,0,0,,{\fad(80,60)\t(0,120,\fscx104\fscy104)\t(120,220,\fscx100\fscy100)}แค่อย่าให้มันรอนานเกินไปก็พอ
