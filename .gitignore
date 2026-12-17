@@ -11,4 +11,5 @@ node_modules/
 episodes/**/audio/music.wav
 episodes/**/audio/sfx/
 episodes/**/mix.wav
+episodes/**/mix_master.wav
 experiments/**/renders/

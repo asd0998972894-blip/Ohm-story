@@ -20,6 +20,6 @@ export default {
     const k = A.progress(t, 0, 1.35, A.ease.inOut), snap = A.progress(t, 1.4, 2.1, A.ease.out), drift = A.progress(t, 2.1, dur(21), A.ease.inOut);
     let pos = L3(A, [1.6, hp.y - 0.6, hp.z + 9.5], [1.2, hp.y - 0.4, hp.z + 8.0], k);
     pos = L3(A, pos, [0.5, hp.y - 0.3, hp.z + 6.0], snap); pos = L3(A, pos, [0.4, hp.y - 0.2, hp.z + 5.4], drift);
-    setCam(camera, pos, [hp.x, hp.y + 0.05, hp.z], A.lerp(34, 30, snap), t);
+    setCam(camera, [pos[0], pos[1] + 0.5, pos[2]], [hp.x, hp.y + 0.6, hp.z], A.lerp(34, 30, snap), t);
   },
 };

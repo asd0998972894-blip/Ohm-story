@@ -18,7 +18,7 @@ export default {
   update(t, { camera, actions: A }, { G, guards, embers, ohm, mark, flare, big, pl, hp }) {
     G.update(t + 33.3, 0); embers.update(t);
     const raise = A.progress(t, 1.2, 2.1, A.ease.out), open = A.progress(t, 1.8, 2.5, A.ease.out);
-    const flash = A.progress(t, 3.05, 3.35, A.ease.out), fade = A.progress(t, 3.6, 6.2, A.ease.inOut);
+    const flash = A.progress(t, 3.05, 3.35, A.ease.out), fade = A.progress(t, 3.35, 4.7, A.ease.out);
     const arm = { shoulderL: [-1.55, 0.25, 0.05], elbowL: [-0.15, 0, 0], torso: [-0.05, 0, 0], head: [-0.04, 0, 0] };
     ohm.setPose(A.addPose(A.blendPose(A.POSES.stand, arm, raise), A.idle(t)));
     ohm.setExpression(t > 3.0 ? 'determined' : 'serious', A.isBlinking(t));

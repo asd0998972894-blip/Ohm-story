@@ -25,6 +25,10 @@ export function applyLook(stage, scene, lights, name) {
   lights.hemi.intensity = L.hemi; lights.hemi.color.set(L.hemiSky); lights.hemi.groundColor.set(L.hemiGnd);
   lights.rim.intensity = 0.6; lights.fill.intensity = 0.25;
   stage.renderer.toneMappingExposure = L.exposure;
+  // night: hide the stage's gradient sky dome (its horizon is lifted toward white and reads grey at night exposure);
+  // the dark background + stars + moon carry the sky instead. (The dome is clipped by the far plane on a shot's first
+  // frame only, which is why stills looked dark and videos grey.)
+  if (stage.sky) stage.sky.visible = name !== 'night';
 }
 
 // The Fire Kingdom valley: volcano behind, the capital on a mesa, rivers of lava, a bridge, dark hills.
@@ -141,7 +145,7 @@ export const RIDGE = { z: 58, h: 46, w: 420 };
 export function armyRidge(scene) {
   W.nature.mound(scene, { x: 0, z: RIDGE.z, w: RIDGE.w, d: 64, h: RIDGE.h, kind: 'rock', color: 0x3a2e2a, seed: 19 });
   const r = W.nature.rand(23);
-  for (let i = 0; i < 26; i++) { const rk = W.nature.rockMesh(0x4a3c34, i + 40); rk.scale.setScalar(2 + r() * 4); let rx = (r() - 0.5) * 240; if (Math.abs(rx) < 14) rx += 28 * Math.sign(rx || 1); rk.position.set(rx, RIDGE.h - 1, RIDGE.z - 27 + r() * 5); scene.add(rk); }
+  for (let i = 0; i < 26; i++) { const rk = W.nature.rockMesh(0x4a3c34, i + 40); rk.scale.setScalar(1.1 + r() * 1.8); let rx = (r() - 0.5) * 240; if (Math.abs(rx) < 14) rx += 28 * Math.sign(rx || 1); rk.position.set(rx, RIDGE.h - 1, RIDGE.z - 27 + r() * 5); scene.add(rk); }
 }
 // the hooded leader: the hood (last 5 head parts of createHooded) hangs on a pivot so it can be pushed back;
 // silver hair underneath (seen only from behind - the face is not revealed this episode)

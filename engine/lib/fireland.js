@@ -392,8 +392,8 @@ export function sacredBrazier(scene, { x = 0, z = 0, s = 1 } = {}) {
   const dark = W.fire(holder, { n: 28, size: 4.6, h: 13, spread: 4.0, light: 0, seed: 7, speed: 0.75, dark: true });
   const darkLight = new THREE.PointLight(0x8a2aff, 0, 60, 1.3); darkLight.position.y = 5; holder.add(darkLight);
   const darkHalo = W.haloSprite(0x7a2aff, 26); darkHalo.position.y = 5; holder.add(darkHalo);
-  const goldF = W.fire(holder, { n: 26, size: 4.6, h: 18, spread: 4.2, light: 0, seed: 8, speed: 0.8, c1: 0xffc860, c2: 0xff5a08 });
-  const goldF2 = W.fire(holder, { n: 12, size: 2.8, h: 26, spread: 2.2, light: 0, seed: 9, speed: 0.6, c1: 0xffe090, c2: 0xff8a20 });
+  const goldF = W.fire(holder, { n: 22, size: 4.2, h: 18, spread: 4.4, light: 0, seed: 8, speed: 0.8, c1: 0xffa838, c2: 0xd84004 });
+  const goldF2 = W.fire(holder, { n: 10, size: 2.6, h: 26, spread: 2.4, light: 0, seed: 9, speed: 0.6, c1: 0xffc860, c2: 0xe06010 });
   const goldLight = new THREE.PointLight(0xffa040, 0, 90, 1.2); goldLight.position.y = 6; holder.add(goldLight);
   const goldHalo = W.haloSprite(0xffa040, 30); goldHalo.position.y = 9; holder.add(goldHalo);
   // white burst: ring + flash halo + rays
@@ -407,7 +407,7 @@ export function sacredBrazier(scene, { x = 0, z = 0, s = 1 } = {}) {
     update(t, heal = 0, bk = 0) {
       const kd = 1 - heal;
       dark.update(t, Math.max(0.001, kd)); darkLight.intensity = 90 * kd; darkHalo.material.opacity = 0.55 * kd;
-      goldF.update(t, Math.max(0.001, heal)); goldF2.update(t, Math.max(0.001, heal * heal)); goldLight.intensity = 55 * heal; goldHalo.material.opacity = 0.3 * heal;
+      goldF.update(t, Math.max(0.001, heal)); goldF2.update(t, Math.max(0.001, heal * heal)); goldLight.intensity = 40 * heal; goldHalo.material.opacity = 0.22 * heal;
       coals.material.emissive.set(heal > 0.5 ? 0xffa040 : 0x8a2aff);
       burst.update(t, Math.min(1, bk * 1.6), Math.max(0, (bk - 0.4) / 0.6)); burst.group.scale.setScalar(0.3 + bk * 3.2);
       flash.material.opacity = Math.max(0, Math.sin(Math.min(1, bk * 2.2) * Math.PI)) * 0.8; flash.scale.setScalar(14 + bk * 40);

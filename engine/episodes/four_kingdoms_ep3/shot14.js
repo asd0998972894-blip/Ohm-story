@@ -3,7 +3,7 @@
 import { dur, setCam, L3, BRAZIER_Z, OHM_AT_BRAZIER, hallSet, hallTick, seatKing, SEAT } from './common.js';
 import { REACH } from './shot13.js';
 export default {
-  duration: dur(14), mood: 'sunset', bloom: 0.85, aperture: 0.0003,
+  duration: dur(14), mood: 'sunset', bloom: 0.6, aperture: 0.0003,
   setup({ stage, scene, createOhm, lights }) {
     const S = hallSet(scene, lights, stage); seatKing(S.king);
     const ohm = createOhm(); ohm.root.position.copy(OHM_AT_BRAZIER); ohm.root.rotation.y = Math.PI; scene.add(ohm.root);
