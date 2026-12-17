@@ -1,0 +1,482 @@
+{
+ "seed": "3aa57c8c959908c358b30db509f76147",
+ "trial": true,
+ "rolledAt": "2026-12-17T07:23:10.827Z",
+ "names": [
+  "โอม",
+  "เรด"
+ ],
+ "fighters": [
+  {
+   "name": "โอม",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "เอลฟ์",
+     "icon": "🧝",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ไม้เบสบอล",
+     "icon": "🏏",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ไม้เบสบอล",
+     "icon": "🏏",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "โอม",
+  "byDecision": false,
+  "rounds": 10,
+  "final": {
+   "โอม": 31,
+   "เรด": 0
+  },
+  "maxHp": {
+   "โอม": 162,
+   "เรด": 196
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 186
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 149
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 17,
+    "el": "water",
+    "mult": 1.25,
+    "crit": false,
+    "hpLeft": 169
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 161
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "power",
+    "dmg": 17,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 132
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "pet",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 120
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "โอม"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "โอม",
+    "kind": "weapon"
+   },
+   {
+    "t": "dodge",
+    "who": "โอม",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 21,
+    "el": "water",
+    "mult": 1.25,
+    "crit": false,
+    "hpLeft": 140
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 133
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "power",
+    "dmg": 16,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 104
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "pet",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 92
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 124
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 77
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "โอม"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "โอม",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 117
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "power",
+    "dmg": 15,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 62
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "pet",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 48
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "โอม"
+   },
+   {
+    "t": "ult",
+    "who": "โอม",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "โอม"
+   },
+   {
+    "t": "dodge",
+    "who": "โอม",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "โอม"
+   },
+   {
+    "t": "meteor_hit",
+    "who": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 43,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 74
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 19,
+    "el": "water",
+    "mult": 1.25,
+    "crit": false,
+    "hpLeft": 55
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 47
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "dodge",
+    "who": "โอม",
+    "from": "เรด",
+    "kind": "ult"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 36
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 31
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 31,
+    "el": "water",
+    "mult": 1.25,
+    "crit": true,
+    "hpLeft": 5
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}
