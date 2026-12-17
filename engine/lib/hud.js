@@ -54,7 +54,7 @@ export function createHud(width = 1080, height = 1920) {
         mesh.position.x = nx; mesh.position.y = ny; mesh.scale.setScalar(Math.max(1e-4, s)); mat.opacity = o; mesh.rotation.z = rot;
         mesh.visible = o > 0.003 && s > 0.003; return item;
       },
-      replace(newCanvas) { tex.image = newCanvas; tex.needsUpdate = true; mesh.geometry.dispose(); mesh.geometry = new THREE.PlaneGeometry(newCanvas.width, newCanvas.height); },
+      replace(newCanvas) { tex.dispose(); tex.image = newCanvas; tex.needsUpdate = true; /* dispose: the size may change */ mesh.geometry.dispose(); mesh.geometry = new THREE.PlaneGeometry(newCanvas.width, newCanvas.height); },
     };
     return item;
   }
