@@ -206,9 +206,12 @@ export function createOhm({ watch = false } = {}) {
   pack.add(at(box(0.14, 0.1, 0.06, M.silver, 0.02), 0, 0.02, -0.51));
 
   // ---- neck + head ----
-  const neck = new THREE.Group(); neck.position.y = TH + 0.12; torso.add(neck);
-  const head = new THREE.Group(); head.position.y = 0.1; neck.add(head);
-  const HS = 1.5; // head size (big, like the reference)
+  // neck sits inside the collar so the head is attached to the body (no gap)
+  const neck = new THREE.Group(); neck.position.y = TH - 0.02; torso.add(neck);
+  neck.add(at(box(0.62, 0.34, 0.6, M.skin, 0.08), 0, 0.12, 0.02));                     // skin neck, hidden in the collar
+  const head = new THREE.Group(); head.position.y = 0.16; neck.add(head);
+  const HEAD_SCALE = 0.8; head.scale.setScalar(HEAD_SCALE);                            // smaller head (user request 2026-12-17)
+  const HS = 1.5; // head geometry size before HEAD_SCALE
   const faceCanvas = document.createElement('canvas'); faceCanvas.width = faceCanvas.height = 512;
   const faceTex = new THREE.CanvasTexture(faceCanvas); faceTex.colorSpace = THREE.SRGBColorSpace;
   const faceMat = new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.6 });
