@@ -54,6 +54,17 @@ repo นี้คือระบบผลิตวิดีโอของช่
 - Superpowers, Impeccable, Task Observer, Find Skills: ตัวช่วยการทำงานทั่วไป
 - Skills วิดีโอจากชุด "8 สกิลฟรี": video-director (กำกับ/ตรวจ), take-one (ทีมโปรดักชันจำลอง),
   huashu-motion, rossark-motion-skill (ทำให้ภาพขยับ), explainroo, reanimate, argo, earshot (ฟังและตรวจเสียง), taste-skill, make-the-film (หนังสั้นจากโค้ด)
+- Skills จากรีล "28 Tools Claude Motion" และ Lemo-Opuscar (ติดตั้งเป็น plugin ใน `.claude/settings.json`, ติดตั้ง 2026-12-17):
+  - `lemo-opuscar` (lemomo-ai/lemo-opuscar): คลัง 99 สไตล์หนังที่ทำด้วยโค้ด สกิลจะดาวน์โหลดคลังมาไว้ที่ `~/lemo-opuscar` ทุกเซสชัน
+    สไตล์ที่เข้ากับโอม: `brick-toy`, `iso-infographic` (infographic 3D), `map-explainer`, `tilt-shift`, `lowpoly-island`, `hd-2d`, `dark-documentary`
+    ใช้กับฉาก บรรยากาศ และ infographic ได้ แต่โอมต้องมาจาก `engine/lib/ohm.js` เสมอ **ห้ามใช้ voice tier (TTS) และห้ามใส่ซับ**
+    ลิขสิทธิ์: วิดีโอที่เราทำเป็นของเรา ใช้เชิงพาณิชย์ได้ แต่คู่มือ (*.md) เป็น CC BY-NC **ห้าม copy คู่มือของคลังมาเก็บใน repo นี้** เพราะ repo เป็นสาธารณะ
+    เพลงตัวอย่างหรือ sample ในคลังมีสิทธิ์แยกของมัน ต้องดู CREDITS ก่อนใช้
+  - `gsap-skills` (greensock, ทางการ, MIT): ควบคุมจังหวะการเคลื่อนไหวแบบละเอียด ใช้คู่กับ HyperFrames สำหรับ title และ infographic
+  - `remotion` (remotion-dev, ทางการ): ทำวิดีโอด้วย React ฟรีสำหรับบุคคลหรือทีมไม่เกิน 3 คน
+    **ห้ามซื้อ license หรือเปิดหน้าชำระเงินผ่าน `remotion-license`** ห้ามใช้ `remotion-captions` เว้นแต่ผู้ใช้ขอซับ
+  - ที่ยังไม่ได้ติดตั้งจากรีลนั้น: Whisper (ถอดเสียง ต้องโหลดโมเดลจาก host ที่เครื่องนี้ยังเข้าไม่ได้), ElevenLabs (เสียค่าบริการ),
+    React Bits / Motion Primitives (ชิ้นส่วนหน้าเว็บ ไม่เกี่ยวกับวิดีโอ), Lottie / Anime.js / Motion Canvas / Tone.js (ยังไม่มีงานที่ต้องใช้ ติดตั้งเมื่อจำเป็น)
 - Skills ฉาก 3D: `threejs-*` 13 ตัว จาก cloudai-x/threejs-skills (lighting, materials, textures, shaders, postprocessing ฯลฯ) และ `procedural-landscapes` (ภูเขา น้ำ ท้องฟ้า พืชพรรณ)
 - Skills ตัดต่อวิดีโอที่ถ่ายจากกล้องจริง (คนพูดหน้ากล้อง) **ไม่ใช่สำหรับแอนิเมชันโอม**: `video-use` (ถอดเสียง ตัดช่วงเงียบ/คำผิด ใส่กราฟิกซ้อนและซับ, browser-use/video-use),
   `manim-video` (แอนิเมชันอธิบายแบบคณิตศาสตร์), และ 11 สไตล์รีลจาก artemnovitckii/claude-editing-skills

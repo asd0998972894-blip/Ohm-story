@@ -7,7 +7,10 @@
     "argo-guide@argo-video": true,
     "explainroo@explainroo": true,
     "earshot@earshot": true,
-    "taste-skill@taste-skill": true
+    "taste-skill@taste-skill": true,
+    "gsap-skills@gsap-skills": true,
+    "remotion@remotion": true,
+    "lemo-opuscar@lemolab": true
   },
   "extraKnownMarketplaces": {
     "superpowers-dev": {
@@ -56,6 +59,24 @@
       "source": {
         "source": "github",
         "repo": "Leonxlnx/taste-skill"
+      }
+    },
+    "gsap-skills": {
+      "source": {
+        "source": "github",
+        "repo": "greensock/gsap-skills"
+      }
+    },
+    "remotion": {
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/claude-code-plugin"
+      }
+    },
+    "lemolab": {
+      "source": {
+        "source": "github",
+        "repo": "lemomo-ai/lemo-opuscar"
       }
     }
   }
