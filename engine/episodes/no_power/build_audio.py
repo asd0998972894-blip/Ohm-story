@@ -10,6 +10,9 @@ EP = "/home/user/Ohm-story/episodes/2026-12-17_no_power"
 A = f"{EP}/audio"
 MIX = "/home/user/Ohm-story/.claude/skills/ohm-audio-mix/scripts/ohm_mix.py"
 DER = f"{A}/derived"
+# narration: Ohm's voice = take 2 run through ElevenLabs Voice Changer (timing identical to take 2).
+# choose with  NARR=<file> python3 build_audio.py   (default: voice A, Manoon)
+NARR = os.environ.get("NARR", f"{A}/narration_ohmA_manoon.mp3")
 os.makedirs(DER, exist_ok=True)
 
 def run(*c):
@@ -34,6 +37,16 @@ def derive(name, src, af):
 
 S = lambda n: f"{A}/sfx/{n}.mp3"
 M = lambda n: f"{A}/music/{n}.mp3"
+
+def lufs(f):
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-i", f, "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    return float([l for l in err.splitlines() if l.strip().startswith("I:")][-1].split()[1])
+
+# narration level-matched to take 2 (-24.6 LUFS), the level the music/SFX balance was tuned against
+REF_LUFS = -24.6
+NARR_SRC = NARR
+NARR = derive("narration_leveled", NARR_SRC, f"volume={REF_LUFS - lufs(NARR_SRC):.2f}dB")
 
 # derived edits
 roar_muffled = derive("fire_roar_muffled", S("fire_roar_v2"), "lowpass=f=500,atrim=0:2.95,afade=t=in:d=0.05,afade=t=out:st=2.3:d=0.6")
@@ -114,6 +127,8 @@ with open(f"{A}/sfx.csv", "w") as fh:
         fh.write(f"{t:.3f},{f},{db}\n")
 print("onsets:", {os.path.basename(k): round(v, 2) for k, v in cache.items()})
 
-# narration 58.91 s + 1.09 tail = 60.00 s = picture length
-run("python3", MIX, "--narration", f"{A}/narration_take2.mp3", "--music-cues", f"{A}/cues.csv",
-    "--sfx", f"{A}/sfx.csv", "--tail", "1.09", "--out", f"{A}/mix.wav")
+# narration ~58.9 s + tail = 60.00 s = picture length
+dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", NARR],
+                           capture_output=True, text=True).stdout)
+run("python3", MIX, "--narration", NARR, "--music-cues", f"{A}/cues.csv",
+    "--sfx", f"{A}/sfx.csv", "--tail", f"{60.0 - dur:.3f}", "--out", f"{A}/mix.wav")

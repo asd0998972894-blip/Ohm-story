@@ -8,6 +8,19 @@
 
 ค่าใช้จ่าย: ประมาณ 396 เครดิตต่อเทค รวมประมาณ 793 เครดิต
 
+### เสียงโอม (ผู้ใช้ขอให้เปลี่ยนเสียงบรรยายเป็นเสียงโอม)
+ใช้ ElevenLabs **Voice Changer** (`eleven_voice_changer_v2`) แปลงเทค 2 (generation `FofMeLfnOxuSMbtFfxWC`, flow `92ei9bYA76ORXIS7DCFH`)
+เป็นเสียงใหม่ จังหวะพูดเหมือนเทค 2 ทุกประการ (คลาดไม่เกิน ±0.05 วิ) จึงไม่ต้องตัดภาพหรือซับใหม่
+(การออกแบบเสียงใหม่ด้วย Voice Design ถูกระบบ ElevenLabs ปฏิเสธ เพราะขอเสียงเด็กอายุ 15 จึงเลือกจากคลังเสียงแทน)
+
+| ไฟล์ | เสียงจากคลัง ElevenLabs | ความสูงเสียงเฉลี่ย |
+|---|---|---|
+| `audio/narration_ohmA_manoon.mp3` (**ใช้อยู่**) | Manoon - Stable Neutral (`WCHVWs3r01wsWsx6kpey`) | 158 Hz |
+| `audio/narration_ohmB_jjstyle.mp3` | JJStyle - Thai Friendly (`6DkDUtuKZc2pLzQEnMQi`) | 144 Hz |
+| `audio/narration_ohmC_tinnapob.mp3` | Tinnapob - Calm (`nfciuQZRcRZPE4LdmCw4`) | 120 Hz |
+
+เสียงเดิม (Fee) 120 Hz · ค่าใช้จ่ายประมาณ 476 เครดิตต่อเสียง รวมประมาณ 1,430 เครดิต · สิทธิ์: แพ็กเกจ Starter ใช้เชิงพาณิชย์ได้
+
 ## เพลงและเอฟเฟกต์เสียง (SFX)
 ทุกไฟล์สร้างด้วย **ElevenLabs** ในบัญชีของผู้ใช้ (แพ็กเกจ Starter แบบเสียเงิน **อนุญาตให้ใช้เชิงพาณิชย์**)
 อยู่ใน flow `ph3LxoSE02Rm3Gxtui0h` ("OHM no_power - music + sfx") สร้างเมื่อ 2026-12-17 แต่ละเสียงมี 4 แบบให้เลือก (`_v1`–`_v4`)
