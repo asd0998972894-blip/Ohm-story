@@ -11,7 +11,7 @@ export default {
     const fb = W.fireball(scene, { size: 1.7 });
     const sh = W.shieldBurst(scene, { r: 2.6 }); sh.group.position.set(0.6, 5.0, 0.2);
     const ov = W.screenOverlay(scene, camera);
-    const title = fitWidth(W.textPlane('สงครามสี่อาณาจักร', { color: '#ffffff', stroke: '#1a2050', strokeW: 14, glow: '#9ab8ff', sub: 'EP.2  ผลึกแห่งธาตุที่ห้า' }), 1.9);
+    const title = fitWidth(W.textPlane('สงครามสี่อาณาจักร', { color: '#ffffff', stroke: '#0a0c22', strokeW: 24, glow: '#000000', sub: 'EP.2  ผลึกแห่งธาตุที่ห้า' }), 1.9);
     title.material.depthTest = false; title.renderOrder = 1000; title.position.set(0, 1.05, -6); camera.add(title);
     const aura = W.haloSprite(0xe8f0ff, 8); aura.position.set(0, 4, -1.4); scene.add(aura);
     return { ...set, ohm, fb, sh, ov, title, aura };

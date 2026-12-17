@@ -88,6 +88,10 @@ for i in range(len(events) - 1):   # never overlap the next card
     a, b, c, q = events[i]
     if b > events[i + 1][0] - 0.02: events[i] = (a, events[i + 1][0] - 0.02, c, q)
 
+# shots 04 and 06 (the five-element legend): subtitles at the top, clear of the orb labels
+TOP = [(18.44, 31.44), (38.32, 45.67)]
+# shots 11 and 13: the glowing palm / shield sit where the subs normally go, so drop the subs lower
+LOW = [(60.16, 63.12), (65.48, 70.2)]
 def ts_ass(x): h = int(x // 3600); m = int(x % 3600 // 60); return f'{h}:{m:02d}:{x % 60:05.2f}'
 def ts_srt(x): ms = int(round(x * 1000)); return f'{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}'
 
@@ -100,15 +104,17 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Loma,94,&H00FFFFFF,&H00FFFFFF,&H48000000,&H48000000,1,0,0,0,100,100,0,0,3,12,0,2,50,50,540,222
-Style: Quote,Loma,96,&H0060E8FF,&H0060E8FF,&H48000000,&H48000000,1,0,0,0,100,100,0,0,3,12,0,2,50,50,540,222
+Style: Sub,Loma,94,&H00FFFFFF,&H00FFFFFF,&H48000000,&H30000000,1,0,0,0,100,100,0,0,3,12,0,2,50,50,540,222
+Style: Quote,Loma,96,&H0060E8FF,&H0060E8FF,&H48000000,&H30000000,1,0,0,0,100,100,0,0,3,12,0,2,50,50,540,222
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 NL = chr(92) + 'N'
 for a, b, c, q in events:
-    ass += f'Dialogue: 0,{ts_ass(a)},{ts_ass(b)},{"Quote" if q else "Sub"},,0,0,0,,{{\\fad(80,60)}}{NL.join(lines(c))}\n'
+    top = any(lo <= a < hi for lo, hi in TOP)  # legend shots: orbs + labels fill the lower-middle, so subs go up top
+    pos = '\\an8' if top else ''
+    ass += f'Dialogue: 0,{ts_ass(a)},{ts_ass(b)},{"Quote" if q else "Sub"},,0,0,{330 if top else (300 if any(lo <= a < hi for lo, hi in LOW) else 0)},,{{\\fad(80,60){pos}}}{NL.join(lines(c))}\n'
 open(os.path.join(HERE, 'subs.ass'), 'w').write(ass)
 with open(os.path.join(HERE, 'subs.srt'), 'w') as f:
     for i, (a, b, c, q) in enumerate(events, 1): f.write(f'{i}\n{ts_srt(a)} --> {ts_srt(b)}\n' + '\n'.join(lines(c)) + '\n\n')

@@ -133,7 +133,7 @@ place(mus, pad([note(n) for n in [38, 39, 45]], 7.6, a=1.5, r=0.4, bright=5) * 0
 place(mus, strings_ostinato(38, 7.2, 112, 0.2) * np.linspace(0.3, 1.1, int(7.2 * SR)), 38.4)
 
 # C. "ทันใดนั้น" 45.9: hard stop, quake; war drums from the army (48.32) to the attack
-place(mus, drum(70, 35, 2.5, 1.2, 0.6, 0.8), 45.8)
+place(mus, drum(70, 35, 2.5, 0.75, 0.6, 0.8), 45.8)  # softer than the burst (QA: loudest must be the payoff)
 place(mus, pad([note(n) for n in [38, 44]], 2.6, a=0.3, r=0.6, bright=4) * 0.7, 45.9)
 beat = 60 / 104
 for k in range(int((63.1 - 48.32) / beat)):
@@ -233,8 +233,8 @@ CUES = [  # time, sfx, dB  (times on the EP.2 narration timeline)
     (0.25, 'fireball', -14), (1.68, 'flash', -8), (5.2, 'magic', -18), (10.9, 'echo', -15),
     (23.55, 'fire', -17), (24.35, 'water', -17), (25.15, 'wind', -17), (25.85, 'stomp', -14), (26.75, 'reveal', -14), (28.55, 'magic', -16),
     (34.0, 'reveal', -16), (39.3, 'thunder', -16), (41.2, 'darkfire', -16),
-    (45.75, 'quake', -9), (48.4, 'march', -14), (57.3, 'darkfire', -11), (63.95, 'fireball', -11),
-    (66.0, 'echo', -16), (68.93, 'flash', -7), (71.15, 'freeze', -12), (71.2, 'magic', -15), (75.3, 'hit', -12),
+    (45.75, 'quake', -13), (48.4, 'march', -14), (57.3, 'darkfire', -11), (63.95, 'fireball', -11),
+    (66.0, 'echo', -16), (68.93, 'flash', -3), (68.93, 'stomp', -6), (71.15, 'freeze', -12), (71.2, 'magic', -15), (75.3, 'hit', -12),
     (81.9, 'wind', -16), (83.0, 'march', -17), (88.7, 'dark', -12), (89.55, 'echo', -14),
     (92.0, 'wind', -19), (99.85, 'reveal', -14), (103.1, 'darkfire', -15), (106.6, 'dark', -13), (111.6, 'sting', -10),
 ]

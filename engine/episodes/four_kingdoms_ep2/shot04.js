@@ -32,7 +32,7 @@ export default {
   update(t, { camera, actions: A }, { stars, orbs, labels, core, coreLabel, beams, runes }) {
     // word times relative to the shot (narration 18.44 s): ไฟ 5.16, น้ำ 5.96, ลม 6.76, ดิน 7.48, ธาตุที่ห้า 8.36, สมดุล 10.2, ยึด 11.4
     const on = [5.1, 5.9, 6.7, 7.4].map((s) => A.progress(t, s - 0.1, s + 0.35, A.ease.out));
-    orbs.forEach((o, i) => { o.update(t, 0.12 + on[i] * 0.88); o.group.position.y = ORBS[i].pos[1] + Math.sin(t * 1.2 + i) * 0.15; });
+    orbs.forEach((o, i) => { o.update(t, 0.3 + on[i] * 0.7); o.group.position.y = ORBS[i].pos[1] + Math.sin(t * 1.2 + i) * 0.15; });
     labels.forEach((l, i) => { l.position.set(ORBS[i].pos[0], ORBS[i].pos[1] - 2.0, 0.4); l.material.opacity = on[i]; billboard(l, camera); });
     const five = A.progress(t, 8.25, 8.9, A.ease.back);
     core.group.scale.setScalar(Math.max(0.001, five)); core.update(t, five * 1.2);
@@ -42,7 +42,7 @@ export default {
     stars.update(t, { drift: 0.4 });
     // camera: crane down from the stars (t<4.6), then settle in front and slowly orbit
     let pos, look; const k1 = A.progress(t, 0, 4.8, A.ease.inOut), k2 = A.progress(t, 4.8, dur(4), A.ease.inOut);
-    if (t < 4.8) { pos = L3(A, [0, 34, 16], [0, 7, 31], k1); look = L3(A, [0, 30, -20], [0, 6, 0], k1); }
+    if (t < 4.8) { pos = L3(A, [0, 22, 24], [0, 7, 31], k1); look = L3(A, [0, 13, -6], [0, 6, 0], k1); }
     else { const a = A.lerp(0, 0.35, k2); pos = [Math.sin(a) * A.lerp(31, 27, k2), 7, Math.cos(a) * A.lerp(31, 27, k2)]; look = [0, 6, 0]; }
     setCam(camera, pos, look, 40, t);
   },

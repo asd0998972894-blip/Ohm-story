@@ -775,7 +775,7 @@ export function shieldBurst(parent, { color = 0xf2f6ff, r = 2.4 } = {}) {
   const halo = haloSprite(color, r * 2.6); g.add(halo);
   const rays = lightBeams(g, { n: 12, len: r * 5, color });
   const pl = new THREE.PointLight(color, 0, 30, 1.2); g.add(pl);
-  return { group: g, update(t, grow, fade = 0) {
+  return { group: g, halo, update(t, grow, fade = 0) {
     const a = grow * (1 - fade); g.scale.setScalar(Math.max(0.001, 0.2 + grow * 0.8));
     ringM.opacity = a; discM.opacity = a * (0.14 + 0.04 * Math.sin(t * 14)); halo.material.opacity = a * 0.55;
     ring.rotation.z = t * 1.5; ring2.rotation.z = -t * 2.2; rays.update(t, a); pl.intensity = a * 14;
@@ -826,15 +826,15 @@ export function elementOrb(parent, { color = 0xffffff, size = 1, seed = 1 } = {}
 }
 
 // Village the morning after: charred houses (some roofless), smoke, glowing embers.
-export function ruinedVillage(scene, lib, { seed = 41, radius = 27, n = 10 } = {}) {
+export function ruinedVillage(scene, lib, { seed = 41, radius = 27, n = 10, intact = true } = {}) {   // intact:false -> every house burnt
   const r = rng(seed), smokes = [], embers = [];
   N.ground(scene, { size: 260, color: 0x4a5a32, dirt: [{ x: 0, z: 0, r: radius - 2 }], dirtColor: 0x4a3e30, tuftArea: 90 });
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + 0.2, rr = radius + r() * 5, x = Math.sin(a) * rr, z = Math.cos(a) * rr;
     if (Math.abs(z) > radius * 0.6 && Math.abs(x) < 10) continue;
-    const s = 0.9 + r() * 0.3, burnt = i % 3 !== 1;
+    const s = 0.9 + r() * 0.3, burnt = !intact || i % 3 !== 1;
     const hs = house(scene, x, z, { wall: burnt ? 0x4a4038 : 0xa89a7a, roof: burnt ? 0x1e1814 : 0x5a3a2a, ry: a + Math.PI, s, lit: false });
-    if (burnt && i % 2 === 0) { hs.children.forEach((o) => { if (o.position.y > 3.2 * 1) o.visible = false; }); hs.rotation.z = (r() - 0.5) * 0.06; }  // roof gone
+    if (burnt && (!intact || i % 2 === 0)) { hs.children.forEach((o) => { if (o.position.y > 3.2 * 1) o.visible = false; }); hs.rotation.z = (r() - 0.5) * 0.06; }  // roof gone
     if (burnt) { smokes.push(smoke(scene, { x: x * 0.97, y: 7 * s, z: z * 0.97, size: 4, h: 22, seed: i + 1, color: 0x55504c, opacity: 0.45 }));
       embers.push(fire(scene, { x: x * 0.9, y: 0.3, z: z * 0.9, n: 6, size: 0.6, h: 0.8, spread: 2, light: 3, seed: i + 9 })); }
     if (i % 2) { const b = N.mesh(new THREE.BoxGeometry(2.4, 0.3, 0.3), N.envMat('wood', 0x1a1410)); b.position.set(x * 0.75, 0.15, z * 0.75); b.rotation.y = r() * 3; scene.add(b); }
