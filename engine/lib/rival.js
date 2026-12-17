@@ -1,7 +1,7 @@
 // RED (เรด): Ohm's recurring rival for the "spin battle" series.
 // Same blocky build and the SAME rig/joint names as Ohm (lib/ohm.js), so every pose in actions.js works on him.
 // Two looks (same face, build and rig):
-//  'white' (DEFAULT from EP2 on, locked in characters/red/red_character_bible.md): Ohm's opposite pole.
+//  'white' (DEFAULT from EP2 on, locked in formats/spin_battle/characters/red/red_character_bible.md): Ohm's opposite pole.
 //     Ohm is black, Red is white: silver-white spiky hair with red tips, RED headband, white bomber with red stripes,
 //     charcoal tee, white cargo pants, red-and-white high-tops, amber eyes, cheek scar.
 //  'ep1': the first look (black hair, red bomber, white headband, dark jeans), kept so EP1 re-renders the same.

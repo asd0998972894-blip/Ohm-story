@@ -2,7 +2,7 @@
 // Polarity: Ohm = black, Red = white, Viewer = Red's opposite: dark graphite hoodie with the HOOD UP and one neon
 // accent colour (the viewer's own colour). Same blocky build and the SAME rig/joint names as Ohm, so every pose works.
 // Per-viewer options: name (floating @tag), accent colour, skin, hair (fringe under the hood), eye colour.
-// Locked look: characters/viewer/viewer_character_bible.md
+// Locked look: formats/spin_battle/characters/viewer/viewer_character_bible.md
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 

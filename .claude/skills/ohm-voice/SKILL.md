@@ -18,7 +18,8 @@ All settings live in `characters/ohm/voice/ohm_voice.json`; reference samples si
 
 ## Steps
 0. **Read `characters/ohm/voice/ohm_sound_style.md` first**: the locked delivery, line-writing rules, emotion tags,
-   ending lines, music and SFX style. Write the script to match it; listen to the reference mp3s there.
+   and general music/SFX principles. Then read the chosen format's guide (`formats/story/FORMAT.md` or
+   `formats/spin_battle/FORMAT.md` + `SOUND.md`) for that format's ending lines, music and SFX.
 1. **Script first.** Split the narration into short lines, one per visual beat (a wheel stop, a hit, a reveal).
    Put `...` before a reveal word: the pause shows where the reveal starts, so the visual can land on it.
    Give each line an id (`h1`, `r1a`, `f3`, `e1`...).
