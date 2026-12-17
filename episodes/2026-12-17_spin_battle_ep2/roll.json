@@ -1,0 +1,315 @@
+{
+ "seed": "8b78c3df90192924561bb6f37d3e22c1",
+ "trial": false,
+ "rolledAt": "2026-12-17T07:49:51.357Z",
+ "names": [
+  "โอม",
+  "เรด"
+ ],
+ "fighters": [
+  {
+   "name": "โอม",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โครงกระดูก",
+     "icon": "💀",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำแข็ง",
+     "icon": "❄️",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบเพลิง",
+     "icon": "⚔️",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 5,
+  "final": {
+   "โอม": 0,
+   "เรด": 76
+  },
+  "maxHp": {
+   "โอม": 136,
+   "เรด": 170
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 157
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "weapon",
+    "dmg": 23,
+    "el": "fire",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 113
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 144
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 136
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "power",
+    "dmg": 28,
+    "el": "fire",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 85
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 80
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 124
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "weapon",
+    "dmg": 27,
+    "el": "fire",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 53
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "โอม"
+   },
+   {
+    "t": "ult",
+    "who": "โอม",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 36,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 88
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "power",
+    "dmg": 27,
+    "el": "fire",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 26
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 21
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "โอม"
+   },
+   {
+    "t": "hit",
+    "who": "โอม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 76
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "โอม",
+    "kind": "weapon",
+    "dmg": 28,
+    "el": "fire",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "โอม"
+   }
+  ]
+ }
+}
