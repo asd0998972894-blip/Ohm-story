@@ -24,7 +24,7 @@ python3 $S --narration voice.wav --music-cues cues.csv --sfx sfx.csv --out mix.w
 ```
 
 ### Cue files (CSV, `#` lines are comments)
-`cues.csv` → `start_sec,end_sec,file,volume_db`
+`cues.csv` → `start_sec,end_sec,file,volume_db[,fade_in,fade_out]` (fades optional, seconds; a tiny fade_out such as 0.05 makes a hard cut on a story hit)
 ```
 0,18.5,music/mystery.mp3,-18
 18.5,52,music/tension.mp3,-17

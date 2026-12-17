@@ -8,3 +8,4 @@ __pycache__/
 node_modules/
 .claude/kit/.venv/
 .claude/kit/vendor/
+episodes/**/audio/derived/

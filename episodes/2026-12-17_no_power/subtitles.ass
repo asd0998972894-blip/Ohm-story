@@ -1,0 +1,55 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Title,Loma,132,&H00FFFFFF,&H00FFFFFF,&H00401A2A,&H00000000,-1,0,0,0,100,100,2,0,1,7,0,5,60,60,0,1
+Style: Sub,Loma,84,&H00FFFFFF,&H00FFFFFF,&H00141018,&H96000000,-1,0,0,0,100,100,0,0,1,6,3,5,60,60,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.10,0:00:00.95,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ในเมืองนี้
+Dialogue: 0,0:00:01.21,0:00:02.66,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ทุกคนจะได้รับพลังวิเศษ
+Dialogue: 0,0:00:03.05,0:00:04.03,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ตอนอายุสิบห้า...
+Dialogue: 0,0:00:04.76,0:00:05.36,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}แต่ผม...
+Dialogue: 0,0:00:05.69,0:00:06.45,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ไม่มี
+Dialogue: 0,0:00:06.81,0:00:07.98,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}วันเกิดสิบห้าปี
+Dialogue: 0,0:00:08.15,0:00:10.07,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ทุกคนต้องไปแตะ\Nคริสตัลกลางเมือง
+Dialogue: 0,0:00:10.28,0:00:11.56,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}เพื่อนผมได้พลังไฟ
+Dialogue: 0,0:00:11.75,0:00:12.74,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}อีกคนลอยได้
+Dialogue: 0,0:00:12.94,0:00:14.81,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}คนข้างหลังผม\Nเรียกสายฟ้าได้
+Dialogue: 0,0:00:15.24,0:00:16.25,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ถึงตาผม...
+Dialogue: 0,0:00:16.58,0:00:17.73,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ผมวางมือลงไป
+Dialogue: 0,0:00:18.33,0:00:18.98,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}คริสตัล
+Dialogue: 0,0:00:19.27,0:00:20.45,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ไม่ส่องแสงเลย
+Dialogue: 0,0:00:20.88,0:00:21.79,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ตั้งแต่วันนั้น
+Dialogue: 0,0:00:21.98,0:00:23.46,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ผมกลายเป็น\Nคนเดียวในเมือง
+Dialogue: 0,0:00:23.56,0:00:24.41,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ที่ไม่มีพลัง
+Dialogue: 0,0:00:24.65,0:00:26.26,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ทุกคนลอยผ่านหัวผมไป
+Dialogue: 0,0:00:26.49,0:00:27.37,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}บางคนหัวเราะ
+Dialogue: 0,0:00:27.63,0:00:28.60,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}บางคนสงสาร
+Dialogue: 0,0:00:28.84,0:00:29.77,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ผมเลยเลิกหวัง...
+Dialogue: 0,0:00:30.32,0:00:31.75,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}แล้วเรียนรู้\Nที่จะใช้ชีวิต
+Dialogue: 0,0:00:31.94,0:00:33.22,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ด้วยสองมือของตัวเอง
+Dialogue: 0,0:00:33.67,0:00:34.33,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}จนวันหนึ่ง
+Dialogue: 0,0:00:34.47,0:00:36.69,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}พลังไฟของเด็กคนหนึ่ง\Nควบคุมไม่ได้
+Dialogue: 0,0:00:36.89,0:00:38.06,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ไฟลุกไปทั้งถนน
+Dialogue: 0,0:00:38.26,0:00:40.36,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}คนที่มีพลังทุกคน\Nพยายามหยุดมัน
+Dialogue: 0,0:00:40.53,0:00:42.74,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}แต่ยิ่งใช้พลัง
+Dialogue: 0,0:00:43.13,0:00:44.06,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ไฟก็ยิ่งแรงขึ้น
+Dialogue: 0,0:00:44.53,0:00:45.97,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ผมเดินเข้าไป...
+Dialogue: 0,0:00:46.10,0:00:47.05,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}และทุกที่\Nที่ผมเดินผ่าน
+Dialogue: 0,0:00:47.52,0:00:48.79,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ไฟก็ดับลง
+Dialogue: 0,0:00:49.06,0:00:50.22,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ตอนนั้นผมถึงเข้าใจ
+Dialogue: 0,0:00:50.65,0:00:51.59,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ผมไม่ได้ไม่มีพลัง...
+Dialogue: 0,0:00:51.78,0:00:52.40,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}พลังของผม
+Dialogue: 0,0:00:52.45,0:00:53.86,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}คือ ทำให้\Nพลังของทุกคน
+Dialogue: 0,0:00:54.07,0:00:54.90,Sub,,0,0,0,,{\an5\pos(540,360)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}หายไป
+Dialogue: 0,0:00:55.37,0:00:56.31,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}และตั้งแต่วันนั้น...
+Dialogue: 0,0:00:56.64,0:00:57.44,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}คนทั้งเมือง
+Dialogue: 0,0:00:57.66,0:00:58.70,Sub,,0,0,0,,{\an5\pos(540,1310)\fad(70,90)\fscx92\fscy92\t(0,120,\fscx100\fscy100)}ก็เริ่มกลัวผม
+Dialogue: 1,0:00:58.85,0:01:00.00,Title,,0,0,0,,{\an5\pos(540,1330)\fad(250,0)\blur1.5\3c&H7A2C5A&\fscx88\fscy88\t(0,500,\fscx100\fscy100)}เด็กไร้พลัง{\fs64\3c&H401A2A&}\N· ภาค 1 ·

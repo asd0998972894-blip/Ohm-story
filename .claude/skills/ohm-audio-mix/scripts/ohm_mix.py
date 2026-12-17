@@ -8,7 +8,8 @@ Examples
   python3 ohm_mix.py --narration voice.wav --music bgm.mp3 --sfx sfx.csv --out mix.wav
 
 Music can also be a list of cues (music changes mood during the story):
-  --music-cues cues.csv      columns: start_sec,end_sec,file,volume_db
+  --music-cues cues.csv      columns: start_sec,end_sec,file,volume_db[,fade_in,fade_out]
+                             (optional fades in seconds; e.g. fade_out 0.05 = hard cut on a story hit)
 
 SFX CSV columns: time_sec,file,volume_db   (lines starting with # are ignored)
 """
@@ -74,21 +75,25 @@ def main():
     # Music bed.
     music_parts = []
     if a.music:
-        music_parts.append((0.0, total, a.music, a.music_db))
+        music_parts.append((0.0, total, a.music, a.music_db, None, None))
     if a.music_cues:
         for r in read_csv(a.music_cues):
-            music_parts.append((float(r[0]), float(r[1]), r[2], float(r[3]) if len(r) > 3 else a.music_db))
+            fi = float(r[4]) if len(r) > 4 and r[4] else None
+            fo = float(r[5]) if len(r) > 5 and r[5] else None
+            music_parts.append((float(r[0]), float(r[1]), r[2], float(r[3]) if len(r) > 3 else a.music_db, fi, fo))
 
     if music_parts:
         labels = []
-        for n, (start, end, path, db) in enumerate(music_parts):
+        for n, (start, end, path, db, fi, fo) in enumerate(music_parts):
             inputs += ["-stream_loop", "-1", "-i", path]
             dur = max(0.1, end - start)
             fade = min(1.5, dur / 4)
+            fi = fade if fi is None else min(fi, dur / 2)
+            fo = fade if fo is None else min(fo, dur / 2)
             chains.append(
                 f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,"
                 f"atrim=0:{dur:.3f},asetpts=PTS-STARTPTS,volume={db}dB,"
-                f"afade=t=in:d={fade:.2f},afade=t=out:st={dur - fade:.3f}:d={fade:.2f},"
+                f"afade=t=in:d={fi:.3f},afade=t=out:st={dur - fo:.3f}:d={fo:.3f},"
                 f"adelay={int(start * 1000)}:all=1[m{n}]"
             )
             labels.append(f"[m{n}]")
