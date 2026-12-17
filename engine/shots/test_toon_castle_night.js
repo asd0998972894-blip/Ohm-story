@@ -10,14 +10,14 @@ export default {
     T.toonLighting(stage, lights, 'night');
     const K = T.kingdom(scene, { mode: 'night', seed: 1 });
     const top = K.castle.spireTop;
-    const beam = T.energyBeam(scene, { from: [top.x, top.y - 2, top.z], to: [top.x - 6, 230, top.z - 60], color: 0xff3344, width: 0.9 });
+    const beam = T.energyBeam(scene, { from: [top.x, top.y - 6, top.z], to: [top.x - 20, 700, top.z - 180], color: 0xff3344, width: 2.6 });
     const circle = T.magicCircle(scene, { x: 0, z: 2, radius: 7, color: 0xff2a3a });
-    const rift = T.rift(scene, { position: [-46, 26, -30], height: 26, width: 9 });
+    const rift = T.rift(scene, { position: [-130, 75, -110], height: 75, width: 26 });
     rift.mesh.rotation.y = 0.6;
-    const bolt = T.lightning(scene, { from: [70, 90, -60], to: [52, 0, -40], seed: 4 });
-    const fires = [[-40, 46], [34, 58], [-58, -8], [60, 10]].map(([x, z], i) => T.toonFire(scene, { x, z, scale: 2.2, seed: i + 1 }));
+    const bolt = T.lightning(scene, { from: [220, 280, -200], to: [160, 0, -130], seed: 4, width: 1.0 });
+    const fires = [[-120, 140], [100, 175], [-175, -25], [180, 30]].map(([x, z], i) => T.toonFire(scene, { x, z, scale: 6, seed: i + 1 }));
     const dust = T.floaters(scene, { center: [0, 0, 4], area: 34, height: 10, color: 0xffc880, size: 0.12, count: 220 });
-    const dof = T.cinematicDOF(stage, { focus: 120, aperture: 0.0002, maxblur: 0.02 });
+    const dof = T.cinematicDOF(stage, { focus: 450, aperture: 0.0002, maxblur: 0.02 });
     const ohm = createOhm(); ohm.root.position.set(0, 0, 2); scene.add(ohm.root);
     return { ohm, beam, circle, rift, bolt, fires, dust, dof };
   },
@@ -35,13 +35,13 @@ export default {
     ohm.setExpression(t < 3.3 ? 'serious' : t < 5.2 ? 'surprised' : 'determined', A.isBlinking(t));
     // camera: aerial crane down over the town -> low angle on Ohm with the castle behind
     lib.cameraAt(camera, [
-      [0, { pos: [70, 95, 130], look: [0, 18, -60], fov: 40 }],
-      [2.8, { pos: [5, 4, 24], look: [0, 9, -30], fov: 38 }],
+      [0, { pos: [210, 290, 400], look: [0, 50, -180], fov: 40 }],
+      [2.8, { pos: [6, 4, 26], look: [-12, 16, -60], fov: 38 }],
       [6, { pos: [3.5, 1.6, 13], look: [0, 6.5, 0], fov: 34 }],
     ], t);
     // depth of field: deep focus in the aerial, then focus on Ohm with the castle softly blurred
     const near = A.progress(t, 2.0, 3.2);
-    dof.focus = A.lerp(150, camera.position.distanceTo(ohm.root.position) , near);
+    dof.focus = A.lerp(450, camera.position.distanceTo(ohm.root.position), near);
     dof.aperture = A.lerp(0.00015, 0.012, near);
   },
 };

@@ -10,7 +10,34 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { rng } from './stage.js';
-import { createNoise2D, fbm } from './nature.js';
+
+// ---------- noise (deterministic simplex + fbm) ----------
+export function createNoise2D(seed = 1) {
+  const perm = new Uint8Array(512);
+  let s = seed;
+  const p = [...Array(256).keys()];
+  for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; }
+  for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+  const G2 = (3 - Math.sqrt(3)) / 6, F2 = 0.5 * (Math.sqrt(3) - 1);
+  const grad = [[1, 1], [-1, 1], [1, -1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]];
+  return (x, y) => {
+    const s0 = (x + y) * F2, i = Math.floor(x + s0), j = Math.floor(y + s0);
+    const t0 = (i + j) * G2, x0 = x - (i - t0), y0 = y - (j - t0);
+    const i1 = x0 > y0 ? 1 : 0, j1 = 1 - i1;
+    const x1 = x0 - i1 + G2, y1 = y0 - j1 + G2, x2 = x0 - 1 + 2 * G2, y2 = y0 - 1 + 2 * G2;
+    const ii = i & 255, jj = j & 255;
+    let n = 0, t;
+    if ((t = 0.5 - x0 * x0 - y0 * y0) > 0) { const g = grad[perm[ii + perm[jj]] & 7]; n += t ** 4 * (g[0] * x0 + g[1] * y0); }
+    if ((t = 0.5 - x1 * x1 - y1 * y1) > 0) { const g = grad[perm[ii + i1 + perm[jj + j1]] & 7]; n += t ** 4 * (g[0] * x1 + g[1] * y1); }
+    if ((t = 0.5 - x2 * x2 - y2 * y2) > 0) { const g = grad[perm[ii + 1 + perm[jj + 1]] & 7]; n += t ** 4 * (g[0] * x2 + g[1] * y2); }
+    return 70 * n;
+  };
+}
+export function fbm(noise, x, y, oct = 5, lac = 2, gain = 0.5) {
+  let sum = 0, amp = 1, f = 1, max = 0;
+  for (let i = 0; i < oct; i++) { sum += noise(x * f, y * f) * amp; max += amp; amp *= gain; f *= lac; }
+  return sum / max;
+}
 
 // ---------- palette ----------
 export const PALETTE = {
@@ -28,7 +55,19 @@ export const PALETTE = {
     walls: [0xf4ead4, 0xe8c898, 0xd8d0c4, 0xc8946a], roofs: [0xc83a32, 0xd86a2a, 0x3a5ab0, 0x9a3a2a],
     mountain: 0x6f9ac8, fog: 0xcfe6ff, mist: 0xffffff, magic: 0x40e8ff,
   },
+  dusk: {
+    skyTop: 0x262c6a, skyHorizon: 0xff9a66, cloud: 0xffb894, cloudDark: 0x5a3a6a,
+    stone: 0xc8b8b0, stoneDark: 0x7a6a6a, roof: 0x3a3a7a, window: 0xffc84a, lamp: 0xffb860,
+    grass: 0x3e6a34, grassVary: 0x6a8a40, plaza: 0xd0b8a8, road: 0xa8988e,
+    walls: [0xf0dcc4, 0xd8a880, 0xc8b8b0, 0xa87a5a], roofs: [0xa83028, 0xc0602a, 0x4a4a8a, 0x8a3a2a],
+    mountain: 0x5a4a7a, fog: 0x9a6a7a, mist: 0xffc0a0, magic: 0xff7a2a,
+  },
 };
+
+// ---------- world scale ----------
+// The set builders below work in metres (door 2 m, storey 3-4 m, lane 3.5 m). Ohm is 5.7 units tall, so sets are
+// placed in a group scaled by WORLD (= Roblox-like proportions: a door is a bit taller than a character).
+export const WORLD = 3;
 
 // ---------- shared time ----------
 const uTime = { value: 0 };
@@ -43,21 +82,30 @@ export function toonLighting(stage, lights, mode = 'night') {
     lights.key.color.set(0xe2e4ff); lights.key.intensity = 2.8; lights.key.position.set(-14, 26, 16);
     lights.rim.color.set(0xa07cff); lights.rim.intensity = 2.2; lights.rim.position.set(12, 10, -16);
     lights.fill.color.set(0x6a6a90); lights.fill.intensity = 0.55;
-    scene.fog = new THREE.FogExp2(PALETTE.night.fog, 0.0042);
+    scene.fog = new THREE.FogExp2(PALETTE.night.fog, 0.0042 / WORLD);
     renderer.toneMappingExposure = 1.25;
     grade.uniforms.tint.value.set(0.98, 0.97, 1.06);
+  } else if (mode === 'dusk') {
+    lights.hemi.color.set(0xffc0a0); lights.hemi.groundColor.set(0x3a2a40); lights.hemi.intensity = 1.0;
+    lights.key.color.set(0xffa868); lights.key.intensity = 3.0; lights.key.position.set(-20, 12, -18);
+    lights.rim.color.set(0xff7aa8); lights.rim.intensity = 1.6; lights.rim.position.set(14, 8, -12);
+    lights.fill.color.set(0x6a5aa0); lights.fill.intensity = 0.6;
+    scene.fog = new THREE.FogExp2(PALETTE.dusk.fog, 0.004 / WORLD);
+    renderer.toneMappingExposure = 1.1;
+    grade.uniforms.tint.value.set(1.05, 0.99, 0.96);
   } else {
     lights.hemi.color.set(0xd2ecff); lights.hemi.groundColor.set(0x6aa040); lights.hemi.intensity = 1.25;
     lights.key.color.set(0xfff0d4); lights.key.intensity = 3.2; lights.key.position.set(16, 30, 14);
     lights.rim.color.set(0xffffff); lights.rim.intensity = 0.8; lights.rim.position.set(-10, 8, -14);
     lights.fill.color.set(0xa0c4ff); lights.fill.intensity = 0.45;
-    scene.fog = new THREE.FogExp2(PALETTE.day.fog, 0.0032);
+    scene.fog = new THREE.FogExp2(PALETTE.day.fog, 0.0032 / WORLD);
     renderer.toneMappingExposure = 1.05;
     grade.uniforms.tint.value.set(1.02, 1.0, 0.98);
   }
   grade.uniforms.contrast.value = 1.1;
-  Object.assign(lights.key.shadow.camera, { left: -40, right: 40, top: 40, bottom: -40, near: 1, far: 140 });
+  Object.assign(lights.key.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 200 });
   lights.key.shadow.camera.updateProjectionMatrix();
+  stage.camera.far = 4000; stage.camera.updateProjectionMatrix();     // the world is big (WORLD scale)
 }
 
 // Film-style depth of field. Returns { pass, focus, aperture } (set focus = distance to the subject every frame).
@@ -462,7 +510,7 @@ export function lampPosts(scene, { positions, mode = 'night', height = 4.2 } = {
 export function plaza(scene, { x = 0, z = 0, radius = 16, mode = 'night', ring = true, lamps = 10 } = {}) {
   const P = PALETTE[mode] || PALETTE.night;
   const g = new THREE.Group(); g.position.set(x, 0, z);
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 96), cobbleMat(P.plaza, radius / 5, radius / 5));
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(radius, 96), cobbleMat(P.plaza, radius / 1.6, radius / 1.6));
   disc.rotation.x = -Math.PI / 2; disc.position.y = 0.05; disc.receiveShadow = true; g.add(disc);
   const inner = new THREE.Mesh(new THREE.RingGeometry(radius * 0.45, radius * 0.47, 96), mat(P.stoneDark, { rough: 0.8 }));
   inner.rotation.x = -Math.PI / 2; inner.position.y = 0.07; g.add(inner);
@@ -832,8 +880,9 @@ export function toonFire(scene, { x = 0, z = 0, y = 0, scale = 1, seed = 2 } = {
 // Castle on the north side, round plaza at the origin (Ohm's stage) on the avenue to the gate, cobble ring
 // roads and spokes with street lamps, a dense town, forest and bushes, mountains on the horizon, ground mist.
 // Example: shots/test_toon_castle_night.js
-export function kingdom(scene, { mode = 'night', seed = 1, castleZ = -62, houses = 380, trees = 420, kind, mist = true } = {}) {
-  toonSky(scene, { mode, swirl: mode === 'night' ? 0.6 : 0.15, swirlDir: [0, 0.9, -0.5], cloudCover: mode === 'night' ? 0.55 : 0.38 });
+export function kingdom(scene, { mode = 'night', seed = 1, castleZ = -62, houses = 380, trees = 420, kind, mist = true, scale = WORLD } = {}) {
+  const root = scene; scene = new THREE.Group(); scene.scale.setScalar(scale); root.add(scene);
+  toonSky(root, { mode, swirl: mode === 'night' ? 0.6 : 0.15, swirlDir: [0, 0.9, -0.5], cloudCover: mode === 'night' ? 0.55 : 0.38 });
   mountains(scene, { mode, seed: seed + 2 });
   const ground = toonGround(scene, { mode, seed: seed + 1 });
   const rd = roads(scene, { mode, rings: [62, 108], spokes: 8, spokeFrom: 22, spokeTo: 150, extra: [[0, -16, 0, castleZ + 19, 7]] });
@@ -853,5 +902,108 @@ export function kingdom(scene, { mode = 'night', seed = 1, castleZ = -62, houses
   toonTrees(scene, { positions: round.filter((_, i) => !(i % 3)), kind: mode === 'day' ? 'autumn' : 'round', mode, seed: seed + 13, scale: [0.7, 1.1] });
   bushes(scene, { positions: bush, mode, seed: seed + 14 });
   if (mist) groundMist(scene, { mode, opacity: mode === 'night' ? 0.2 : 0.12 });
-  return { ground, plaza: pl, castle: c, town, forest, roads: rd, avoid };
+  const W = (v) => v.clone().multiplyScalar(scale);
+  return { root: scene, scale, ground, plaza: pl, castle: { ...c, spireTop: W(c.spireTop), gate: W(c.gate) }, town, forest, roads: rd,
+    avoid: (x, z) => avoid(x / scale, z / scale), plazaRadius: 16 * scale };
+}
+
+// ---------- vehicles ----------
+// Toy-like low-poly cars in metres (place them inside a WORLD-scaled set, or pass scale: WORLD on their own).
+// type: 'sedan' | 'hatch' | 'pickup' | 'van' | 'taxi' | 'police'. Returns { group, wheels, update(t, { speed }) } -
+// update spins the wheels; move car.group yourself (it faces +z).
+const CAR_COLORS = [0xd83a3a, 0x3a6ad8, 0xf2c23a, 0x3ab86a, 0xf2f2f2, 0x2a2a34, 0xff8a3a, 0x8a5ad8];
+export function car(scene, { x = 0, z = 0, ry = 0, type = 'sedan', color, mode = 'day', scale = 1, seed = 1 } = {}) {
+  const r = rng(seed);
+  color = color ?? (type === 'taxi' ? 0xf2c23a : type === 'police' ? 0xf4f4f4 : CAR_COLORS[Math.floor(r() * CAR_COLORS.length)]);
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(scale);
+  const paint = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.2 });
+  const glass = new THREE.MeshStandardMaterial({ color: 0x1c2a40, roughness: 0.1, metalness: 0.5 });
+  const dark = mat(0x1a1a20, { rough: 0.7 }), chrome = mat(0xc8ccd4, { rough: 0.25 });
+  const night = mode === 'night';
+  const head = mat(0x222222, { emissive: 0xfff2c8, ei: night ? 3 : 0.4 }), tail = mat(0x330000, { emissive: 0xff2020, ei: night ? 2.5 : 0.6 });
+  const L = type === 'van' ? 4.8 : type === 'pickup' ? 5.0 : type === 'hatch' ? 3.7 : 4.4, W = 1.85;
+  const add = (geo, m, px, py, pz) => { const o = new THREE.Mesh(geo, m); o.position.set(px, py, pz); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
+  const RB = (w, h, d, rad = 0.18) => new THREE.BoxGeometry(w, h, d).toNonIndexed();
+  add(RB(W, 0.75, L), paint, 0, 0.75, 0);                                               // body
+  add(RB(W + 0.04, 0.18, L + 0.08), dark, 0, 0.42, 0);                                  // bumper line
+  if (type === 'van') add(RB(W - 0.05, 1.1, L * 0.82), paint, 0, 1.65, -L * 0.06);
+  else if (type === 'pickup') { add(RB(W - 0.1, 0.8, L * 0.38), paint, 0, 1.5, L * 0.08); add(RB(W, 0.3, L * 0.42), paint, 0, 1.25, -L * 0.28); }
+  else add(RB(W - 0.15, 0.7, type === 'hatch' ? L * 0.6 : L * 0.5), paint, 0, 1.45, type === 'hatch' ? -L * 0.1 : -L * 0.05);
+  // windows
+  const cabZ = type === 'van' ? -L * 0.06 : type === 'pickup' ? L * 0.08 : type === 'hatch' ? -L * 0.1 : -L * 0.05;
+  const cabL = type === 'van' ? L * 0.82 : type === 'pickup' ? L * 0.38 : type === 'hatch' ? L * 0.6 : L * 0.5;
+  const cabY = type === 'van' ? 1.75 : 1.48, cabH = type === 'van' ? 0.7 : 0.5;
+  add(new THREE.PlaneGeometry(W - 0.35, cabH), glass, 0, cabY, cabZ + cabL / 2 + 0.01);
+  const back = add(new THREE.PlaneGeometry(W - 0.35, cabH), glass, 0, cabY, cabZ - cabL / 2 - 0.01); back.rotation.y = Math.PI;
+  for (const sx of [-1, 1]) { const w = add(new THREE.PlaneGeometry(cabL - 0.3, cabH), glass, sx * ((W - 0.15) / 2 + 0.01), cabY, cabZ); w.rotation.y = sx * Math.PI / 2; }
+  // lights, grille, plates, mirrors
+  for (const sx of [-0.62, 0.62]) { add(RB(0.42, 0.2, 0.06), head, sx, 0.88, L / 2 + 0.01); add(RB(0.38, 0.18, 0.06), tail, sx, 0.88, -L / 2 - 0.01); add(RB(0.12, 0.1, 0.3), paint, sx * 1.55, 1.25, cabZ + cabL / 2 - 0.2); }
+  add(RB(0.8, 0.2, 0.05), dark, 0, 0.7, L / 2 + 0.02); add(RB(0.5, 0.14, 0.04), chrome, 0, 0.5, L / 2 + 0.05);
+  if (type === 'taxi') add(RB(0.6, 0.22, 0.3), mat(0xffee88, { emissive: 0xffd040, ei: night ? 2 : 0.5 }), 0, cabY + cabH / 2 + 0.12, cabZ);
+  if (type === 'police') { add(RB(0.5, 0.18, 0.3), mat(0x200000, { emissive: 0xff2020, ei: 2.5 }), -0.3, cabY + cabH / 2 + 0.1, cabZ); add(RB(0.5, 0.18, 0.3), mat(0x000020, { emissive: 0x2060ff, ei: 2.5 }), 0.3, cabY + cabH / 2 + 0.1, cabZ); add(RB(W + 0.02, 0.3, L * 0.5), mat(0x1a1a2a, { rough: 0.4 }), 0, 0.8, 0); }
+  // wheels
+  const wheels = [];
+  const tyre = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 14); tyre.rotateZ(Math.PI / 2);
+  const hub = new THREE.CylinderGeometry(0.2, 0.2, 0.3, 8); hub.rotateZ(Math.PI / 2);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+    const wg = new THREE.Group(); wg.position.set(sx * (W / 2 - 0.08), 0.38, sz * L * 0.32); g.add(wg);
+    const t1 = new THREE.Mesh(tyre, dark); t1.castShadow = true; wg.add(t1); wg.add(new THREE.Mesh(hub, chrome)); wheels.push(wg);
+  }
+  scene.add(g);
+  return { group: g, wheels, length: L, update(t, { speed = 0 } = {}) { for (const w of wheels) w.rotation.x = (t * speed) / 0.38; } };
+}
+
+// ---------- modern street set ----------
+// Asphalt with lane markings, raised sidewalks with curbs, lamps, trees, houses on both sides, parked cars,
+// mountains and sky. The road runs along z through the origin; Ohm can stand on a sidewalk (x = ±sidewalk centre).
+const asphaltC = () => pairCanvases('asphaltC', 256, (g, h, S) => {
+  const r = rng(91);
+  g.fillStyle = '#5a5a62'; g.fillRect(0, 0, S, S); h.fillStyle = '#808080'; h.fillRect(0, 0, S, S);
+  for (let i = 0; i < 1800; i++) { const v = 70 + Math.floor(r() * 60); g.fillStyle = `rgb(${v},${v},${v + 6})`; const x = r() * S, y = r() * S, s = 1 + r() * 2.5; g.fillRect(x, y, s, s); h.fillStyle = r() < 0.5 ? '#9a9a9a' : '#666'; h.fillRect(x, y, s, s); }
+  for (let i = 0; i < 6; i++) { g.strokeStyle = 'rgba(30,30,34,0.5)'; g.lineWidth = 1.5; g.beginPath(); let x = r() * S, y = r() * S; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 30; y += r() * 20; g.lineTo(x, y); } g.stroke(); }
+});
+export function street(scene, { mode = 'day', length = 260, lane = 3.6, lanes = 2, sidewalk = 3, houses = true, carsParked = 10, keepClear = [-14, 16], seed = 4, scale = WORLD, mountainsOn = true, mist = false } = {}) {
+  const P = PALETTE[mode] || PALETTE.day;
+  const root = scene; scene = new THREE.Group(); scene.scale.setScalar(scale); root.add(scene);
+  toonSky(root, { mode, cloudCover: mode === 'night' ? 0.5 : 0.36, swirl: 0.1 });
+  if (mountainsOn) mountains(scene, { mode, seed: seed + 2, radius: 300 });
+  toonGround(scene, { mode, seed: seed + 1, flatRadius: 120 });
+  const roadW = lane * lanes, half = roadW / 2, r = rng(seed);
+  const at = pairTex('asphalt', asphaltC(), roadW / 4, length / 4);
+  const road = new THREE.Mesh(new THREE.PlaneGeometry(roadW, length), mat(0x8a8a92, { rough: 0.92, map: at.map, bump: at.bump, bumpScale: 1.5 }));
+  road.rotation.x = -Math.PI / 2; road.position.y = 0.02; road.receiveShadow = true; scene.add(road);
+  const B = new Batch(), paint = mat(0xf4f4ec, { rough: 0.6 }), yellow = mat(0xf2c23a, { rough: 0.6 });
+  for (let zz = -length / 2 + 2; zz < length / 2; zz += 6) B.add(new THREE.BoxGeometry(0.15, 0.02, 3), lanes > 1 ? yellow : paint, M4(0, 0.03, zz));   // centre dashes
+  for (const sx of [-1, 1]) B.add(new THREE.BoxGeometry(0.14, 0.02, length), paint, M4(sx * (half - 0.3), 0.03, 0));        // edge lines
+  for (let k = 0; k < 7; k++) B.add(new THREE.BoxGeometry(0.5, 0.02, 3), paint, M4(-half + 0.6 + k * (roadW - 1.2) / 6, 0.03, 12));   // zebra crossing
+  const swM = cobbleMat(P.plaza, sidewalk / 1.5, length / 1.5), curb = stoneMat(P.stoneDark, 1, length / 2);
+  for (const sx of [-1, 1]) {
+    B.add(new THREE.BoxGeometry(sidewalk, 0.18, length), swM, M4(sx * (half + sidewalk / 2), 0.09, 0));
+    B.add(new THREE.BoxGeometry(0.25, 0.22, length), curb, M4(sx * (half + 0.12), 0.11, 0));
+  }
+  B.build(scene);
+  const lamps = [], treesP = [], bushP = [];
+  for (let zz = -length / 2 + 8; zz < length / 2; zz += 16) for (const sx of [-1, 1]) { lamps.push([sx * (half + 0.6), zz]); treesP.push([sx * (half + sidewalk - 0.8), zz + 8]); }
+  lampPosts(scene, { mode, positions: lamps });
+  toonTrees(scene, { positions: treesP, kind: 'round', mode, seed: seed + 3, scale: [0.6, 0.8] });
+  if (houses) {
+    const HB = new Batch();
+    for (const sx of [-1, 1]) for (let zz = -length / 2 + 6; zz < length / 2 - 4; zz += 9 + r() * 3) {
+      const x = sx * (half + sidewalk + 6 + r() * 2);
+      houseInto(HB, P, r, { x, z: zz, ry: sx > 0 ? -Math.PI / 2 : Math.PI / 2, lit: mode === 'night' ? r() < 0.8 : false, kind: 'house' });
+      if (r() < 0.6) bushP.push([sx * (half + sidewalk + 1.4), zz + 3]);
+    }
+    HB.build(scene);
+  }
+  bushes(scene, { positions: bushP, mode, seed: seed + 5, scale: [0.5, 0.8] });
+  const far = []; for (let i = 0; i < 300; i++) { const x = (r() < 0.5 ? -1 : 1) * (35 + r() * 120), zz = (r() - 0.5) * length * 1.6; far.push([x, zz]); }
+  toonTrees(scene, { positions: far, kind: 'pine', mode, seed: seed + 6, scale: [1.0, 1.7] });
+  const parked = [];
+  for (let i = 0; i < carsParked; i++) {
+    const sx = i % 2 ? 1 : -1, zz = -length / 2 + 15 + r() * (length - 30);
+    if (Math.abs(zz - 12) < 6 || (zz > keepClear[0] && zz < keepClear[1])) continue;
+    parked.push(car(scene, { x: sx * (half - 1.3), z: zz, ry: sx > 0 ? Math.PI : 0, type: ['sedan', 'hatch', 'van', 'pickup', 'taxi'][Math.floor(r() * 5)], mode, seed: seed + 20 + i }));
+  }
+  if (mist) groundMist(scene, { mode, opacity: 0.1 });
+  return { root: scene, scale, half, sidewalkX: (half + sidewalk / 2) * scale, laneX: (lane / 2) * scale, parked };
 }

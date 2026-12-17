@@ -3,7 +3,7 @@ export default {
   duration: 7.2,
   mood: 'studio',
   setup({ scene, createOhm, lib }) {
-    lib.ground(scene, { size: 80, color: 0x2a2c34, studs: false });
+    lib.ground(scene, { size: 80, color: 0x2a2c34 });
     const o = createOhm(); o.root.rotation.y = -0.35; scene.add(o.root);
     return { o };
   },

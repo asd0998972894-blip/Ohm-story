@@ -3,7 +3,7 @@ import { createViewer, VIEWER_ACCENTS as A, VIEWER_SKINS as S } from '../lib/vie
 export default {
   duration: 2, mood: 'studio',
   setup({ scene, lib }) {
-    lib.ground(scene, { size: 80, color: 0x2a2c36, studs: false });
+    lib.ground(scene, { size: 80, color: 0x2a2c36 });
     const vs = [
       createViewer({ name: '@mint', accent: A.green, skin: S.light, hair: 0x2a1a12 }),
       createViewer({ name: '@ploy', accent: A.pink, skin: S.medium, hair: 0x5a3020 }),

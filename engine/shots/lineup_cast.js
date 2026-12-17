@@ -7,7 +7,7 @@ const angAt = (t) => { for (let i = 0; i < ANG.length - 1; i++) { const [t0, a0]
 export default {
   duration: 5, mood: 'studio',
   setup({ scene, createOhm, lib }) {
-    lib.ground(scene, { size: 80, color: 0x2a2c36, studs: false });
+    lib.ground(scene, { size: 80, color: 0x2a2c36 });
     const ohm = createOhm(); const red = createRival(); const viewer = createViewer({ name: '@ชื่อคนดู', accent: VIEWER_ACCENTS.cyan });
     const cast = [red, ohm, viewer];
     cast.forEach((c, i) => { c.root.position.set((i - 1) * 4.6, 0, 0); scene.add(c.root); });

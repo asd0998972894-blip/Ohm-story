@@ -20,12 +20,12 @@ export default {
     ohm.setPose(A.addPose(A.addPose(pose, waveSwing), A.idle(t)));
     ohm.setExpression('happy', A.isBlinking(t));
     lib.cameraAt(camera, [
-      [0, { pos: [28, 22, 58], look: [-6, 6, -30], fov: 40 }],
-      [2, { pos: [5, 3.2, 24], look: [-4.5, 6, -20], fov: 38 }],
+      [0, { pos: [84, 66, 175], look: [-15, 14, -90], fov: 40 }],
+      [2, { pos: [5, 3.2, 24], look: [-14, 12, -60], fov: 38 }],
       [5, { pos: [2.5, 3.4, 15], look: [-2, 5, -5], fov: 34 }],
     ], t);
     const near = A.progress(t, 1.2, 2.2);
-    dof.focus = A.lerp(80, camera.position.distanceTo(ohm.root.position), near);
+    dof.focus = A.lerp(250, camera.position.distanceTo(ohm.root.position), near);
     dof.aperture = A.lerp(0.00015, 0.012, near);
   },
 };

@@ -3,7 +3,7 @@
 ระบบผลิตวิดีโอ AI Storytelling สไตล์ Roblox 3D Cinematic สำหรับ YouTube Shorts / TikTok (แนวตั้ง 9:16)
 
 ## โครงสร้าง
-- `engine/`: ระบบสร้างแอนิเมชัน 3D ของโอมด้วยโค้ด (ดู `engine/README.md`) มีคลิปตัวอย่าง `engine/demo_forest_walk.mp4`
+- `engine/`: ระบบสร้างแอนิเมชัน 3D ของโอมด้วยโค้ด (ดู `engine/README.md`) ฉากทุกฉากใช้สไตล์มาตรฐาน Toon World (`engine/lib/toonworld.js`, คู่มือ `docs/style/toon_world_style.md`)
 - `characters/ohm/`: ตัวละครหลัก "โอม" (ใช้ทุกเรื่อง)
   - `ohm_reference_turnaround.png`: ภาพอ้างอิงหลัก
   - `ohm_character_bible.md`: กฎและรายละเอียดตัวละคร
