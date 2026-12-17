@@ -11,4 +11,5 @@ node_modules/
 # generated audio (rebuild with the episode's audio/build_audio.py; keep vo/*.mp3 because they cost credits)
 episodes/**/audio/vo_proc/
 episodes/**/audio/*.wav
+episodes/**/audio/scene*/
 episodes/**/thumbnail/*.png

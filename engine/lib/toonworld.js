@@ -62,6 +62,14 @@ export const PALETTE = {
     walls: [0xf0dcc4, 0xd8a880, 0xc8b8b0, 0xa87a5a], roofs: [0xa83028, 0xc0602a, 0x4a4a8a, 0x8a3a2a],
     mountain: 0x5a4a7a, fog: 0x9a6a7a, mist: 0xffc0a0, magic: 0xff7a2a,
   },
+  // stormy battlefield night (dragon scenes): ember-red horizon, dark violet clouds, scorched rock instead of grass
+  storm: {
+    skyTop: 0x0e0814, skyHorizon: 0x8a2a2a, cloud: 0x6a3a5a, cloudDark: 0x1a0c1e,
+    stone: 0x8a8494, stoneDark: 0x4a4554, roof: 0x2a2a4a, window: 0xffa03a, lamp: 0xff9a40,
+    grass: 0x34303c, grassVary: 0x4e4756, plaza: 0x6e6878, road: 0x5a5464,
+    walls: [0x8a8090, 0x6a6070, 0x7a7080, 0x5a5060], roofs: [0x4a2a2a, 0x3a2a3a, 0x2a2a4a, 0x4a3a2a],
+    mountain: 0x3e2a48, fog: 0x2a1222, mist: 0x8a4a5a, magic: 0xff4a2a,
+  },
 };
 
 // ---------- world scale ----------
@@ -93,6 +101,14 @@ export function toonLighting(stage, lights, mode = 'night') {
     scene.fog = new THREE.FogExp2(PALETTE.dusk.fog, 0.004 / WORLD);
     renderer.toneMappingExposure = 1.1;
     grade.uniforms.tint.value.set(1.05, 0.99, 0.96);
+  } else if (mode === 'storm') {
+    lights.hemi.color.set(0xa890c0); lights.hemi.groundColor.set(0x3a1a1e); lights.hemi.intensity = 1.0;
+    lights.key.color.set(0xd8d0ff); lights.key.intensity = 2.4; lights.key.position.set(-16, 26, -14);
+    lights.rim.color.set(0xff5a2a); lights.rim.intensity = 2.8; lights.rim.position.set(10, 8, 18);
+    lights.fill.color.set(0x7a5a8a); lights.fill.intensity = 1.0;
+    scene.fog = new THREE.FogExp2(PALETTE.storm.fog, 0.004 / WORLD);
+    renderer.toneMappingExposure = 1.45;
+    grade.uniforms.tint.value.set(1.04, 0.98, 1.02);
   } else {
     lights.hemi.color.set(0xd2ecff); lights.hemi.groundColor.set(0x6aa040); lights.hemi.intensity = 1.25;
     lights.key.color.set(0xfff0d4); lights.key.intensity = 3.2; lights.key.position.set(16, 30, 14);
@@ -102,7 +118,7 @@ export function toonLighting(stage, lights, mode = 'night') {
     renderer.toneMappingExposure = 1.05;
     grade.uniforms.tint.value.set(1.02, 1.0, 0.98);
   }
-  grade.uniforms.contrast.value = 1.1;
+  grade.uniforms.contrast.value = mode === 'storm' ? 1.0 : 1.1;     // dark scenes: no contrast crush (it clips dark hues to pure green)
   Object.assign(lights.key.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 200 });
   lights.key.shadow.camera.updateProjectionMatrix();
   stage.camera.far = 4000; stage.camera.updateProjectionMatrix();     // the world is big (WORLD scale)
@@ -1006,4 +1022,122 @@ export function street(scene, { mode = 'day', length = 260, lane = 3.6, lanes = 
   }
   if (mist) groundMist(scene, { mode, opacity: 0.1 });
   return { root: scene, scale, half, sidewalkX: (half + sidewalk / 2) * scale, laneX: (lane / 2) * scale, parked };
+}
+
+
+// ---------- ready-made set: ruined mountain-top battlefield (dragon fights) ----------
+// A flat, cracked plateau on a mountain peak: broken temple columns and toppled drums, an old cracked stone
+// floor (Ohm's stage at the origin), scattered boulders, lost swords and shields stuck in the ground, glowing
+// lava cracks, small fires, embers, mist and lower peaks all around under a storm sky.
+// Keep-clear corridor: |x| < clearX metres for z between clearZ[0] and clearZ[1] (camera behind Ohm, foe in front);
+// keepClear: extra [x, z, radius] circles in metres (camera spots) with no props.
+// Example: episodes/weakest_class_dragon/shot01.js
+export function ruinedPeak(scene, { mode = 'storm', seed = 3, scale = WORLD, clearX = 7, clearZ = [-14, 46], keepClear = [], swirl = 0.8 } = {}) {
+  const root = scene; scene = new THREE.Group(); scene.scale.setScalar(scale); root.add(scene);
+  const P = PALETTE[mode] || PALETTE.storm, r = rng(seed), noise = createNoise2D(seed);
+  toonSky(root, { mode, swirl, swirlDir: [0, 0.8, 1], cloudCover: 0.62, speed: 1.6, stars: false });
+  const lower = new THREE.Group(); lower.position.y = -55; scene.add(lower);
+  mountains(lower, { mode, radius: 170, count: 16, height: [60, 120], seed: seed + 1 });
+  mountains(lower, { mode, radius: 300, count: 20, height: [80, 150], seed: seed + 2 });
+  // plateau: flat in the middle, dropping away like a peak beyond ~40 m
+  const heightAt = (x, z) => {
+    const d = Math.hypot(x, z * 0.85), n = fbm(noise, x * 0.05, z * 0.05, 4);
+    const edge = Math.max(0, d - 40);
+    return (d < 12 ? 0 : (n - 0.5) * Math.min(1, (d - 12) / 14) * 1.6) - Math.pow(edge, 1.35) * 0.5 + (edge > 0 ? (n - 0.5) * edge * 0.35 : 0);
+  };
+  const geo = new THREE.PlaneGeometry(300, 300, 150, 150); geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3);
+  const ca = new THREE.Color(P.grass), cb = new THREE.Color(P.grassVary), scorch = new THREE.Color(0x1e1a22), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i); pos.setY(i, heightAt(x, z));
+    c.copy(ca).lerp(cb, 0.5 + 0.6 * (fbm(noise, x * 0.12 + 7, z * 0.12, 3) - 0.5));
+    c.lerp(scorch, Math.max(0, fbm(noise, x * 0.04 - 3, z * 0.04 + 5, 3) - 0.45) * 1.6);
+    col.set([c.r, c.g, c.b], i * 3);
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.computeVertexNormals();
+  const ground = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, flatShading: true }));
+  ground.receiveShadow = true; scene.add(ground);
+
+  const B = new Batch();
+  const clear = (x, z, m = 0) => (Math.abs(x) < clearX + m && z > clearZ[0] - m && z < clearZ[1] + m) || keepClear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr + m);
+  // old cracked temple floor around the origin: big flagstones, some missing, some tilted
+  const flag = cobbleMat(P.road, 1, 1), flagDark = cobbleMat(P.stoneDark, 1, 1);
+  for (let gx = -6; gx <= 6; gx++) for (let gz = -6; gz <= 6; gz++) {
+    const x = gx * 2.1 + (r() - 0.5) * 0.2, z = gz * 2.1 + (r() - 0.5) * 0.2, d = Math.hypot(x, z);
+    if (d > 13 || (d > 6 && r() < (d - 6) / 9)) continue;
+    const tilt = d > 5 && r() < 0.25 ? (r() - 0.5) * 0.25 : 0;
+    const m = new THREE.Matrix4().compose(new THREE.Vector3(x, 0.08 + (tilt ? 0.12 : 0), z), new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, r() * 0.1, -tilt * 0.6)), new THREE.Vector3(1, 1, 1));
+    B.add(new THREE.BoxGeometry(1.95, 0.25, 1.95), r() < 0.3 ? flagDark : flag, m);
+  }
+  // broken columns in a rough ring (temple ruin), standing at different heights; drums toppled nearby
+  const stone = stoneMat(P.stone, 1, 2), stoneD = mat(P.stoneDark, { rough: 0.9, flat: true });
+  const ring = [];
+  for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + 0.1, R = 19 + (i % 2) * 3; ring.push([Math.cos(a) * R, Math.sin(a) * R * 1.1]); }
+  ring.forEach(([x, z], i) => {
+    if (clear(x, z, 1.5)) return;
+    const h = [9, 3.2, 6.5, 1.8, 7.8, 4.2, 2.6, 8.6][i % 8];
+    B.add(new THREE.CylinderGeometry(0.85, 0.95, h, 10), stone, M4(x, h / 2, z, r()));
+    B.add(new THREE.BoxGeometry(2.4, 0.6, 2.4), stoneD, M4(x, 0.3, z, r()));          // plinth
+    if (h > 7) B.add(new THREE.BoxGeometry(2.2, 0.7, 2.2), stoneD, M4(x, h + 0.35, z, r()));   // surviving capital
+    else { const g = new THREE.ConeGeometry(0.9, 0.9, 7); B.add(g, stone, M4(x, h + 0.3, z, r())); }  // jagged break
+    if (h < 5) {                                                                        // its fallen drums
+      const a = r() * Math.PI * 2;
+      for (let k = 0; k < 3; k++) {
+        const d = new THREE.CylinderGeometry(0.85, 0.85, 1.6, 10); d.rotateZ(Math.PI / 2);
+        const px = x + Math.cos(a) * (2 + k * 1.9), pz = z + Math.sin(a) * (2 + k * 1.9);
+        if (!clear(px, pz)) B.add(d, stone, M4(px, 0.8 + heightAt(px, pz), pz, -a + (r() - 0.5) * 0.3));
+      }
+    }
+  });
+  // broken archway behind Ohm's left and a fallen lintel
+  B.add(new THREE.BoxGeometry(1.6, 8, 1.6), stone, M4(-15, 4, -6)); B.add(new THREE.BoxGeometry(1.6, 5, 1.6), stone, M4(-15, 2.5, 2));
+  B.add(new THREE.BoxGeometry(1.9, 1.2, 6.5), stoneD, M4(-15, 8.4, -4.2));
+  // boulders (low-poly) scattered over the plateau and the slopes
+  for (let i = 0; i < 140; i++) {
+    const a = r() * Math.PI * 2, d = 10 + Math.pow(r(), 0.7) * 70, x = Math.cos(a) * d, z = Math.sin(a) * d;
+    if (clear(x, z, 1)) continue;
+    const s = 0.4 + r() * (d > 40 ? 4 : 1.8);
+    const g = new THREE.IcosahedronGeometry(s, 0); g.scale(1, 0.6 + r() * 0.5, 1);
+    B.add(g, mat(new THREE.Color(P.stoneDark).offsetHSL(0, 0, (r() - 0.5) * 0.08).getHex(), { rough: 0.95, flat: true }), M4(x, heightAt(x, z) + s * 0.25, z, r() * 6));
+  }
+  // lost swords and round shields of the warriors who fell back
+  const steel = mat(0x9aa2ae, { rough: 0.35 }), wood = mat(0x5a3a22, { rough: 0.85 }), rim = mat(0x6a6a72, { rough: 0.4 });
+  for (let i = 0; i < 18; i++) {
+    const a = r() * Math.PI * 2, d = 7 + r() * 26, x = Math.cos(a) * d, z = Math.sin(a) * d;
+    if (clear(x, z, -2) && Math.abs(x) < 3) continue;
+    const tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler((r() - 0.5) * 0.6, r() * 6, (r() - 0.5) * 0.6));
+    const base = new THREE.Matrix4().compose(new THREE.Vector3(x, heightAt(x, z), z), tilt, new THREE.Vector3(1, 1, 1));
+    if (i % 3) {
+      B.add(new THREE.BoxGeometry(0.12, 1.3, 0.03), steel, local(base, 0, 0.5, 0));
+      B.add(new THREE.BoxGeometry(0.42, 0.07, 0.08), rim, local(base, 0, 1.15, 0));
+      B.add(new THREE.BoxGeometry(0.06, 0.3, 0.06), wood, local(base, 0, 1.33, 0));
+    } else {
+      const sh = new THREE.CylinderGeometry(0.55, 0.55, 0.08, 12); sh.rotateX(Math.PI / 2 - 0.35);
+      B.add(sh, wood, local(base, 0, 0.45, 0));
+      const bo = new THREE.CylinderGeometry(0.14, 0.14, 0.12, 8); bo.rotateX(Math.PI / 2 - 0.35); B.add(bo, rim, local(base, 0, 0.47, 0.03));
+    }
+  }
+  B.build(scene);
+  // glowing lava cracks across the plateau (additive decal) + a few fires
+  const cracks = canvasTex(1024, (g, S) => {
+    const rr = rng(seed + 40); g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let k = 0; k < 26; k++) {
+      let x = rr() * S, y = rr() * S, a = rr() * 6.28; const n = 5 + Math.floor(rr() * 9);
+      if (Math.hypot(x - S / 2, y - S / 2) < S * 0.06) continue;
+      g.lineWidth = 2 + rr() * 5; g.beginPath(); g.moveTo(x, y);
+      for (let j = 0; j < n; j++) { a += (rr() - 0.5) * 1.3; x += Math.cos(a) * (10 + rr() * 26); y += Math.sin(a) * (10 + rr() * 26); g.lineTo(x, y); }
+      g.stroke();
+    }
+  });
+  const crackMat = new THREE.MeshBasicMaterial({ map: cracks, color: new THREE.Color(0xff5a18).multiplyScalar(2.2), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const crackMesh = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), crackMat); crackMesh.rotation.x = -Math.PI / 2; crackMesh.position.y = 0.22; crackMesh.renderOrder = 3; scene.add(crackMesh);
+  const fires = [[-12, 14], [14, 10], [-22, 30], [20, 34], [-16, -4], [18, -2], [27, 4], [-27, 8]].filter(([x, z]) => !keepClear.some(([cx, cz, cr]) => Math.hypot(x - cx, z - cz) < cr + 3))
+    .map(([x, z], i) => toonFire(scene, { x, z, y: heightAt(x, z), scale: 0.9 + (i % 3) * 0.35, seed: seed + i }));
+  groundMist(scene, { mode, opacity: 0.16, radius: 110, y: 0.5 });
+  const embers = floaters(root, { count: 420, center: [0, 0, 40], area: 170, height: 60, color: 0xff7a30, size: 0.45, seed: seed + 9, rise: 1.6 });
+  return {
+    root: scene, scale, ground, fires, embers, cracks: crackMat,
+    heightAt: (x, z) => heightAt(x / scale, z / scale) * scale,
+    tick(t) { fires.forEach((f) => f.update(t)); embers.update(t); crackMat.color.set(0xff5a18).multiplyScalar(1.8 + 0.5 * Math.sin(t * 1.7)); },
+  };
 }

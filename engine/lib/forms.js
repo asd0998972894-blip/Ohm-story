@@ -357,3 +357,46 @@ export function createOrb(scene, color = 0xffffff) {
     position: g.position,
   };
 }
+
+// Short sword (Ohm's adventurer blade). glow 0..1 lights the blade with blue "analysis" energy.
+// set(k, t, glow): k = appear (0..1). The blade continues the forearm (points down-forward when the arm hangs,
+// up-forward in fightReady).
+export function swordKit(fighter, side = 'R', { bladeLen = 2.3, glowColor = 0x3ad8ff } = {}) {
+  const hand = handOf(fighter, side);
+  const g = new THREE.Group(); g.position.set(0, -0.32, 0.05); hand.add(g);
+  const steel = std(0xc9d1dc, { metal: 0.9, rough: 0.25 }), dark = std(0x2a2a30, { metal: 0.6, rough: 0.4 }), leather = std(0x3a2618, { rough: 0.85 }), gold = std(0xc8a040, { metal: 0.85, rough: 0.3 });
+  const blade = new THREE.Group(); blade.rotation.x = Math.PI - 0.55; g.add(blade);      // blade continues the forearm, tipped forward
+  // grip (through the fist) + pommel
+  blade.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.75, 8), leather), 0, -0.05, 0));
+  blade.add(at(new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), gold), 0, -0.48, 0));
+  blade.add(at(rbox(0.9, 0.14, 0.22, dark, 0.04), 0, 0.38, 0));                         // cross guard
+  blade.add(at(rbox(0.18, 0.18, 0.26, gold, 0.04), 0, 0.38, 0));
+  const shape = new THREE.Shape(); const w = 0.17;
+  shape.moveTo(-w, 0); shape.lineTo(w, 0); shape.lineTo(w * 0.85, bladeLen * 0.82); shape.lineTo(0, bladeLen); shape.lineTo(-w * 0.85, bladeLen * 0.82); shape.closePath();
+  const bgeo = new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 1 }); bgeo.translate(0, 0, -0.025);
+  const bmesh = new THREE.Mesh(bgeo, steel); bmesh.position.y = 0.45; bmesh.castShadow = true; blade.add(bmesh);
+  const edgeMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(glowColor), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const edge = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: 0.12, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.09, bevelSegments: 1 }), edgeMat);
+  edge.position.set(0, 0.45, -0.06); blade.add(edge);
+  const halo = glowSprite(glowColor, 1); halo.position.set(0, 0.45 + bladeLen * 0.55, 0); blade.add(halo);
+  const light = new THREE.PointLight(glowColor, 0, 8, 1.6); light.position.copy(halo.position); blade.add(light);
+  g.scale.setScalar(1e-4);
+  return {
+    group: g, blade,
+    set(k, t = 0, glow = 0) {
+      showScaled(g, k, 1);
+      const pulse = 0.85 + 0.15 * Math.sin(t * 14);
+      edgeMat.opacity = glow * 0.8 * pulse; edge.visible = glow > 0.01;
+      halo.material.color.set(glowColor).multiplyScalar(glow * 1.2 * pulse); halo.scale.setScalar(0.8 + glow * 1.6); halo.visible = glow > 0.01;
+      light.intensity = glow * 12 * pulse;
+    },
+  };
+}
+
+// Glowing blue eyes for the "Analyze" skill: two small halos in front of Ohm's eyes (his eye colour stays brown).
+// set(k, t). Works with createOhm() (eye positions match the face texture).
+export function analyzeEyes(fighter, { color = 0x47d6ff } = {}) {
+  const head = fighter.joints.head, sprites = [];
+  for (const s of [-1, 1]) { const g = glowSprite(color, 0.5); g.position.set(s * 0.315, 0.66, 0.8); head.add(g); sprites.push(g); }
+  return { set(k, t = 0) { const p = 0.85 + 0.15 * Math.sin(t * 9); sprites.forEach((g) => { g.visible = k > 0.01; g.material.color.set(color).multiplyScalar(k * 1.4 * p); g.scale.setScalar(0.16 + 0.16 * k); }); } };
+}
