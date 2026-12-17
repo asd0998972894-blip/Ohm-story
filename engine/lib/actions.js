@@ -29,6 +29,10 @@ export const POSES = {
   crouch:     { torso: [0.35, 0, 0], head: [-0.3, 0, 0], hipL: [-1.1, 0, 0.1], kneeL: [1.6, 0, 0], hipR: [-1.1, 0, -0.1], kneeR: [1.6, 0, 0], footL: [-0.5, 0, 0], footR: [-0.5, 0, 0], shoulderL: [-0.6, 0, 0.15], shoulderR: [-0.6, 0, -0.15], hipsY: -0.85 },
   sitGround:  { hipL: [-1.55, 0, 0.15], hipR: [-1.55, 0, -0.15], kneeL: [0.25, 0, 0], kneeR: [0.25, 0, 0], shoulderL: [0.3, 0, 0.2], shoulderR: [0.3, 0, -0.2], hipsY: -1.85 },
   victory:    { shoulderL: [-0.2, 0, 2.6], shoulderR: [-0.2, 0, -2.6], elbowL: [-0.3, 0, 0], elbowR: [-0.3, 0, 0], head: [-0.2, 0, 0], torso: [-0.08, 0, 0] },
+  // sitting on a sofa/chair (seat ~0.85 high, feet on the floor). Put ohm.root at sofa().seats[i]
+  sitSofa:    { hipL: [-1.5, 0, 0.12], hipR: [-1.5, 0, -0.12], kneeL: [1.45, 0, 0], kneeR: [1.45, 0, 0], footL: [0.05, 0, 0], footR: [0.05, 0, 0], torso: [-0.12, 0, 0], head: [0.06, 0, 0], shoulderL: [-0.25, 0, 0.18], shoulderR: [-0.25, 0, -0.18], elbowL: [-0.6, 0, 0], elbowR: [-0.6, 0, 0], hipsY: -1.3 },
+  // slumped lazy sit, one arm up giving a lazy "later" wave
+  sitLazyWave:{ hipL: [-1.35, 0, 0.18], hipR: [-1.35, 0, -0.18], kneeL: [1.3, 0, 0], kneeR: [1.3, 0, 0], torso: [-0.28, 0, 0.04], head: [0.12, -0.15, 0.06], shoulderL: [0.1, 0, 0.25], elbowL: [-0.3, 0, 0], shoulderR: [-1.0, 0.2, -0.45], elbowR: [-1.5, 0, 0], hipsY: -1.42 },
   sad:        { head: [0.45, 0, 0], torso: [0.15, 0, 0], shoulderL: [0.1, 0, 0.02], shoulderR: [0.1, 0, -0.02] },
 };
 
