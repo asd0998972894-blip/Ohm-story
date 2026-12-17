@@ -1,0 +1,11 @@
+[PASS] resolution 9:16: 1080x1920
+[PASS] codec: h264 yuv420p
+[PASS] frame rate: 30.00 fps
+[PASS] duration: 89.00 s
+[PASS] audio format: aac 48000 Hz
+[PASS] loudness: -14.4 LUFS (target -14)
+[PASS] true peak: -1.2 dBTP (max -1.0)
+[PASS] silence gaps: none
+[PASS] no still/slideshow shots: none
+[PASS] black frames: none
+contact sheet: qc_sheet.jpg  (check Ohm's face, hair, outfit in every frame)

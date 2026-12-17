@@ -8,3 +8,6 @@ __pycache__/
 node_modules/
 .claude/kit/.venv/
 .claude/kit/vendor/
+
+# regenerable audio stems (scripts make them again)
+episodes/**/audio/*.wav
