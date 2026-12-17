@@ -17,6 +17,8 @@ All settings live in `characters/ohm/voice/ohm_voice.json`; reference samples si
 | after | trim silence, speed x1.12, 48 kHz mono (`scripts/ohm_vo_prep.py`) |
 
 ## Steps
+0. **Read `characters/ohm/voice/ohm_sound_style.md` first**: the locked delivery, line-writing rules, emotion tags,
+   ending lines, music and SFX style. Write the script to match it; listen to the reference mp3s there.
 1. **Script first.** Split the narration into short lines, one per visual beat (a wheel stop, a hit, a reveal).
    Put `...` before a reveal word: the pause shows where the reveal starts, so the visual can land on it.
    Give each line an id (`h1`, `r1a`, `f3`, `e1`...).
