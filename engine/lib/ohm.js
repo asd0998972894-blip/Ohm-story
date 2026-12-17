@@ -78,7 +78,7 @@ function at(mesh, x, y, z, rx = 0, ry = 0, rz = 0) {
 }
 
 // ---------- face (drawn on a canvas, swappable expressions) ----------
-const EXPRESSIONS = ['neutral', 'serious', 'angry', 'surprised', 'happy', 'sad', 'scared', 'determined', 'thinking'];
+const EXPRESSIONS = ['neutral', 'serious', 'angry', 'surprised', 'happy', 'sad', 'scared', 'determined', 'thinking', 'shout'];
 
 function drawFace(g, W, H, expr, blink) {
   const skin = '#' + new THREE.Color(OHM_COLORS.skin).getHexString();
@@ -92,8 +92,8 @@ function drawFace(g, W, H, expr, blink) {
   g.fillRect(0, 0, W, H);
 
   const eyeY = H * 0.56, eyeDX = W * 0.21, eyeW = W * 0.125, eyeH = H * 0.085;
-  const browTilt = { neutral: 0.10, serious: 0.22, angry: 0.38, surprised: -0.25, happy: -0.05, sad: -0.32, scared: -0.30, determined: 0.28, thinking: 0.12 }[expr] ?? 0.2;
-  const open = blink ? 0.08 : ({ surprised: 1.25, scared: 1.2, happy: 0.55, angry: 0.8, sad: 0.85 }[expr] ?? 1);
+  const browTilt = { neutral: 0.10, serious: 0.22, angry: 0.38, surprised: -0.25, happy: -0.05, sad: -0.32, scared: -0.30, determined: 0.28, thinking: 0.12, shout: 0.42 }[expr] ?? 0.2;
+  const open = blink ? 0.08 : ({ surprised: 1.25, scared: 1.2, happy: 0.55, angry: 0.8, sad: 0.85, shout: 0.7 }[expr] ?? 1);
 
   for (const side of [-1, 1]) {
     const cx = W / 2 + side * eyeDX;
@@ -143,6 +143,14 @@ function drawFace(g, W, H, expr, blink) {
       g.ellipse(W / 2, my, mw * 0.6, H * 0.04, 0, 0, Math.PI * 2); g.fill(); break;
     case 'sad':
       g.arc(W / 2, my + H * 0.04, mw, 1.15 * Math.PI, 1.85 * Math.PI); g.stroke(); break;
+    case 'shout': {   // big open shouting mouth (HUSS!)
+      g.moveTo(W / 2 - mw * 1.5, my - H * 0.045); g.lineTo(W / 2 + mw * 1.5, my - H * 0.045);
+      g.quadraticCurveTo(W / 2 + mw * 1.4, my + H * 0.09, W / 2, my + H * 0.095);
+      g.quadraticCurveTo(W / 2 - mw * 1.4, my + H * 0.09, W / 2 - mw * 1.5, my - H * 0.045); g.closePath();
+      g.fillStyle = '#3a1410'; g.fill();
+      g.fillStyle = '#ffffff'; g.fillRect(W / 2 - mw * 1.2, my - H * 0.04, mw * 2.4, H * 0.025);
+      g.fillStyle = '#c8564a'; g.beginPath(); g.ellipse(W / 2, my + H * 0.07, mw * 0.8, H * 0.02, 0, 0, Math.PI * 2); g.fill();
+      break; }
     case 'angry':
       g.moveTo(W / 2 - mw, my + H * 0.01); g.lineTo(W / 2 + mw, my - H * 0.01); g.stroke(); break;
     default:
