@@ -26,14 +26,21 @@ const PVERT = `attribute float size; attribute float alpha; attribute vec3 pcolo
   void main(){ vC = pcolor; vA = alpha; vec4 mv = modelViewMatrix * vec4(position, 1.0);
     gl_PointSize = size * uViewH * 0.5 * projectionMatrix[1][1] / max(0.1, -mv.z); gl_Position = projectionMatrix * mv; }`;
 const PFRAG = `varying vec3 vC; varying float vA;
-  void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); a *= a; gl_FragColor = vec4(vC * a * vA, a * vA); }`;
+  void main(){ float d = length(gl_PointCoord - 0.5); float a = smoothstep(0.5, 0.0, d); a *= a;
+  #ifdef SOFT
+    a = smoothstep(0.5, 0.15, d); gl_FragColor = vec4(vC, a * vA);
+  #else
+    gl_FragColor = vec4(vC * a * vA, a * vA);
+  #endif
+  }`;
 const vp = new THREE.Vector4();
-export function createParticles(scene, count = 300) {
+// soft: normal (non-glowing) blending, for smoke, steam and dust
+export function createParticles(scene, count = 300, { soft = false } = {}) {
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(count * 3), col = new Float32Array(count * 3), size = new Float32Array(count), alpha = new Float32Array(count);
   geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('pcolor', new THREE.BufferAttribute(col, 3));
   geo.setAttribute('size', new THREE.BufferAttribute(size, 1)); geo.setAttribute('alpha', new THREE.BufferAttribute(alpha, 1));
-  const mat = new THREE.ShaderMaterial({ uniforms: { uViewH: { value: 960 } }, vertexShader: PVERT, fragmentShader: PFRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const mat = new THREE.ShaderMaterial({ uniforms: { uViewH: { value: 960 } }, vertexShader: PVERT, fragmentShader: PFRAG, transparent: true, depthWrite: false, blending: soft ? THREE.NormalBlending : THREE.AdditiveBlending, defines: soft ? { SOFT: 1 } : {} });
   const pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 5;
   pts.onBeforeRender = (renderer) => { renderer.getCurrentViewport(vp); mat.uniforms.uViewH.value = vp.w; };
   scene.add(pts);
@@ -300,7 +307,7 @@ export function phoenixKit(scene, fighter, { side = 1 } = {}) {
     trail.commit();
   }
   set(0, 0);
-  return { set };
+  return { set, group: g, bird };
 }
 
 export function wolfKit(fighter, { side = -1, pos = null, fur = 0x7d838f, belly = 0xc9cdd6, eyes = 0x7ad8ff } = {}) {
@@ -321,14 +328,15 @@ export function wolfKit(fighter, { side = -1, pos = null, fur = 0x7d838f, belly 
   tail.add(at(rbox(0.3, 0.3, 1.0, mF, 0.12), 0, 0, -0.45)); tail.add(at(rbox(0.22, 0.22, 0.4, mB, 0.08), 0, 0, -1.05));
   g.scale.setScalar(1e-4);
   // k: appear; howl: 0..1 head-up howl amount
-  function set(k, t, { howl = 0 } = {}) {
+  function set(k, t, { howl = 0, run = 0 } = {}) {
     showScaled(g, k, 1.05);
+    legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 15 + (i % 2 === (i < 2 ? 0 : 1) ? 0 : Math.PI)) * 0.75 * run; });
     body.position.y = 1.55 + Math.sin(t * 2.2) * 0.03;
     head.rotation.x = -howl * 0.9 + Math.sin(t * 1.4) * 0.04; head.rotation.y = side * -0.25 * (1 - howl);
     tail.rotation.set(0.45, Math.sin(t * 6) * 0.35, 0);
   }
   set(0, 0);
-  return { set };
+  return { set, group: g, head };
 }
 
 // ---------------------------------------------------------------- a glowing orb that travels on an arc (power swap)
