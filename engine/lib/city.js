@@ -379,8 +379,8 @@ export function cityRow(batch, scene, { side = 1, x = 15, zFrom = 40, zTo = -70,
     const style = styles[Math.floor(r() * styles.length)];
     const tint = style === 'plaster' ? tints[Math.floor(r() * tints.length)] : style === 'brick' ? [0xffffff, 0xf0d8d0, 0xe0d0c8][Math.floor(r() * 3)] : 0xffffff;
     const fl = floors[0] + Math.floor(r() * (floors[1] - floors[0] + 1));
-    cityBuilding(batch, scene, { x: side * x, z: z - w / 2, face: side > 0 ? '-x' : '+x', bays, floors: fl, style, tint, seed: Math.floor(r() * 1e6), zone });
-    out.push({ z: z - w / 2, w }); z -= w;
+    const res = cityBuilding(batch, scene, { x: side * x, z: z - w / 2, face: side > 0 ? '-x' : '+x', bays, floors: fl, style, tint, seed: Math.floor(r() * 1e6), zone });
+    out.push({ z: z - w / 2, w, h: res.height, depth: 14, x: side * x }); z -= w;
   }
   return out;
 }

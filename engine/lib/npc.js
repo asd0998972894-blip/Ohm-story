@@ -211,7 +211,11 @@ export function createNPC(opts = {}) {
   if (o.accessory === 'cap') {
     hair.add(at(box(HS + 0.16, 0.42, HS + 0.16, M.acc, 0.12), 0, HS + 0.08, 0));
     hair.add(at(box(HS * 0.9, 0.08, 0.75, M.acc, 0.04), 0, HS - 0.08, HS / 2 + 0.3));
-  } else if (o.accessory === 'headband') hair.add(at(box(HS + 0.36, 0.2, HS + 0.36, M.acc, 0.06), 0, HS + 0.08, 0));
+  } else if (o.accessory === 'headband') {                        // a band round the head (4 strips, open on top)
+    const W = HS + 0.36, T = 0.1;
+    hair.add(at(box(W, 0.2, T, M.acc, 0.03), 0, HS + 0.08, W / 2 - T / 2), at(box(W, 0.2, T, M.acc, 0.03), 0, HS + 0.08, -W / 2 + T / 2),
+      at(box(T, 0.2, W, M.acc, 0.03), W / 2 - T / 2, HS + 0.08, 0), at(box(T, 0.2, W, M.acc, 0.03), -W / 2 + T / 2, HS + 0.08, 0));
+  }
 
   // ---- arms ----
   const shortSleeve = o.top === 'tshirt';

@@ -64,7 +64,7 @@ void main(){
  */
 export function particles(scene, { count = 300, origin = [0, 0, 0], area = [0.4, 0, 0.4], shape = 'disc', height = 2, size = 1, rate = 0.9,
   wind = [0, 0, 0], spread = 0.25, converge = 0.6, hot = C(0xfff0c0, 4), mid = C(0xff8a2a, 2.6), cool = C(0x801808, 0.6), opacity = 1,
-  smoke = false, soft = 2, stretch = 1, clusters = 0, clusterJitter = 0.08, seed = 7 } = {}) {
+  smoke = false, soft = 2, stretch = 1, clusters = 0, clusterJitter = 0.08, normal = false, seed = 7 } = {}) {
   const r = rng(seed), seeds = new Float32Array(count * 4), bases = new Float32Array(count * 3);
   const pickShape = () => { if (shape === 'box') return [r() * 2 - 1, r() * 2 - 1]; const a = r() * Math.PI * 2, d = Math.sqrt(r()); return [Math.cos(a) * d, Math.sin(a) * d]; };
   const centers = []; for (let k = 0; k < clusters; k++) centers.push(pickShape());
@@ -86,7 +86,7 @@ export function particles(scene, { count = 300, origin = [0, 0, 0], area = [0.4,
     uHot: { value: hot }, uMid: { value: mid }, uCool: { value: cool }, uOpacity: { value: opacity }, uSoft: { value: soft }, uStretch: { value: stretch },
   };
   const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false,
-    blending: smoke ? THREE.NormalBlending : THREE.AdditiveBlending });
+    blending: smoke || normal ? THREE.NormalBlending : THREE.AdditiveBlending });
   const pts = new THREE.Points(g, mat); pts.frustumCulled = false; pts.renderOrder = smoke ? 2 : 3;
   scene.add(pts);
   return {
@@ -108,9 +108,9 @@ function fireLight(scene, pos, { color = 0xff7a2a, intensity = 60, distance = 25
 }
 
 /** Flame (in a hand, a torch, a small fire). update({ origin, intensity }) each frame. */
-export function fire(scene, { origin = [0, 0, 0], radius = 0.35, height = 1.8, size = 1.0, count = 260, light = true, color = 'orange', seed = 3 } = {}) {
+export function fire(scene, { origin = [0, 0, 0], radius = 0.35, height = 1.8, size = 1.0, count = 260, light = true, color = 'orange', opacity = 0.5, daylight = false, seed = 3 } = {}) {
   const pal = FIRE_COLORS[color] || FIRE_COLORS.orange;
-  const p = particles(scene, { count, origin, area: [radius, 0.05, radius], height, size: size * 0.5, rate: 1.5, spread: radius * 0.3, converge: 0.75, opacity: 0.5, soft: 1.5, stretch: 1.8, ...pal, seed });
+  const p = particles(scene, { count, origin, area: [radius, 0.05, radius], height, size: size * 0.5, rate: 1.5, spread: radius * 0.3, converge: 0.75, opacity: daylight ? Math.min(1, opacity * 1.5) : opacity, soft: 1.5, stretch: 1.8, ...pal, normal: daylight, seed });
   const l = light ? fireLight(scene, origin, { intensity: 9 * size, distance: 10, color: pal.light, seed }) : null;
   let k = 1;
   return { ...p, update(o = {}) { if (o.intensity !== undefined) k = o.intensity; p.update(o); l?.update(shared.uTime.value, k, o.origin ? V(o.origin).clone().add(_v.set(0, height * 0.4, 0)) : undefined); if (l && o.visible !== undefined) l.light.visible = o.visible; }, light: l?.light };
@@ -284,12 +284,48 @@ export function levitateFx(scene, { color = 0xbfeaff } = {}) {
   const r1 = groundRing(scene, { color, radius: 1, width: 0.12, fill: 0.05, runes: false, size: 8 });
   const r2 = groundRing(scene, { color, radius: 1, width: 0.12, fill: 0.0, runes: false, size: 8 });
   const sp = particles(scene, { count: 140, area: [1.2, 0.1, 1.2], height: 4, size: 0.18, rate: 0.6, spread: 0.3, converge: 0.3, hot: C(0xffffff, 4), mid: C(color, 3), cool: C(color, 1), soft: 1.4, seed: 31 });
-  return { update(t, feet, intensity = 1) {
-    const f = V(feet), ground = new THREE.Vector3(f.x, 0, f.z);
+  return { update(t, feet, intensity = 1, groundY = 0) {
+    const f = V(feet), ground = new THREE.Vector3(f.x, groundY, f.z);
     const k1 = (t * 0.9) % 1, k2 = (t * 0.9 + 0.5) % 1;
     r1.update({ center: ground, radius: 0.6 + k1 * 2.2, intensity: (1 - k1) * intensity });
     r2.update({ center: ground, radius: 0.6 + k2 * 2.2, intensity: (1 - k2) * intensity });
     sp.update({ origin: ground, intensity, visible: intensity > 0.01 });
+  } };
+}
+
+// ---------- streams ----------
+/**
+ * Particles flying from A to B (a wind gust, a fire jet, an energy blast). update({ a, b, intensity })
+ * spread = how wide the stream fans out at B. Additive glow unless smoke: true.
+ */
+export function stream(scene, { count = 600, color = 0xbfeaff, hot, size = 0.5, rate = 1.6, spread = 1.2, opacity = 0.6, stretch = 1, smoke = false, seed = 41 } = {}) {
+  const r = rng(seed), seeds = new Float32Array(count * 4);
+  for (let i = 0; i < count; i++) seeds.set([r(), r(), r(), r()], i * 4);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
+  g.setAttribute('aSeed', new THREE.BufferAttribute(seeds, 4));
+  const u = { uTime: shared.uTime, uScale: shared.uScale, uA: { value: new THREE.Vector3() }, uB: { value: new THREE.Vector3(0, 0, -5) },
+    uSize: { value: size }, uRate: { value: rate }, uSpread: { value: spread }, uIntensity: { value: 1 }, uOpacity: { value: opacity },
+    uHot: { value: hot ? C(hot) : C(0xffffff, 3) }, uCol: { value: C(color, 1.6) }, uStretch: { value: stretch } };
+  const mat = new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, blending: smoke ? THREE.NormalBlending : THREE.AdditiveBlending,
+    vertexShader: `attribute vec4 aSeed; uniform float uTime, uScale, uSize, uRate, uSpread, uIntensity; uniform vec3 uA, uB; varying float vLife;
+      void main(){
+        float life = fract(uTime * uRate * (0.75 + aSeed.y * 0.5) + aSeed.x);
+        vec3 d = uB - uA; vec3 dir = normalize(d);
+        vec3 s1 = normalize(abs(dir.y) > 0.9 ? cross(dir, vec3(1.0, 0.0, 0.0)) : cross(dir, vec3(0.0, 1.0, 0.0))); vec3 s2 = cross(dir, s1);
+        float a = aSeed.z * 6.2832 + uTime * 3.0 * (aSeed.w - 0.5), rad = uSpread * sqrt(aSeed.w) * life;
+        vec3 p = uA + d * life + (s1 * cos(a) + s2 * sin(a)) * rad;
+        vec4 mv = viewMatrix * vec4(p, 1.0);
+        float sz = uSize * (0.4 + aSeed.y) * (0.5 + life) * uIntensity;
+        gl_PointSize = min(sz * uScale / max(-mv.z, 0.1), 600.0); gl_Position = projectionMatrix * mv; vLife = life; }`,
+    fragmentShader: `uniform vec3 uHot, uCol; uniform float uOpacity, uIntensity, uStretch; varying float vLife;
+      void main(){ vec2 c = gl_PointCoord - 0.5; c.x *= uStretch; float a = smoothstep(0.5, 0.0, length(c));
+        vec3 col = mix(uHot, uCol, smoothstep(0.0, 0.35, vLife));
+        gl_FragColor = vec4(col, a * uOpacity * smoothstep(0.0, 0.08, vLife) * (1.0 - smoothstep(0.6, 1.0, vLife)) * min(uIntensity, 1.0)); }` });
+  const pts = new THREE.Points(g, mat); pts.frustumCulled = false; pts.renderOrder = 3; scene.add(pts);
+  return { points: pts, update({ a, b, intensity } = {}) {
+    if (a) u.uA.value.copy(V(a)); if (b) u.uB.value.copy(V(b));
+    if (intensity !== undefined) u.uIntensity.value = intensity; pts.visible = u.uIntensity.value > 0.01;
   } };
 }
 
