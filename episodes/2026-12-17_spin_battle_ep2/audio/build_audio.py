@@ -4,7 +4,7 @@
 
 Inputs : audio/vo_proc/<id>.wav (ElevenLabs channel voice, trimmed, x1.12)
          engine/episodes/spin_battle_ep2/*.js (vo_cues.js and each shot's exported TIMING: the same numbers the picture uses)
-Outputs: audio/narration.wav, audio/music.wav, audio/sfx_bed.wav, audio/mix.wav
+Outputs: audio/narration.wav, audio/music.wav, audio/sfx_bed.wav, audio/mix.wav, audio/mix_final.wav (delivery master)
 Music and SFX come only from ohm_synth.py (numpy, written for the channel): no samples, no AI music models.
 """
 import json, subprocess, sys
@@ -254,6 +254,11 @@ def main():
     mix = ROOT / '.claude/skills/ohm-audio-mix/scripts/ohm_mix.py'
     subprocess.run([sys.executable, str(mix), '--narration', str(AUD / 'narration.wav'), '--music-cues', str(AUD / 'music_cues.csv'),
                     '--sfx', str(AUD / 'sfx.csv'), '--tp', '-3', '--tail', '0.5', '--out', str(AUD / 'mix.wav')], check=True)
+    # master for delivery: cut sub-bass (it makes the AAC encoder overshoot the peak), lift to -14 LUFS under a limiter.
+    # Checked after AAC 192k: about -14.2 LUFS, -2.2 dBTP. Export with: ohm_export.py --audio audio/mix_final.wav
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(AUD / 'mix.wav'), '-af',
+                    'highpass=f=35:poles=2,volume=2.8dB,alimiter=limit=0.66:attack=1:release=80:level=disabled',
+                    '-ar', str(S.SR), str(AUD / 'mix_final.wav')], check=True)
 
 
 if __name__ == '__main__':
