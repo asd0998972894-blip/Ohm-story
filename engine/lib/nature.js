@@ -73,16 +73,19 @@ export function sky(scene, { top = 0x3b6fb5, horizon = 0xffc48a, ground = 0x6a5a
         c += sunColor * (smoothstep(sunSize, sunSize + 0.002, d) * 3.0 + pow(max(d, 0.0), 12.0) * 0.55 * glow + pow(max(d, 0.0), 3.0) * 0.18 * glow);
         gl_FragColor = vec4(c, 1.0); }`,
   });
-  const m = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 24), mat);
-  m.frustumCulled = false; m.renderOrder = -1;
+  const m = new THREE.Mesh(new THREE.SphereGeometry(2500, 48, 24), mat);
+  m.frustumCulled = false; m.renderOrder = -1; m.userData.isSky = true;
+  m.onBeforeRender = (r, sc, cam) => { m.position.copy(cam.position); m.updateMatrixWorld(); };   // the sky never ends
   scene.add(m); scene.background = null;
   return m;
 }
 
 // ---------- terrain ----------
 // Rolling ground with a flat walkable path along z at x = pathX (y = 0 on the path).
+// horizon (default on): the land carries on past the edge to hills and mountains at the horizon (see farLand),
+// so the camera never sees the edge of the world. Pass horizon: { ...farLand options } to tune it, false only for a closed set.
 export function terrain(scene, { size = 160, seg = 220, height = 6, seed = 3, pathX = 0, pathWidth = 2.2,
-  grass = [0x4f7a2c, 0x6f8f34, 0x3d6327], dirt = 0x8a6a48, rock = 0x6d6a62 } = {}) {
+  grass = [0x4f7a2c, 0x6f8f34, 0x3d6327], dirt = 0x8a6a48, rock = 0x6d6a62, horizon = true } = {}) {
   const noise = createNoise2D(seed), detail = createNoise2D(seed + 11);
   const pathAt = (z) => pathX + Math.sin(z * 0.07) * 1.6;               // a gently winding path
   const heightAt = (x, z) => {
@@ -112,7 +115,110 @@ export function terrain(scene, { size = 160, seg = 220, height = 6, seed = 3, pa
   }
   const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
   mesh.receiveShadow = true; scene.add(mesh);
-  return { mesh, heightAt, pathAt, isPath: (x, z, pad = 0) => Math.abs(x - pathAt(z)) < pathWidth + pad };
+  const out = { mesh, heightAt, nearHeightAt: heightAt, pathAt, isPath: (x, z, pad = 0) => Math.abs(x - pathAt(z)) < pathWidth + pad };
+  if (horizon) {
+    const colorAt = (x, z) => {   // same grass colouring as above, for a seamless join
+      const n = fbm(detail, x * 0.08, z * 0.08, 3) * 0.5 + 0.5;
+      return new THREE.Color(gc[0]).lerp(gc[1], smooth(0.35, 0.75, n)).lerp(gc[2], smooth(0.5, 0.9, fbm(noise, x * 0.03 + 50, z * 0.03, 2) * 0.5 + 0.5) * 0.7)
+        .multiplyScalar(0.94);
+    };
+    out.far = farLand(scene, { heightAt, colorAt, inner: size * 0.45, seed: seed + 100, ...(horizon === true ? {} : horizon) });
+    out.heightAt = out.far.heightAt;   // valid everywhere, near and far
+  }
+  return out;
+}
+
+// Fog that thins with distance past `start`, so far hills and mountains stay readable as silhouettes
+// instead of vanishing into a flat wall of fog colour. Continuous at `start`, so there is no seam.
+export function hazeFog(mat, { start = 60, k = 0.3 } = {}) {
+  const prev = mat.onBeforeCompile;
+  mat.onBeforeCompile = (sh, r) => {
+    prev?.call(mat, sh, r);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', `
+      #ifdef USE_FOG
+        float fd = vFogDepth < ${start.toFixed(1)} ? vFogDepth : ${start.toFixed(1)} + (vFogDepth - ${start.toFixed(1)}) * ${k.toFixed(3)};
+        #ifdef FOG_EXP2
+          float fogFactor = 1.0 - exp(- fogDensity * fogDensity * fd * fd);
+        #else
+          float fogFactor = smoothstep(fogNear, fogFar, fd);
+        #endif
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, fogFactor);
+      #endif`);
+  };
+  mat.customProgramCacheKey = () => `haze-${start}-${k}`;
+  return mat;
+}
+
+// ---------- endless land to the horizon ----------
+// A ring of land from `inner` out to `outer` around the origin: it continues the near terrain exactly
+// (same height and colour, tucked 5 cm under it where they overlap), then rolls into wooded hills and,
+// near the horizon, a ring of mountains, so every direction ends in land, never in empty sky.
+// Returns { mesh, heightAt } where heightAt is valid everywhere.
+export function farLand(scene, { heightAt = () => 0, colorAt = () => new THREE.Color(0x4f7a2c), inner = 70, outer = 1600, seed = 103,
+  hills = 14, mountains = 90, mountainStart = 300, mountainFull = 650, canopy = 0x2c4a24, canopyVary = 0x3f6230,
+  rock = 0x6a6e72, snow = 0, haze = { start: 60, k: 0.3 }, rings = 90, sectors = 200 } = {}) {
+  const noise = createNoise2D(seed), ridge = createNoise2D(seed + 7), tint = createNoise2D(seed + 13);
+  const seamEnd = inner * 1.62;                    // past the corners of the near square
+  const farH = (x, z) => {
+    const r = Math.hypot(x, z), k = smooth(seamEnd, seamEnd + 80, r);
+    const near = heightAt(x, z) - 0.05;
+    if (k <= 0) return near;
+    let h = fbm(noise, x * 0.004, z * 0.004, 5) * hills + hills * 0.5;
+    const m = smooth(mountainStart, mountainFull, r);
+    if (m > 0) { const rd = 1 - Math.abs(fbm(ridge, x * 0.0022, z * 0.0022, 5)); h += rd * rd * mountains * m + m * mountains * 0.15; }
+    return near * (1 - k) + h * k;
+  };
+  const pos = [], col = [], idx = [], c = new THREE.Color(), cv = new THREE.Color(canopy), cv2 = new THREE.Color(canopyVary), rc = new THREE.Color(rock);
+  for (let i = 0; i <= rings; i++) {
+    const r = inner * Math.pow(outer / inner, i / rings);      // dense near, sparse far
+    for (let j = 0; j < sectors; j++) {
+      const a = (j / sectors) * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r, y = farH(x, z);
+      pos.push(x, y, z);
+      const k = smooth(seamEnd, seamEnd + 80, r);
+      c.copy(colorAt(x, z)).lerp(new THREE.Color().copy(cv).lerp(cv2, tint(x * 0.02, z * 0.02) * 0.5 + 0.5), k);   // woodland from afar
+      const m = smooth(mountainStart, mountainFull, r), alt = smooth(hills * 1.6, hills * 1.6 + mountains * 0.35, y);
+      c.lerp(rc, alt * m * 0.85);
+      if (snow) c.lerp(new THREE.Color(snow), smooth(mountains * 0.7, mountains * 0.9, y));
+      col.push(c.r, c.g, c.b);
+    }
+  }
+  for (let i = 0; i < rings; i++) for (let j = 0; j < sectors; j++) {
+    const a = i * sectors + j, b = i * sectors + ((j + 1) % sectors), c2 = a + sectors, d = b + sectors;
+    idx.push(a, b, c2, b, d, c2);   // counter-clockwise seen from above (faces up)
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setIndex(idx); g.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
+  if (haze) hazeFog(mat, haze);
+  const mesh = new THREE.Mesh(g, mat); mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh);
+  return { mesh, heightAt: farH, seamEnd };
+}
+
+// Cheap instanced trees for the middle and far distance (fills the land between the detailed near
+// forest and the horizon so no slope is left bare). avoid(x, z) skips places already filled or kept clear.
+export function farForest(scene, { heightAt = () => 0, inner = 40, outer = 320, count = 9000, seed = 31, avoid = () => false,
+  maxAltitude = 30, colors = [0x2c4a24, 0x37562a, 0x24401f, 0x41602f], scale = [0.8, 1.5], haze = { start: 60, k: 0.3 } } = {}) {
+  const r = rng(seed);
+  const cone = new THREE.ConeGeometry(1.6, 6, 7); cone.translate(0, 4, 0);
+  const round = new THREE.IcosahedronGeometry(2.4, 1); round.scale(1, 0.85, 1); round.translate(0, 3.6, 0);
+  const mk = (geo) => { const m = new THREE.MeshStandardMaterial({ roughness: 1, flatShading: true }); if (haze) hazeFog(m, haze);
+    const im = new THREE.InstancedMesh(geo, m, count); im.count = 0; im.frustumCulled = false; scene.add(im); return im; };
+  const pines = mk(cone), broad = mk(round), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), c = new THREE.Color();
+  for (let i = 0, tries = 0; i < count && tries < count * 4; tries++) {
+    const rr = Math.sqrt(r() * (outer * outer - inner * inner) + inner * inner), a = r() * Math.PI * 2;
+    const x = Math.cos(a) * rr, z = Math.sin(a) * rr;
+    if (avoid(x, z)) continue;
+    const y = heightAt(x, z); if (y > maxAltitude) continue;
+    const k = scale[0] + r() * (scale[1] - scale[0]) * (1 + rr / outer);
+    const im = r() < 0.55 ? pines : broad;
+    q.setFromAxisAngle(p.set(0, 1, 0), r() * 6.28); s.set(k, k * (0.85 + r() * 0.3), k);
+    m4.compose(p.set(x, y - 0.3, z), q, s); im.setMatrixAt(im.count, m4);
+    im.setColorAt(im.count, c.set(colors[Math.floor(r() * colors.length)]).multiplyScalar(0.85 + r() * 0.25)); im.count++; i++;
+  }
+  for (const im of [pines, broad]) { im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; }
+  return { pines, broad };
 }
 
 // ---------- geometry helpers ----------

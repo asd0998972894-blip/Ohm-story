@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Render a shot module to MP4 with headless Chromium + FFmpeg. Every frame is rendered from its time t,
 // so output is deterministic.
-//   node render.mjs shots/test_turnaround.js out.mp4 [--fps 30] [--w 1080 --h 1920] [--from 0 --to 4] [--still 1.5] [--sheet 6]
+//   node render.mjs shots/test_turnaround.js out.mp4 [--fps 30] [--w 1080 --h 1920] [--from 0 --to 4] [--still 1.5] [--sheet 6] [--check-world 12]
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,7 +42,28 @@ const canvas = await page.$('#c');
 
 const still = opt('still', null);
 const sheet = opt('sheet', null);
-if (sheet !== null) {
+const check = opt('check-world', null);
+if (check !== null) {
+  // world check: N evenly spaced frames; magenta = camera sees past the edge of the world (missing ground/sky).
+  // Writes a sheet of the check frames to <out> (magenta shows where) and exits 1 if anything is missing.
+  const n = +check || 12, tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'ohmcheck-'));
+  let worst = 0, noSky = false;
+  for (let i = 0; i < n; i++) {
+    const t = (duration * (i + 0.5)) / n;
+    const r = await page.evaluate((tt) => window.__worldCheck(tt), t);
+    await canvas.screenshot({ path: path.join(tmp, `f${String(i).padStart(3, '0')}.png`) });
+    worst = Math.max(worst, r.void); if (!r.hasSky) noSky = true;
+    console.log(`t=${t.toFixed(2)}s  missing world: ${(r.void * 100).toFixed(3)}%${r.void > 0.0001 ? '  <-- FAIL  looking toward ' + JSON.stringify(r.dir) : ''}`);
+  }
+  const cols = Math.min(n, 6), rows = Math.ceil(n / cols);
+  await new Promise((r) => spawn('ffmpeg', ['-y', '-v', 'error', '-framerate', '1', '-i', path.join(tmp, 'f%03d.png'),
+    '-vf', `scale=${Math.round(W / 4)}:-1,tile=${cols}x${rows}`, '-frames:v', '1', out], { stdio: 'inherit' }).on('close', r));
+  fs.rmSync(tmp, { recursive: true, force: true });
+  if (noSky) console.log('NOTE: no sky dome (N.sky) in this shot: fine for an interior, not for an outdoor shot');
+  const pass = worst <= 0.0001;
+  console.log(pass ? `PASS world check (${n} frames) -> ${out}` : `FAIL world check: up to ${(worst * 100).toFixed(2)}% of the frame shows past the edge of the world -> ${out}`);
+  await browser.close(); server.close(); process.exit(pass ? 0 : 1);
+} else if (sheet !== null) {
   // quick preview: N evenly spaced frames tiled into one image (for checking framing/light fast)
   const n = +sheet, tmp = fs.mkdtempSync(path.join(process.env.TMPDIR || '/tmp', 'ohmsheet-'));
   for (let i = 0; i < n; i++) {

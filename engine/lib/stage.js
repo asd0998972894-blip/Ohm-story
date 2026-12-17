@@ -25,7 +25,7 @@ export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 500);
+  const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 4000)   // far enough to reach the horizon;
 
   const composer = new EffectComposer(renderer);
   composer.setSize(width, height);
@@ -95,9 +95,14 @@ function blk(w, h, d, color, r = 0.08) {
 }
 
 // Studded baseplate ground (brick-toy look). Studs are instanced, so it stays fast.
-export function ground(scene, { size = 60, color = 0x4a7a3a, studs = true, studArea = 24 } = {}) {
+// endless (default on): the ground carries on to the horizon (3 km), so the camera never sees its edge.
+export function ground(scene, { size = 60, color = 0x4a7a3a, studs = true, studArea = 24, endless = true } = {}) {
   const base = new THREE.Mesh(new THREE.BoxGeometry(size, 0.4, size), emat(color, 0.85));
   base.position.y = -0.2; base.receiveShadow = true; scene.add(base);
+  if (endless) {
+    const far = new THREE.Mesh(new THREE.CircleGeometry(3000, 96), emat(color, 0.85));
+    far.rotation.x = -Math.PI / 2; far.position.y = -0.03; far.receiveShadow = true; scene.add(far);
+  }
   if (studs) {
     const n = Math.floor(studArea);
     const geo = new THREE.CylinderGeometry(0.28, 0.28, 0.16, 16);
