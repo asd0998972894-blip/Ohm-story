@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stickman Anime Battle</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="wrap"><canvas id="stage"></canvas></div>
+
+  <div id="ui">
+    <button id="btnPanel" class="ghost" title="ซ่อน/แสดงแผงควบคุม">☰</button>
+    <div class="panel">
+      <h1>STICKMAN ANIME BATTLE</h1>
+      <div class="row two">
+        <label>ฝ่ายซ้าย<select id="selL"></select></label>
+        <label>ฝ่ายขวา<select id="selR"></select></label>
+      </div>
+      <div class="row two">
+        <label>ฉาก<select id="selStage"></select></label>
+        <label>ความยาว
+          <select id="selDur">
+            <option value="30">0:30</option>
+            <option value="60">1:00</option>
+            <option value="90" selected>1:30</option>
+            <option value="120">2:00</option>
+          </select>
+        </label>
+      </div>
+      <div class="row two">
+        <label>ผู้ชนะ
+          <select id="selWin">
+            <option value="random">สุ่ม</option>
+            <option value="L">ฝ่ายซ้าย</option>
+            <option value="R">ฝ่ายขวา</option>
+          </select>
+        </label>
+        <label>รูปแบบการต่อสู้ (seed)
+          <span class="seed"><input id="seed" type="number" value="7" min="1"><button id="btnRandSeed" class="small">🎲</button></span>
+        </label>
+      </div>
+      <div class="row btns">
+        <button id="btnStart" class="primary">⚔ เริ่มการต่อสู้</button>
+        <button id="btnPreview">👁 ดูตัวอย่าง (30 วิ)</button>
+        <button id="btnPause">⏸ หยุด</button>
+        <button id="btnRestart">↺ เริ่มใหม่</button>
+        <button id="btnSound">🔊 เสียง: เปิด</button>
+        <button id="btnMusic">🎵 เพลง: ปิด</button>
+        <button id="btnHud">❤ แถบพลัง: เปิด</button>
+        <button id="btnRec">⏺ อัดคลิป (.webm)</button>
+      </div>
+      <div class="hint">แตะที่ภาพเพื่อซ่อน/แสดงแผงนี้ · <span id="time">0.0s</span></div>
+    </div>
+  </div>
+
+  <!-- ลำดับไฟล์สำคัญ: core → poses → moves → fighter → ระบบอื่น → ฉาก → ตัวละคร → director → main -->
+  <script src="js/core.js"></script>
+  <script src="js/poses.js"></script>
+  <script src="js/moves.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/powers.js"></script>
+  <script src="js/hud.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/stages/ruins.js"></script>
+  <script src="js/stages/abyss.js"></script>
+  <script src="js/stages/arena.js"></script>
+  <script src="js/characters/gojo.js"></script>
+  <script src="js/characters/jinwoo.js"></script>
+  <script src="js/director.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

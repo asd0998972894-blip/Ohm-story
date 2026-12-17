@@ -12,3 +12,6 @@ node_modules/
 episodes/**/audio/vo_proc/
 episodes/**/audio/*.wav
 episodes/**/thumbnail/*.png
+
+# stickman battle renders
+stickman_battle/renders/
