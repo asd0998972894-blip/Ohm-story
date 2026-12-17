@@ -36,6 +36,9 @@ export default {
     }
     N.forest(scene, { positions: near, heightAt: H, seed: 3, kind: 'broadleaf', leaf: 0x4b7a2a, leafVary: 0x93a83c, variants: 5 });
     N.forest(scene, { positions: far, heightAt: H, seed: 8, kind: 'pine', leaf: 0x2f5a2c, leafVary: 0x4f7a34, variants: 3, scale: [0.9, 1.6] });
+    // the same forest carries on to the horizon around the hand-placed part (rule: the world never ends)
+    N.wildForest(scene, { heightAt: H, outer: 900, avoid: (x, z) => (Math.abs(x) <= 48 && z >= -82 && z <= 52) || land.isPath(x, z, 2.8) });
+    N.undergrowth(scene, { heightAt: H, outer: 300, avoid: (x, z) => land.isPath(x, z, 0.5) });
 
     const rockPos = []; for (let i = 0; i < 40; i++) { const x = (r() - 0.5) * 30, z = -r() * 50 + 15; if (!land.isPath(x, z, 0.3)) rockPos.push([x, z]); }
     N.rocks(scene, { positions: rockPos, heightAt: H, seed: 5 });

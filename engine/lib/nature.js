@@ -53,6 +53,7 @@ function addWind(mat, strength = 0.15, { heightFalloff = 1.0 } = {}) {
       transformed.x += w * ${strength.toFixed(3)} * hk;
       transformed.z += cos(uTime * 1.3 + ip.x * 0.5) * ${(strength * 0.5).toFixed(3)} * hk;`);
   };
+  mat.customProgramCacheKey = () => `wind-${strength}-${heightFalloff}`;   // different strengths must not share a shader
   return mat;
 }
 
@@ -84,54 +85,57 @@ export function sky(scene, { top = 0x3b6fb5, horizon = 0xffc48a, ground = 0x6a5a
 // Rolling ground with a flat walkable path along z at x = pathX (y = 0 on the path).
 // horizon (default on): the land carries on past the edge to hills and mountains at the horizon (see farLand),
 // so the camera never sees the edge of the world. Pass horizon: { ...farLand options } to tune it, false only for a closed set.
-export function terrain(scene, { size = 160, seg = 220, height = 6, seed = 3, pathX = 0, pathWidth = 2.2,
+export function terrain(scene, { size = 160, seg = 220, height = 6, seed = 3, pathX = 0, pathWidth = 2.2, pathEnd = size * 0.4,
   grass = [0x4f7a2c, 0x6f8f34, 0x3d6327], dirt = 0x8a6a48, rock = 0x6d6a62, horizon = true } = {}) {
+  // pathEnd: the path fades out this far along z (both ways) and the land closes over it, so it never stops at an edge
   const noise = createNoise2D(seed), detail = createNoise2D(seed + 11);
   const pathAt = (z) => pathX + Math.sin(z * 0.07) * 1.6;               // a gently winding path
+  const pathW = (z) => 1 - smooth(pathEnd - 18, pathEnd, Math.abs(z));    // 1 on the path, 0 past its end
   const heightAt = (x, z) => {
-    const away = smooth(pathWidth, pathWidth + 6, Math.abs(x - pathAt(z)));
+    const away = 1 - (1 - smooth(pathWidth, pathWidth + 6, Math.abs(x - pathAt(z)))) * pathW(z);
     return (fbm(noise, x * 0.018, z * 0.018, 5) * height + Math.abs(fbm(noise, x * 0.05 + 7, z * 0.05, 3)) * height * 0.35) * away
       + 0.06 * detail(x * 0.6, z * 0.6);
   };
+  const gc = grass.map((c) => new THREE.Color(c)), dc = new THREE.Color(dirt), rc = new THREE.Color(rock);
+  // ground colour, used for the near land and (without the path) for the far land, so they match exactly
+  const colorAt = (x, z, hAt = heightAt, path = true) => {
+    const c = new THREE.Color(), n = fbm(detail, x * 0.08, z * 0.08, 3) * 0.5 + 0.5;
+    c.copy(gc[0]).lerp(gc[1], smooth(0.35, 0.75, n)).lerp(gc[2], smooth(0.5, 0.9, fbm(noise, x * 0.03 + 50, z * 0.03, 2) * 0.5 + 0.5) * 0.7);
+    if (path) {
+      const onPath = (1 - smooth(pathWidth * 0.55, pathWidth * 1.25 + detail(x * 0.4, z * 0.4) * 0.5, Math.abs(x - pathAt(z)))) * pathW(z);
+      c.lerp(dc, onPath * 0.95);
+    }
+    c.multiplyScalar(0.88 + detail(x * 1.7, z * 1.7) * 0.12);
+    const e = 0.6, gx = (hAt(x + e, z) - hAt(x - e, z)) / (2 * e), gz = (hAt(x, z + e) - hAt(x, z - e)) / (2 * e);
+    const slope = 1 - 1 / Math.sqrt(1 + gx * gx + gz * gz);               // same as 1 - normal.y
+    return c.lerp(rc, smooth(0.25, 0.5, slope));                            // steep parts become rock
+  };
   const g = new THREE.PlaneGeometry(size, size, seg, seg); g.rotateX(-Math.PI / 2);
   const pos = g.attributes.position, col = new Float32Array(pos.count * 3);
-  const gc = grass.map((c) => new THREE.Color(c)), dc = new THREE.Color(dirt), rc = new THREE.Color(rock), c = new THREE.Color();
   for (let i = 0; i < pos.count; i++) {
-    const x = pos.getX(i), z = pos.getZ(i), y = heightAt(x, z); pos.setY(i, y);
-    const n = fbm(detail, x * 0.08, z * 0.08, 3) * 0.5 + 0.5;
-    c.copy(gc[0]).lerp(gc[1], smooth(0.35, 0.75, n)).lerp(gc[2], smooth(0.5, 0.9, fbm(noise, x * 0.03 + 50, z * 0.03, 2) * 0.5 + 0.5) * 0.7);
-    const onPath = 1 - smooth(pathWidth * 0.55, pathWidth * 1.25 + detail(x * 0.4, z * 0.4) * 0.5, Math.abs(x - pathAt(z)));
-    c.lerp(dc, onPath * 0.95);
-    c.multiplyScalar(0.88 + detail(x * 1.7, z * 1.7) * 0.12);
-    col.set([c.r, c.g, c.b], i * 3);
+    const x = pos.getX(i), z = pos.getZ(i); pos.setY(i, heightAt(x, z));
+    const c = colorAt(x, z); col.set([c.r, c.g, c.b], i * 3);
   }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.computeVertexNormals();
-  // steep parts become rock
-  const nor = g.attributes.normal;
-  for (let i = 0; i < pos.count; i++) {
-    const slope = 1 - nor.getY(i), k = smooth(0.25, 0.5, slope);
-    if (k > 0) { c.fromArray(col, i * 3).lerp(rc, k); col.set([c.r, c.g, c.b], i * 3); }
-  }
   const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
   mesh.receiveShadow = true; scene.add(mesh);
-  const out = { mesh, heightAt, nearHeightAt: heightAt, pathAt, isPath: (x, z, pad = 0) => Math.abs(x - pathAt(z)) < pathWidth + pad };
+  const out = { mesh, heightAt, nearHeightAt: heightAt, pathAt, colorAt,
+    isPath: (x, z, pad = 0) => Math.abs(z) < pathEnd - 6 && Math.abs(x - pathAt(z)) < pathWidth + pad };
   if (horizon) {
-    const colorAt = (x, z) => {   // same grass colouring as above, for a seamless join
-      const n = fbm(detail, x * 0.08, z * 0.08, 3) * 0.5 + 0.5;
-      return new THREE.Color(gc[0]).lerp(gc[1], smooth(0.35, 0.75, n)).lerp(gc[2], smooth(0.5, 0.9, fbm(noise, x * 0.03 + 50, z * 0.03, 2) * 0.5 + 0.5) * 0.7)
-        .multiplyScalar(0.94);
-    };
     out.far = farLand(scene, { heightAt, colorAt, inner: size * 0.45, seed: seed + 100, ...(horizon === true ? {} : horizon) });
     out.heightAt = out.far.heightAt;   // valid everywhere, near and far
   }
   return out;
 }
 
+// Shared distance haze for everything far: light, so far land keeps its detail (aerial perspective, not a wall of fog).
+export const HAZE = { start: 50, k: 0.1 };
+
 // Fog that thins with distance past `start`, so far hills and mountains stay readable as silhouettes
 // instead of vanishing into a flat wall of fog colour. Continuous at `start`, so there is no seam.
 export function hazeFog(mat, { start = 60, k = 0.3 } = {}) {
-  const prev = mat.onBeforeCompile;
+  const prev = mat.onBeforeCompile, prevKey = mat.customProgramCacheKey.bind(mat);
   mat.onBeforeCompile = (sh, r) => {
     prev?.call(mat, sh, r);
     sh.fragmentShader = sh.fragmentShader.replace('#include <fog_fragment>', `
@@ -145,7 +149,7 @@ export function hazeFog(mat, { start = 60, k = 0.3 } = {}) {
         gl_FragColor.rgb = mix(gl_FragColor.rgb, fogColor, fogFactor);
       #endif`);
   };
-  mat.customProgramCacheKey = () => `haze-${start}-${k}`;
+  mat.customProgramCacheKey = () => `${prevKey()}|haze-${start}-${k}`;
   return mat;
 }
 
@@ -155,8 +159,8 @@ export function hazeFog(mat, { start = 60, k = 0.3 } = {}) {
 // near the horizon, a ring of mountains, so every direction ends in land, never in empty sky.
 // Returns { mesh, heightAt } where heightAt is valid everywhere.
 export function farLand(scene, { heightAt = () => 0, colorAt = () => new THREE.Color(0x4f7a2c), inner = 70, outer = 1600, seed = 103,
-  hills = 14, mountains = 90, mountainStart = 300, mountainFull = 650, canopy = 0x2c4a24, canopyVary = 0x3f6230,
-  rock = 0x6a6e72, snow = 0, haze = { start: 60, k: 0.3 }, rings = 90, sectors = 200 } = {}) {
+  hills = 14, mountains = 90, mountainStart = 300, mountainFull = 650, treeline = 110, canopyFrom = 750, canopy = 0x2c4a24, canopyVary = 0x3f6230,
+  rock = 0x6a6e72, snow = 0, haze = HAZE, rings = 220, sectors = 720 } = {}) {
   const noise = createNoise2D(seed), ridge = createNoise2D(seed + 7), tint = createNoise2D(seed + 13);
   const seamEnd = inner * 1.62;                    // past the corners of the near square
   const farH = (x, z) => {
@@ -174,10 +178,10 @@ export function farLand(scene, { heightAt = () => 0, colorAt = () => new THREE.C
     for (let j = 0; j < sectors; j++) {
       const a = (j / sectors) * Math.PI * 2, x = Math.cos(a) * r, z = Math.sin(a) * r, y = farH(x, z);
       pos.push(x, y, z);
-      const k = smooth(seamEnd, seamEnd + 80, r);
-      c.copy(colorAt(x, z)).lerp(new THREE.Color().copy(cv).lerp(cv2, tint(x * 0.02, z * 0.02) * 0.5 + 0.5), k);   // woodland from afar
-      const m = smooth(mountainStart, mountainFull, r), alt = smooth(hills * 1.6, hills * 1.6 + mountains * 0.35, y);
-      c.lerp(rc, alt * m * 0.85);
+      // the same ground colour as the near land (grass, slopes turn to rock), shaded darker where trees stand
+      c.copy(colorAt(x, z, farH, false)).lerp(new THREE.Color().copy(cv).lerp(cv2, tint(x * 0.02, z * 0.02) * 0.5 + 0.5), 0.35 * smooth(seamEnd, seamEnd + 80, r));
+      const alt = smooth(treeline - 10, treeline + 15, y);                // above the tree line: bare rock with streaks
+      c.lerp(new THREE.Color().copy(rc).multiplyScalar(0.8 + tint(x * 0.05, z * 0.05 + y * 0.1) * 0.25), alt * 0.9);
       if (snow) c.lerp(new THREE.Color(snow), smooth(mountains * 0.7, mountains * 0.9, y));
       col.push(c.r, c.g, c.b);
     }
@@ -191,15 +195,48 @@ export function farLand(scene, { heightAt = () => 0, colorAt = () => new THREE.C
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx); g.computeVertexNormals();
   const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
+  // Far surface detail, drawn per pixel: past `canopyFrom` the slopes below the tree line are covered by a
+  // dense canopy of crowns (~one tree per 4.5 m, the same density as wildForest), and above it bare rock with strata.
+  // At that distance a real tree is only a few pixels, so this reads exactly like the forest in front of it.
+  const cv3 = new THREE.Color(canopy), cv4 = new THREE.Color(canopyVary);
+  mat.onBeforeCompile = (sh) => {
+    sh.vertexShader = 'varying vec3 vWP; varying vec3 vWN;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      vWP = (modelMatrix * vec4(transformed, 1.0)).xyz; vWN = normalize(mat3(modelMatrix) * objectNormal);`);
+    sh.fragmentShader = `varying vec3 vWP; varying vec3 vWN;
+      vec2 h22(vec2 p){ p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3))); return fract(sin(p) * 43758.5453); }
+      float h21(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 15731.743); }
+      // crowns: distance to the nearest tree centre (jittered grid), plus that tree's own shade
+      vec2 crowns(vec2 p){ vec2 i = floor(p), f = fract(p); float d = 9.0; float id = 0.0;
+        for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(float(x), float(y)), o = h22(i + g);
+          float dd = length(g + o - f); if (dd < d) { d = dd; id = h21(i + g); } }
+        return vec2(d, id); }
+      ` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      {
+        float dist = length(vWP.xz), slope = 1.0 - vWN.y;
+        float forest = smoothstep(${canopyFrom.toFixed(1)}, ${(canopyFrom + 150).toFixed(1)}, dist)
+                     * (1.0 - smoothstep(${(treeline - 8).toFixed(1)}, ${(treeline + 12).toFixed(1)}, vWP.y))
+                     * (1.0 - smoothstep(0.45, 0.65, slope));
+        vec2 c = crowns(vWP.xz / 4.5);
+        float crown = 1.0 - smoothstep(0.25, 0.75, c.x);                        // 1 at a crown's top, 0 in the gaps
+        vec3 leaf = mix(vec3(${cv3.r.toFixed(3)}, ${cv3.g.toFixed(3)}, ${cv3.b.toFixed(3)}), vec3(${cv4.r.toFixed(3)}, ${cv4.g.toFixed(3)}, ${cv4.b.toFixed(3)}), c.y);
+        vec3 canopyCol = leaf * (0.45 + 0.75 * crown);
+        diffuseColor.rgb = mix(diffuseColor.rgb, canopyCol, forest);
+        // rock: horizontal strata and small speckle above the tree line
+        float rockiness = smoothstep(${(treeline - 5).toFixed(1)}, ${(treeline + 20).toFixed(1)}, vWP.y) + smoothstep(0.5, 0.7, slope);
+        float strata = 0.85 + 0.15 * sin(vWP.y * 0.9 + sin(vWP.x * 0.05) * 3.0) + 0.1 * (h21(floor(vWP.xz * 0.5)) - 0.5);
+        diffuseColor.rgb *= mix(1.0, strata, clamp(rockiness, 0.0, 1.0));
+      }`);
+  };
+  mat.customProgramCacheKey = () => `farland-${canopyFrom}-${treeline}-${canopy}-${canopyVary}`;
   if (haze) hazeFog(mat, haze);
   const mesh = new THREE.Mesh(g, mat); mesh.receiveShadow = true; mesh.frustumCulled = false; scene.add(mesh);
-  return { mesh, heightAt: farH, seamEnd };
+  return { mesh, heightAt: farH, seamEnd, treeline };
 }
 
 // Cheap instanced trees for the middle and far distance (fills the land between the detailed near
 // forest and the horizon so no slope is left bare). avoid(x, z) skips places already filled or kept clear.
 export function farForest(scene, { heightAt = () => 0, inner = 40, outer = 320, count = 9000, seed = 31, avoid = () => false,
-  maxAltitude = 30, colors = [0x2c4a24, 0x37562a, 0x24401f, 0x41602f], scale = [0.8, 1.5], haze = { start: 60, k: 0.3 } } = {}) {
+  maxAltitude = 30, colors = [0x2c4a24, 0x37562a, 0x24401f, 0x41602f], scale = [0.8, 1.5], haze = HAZE } = {}) {
   const r = rng(seed);
   const cone = new THREE.ConeGeometry(1.6, 6, 7); cone.translate(0, 4, 0);
   const round = new THREE.IcosahedronGeometry(2.4, 1); round.scale(1, 0.85, 1); round.translate(0, 3.6, 0);
@@ -257,8 +294,8 @@ function mergeGeos(list) {
   }
   return out;
 }
-function trunkGeo(h, r, seed, bend = 0.5, color = 0x5a4030) {
-  const g = new THREE.CylinderGeometry(r * 0.55, r, h, 9, 8); g.translate(0, h / 2, 0);
+function trunkGeo(h, r, seed, bend = 0.5, color = 0x5a4030, detail = 3) {
+  const g = new THREE.CylinderGeometry(r * 0.55, r, h, detail >= 3 ? 9 : detail === 2 ? 7 : 5, detail >= 3 ? 8 : detail === 2 ? 4 : 2); g.translate(0, h / 2, 0);
   const p = g.attributes.position, n = createNoise2D(seed);
   for (let i = 0; i < p.count; i++) {
     const y = p.getY(i), k = y / h;
@@ -273,35 +310,16 @@ function trunkGeo(h, r, seed, bend = 0.5, color = 0x5a4030) {
 // ---------- trees (instanced: a few variants, many copies) ----------
 // kind: 'broadleaf' (round soft canopy) or 'pine' (layered cones)
 export function forest(scene, { positions, heightAt = () => 0, seed = 5, kind = 'broadleaf', leaf = 0x4d7a2a, leafVary = 0x8aa63a,
-  trunk = 0x5a4030, variants = 4, scale = [0.8, 1.35], windStrength = 0.06 } = {}) {
-  const r = rng(seed), group = new THREE.Group();
-  const leafMat = addWind(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), windStrength, { heightFalloff: 0.12 });
-  const barkMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+  trunk = 0x5a4030, variants = 4, scale = [0.8, 1.35], windStrength = 0.06, detail = 3, shadows = true, haze = HAZE } = {}) {
+  // detail: 3 = close-up, 2 = middle distance, 1 = far. The SAME trees at every detail (same seeds, same shapes),
+  // only with fewer triangles, so a tree far away is the same tree as one close up.
+  const r = rng(seed * 7 + 1), group = new THREE.Group();
+  const { leafMat, barkMat } = treeMats(windStrength, haze);
   const buckets = [...Array(variants)].map(() => []);
   positions.forEach((p, i) => buckets[i % variants].push(p));
   buckets.forEach((list, vi) => {
     if (!list.length) return;
-    const s = seed * 31 + vi * 7, h = 5 + r() * 3;
-    let leaves;
-    if (kind === 'pine') {
-      const parts = []; for (let k = 0; k < 6; k++) {
-        const rad = 2.2 * (1 - k / 7), cy = h * 0.35 + k * 1.05;
-        const cg = new THREE.ConeGeometry(rad, 2.0, 10, 3); cg.translate(0, cy, 0);
-        const cp = cg.attributes.position, nn = createNoise2D(s + k);
-        for (let q = 0; q < cp.count; q++) { const f = 1 + nn(cp.getX(q), cp.getZ(q) + k) * 0.15; cp.setX(q, cp.getX(q) * f); cp.setZ(q, cp.getZ(q) * f); }
-        cg.computeVertexNormals(); parts.push(shade(cg, leaf, leafVary, s + k, { topLight: 0.35 }));
-      }
-      leaves = mergeGeos(parts);
-    } else {
-      const parts = []; const n = 6 + Math.floor(r() * 3);
-      for (let k = 0; k < n; k++) {
-        const a = (k / n) * Math.PI * 2 + r(), d = k === 0 ? 0 : 1.1 + r() * 0.9;
-        const bg = blob(1.3 + r() * 0.9, s + k * 13, { rough: 0.2 }); bg.translate(Math.cos(a) * d, h + (k === 0 ? 1.0 : r() * 1.4 - 0.2), Math.sin(a) * d);
-        parts.push(shade(bg, leaf, leafVary, s + k, { topLight: 0.35 }));
-      }
-      leaves = mergeGeos(parts);
-    }
-    const tg = trunkGeo(h + 0.6, 0.32, s, kind === 'pine' ? 0.05 : 0.35, trunk);
+    const { leaves, tg } = treeGeos(kind, seed * 31 + vi * 7, { leaf, leafVary, trunk, detail });
     const leafIM = new THREE.InstancedMesh(leaves, leafMat, list.length), barkIM = new THREE.InstancedMesh(tg, barkMat, list.length);
     const m = new THREE.Object3D(), tint = new THREE.Color();
     list.forEach(([x, z], j) => {
@@ -310,10 +328,111 @@ export function forest(scene, { positions, heightAt = () => 0, seed = 5, kind = 
       leafIM.setMatrixAt(j, m.matrix); barkIM.setMatrixAt(j, m.matrix);
       leafIM.setColorAt(j, tint.setHSL(0, 0, 0.82 + r() * 0.3));
     });
-    for (const im of [leafIM, barkIM]) { im.castShadow = true; im.receiveShadow = true; group.add(im); }
+    for (const im of [leafIM, barkIM]) { im.castShadow = shadows; im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); }   // culled when off screen
   });
   scene.add(group);
   return group;
+}
+const matCache = new Map();
+function treeMats(windStrength, haze) {
+  const key = windStrength + '|' + JSON.stringify(haze);
+  if (!matCache.has(key)) {
+    const leafMat = addWind(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }), windStrength, { heightFalloff: 0.12 });
+    const barkMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 });
+    if (haze) { hazeFog(leafMat, haze); hazeFog(barkMat, haze); }
+    matCache.set(key, { leafMat, barkMat });
+  }
+  return matCache.get(key);
+}
+// One tree variant. Everything random comes from its own seed, so detail changes the triangle count only.
+const treeCache = new Map();
+function treeGeos(kind, s, { leaf, leafVary, trunk, detail }) {
+  const key = [kind, s, leaf, leafVary, trunk, detail].join('|');
+  if (treeCache.has(key)) return treeCache.get(key);
+  const r = rng(s * 13 + 5), h = 5 + r() * 3;
+  const parts = [];
+  if (kind === 'pine') {
+    const radial = [5, 7, 10][Math.min(2, Math.max(0, detail - 1))];
+    for (let k = 0; k < 6; k++) {
+      const rad = 2.2 * (1 - k / 7), cy = h * 0.35 + k * 1.05;
+      const cg = new THREE.ConeGeometry(rad, 2.0, radial, detail >= 3 ? 3 : 1); cg.translate(0, cy, 0);
+      const cp = cg.attributes.position, nn = createNoise2D(s + k);
+      for (let q = 0; q < cp.count; q++) { const f = 1 + nn(cp.getX(q), cp.getZ(q) + k) * 0.15; cp.setX(q, cp.getX(q) * f); cp.setZ(q, cp.getZ(q) * f); }
+      cg.computeVertexNormals(); parts.push(shade(cg, leaf, leafVary, s + k, { topLight: 0.35 }));
+    }
+  } else {
+    const n = 6 + Math.floor(r() * 3);
+    for (let k = 0; k < n; k++) {
+      const a = (k / n) * Math.PI * 2 + r(), d = k === 0 ? 0 : 1.1 + r() * 0.9, rad = 1.3 + r() * 0.9, yy = h + (k === 0 ? 1.0 : r() * 1.4 - 0.2);
+      const bg = blob(rad, s + k * 13, { rough: 0.2, detail }); bg.translate(Math.cos(a) * d, yy, Math.sin(a) * d);
+      parts.push(shade(bg, leaf, leafVary, s + k, { topLight: 0.35 }));
+    }
+  }
+  const leaves = mergeGeos(parts);
+  const tg = trunkGeo(h + 0.6, 0.32, s, kind === 'pine' ? 0.05 : 0.35, trunk, detail);
+  const out = { leaves, tg }; treeCache.set(key, out); return out;
+}
+
+// A whole forest that covers the land out to the horizon with the SAME trees as the close-up forest:
+// one even density everywhere, the same kinds, colours and sizes; only the triangle count drops with distance
+// (detail 3 near, 2 middle, 1 far), which cannot be seen at that size. Use this instead of farForest.
+// center: where the action is (detail is highest there). avoid(x, z): skip paths, clearings, buildings.
+export function wildForest(scene, { heightAt = () => 0, center = [0, 0], inner = 0, outer = 700, spacing = 4.5, clearings = 0.25,
+  avoid = () => false, maxAltitude = 110, seed = 41,
+  kinds = [{ kind: 'broadleaf', share: 0.6, leaf: 0x4b7a2a, leafVary: 0x93a83c }, { kind: 'pine', share: 0.4, leaf: 0x2f5a2c, leafVary: 0x4f7a34, scale: [0.9, 1.6] }],
+  tiers = [[0, 70, 3], [70, 240, 2], [240, Infinity, 1]] } = {}) {
+  const r = rng(seed), chunks = new Map(), total = kinds.reduce((a, k) => a + k.share, 0);
+  let count = 0;
+  for (let x = center[0] - outer; x <= center[0] + outer; x += spacing) for (let z = center[1] - outer; z <= center[1] + outer; z += spacing) {
+    const px = x + (r() - 0.5) * spacing * 0.8, pz = z + (r() - 0.5) * spacing * 0.8, pick = r() * total, gap = r();
+    const d = Math.hypot(px - center[0], pz - center[1]);
+    if (d < inner || d > outer || gap < clearings || avoid(px, pz) || heightAt(px, pz) > maxAltitude) continue;
+    const ti = tiers.findIndex(([a, b]) => d >= a && d < b); if (ti < 0) continue;
+    let acc = 0, ki = 0; for (; ki < kinds.length - 1; ki++) { acc += kinds[ki].share; if (pick < acc) break; }
+    // square chunks (smaller near the centre), so the renderer skips every chunk outside the camera's view
+    const cs = ti === 0 ? 40 : ti === 1 ? 80 : 160, key = `${ti}|${ki}|${Math.floor(px / cs)}|${Math.floor(pz / cs)}`;
+    if (!chunks.has(key)) chunks.set(key, { ti, ki, list: [] });
+    chunks.get(key).list.push([px, pz]); count++;
+  }
+  const groups = [];
+  for (const { ti, ki, list } of chunks.values()) {
+    const k = kinds[ki];
+    groups.push(forest(scene, { ...k, positions: list, heightAt, seed: seed + ki * 3, detail: tiers[ti][2], shadows: ti === 0 }));
+  }
+  return { groups, count };
+}
+
+// Ground cover that goes everywhere the trees go: bushes, ferns-like clumps and grass tufts, at one density
+// near and far (fewer triangles far away), so no slope is a bare smooth green.
+export function undergrowth(scene, { heightAt = () => 0, center = [0, 0], inner = 0, outer = 400, spacing = 2.2, avoid = () => false,
+  maxAltitude = 110, seed = 57, bush = 0x3f6a26, bushVary = 0x7a9a34, tuft = 0x5c8a2e, tuftTip = 0xb9c45a } = {}) {
+  const r = rng(seed), group = new THREE.Group();
+  const bushGeo = (detail) => shade(blob(0.7, seed + detail, { detail, rough: 0.35, squash: 0.65 }), bush, bushVary, seed, { topLight: 0.35 });
+  // a tuft = 7 blades in a fan, one mesh
+  const tuftGeo = (() => { const parts = []; for (let i = 0; i < 7; i++) {
+    const g = new THREE.PlaneGeometry(0.12, 1, 1, 2); g.translate(0, 0.5, 0); const a = (i / 7) * Math.PI * 2;
+    g.rotateZ(0.35 * Math.cos(a)); g.rotateX(0.35 * Math.sin(a)); g.rotateY(a);
+    const p = g.attributes.position; for (let q = 0; q < p.count; q++) if (p.getY(q) > 0.9) { p.setX(q, p.getX(q) * 0.15); }
+    g.deleteAttribute('uv'); g.computeVertexNormals(); parts.push(shade(g, tuft, tuftTip, seed + i, { topLight: 0.5 })); }
+    return mergeGeos(parts); })();
+  const tiers = [[0, 60, 2], [60, Infinity, 1]];
+  const bushes = tiers.map(() => []), tufts = tiers.map(() => []);
+  for (let x = center[0] - outer; x <= center[0] + outer; x += spacing) for (let z = center[1] - outer; z <= center[1] + outer; z += spacing) {
+    const px = x + (r() - 0.5) * spacing, pz = z + (r() - 0.5) * spacing, kind = r(), d = Math.hypot(px - center[0], pz - center[1]);
+    if (d < inner || d > outer || avoid(px, pz) || heightAt(px, pz) > maxAltitude) continue;
+    const ti = d < tiers[0][1] ? 0 : 1;
+    (kind < 0.28 ? bushes : tufts)[ti].push([px, pz, kind]);
+  }
+  const bmat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 });
+  const tmat = addWind(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }), 0.12);
+  hazeFog(bmat, HAZE); hazeFog(tmat, HAZE);
+  const m = new THREE.Object3D(), tint = new THREE.Color();
+  const place = (list, geo, mat, sz) => { if (!list.length) return; const im = new THREE.InstancedMesh(geo, mat, list.length);
+    list.forEach(([x, z], j) => { const s = sz[0] + r() * (sz[1] - sz[0]); m.position.set(x, heightAt(x, z) - 0.05, z); m.rotation.set(0, r() * 6.28, 0);
+      m.scale.set(s * (0.8 + r() * 0.5), s, s * (0.8 + r() * 0.5)); m.updateMatrix(); im.setMatrixAt(j, m.matrix); im.setColorAt(j, tint.setHSL(0, 0, 0.8 + r() * 0.35)); });
+    im.receiveShadow = true; im.frustumCulled = false; group.add(im); };
+  tiers.forEach(([, , detail], ti) => { place(bushes[ti], bushGeo(detail), bmat, [0.6, 1.5]); place(tufts[ti], tuftGeo, tmat, [0.5, 1.0]); });
+  scene.add(group); return group;
 }
 
 // ---------- grass, flowers, rocks ----------

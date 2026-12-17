@@ -11,21 +11,18 @@ export default {
   bloom: 0.3,
   setup({ scene, createOhm, lib, lights }) {
     lights.key.position.set(SUN[0] * 40, SUN[1] * 80 + 10, SUN[2] * 40);
-    scene.fog = new THREE.FogExp2(0xbfd6ee, 0.006);
+    scene.fog = new THREE.FogExp2(0xbfd6ee, 0.0035);   // light haze: far land keeps its detail
     N.sky(scene, { top: 0x2f6fc0, horizon: 0xcfe2f5, ground: 0x6f7a60, sunDir: SUN, glow: 0.5 });
     const land = N.terrain(scene, { size: 200, seg: 200, height: 7, seed: 4 });   // horizon: on by default
     const H = land.heightAt;
 
-    // detailed trees near the middle, cheap far trees everywhere else out to the hills
-    const r = lib.rng(21), near = [];
-    for (let x = -40; x <= 40; x += 4.5) for (let z = -40; z <= 40; z += 4.5) {
-      const px = x + (r() - 0.5) * 3, pz = z + (r() - 0.5) * 3;
-      if (Math.hypot(px, pz) < 9 || land.isPath(px, pz, 2.5) || r() < 0.3) continue;
-      near.push([px, pz]);
-    }
-    N.forest(scene, { positions: near, heightAt: H, seed: 3, kind: 'broadleaf', variants: 4 });
-    N.farForest(scene, { heightAt: H, inner: 42, outer: 420, count: 12000, avoid: (x, z) => (Math.abs(x) < 42 && Math.abs(z) < 42) || land.isPath(x, z, 3) });
-    N.grassField(scene, { count: 12000, area: [-10, 10, -10, 10], heightAt: H, avoid: (x, z) => land.isPath(x, z, -0.7), seed: 2 });
+    // ONE forest to the horizon: the same trees near and far (only the triangle count drops with distance),
+    // with bushes and grass tufts everywhere and dense grass blades close to the camera
+    const keepClear = (x, z) => Math.hypot(x - land.pathAt(0), z) < 22 || land.isPath(x, z, 2.5);   // a clearing, to see the forest around
+    const woods = N.wildForest(scene, { heightAt: H, outer: 900, avoid: keepClear });
+    N.undergrowth(scene, { heightAt: H, outer: 350, avoid: (x, z) => land.isPath(x, z, 0.5) });
+    N.grassField(scene, { count: 70000, area: [-24, 24, -24, 24], heightAt: H, avoid: (x, z) => land.isPath(x, z, -0.7), seed: 2 });
+    console.log('trees: ' + woods.count);
 
     const ohm = createOhm(); scene.add(ohm.root);
     return { ohm, land };
