@@ -69,7 +69,7 @@ repo นี้คือระบบผลิตวิดีโอของช่
   มี `ohm_synth.py` สร้างเพลงและ SFX ด้วยโค้ด (เป็นของช่องเอง ใช้เชิงพาณิชย์ได้)
 - `ohm-qc-export`: export 9:16 และตรวจคุณภาพ รวมถึงตรวจจับช็อตที่เป็นภาพนิ่ง
 - HyperFrames: ตัดต่อ, motion graphics, infographic (HTML → MP4) เรนเดอร์ได้ในเครื่องนี้ด้วย Chromium
-- Superpowers, Impeccable, Task Observer, Find Skills: ตัวช่วยการทำงานทั่วไป
+- Superpowers (15 สกิล ใน `.claude/skills/` เช่น brainstorming, writing-plans, systematic-debugging, verification-before-completion; MIT จาก obra/superpowers v7.1.0), Impeccable, Task Observer, Find Skills: ตัวช่วยการทำงานทั่วไป
 - Skills วิดีโอจากชุด "8 สกิลฟรี": video-director (กำกับ/ตรวจ), take-one (ทีมโปรดักชันจำลอง),
   huashu-motion, rossark-motion-skill (ทำให้ภาพขยับ), explainroo, reanimate, argo, earshot (ฟังและตรวจเสียง), taste-skill, make-the-film (หนังสั้นจากโค้ด)
 - Skills ฉาก 3D: `threejs-*` 13 ตัว จาก cloudai-x/threejs-skills (lighting, materials, textures, shaders, postprocessing ฯลฯ) และ `procedural-landscapes` (ภูเขา น้ำ ท้องฟ้า พืชพรรณ)
