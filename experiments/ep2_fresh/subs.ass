@@ -1,0 +1,31 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Loma,80,&H00FFFFFF,&H00FFFFFF,&H00100508,&H00000000,1,0,0,0,100,100,0,0,1,7,0,2,60,60,330,222
+Style: Quote,Loma,84,&H008080FF,&H008080FF,&H00100508,&H00000000,1,0,0,0,100,100,0,0,1,7,0,2,60,60,330,222
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:03.81,0:00:05.06,Sub,,0,0,0,,{\fad(60,60)}แต่เมื่อคืนนี้…
+Dialogue: 0,0:00:05.12,0:00:08.75,Sub,,0,0,0,,{\fad(60,60)}ผลึกโบราณ ได้ทิ้งประกายสีขาว\Nไว้ในฝ่ามือของโอม
+Dialogue: 0,0:00:08.96,0:00:11.62,Sub,,0,0,0,,{\fad(60,60)}ตำนานเล่าว่า\Nโลกนี้มีห้าธาตุ
+Dialogue: 0,0:00:14.24,0:00:16.74,Sub,,0,0,0,,{\fad(60,60)}และธาตุที่ห้า\Nธาตุแห่งความสมดุล
+Dialogue: 0,0:00:16.76,0:00:18.55,Sub,,0,0,0,,{\fad(60,60)}ที่หายไปเมื่อพันปีก่อน
+Dialogue: 0,0:00:18.86,0:00:22.25,Sub,,0,0,0,,{\fad(60,60)}คืนนี้ กองทัพตาแดง\Nตามแสงนั้นมาจนถึงวิหาร
+Dialogue: 0,0:00:22.44,0:00:23.70,Quote,,0,0,0,,{\fad(60,60)}ส่งผลึกมา…
+Dialogue: 0,0:00:23.72,0:00:25.66,Quote,,0,0,0,,{\fad(60,60)}แล้วข้าจะไว้ชีวิตเจ้า
+Dialogue: 0,0:00:25.74,0:00:26.86,Sub,,0,0,0,,{\fad(60,60)}โอมไม่มีทางหนี
+Dialogue: 0,0:00:26.88,0:00:28.46,Sub,,0,0,0,,{\fad(60,60)}เปลวไฟสีดำพุ่งเข้ามา
+Dialogue: 0,0:00:28.48,0:00:29.96,Sub,,0,0,0,,{\fad(60,60)}เขายกมือขึ้นบังหน้า…
+Dialogue: 0,0:00:29.98,0:00:32.46,Sub,,0,0,0,,{\fad(60,60)}และแสงสีขาว\Nก็ระเบิดออกจากฝ่ามือ!
+Dialogue: 0,0:00:32.75,0:00:34.98,Sub,,0,0,0,,{\fad(60,60)}ไฟดำ\Nสลายหายไปกลางอากาศ
+Dialogue: 0,0:00:35.04,0:00:37.32,Quote,,0,0,0,,{\fad(60,60)}ธาตุที่ห้า…\Nเป็นไปไม่ได้
+Dialogue: 0,0:00:37.36,0:00:39.62,Sub,,0,0,0,,{\fad(60,60)}ก่อนจากไป\Nมันหันมาทิ้งท้าย
+Dialogue: 0,0:00:39.68,0:00:41.24,Quote,,0,0,0,,{\fad(60,60)}นายท่านของข้า…
+Dialogue: 0,0:00:41.28,0:00:43.10,Quote,,0,0,0,,{\fad(60,60)}ตามหาเจ้ามานานแล้ว
