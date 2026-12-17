@@ -710,3 +710,154 @@ export function continent(scene, { size = 460, seg = 150, kingdoms = [], grass =
 }
 
 export const instancedTrees = N.instancedTrees;
+
+// =====================================================================================
+// EP.2 additions (reusable): commander, hooded master, the previous keeper, black fireball,
+// white shield burst, smoke, element orbs, ruined village, dark throne room
+// =====================================================================================
+
+// Army commander: a taller soldier with a long black cape, horned helmet and red eyes.
+export function createCommander() {
+  const c = createNPC({ shirt: 0x1c1a22, pants: 0x121016, shoes: 0x060606, skin: 0x1a1a1e, helmet: 0x2a2630, glowEyes: 0xff1010,
+    sash: 0x6a0808, cape: 0x140a10, trim: 0x8a1a1a });
+  const hm = mat(0x1a161e, { metal: 0.6, rough: 0.35 });
+  for (const s of [-1, 1]) {   // horns: two segments curving up and out
+    const h1 = N.mesh(new THREE.ConeGeometry(0.22, 0.9, 10), hm); h1.position.set(s * 0.85, 1.55, 0); h1.rotation.z = -s * 1.0; c.joints.head.add(h1);
+    const h2 = N.mesh(new THREE.ConeGeometry(0.13, 0.7, 10), hm); h2.position.set(s * 1.18, 2.05, 0); h2.rotation.z = -s * 0.25; c.joints.head.add(h2);
+  }
+  c.root.scale.setScalar(1.18); c.height = 5.6 * 1.18;
+  return c;
+}
+
+// Hooded figure ("the master"): long dark robe and hood; only two red eyes show inside the hood.
+export function createHooded({ robe = 0x0e0a12, eyes = 0xff2020 } = {}) {
+  const c = createNPC({ shirt: robe, pants: robe, shoes: 0x050505, skin: 0x050507, hair: robe, robe, cape: robe, trim: 0x3a1020, glowEyes: eyes });
+  const head = c.joints.head, HS = 1.45, R = mat(robe, { rough: 0.95 });
+  const hmesh = head.children.find((o) => o.isMesh && Array.isArray(o.material));
+  if (hmesh) hmesh.material = hmesh.material.map(() => mat(0x030304, { rough: 1 }));   // featureless dark face
+  head.add(at(box(HS + 0.5, 0.35, HS + 0.6, R, 0.1), 0, HS + 0.3, -0.05));                 // hood top
+  head.add(at(box(HS + 0.5, HS + 0.6, 0.3, R, 0.1), 0, HS * 0.5 + 0.1, -HS / 2 - 0.25));   // back
+  for (const s of [-1, 1]) head.add(at(box(0.25, HS + 0.6, HS + 0.6, R, 0.08), s * (HS / 2 + 0.2), HS * 0.5 + 0.1, 0.05)); // sides
+  head.add(at(box(HS + 0.5, 0.3, 0.35, R, 0.08), 0, HS + 0.15, HS / 2 + 0.2));            // brim casts the face into shadow
+  return c;
+}
+
+// The last keeper of the fifth element, long ago: white robes, silver beard.
+export const createKeeper = () => createNPC({ shirt: 0xeeeef6, robe: 0xf4f4fa, cape: 0xdde6ff, trim: 0xbcd0ff, beard: 0xe8e8ee, hair: 0xe8e8ee, skin: 0xf0d2b4, pants: 0xdedeea, shoes: 0xb0b0c0 });
+
+// Make every material under obj transparent and set its opacity (for dissolving characters).
+export function setOpacity(obj, k) {
+  obj.traverse((o) => {
+    if (!o.material) return;
+    if (!o.userData._ownMat) { o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone(); o.userData._ownMat = true; }
+    for (const m of Array.isArray(o.material) ? o.material : [o.material]) { m.transparent = true; m.opacity = k; m.depthWrite = k > 0.95; }
+    o.visible = k > 0.01;
+  });
+}
+
+// Black fireball: dark-violet flame wrapped round a black core. Move .group yourself.
+export function fireball(parent, { size = 1, seed = 4 } = {}) {
+  const g = new THREE.Group(); parent.add(g);
+  const core = new THREE.Mesh(new THREE.SphereGeometry(0.45 * size, 20, 14), mat(0x050008, { rough: 1, emissive: 0x2a0050, ei: 0.6 })); g.add(core);
+  const f = fire(g, { n: 16, size: 0.9 * size, h: 1.0 * size, spread: 0.7 * size, light: 10, seed, dark: true, speed: 2.2 });
+  const halo = haloSprite(0x8a3aff, 4.2 * size); g.add(halo);
+  return { group: g, update(t, k = 1) { f.update(t, k); core.scale.setScalar(Math.max(0.001, k)); halo.material.opacity = 0.55 * k; halo.scale.setScalar(size * (3 + Math.sin(t * 20) * 0.3) * k); core.rotation.y = t * 3; } };
+}
+
+// White shield burst from a palm: expanding ring + disc of light + rays. update(t, k) with k 0..1 growth, fade 0..1.
+export function shieldBurst(parent, { color = 0xf2f6ff, r = 2.4 } = {}) {
+  const g = new THREE.Group(); parent.add(g);
+  const ringM = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.09, 8, 64), ringM); g.add(ring);
+  const ring2 = new THREE.Mesh(new THREE.TorusGeometry(r * 0.7, 0.05, 8, 64), ringM); g.add(ring2);
+  const discM = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 48), discM); g.add(disc);
+  const halo = haloSprite(color, r * 2.6); g.add(halo);
+  const rays = lightBeams(g, { n: 12, len: r * 5, color });
+  const pl = new THREE.PointLight(color, 0, 30, 1.2); g.add(pl);
+  return { group: g, update(t, grow, fade = 0) {
+    const a = grow * (1 - fade); g.scale.setScalar(Math.max(0.001, 0.2 + grow * 0.8));
+    ringM.opacity = a; discM.opacity = a * (0.14 + 0.04 * Math.sin(t * 14)); halo.material.opacity = a * 0.55;
+    ring.rotation.z = t * 1.5; ring2.rotation.z = -t * 2.2; rays.update(t, a); pl.intensity = a * 14;
+  } };
+}
+
+// Soft rising smoke column (normal-blended puffs).
+export function smoke(scene, { x = 0, y = 0, z = 0, n = 16, size = 3, h = 14, color = 0x3a3634, opacity = 0.55, seed = 2, speed = 0.12, spread = 1.5 } = {}) {
+  const g = new THREE.Group(); g.position.set(x, y, z); scene.add(g);
+  const r = rng(seed * 31 + 3), tex = N.puffTexture(), parts = [];
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.SpriteMaterial({ map: tex, color, transparent: true, depthWrite: false, opacity, rotation: r() * 6 });
+    const s = new THREE.Sprite(m); g.add(s); parts.push({ s, m, ph: r(), ox: (r() - 0.5) * spread, w: 0.7 + r() * 0.6 });
+  }
+  return { group: g, update(t, k = 1) {
+    for (const p of parts) {
+      const life = (t * speed + p.ph) % 1, sc = size * (0.5 + life * 1.8) * p.w;
+      p.s.position.set(p.ox + life * 2.5, life * h, Math.sin(p.ph * 9 + t * 0.3) * 0.6);
+      p.s.scale.set(sc, sc, 1); p.m.opacity = opacity * k * Math.sin(Math.min(1, life * 1.2) * Math.PI);
+    }
+  } };
+}
+
+// Glowing element orb with optional cracks (for the five-element legend).
+export function elementOrb(parent, { color = 0xffffff, size = 1, seed = 1 } = {}) {
+  const g = new THREE.Group(); parent.add(g);
+  const m = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: color, emissiveIntensity: 1.5, roughness: 0.3 });
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(size, 32, 20), m); g.add(ball);
+  const halo = haloSprite(color, size * 5); g.add(halo);
+  // cracks: random great-circle zigzags slightly above the surface, hidden until crack > 0
+  const r = rng(seed * 13 + 1), pts = [];
+  halo.scale.setScalar(size * 3.5);
+  for (let c = 0; c < 6; c++) {
+    let th = r() * 6.28, ph = r() * 3.14;
+    for (let s = 0; s < 7; s++) {
+      const p = (a, b) => new THREE.Vector3(Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)).multiplyScalar(size * 1.01);
+      const a0 = th, b0 = ph; th += (r() - 0.5) * 0.7; ph += (r() - 0.5) * 0.7; pts.push(p(a0, b0), p(th, ph));
+    }
+  }
+  const crM = new THREE.LineBasicMaterial({ color: 0x000000, transparent: true, opacity: 0 });
+  const cracks = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), crM); g.add(cracks);
+  const pl = new THREE.PointLight(color, 4, 12 * size, 1.5); g.add(pl);
+  return { group: g, update(t, k = 1, crack = 0) {
+    const flick = crack > 0 ? 1 - crack * 0.6 * (0.5 + 0.5 * Math.sin(t * 23) * Math.sin(t * 7)) : 1;
+    m.emissiveIntensity = (0.25 + k * 1.3) * flick; halo.material.opacity = (0.08 + k * 0.4) * flick;
+    halo.scale.setScalar(size * (1.8 + k * 1.8)); pl.intensity = k * 6 * flick; crM.opacity = crack; ball.rotation.y = t * 0.4;
+  } };
+}
+
+// Village the morning after: charred houses (some roofless), smoke, glowing embers.
+export function ruinedVillage(scene, lib, { seed = 41, radius = 27, n = 10 } = {}) {
+  const r = rng(seed), smokes = [], embers = [];
+  N.ground(scene, { size: 260, color: 0x4a5a32, dirt: [{ x: 0, z: 0, r: radius - 2 }], dirtColor: 0x4a3e30, tuftArea: 90 });
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2 + 0.2, rr = radius + r() * 5, x = Math.sin(a) * rr, z = Math.cos(a) * rr;
+    if (Math.abs(z) > radius * 0.6 && Math.abs(x) < 10) continue;
+    const s = 0.9 + r() * 0.3, burnt = i % 3 !== 1;
+    const hs = house(scene, x, z, { wall: burnt ? 0x4a4038 : 0xa89a7a, roof: burnt ? 0x1e1814 : 0x5a3a2a, ry: a + Math.PI, s, lit: false });
+    if (burnt && i % 2 === 0) { hs.children.forEach((o) => { if (o.position.y > 3.2 * 1) o.visible = false; }); hs.rotation.z = (r() - 0.5) * 0.06; }  // roof gone
+    if (burnt) { smokes.push(smoke(scene, { x: x * 0.97, y: 7 * s, z: z * 0.97, size: 4, h: 22, seed: i + 1, color: 0x55504c, opacity: 0.45 }));
+      embers.push(fire(scene, { x: x * 0.9, y: 0.3, z: z * 0.9, n: 6, size: 0.6, h: 0.8, spread: 2, light: 3, seed: i + 9 })); }
+    if (i % 2) { const b = N.mesh(new THREE.BoxGeometry(2.4, 0.3, 0.3), N.envMat('wood', 0x1a1410)); b.position.set(x * 0.75, 0.15, z * 0.75); b.rotation.y = r() * 3; scene.add(b); }
+  }
+  for (let i = 0; i < 46; i++) { const a = r() * Math.PI * 2, rr = radius + 16 + r() * 34; N.tree(scene, Math.sin(a) * rr, Math.cos(a) * rr, { h: 7 + r() * 5, color: 0x2f5a30, seed: i + 50 }); }
+  for (let i = 0; i < 10; i++) { const a = r() * 6.28, rr = radius + 4 + r() * 12; lib.rock(scene, Math.sin(a) * rr, Math.cos(a) * rr, { s: 0.6 + r() * 0.8, seed: i + 3, color: 0x6a6860 }); }
+  return { smokes, update(t) { smokes.forEach((s) => s.update(t)); embers.forEach((e) => e.update(t, 0.8)); } };
+}
+
+// Dark throne hall (unknown place): long hall, braziers of black fire, throne at the end (z = -18).
+export function darkHall(scene, { len = 40 } = {}) {
+  const g = new THREE.Group(); scene.add(g);
+  const S = N.envMat('brick', 0x2a2630), F = N.envMat('tiles', 0x1a181e);
+  g.add(at(N.mesh(new THREE.BoxGeometry(26, 0.4, len), F), 0, -0.2, -len / 2 + 8));
+  for (const s of [-1, 1]) g.add(at(N.mesh(new THREE.BoxGeometry(0.8, 20, len), S), s * 13, 10, -len / 2 + 8));
+  const fires = [];
+  for (let i = 0; i < 4; i++) for (const s of [-1, 1]) {
+    const z = 4 - i * 7; g.add(at(N.column(16, 0.8, { color: 0x2e2a34 }), s * 9, 0, z));
+    const bowl = N.mesh(new THREE.CylinderGeometry(0.9, 0.5, 0.6, 16), mat(0x2a2a2a, { metal: 0.7, rough: 0.4 })); g.add(at(bowl, s * 7, 2.6, z));
+    g.add(at(N.mesh(new THREE.CylinderGeometry(0.15, 0.2, 2.3, 8), mat(0x2a2a2a, { metal: 0.7 })), s * 7, 1.15, z));
+    fires.push(fire(g, { x: s * 7, y: 2.9, z, n: 10, size: 0.9, h: 2.2, dark: true, light: 6, seed: i * 2 + (s > 0) }));
+  }
+  const th = throne(scene, { x: 0, z: -18, color: 0x1a0a14, gold: 0x5a4a5a });
+  g.add(at(N.mesh(new THREE.BoxGeometry(8, 0.6, 6), F), 0, 0.3, -18));
+  return { group: g, fires, update(t) { fires.forEach((f) => f.update(t)); } };
+}

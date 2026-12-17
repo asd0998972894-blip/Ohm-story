@@ -1,0 +1,7242 @@
+[
+ {
+  "generation_id": "DnX53wBhixg2wVJy6OYP",
+  "text": "สงครามสี่อาณาจักร อีพีสอง ... ผลึกแห่งธาตุที่ห้า\n\nแสงจากผลึกค่อย ๆ จางลง เหลือเพียงประกายสีขาวที่ฝังอยู่ในฝ่ามือของโอม\n\nเสียงปริศนาดังขึ้นอีกครั้ง [whispering] \"เจ้าไม่ได้เกิดมาไร้พลัง... เจ้าเกิดมาเพื่อพลังที่ยิ่งใหญ่กว่านั้น\"\n\nเสียงนั้นเล่าว่า เมื่อพันปีก่อน โลกนี้เคยมีห้าธาตุ ไฟ น้ำ ลม ดิน และธาตุที่ห้า ธาตุแห่งความสมดุล ที่คอยยึดทั้งสี่ธาตุไว้ด้วยกัน\n\nแต่ผู้ครอบครองธาตุที่ห้าคนสุดท้ายได้หายสาบสูญไป และพลังของมันถูกผนึกไว้ในผลึกนี้\n\nตั้งแต่วันนั้น สมดุลของโลกก็ค่อย ๆ อ่อนแอลง จนธาตุทั้งสี่เริ่มแตกสลายอย่างที่เกิดขึ้นในวันนี้\n\n[tense] ทันใดนั้น พื้นวิหารก็สั่นสะเทือน\n\nกองทัพปริศนาชุดดำตาแดง ได้ตามแสงสว่างของผลึกมาจนถึงวิหาร\n\nผู้นำของพวกมันก้าวออกมา ในมือลุกโชนด้วยเปลวไฟสีดำ [menacing] \"ส่งผลึกมา แล้วข้าจะไว้ชีวิตเจ้า\"\n\nโอมถอยหลังจนติดผนัง ไม่มีทางหนีอีกแล้ว\n\nเปลวไฟสีดำพุ่งตรงเข้าหาเขา\n\nโอมยกมือขึ้นบังหน้าโดยไม่รู้ตัว [excited] และแสงสีขาวก็ระเบิดออกจากฝ่ามือ\n\nเปลวไฟสีดำสลายหายไปกลางอากาศ ราวกับไม่เคยมีอยู่จริง\n\nทหารทุกคนชะงัก แม้แต่ผู้นำของพวกมันก็ยังถอยหลังด้วยความตกใจ\n\n[shaky] \"ธาตุที่ห้า... เป็นไปไม่ได้\" มันพูดเสียงสั่น ก่อนจะสั่งให้ทั้งกองทัพถอยกลับ\n\nแต่ก่อนจะหายไปในความมืด มันหันมาทิ้งท้ายว่า [whispering] \"นายท่านของข้า ตามหาเจ้ามานานแล้ว\"\n\n[calm] เช้าวันต่อมา โอมเดินออกจากป่า กลับไปยังหมู่บ้านที่เหลือเพียงซากปรักหักพัง\n\nเขารู้แล้วว่า ถ้าอยากหยุดสงครามครั้งนี้ เขาต้องเดินทางไปพบกษัตริย์ทั้งสี่ให้ได้\n\n[mysterious] แต่สิ่งที่โอมยังไม่รู้ก็คือ ใครคือ \"นายท่าน\" ที่อยู่เบื้องหลังกองทัพปริศนา\n\nและคนผู้นั้น... อาจอยู่ใกล้ตัวเขามากกว่าที่คิด...",
+  "model_id": "eleven_scribe_v1",
+  "download_url": "https://elevenlabsusercontent.com/database/workspace/c8cc1a384bb649e9ac652978d7ed2ccd/content_generation/L9oIjC9P3EYO6SpUYBph/DnX53wBhixg2wVJy6OYP/content.txt?response-content-disposition=attachment%3B%20filename%3D%22transcript-DnX53wBhixg2wVJy6OYP.txt%22&Expires=1797483600&KeyName=assets-cdn-key-1&Signature=xzTt60qQjeGDDKxXD2J0QUSBfYU=",
+  "word_count": 760,
+  "words_truncated": true,
+  "words": [
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 0,
+    "end": 0.327
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 0.327,
+    "end": 0.373
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 0.373,
+    "end": 0.42
+   },
+   {
+    "text": "รา",
+    "type": "word",
+    "start": 0.42,
+    "end": 0.513
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 0.513,
+    "end": 0.56
+   },
+   {
+    "text": "สี่",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.8
+   },
+   {
+    "text": "อา",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "ณา",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.04
+   },
+   {
+    "text": "จั",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.2
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.24
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 1.24,
+    "end": 1.28
+   },
+   {
+    "text": "อี",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.76
+   },
+   {
+    "text": "พี",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 2,
+    "end": 2.133
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 2.133,
+    "end": 2.267
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 2.267,
+    "end": 2.4
+   },
+   {
+    "text": "...",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.8
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 2.88,
+    "end": 2.92
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 2.92,
+    "end": 3.04
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.12
+   },
+   {
+    "text": "แห่",
+    "type": "word",
+    "start": 3.12,
+    "end": 3.32
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 3.32,
+    "end": 3.44
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 3.44,
+    "end": 3.6
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.76
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 3.76,
+    "end": 3.92
+   },
+   {
+    "text": "ห้า",
+    "type": "word",
+    "start": 3.92,
+    "end": 4.24
+   },
+   {
+    "text": "แส",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.173
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 5.173,
+    "end": 5.28
+   },
+   {
+    "text": "จา",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.387
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 5.387,
+    "end": 5.44
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 5.44,
+    "end": 5.52
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 5.52,
+    "end": 5.72
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 5.72,
+    "end": 5.84
+   },
+   {
+    "text": "ค่",
+    "type": "word",
+    "start": 5.84,
+    "end": 5.893
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 5.893,
+    "end": 5.907
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 5.907,
+    "end": 5.92
+   },
+   {
+    "text": "ๆ",
+    "type": "word",
+    "start": 6,
+    "end": 6.16
+   },
+   {
+    "text": "จา",
+    "type": "word",
+    "start": 6.24,
+    "end": 6.44
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 6.44,
+    "end": 6.56
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 6.56,
+    "end": 6.68
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 6.68,
+    "end": 6.8
+   },
+   {
+    "text": "เห",
+    "type": "word",
+    "start": 7.2,
+    "end": 7.307
+   },
+   {
+    "text": "ลื",
+    "type": "word",
+    "start": 7.307,
+    "end": 7.4
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 7.4,
+    "end": 7.44
+   },
+   {
+    "text": "เพี",
+    "type": "word",
+    "start": 7.44,
+    "end": 7.573
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 7.573,
+    "end": 7.627
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 7.627,
+    "end": 7.68
+   },
+   {
+    "text": "ป",
+    "type": "word",
+    "start": 7.68,
+    "end": 7.733
+   },
+   {
+    "text": "ระ",
+    "type": "word",
+    "start": 7.733,
+    "end": 7.84
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 7.84,
+    "end": 8
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 8,
+    "end": 8.08
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 8.08,
+    "end": 8.32
+   },
+   {
+    "text": "ขา",
+    "type": "word",
+    "start": 8.32,
+    "end": 8.587
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 8.587,
+    "end": 8.72
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 8.72,
+    "end": 8.96
+   },
+   {
+    "text": "ฝั",
+    "type": "word",
+    "start": 8.96,
+    "end": 9.12
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.2
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 9.2,
+    "end": 9.22
+   },
+   {
+    "text": "ยู่",
+    "type": "word",
+    "start": 9.22,
+    "end": 9.28
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 9.28,
+    "end": 9.52
+   },
+   {
+    "text": "ฝ่า",
+    "type": "word",
+    "start": 9.52,
+    "end": 9.68
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 9.68,
+    "end": 9.84
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 9.84,
+    "end": 9.92
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 9.92,
+    "end": 10
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 10,
+    "end": 10.08
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 10.08,
+    "end": 10.16
+   },
+   {
+    "text": "โอ",
+    "type": "word",
+    "start": 10.16,
+    "end": 10.4
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 10.4,
+    "end": 10.48
+   },
+   {
+    "text": "เสี",
+    "type": "word",
+    "start": 11.04,
+    "end": 11.253
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 11.253,
+    "end": 11.307
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 11.307,
+    "end": 11.36
+   },
+   {
+    "text": "ป",
+    "type": "word",
+    "start": 11.36,
+    "end": 11.4
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 11.4,
+    "end": 11.52
+   },
+   {
+    "text": "ศ",
+    "type": "word",
+    "start": 11.52,
+    "end": 11.6
+   },
+   {
+    "text": "นา",
+    "type": "word",
+    "start": 11.6,
+    "end": 11.92
+   },
+   {
+    "text": "ดั",
+    "type": "word",
+    "start": 11.92,
+    "end": 12.08
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 12.08,
+    "end": 12.16
+   },
+   {
+    "text": "ขึ้",
+    "type": "word",
+    "start": 12.16,
+    "end": 12.293
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 12.293,
+    "end": 12.32
+   },
+   {
+    "text": "อี",
+    "type": "word",
+    "start": 12.32,
+    "end": 12.48
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 12.48,
+    "end": 12.56
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 12.56,
+    "end": 12.6
+   },
+   {
+    "text": "รั้",
+    "type": "word",
+    "start": 12.6,
+    "end": 12.747
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 12.747,
+    "end": 12.8
+   },
+   {
+    "text": "[whispering]",
+    "type": "word",
+    "start": 13.28,
+    "end": 13.337
+   },
+   {
+    "text": "\"",
+    "type": "word",
+    "start": 13.349,
+    "end": 13.36
+   },
+   {
+    "text": "เจ้า",
+    "type": "word",
+    "start": 13.36,
+    "end": 13.6
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 13.6,
+    "end": 13.76
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 13.76,
+    "end": 13.92
+   },
+   {
+    "text": "เกิ",
+    "type": "word",
+    "start": 13.92,
+    "end": 14.08
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 14.08,
+    "end": 14.16
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 14.16,
+    "end": 14.32
+   },
+   {
+    "text": "ไร้",
+    "type": "word",
+    "start": 14.32,
+    "end": 14.68
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 14.68,
+    "end": 14.74
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 14.74,
+    "end": 14.92
+   },
+   {
+    "text": "ง...",
+    "type": "word",
+    "start": 14.92,
+    "end": 15.6
+   },
+   {
+    "text": "เจ้า",
+    "type": "word",
+    "start": 15.68,
+    "end": 15.92
+   },
+   {
+    "text": "เกิ",
+    "type": "word",
+    "start": 15.92,
+    "end": 16.08
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 16.08,
+    "end": 16.16
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 16.16,
+    "end": 16.48
+   },
+   {
+    "text": "เพื่",
+    "type": "word",
+    "start": 16.48,
+    "end": 16.64
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 16.64,
+    "end": 16.72
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 16.72,
+    "end": 16.8
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 16.8,
+    "end": 16.96
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 16.96,
+    "end": 17.04
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 17.04,
+    "end": 17.2
+   },
+   {
+    "text": "ยิ่",
+    "type": "word",
+    "start": 17.2,
+    "end": 17.36
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 17.36,
+    "end": 17.44
+   },
+   {
+    "text": "ให",
+    "type": "word",
+    "start": 17.44,
+    "end": 17.6
+   },
+   {
+    "text": "ญ่",
+    "type": "word",
+    "start": 17.6,
+    "end": 17.72
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 17.72,
+    "end": 17.74
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 17.74,
+    "end": 17.867
+   },
+   {
+    "text": "นั้",
+    "type": "word",
+    "start": 17.867,
+    "end": 18.04
+   },
+   {
+    "text": "น\"",
+    "type": "word",
+    "start": 18.04,
+    "end": 18.16
+   },
+   {
+    "text": "เสี",
+    "type": "word",
+    "start": 18.8,
+    "end": 19.013
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 19.013,
+    "end": 19.067
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 19.067,
+    "end": 19.12
+   },
+   {
+    "text": "นั้",
+    "type": "word",
+    "start": 19.12,
+    "end": 19.253
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 19.253,
+    "end": 19.28
+   },
+   {
+    "text": "เล่า",
+    "type": "word",
+    "start": 19.28,
+    "end": 19.52
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 19.52,
+    "end": 19.84
+   },
+   {
+    "text": "เมื่",
+    "type": "word",
+    "start": 20.24,
+    "end": 20.4
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 20.4,
+    "end": 20.48
+   },
+   {
+    "text": "พั",
+    "type": "word",
+    "start": 20.48,
+    "end": 20.66
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 20.66,
+    "end": 20.72
+   },
+   {
+    "text": "ปี",
+    "type": "word",
+    "start": 20.72,
+    "end": 20.96
+   },
+   {
+    "text": "ก่",
+    "type": "word",
+    "start": 20.96,
+    "end": 21.173
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 21.173,
+    "end": 21.227
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 21.227,
+    "end": 21.28
+   },
+   {
+    "text": "โล",
+    "type": "word",
+    "start": 21.6,
+    "end": 21.813
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 21.813,
+    "end": 21.92
+   },
+   {
+    "text": "นี้",
+    "type": "word",
+    "start": 21.92,
+    "end": 22.24
+   },
+   {
+    "text": "เค",
+    "type": "word",
+    "start": 22.24,
+    "end": 22.4
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 22.4,
+    "end": 22.48
+   },
+   {
+    "text": "มี",
+    "type": "word",
+    "start": 22.48,
+    "end": 22.72
+   },
+   {
+    "text": "ห้า",
+    "type": "word",
+    "start": 22.72,
+    "end": 22.96
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 22.96,
+    "end": 23.2
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 23.2,
+    "end": 23.84
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 23.92,
+    "end": 24.32
+   },
+   {
+    "text": "น้ำ",
+    "type": "word",
+    "start": 24.8,
+    "end": 25.2
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 25.52,
+    "end": 25.68
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 25.68,
+    "end": 25.84
+   },
+   {
+    "text": "ดิ",
+    "type": "word",
+    "start": 26.16,
+    "end": 26.36
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 26.36,
+    "end": 26.48
+   },
+   {
+    "text": "และ",
+    "type": "word",
+    "start": 26.8,
+    "end": 27.04
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 27.04,
+    "end": 27.2
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 27.2,
+    "end": 27.28
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 27.28,
+    "end": 27.52
+   },
+   {
+    "text": "ห้า",
+    "type": "word",
+    "start": 27.52,
+    "end": 27.84
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 28.24,
+    "end": 28.4
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 28.4,
+    "end": 28.48
+   },
+   {
+    "text": "แห่",
+    "type": "word",
+    "start": 28.48,
+    "end": 28.64
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 28.64,
+    "end": 28.72
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 28.72,
+    "end": 28.78
+   },
+   {
+    "text": "วา",
+    "type": "word",
+    "start": 28.78,
+    "end": 28.9
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 28.9,
+    "end": 28.96
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 28.96,
+    "end": 29.08
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 29.08,
+    "end": 29.2
+   },
+   {
+    "text": "ดุ",
+    "type": "word",
+    "start": 29.2,
+    "end": 29.4
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 29.4,
+    "end": 29.52
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 29.84,
+    "end": 30
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 30,
+    "end": 30.107
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 30.107,
+    "end": 30.213
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 30.213,
+    "end": 30.32
+   },
+   {
+    "text": "ยึ",
+    "type": "word",
+    "start": 30.32,
+    "end": 30.427
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 30.427,
+    "end": 30.48
+   },
+   {
+    "text": "ทั้",
+    "type": "word",
+    "start": 30.48,
+    "end": 30.64
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 30.64,
+    "end": 30.72
+   },
+   {
+    "text": "สี่",
+    "type": "word",
+    "start": 30.72,
+    "end": 30.96
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 30.96,
+    "end": 31.04
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 31.04,
+    "end": 31.2
+   },
+   {
+    "text": "ไว้",
+    "type": "word",
+    "start": 31.2,
+    "end": 31.36
+   },
+   {
+    "text": "ด้",
+    "type": "word",
+    "start": 31.36,
+    "end": 31.467
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 31.467,
+    "end": 31.493
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 31.493,
+    "end": 31.52
+   },
+   {
+    "text": "กั",
+    "type": "word",
+    "start": 31.52,
+    "end": 31.72
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 31.72,
+    "end": 31.84
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 32.4,
+    "end": 32.56
+   },
+   {
+    "text": "ผู้",
+    "type": "word",
+    "start": 32.56,
+    "end": 32.8
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 32.8,
+    "end": 32.86
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 32.86,
+    "end": 32.92
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 32.92,
+    "end": 32.98
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 32.98,
+    "end": 33.04
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 33.04,
+    "end": 33.08
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 33.08,
+    "end": 33.12
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 33.12,
+    "end": 33.2
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 33.2,
+    "end": 33.28
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 33.28,
+    "end": 33.44
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 33.44,
+    "end": 33.52
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 33.52,
+    "end": 33.68
+   },
+   {
+    "text": "ห้า",
+    "type": "word",
+    "start": 33.68,
+    "end": 33.92
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 33.92,
+    "end": 34
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 34,
+    "end": 34.08
+   },
+   {
+    "text": "สุ",
+    "type": "word",
+    "start": 34.08,
+    "end": 34.2
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 34.2,
+    "end": 34.24
+   },
+   {
+    "text": "ท้า",
+    "type": "word",
+    "start": 34.24,
+    "end": 34.56
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 34.56,
+    "end": 34.64
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 34.64,
+    "end": 34.88
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 34.88,
+    "end": 35.04
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 35.04,
+    "end": 35.12
+   },
+   {
+    "text": "สา",
+    "type": "word",
+    "start": 35.12,
+    "end": 35.28
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 35.28,
+    "end": 35.36
+   },
+   {
+    "text": "สู",
+    "type": "word",
+    "start": 35.36,
+    "end": 35.52
+   },
+   {
+    "text": "ญ",
+    "type": "word",
+    "start": 35.52,
+    "end": 35.68
+   },
+   {
+    "text": "ไป",
+    "type": "word",
+    "start": 35.68,
+    "end": 35.92
+   },
+   {
+    "text": "และ",
+    "type": "word",
+    "start": 36.32,
+    "end": 36.56
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 36.56,
+    "end": 36.64
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 36.64,
+    "end": 36.8
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 36.8,
+    "end": 36.88
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 36.88,
+    "end": 36.933
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 36.933,
+    "end": 36.987
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 36.987,
+    "end": 37.04
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 37.04,
+    "end": 37.28
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 37.28,
+    "end": 37.44
+   },
+   {
+    "text": "ถู",
+    "type": "word",
+    "start": 37.44,
+    "end": 37.56
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 37.56,
+    "end": 37.6
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 37.6,
+    "end": 37.76
+   },
+   {
+    "text": "นึ",
+    "type": "word",
+    "start": 37.76,
+    "end": 37.88
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 37.88,
+    "end": 37.92
+   },
+   {
+    "text": "ไว้",
+    "type": "word",
+    "start": 37.92,
+    "end": 38.16
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 38.16,
+    "end": 38.24
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 38.24,
+    "end": 38.32
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 38.32,
+    "end": 38.48
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 38.48,
+    "end": 38.56
+   },
+   {
+    "text": "นี้",
+    "type": "word",
+    "start": 38.56,
+    "end": 38.88
+   },
+   {
+    "text": "ตั้",
+    "type": "word",
+    "start": 39.44,
+    "end": 39.573
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 39.573,
+    "end": 39.6
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 39.6,
+    "end": 39.76
+   },
+   {
+    "text": "วั",
+    "type": "word",
+    "start": 39.76,
+    "end": 39.92
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 39.92,
+    "end": 40
+   },
+   {
+    "text": "นั้",
+    "type": "word",
+    "start": 40,
+    "end": 40.32
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 40.32,
+    "end": 40.56
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 40.64,
+    "end": 40.76
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 40.76,
+    "end": 40.88
+   },
+   {
+    "text": "ดุ",
+    "type": "word",
+    "start": 40.88,
+    "end": 40.96
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 40.96,
+    "end": 41.04
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 41.04,
+    "end": 41.12
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 41.12,
+    "end": 41.2
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 41.2,
+    "end": 41.28
+   },
+   {
+    "text": "โล",
+    "type": "word",
+    "start": 41.28,
+    "end": 41.493
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 41.493,
+    "end": 41.6
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 41.6,
+    "end": 41.68
+   },
+   {
+    "text": "ค่",
+    "type": "word",
+    "start": 41.68,
+    "end": 41.787
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 41.787,
+    "end": 41.813
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 41.813,
+    "end": 41.84
+   },
+   {
+    "text": "ๆ",
+    "type": "word",
+    "start": 41.96,
+    "end": 42.08
+   },
+   {
+    "text": "อ่",
+    "type": "word",
+    "start": 42.16,
+    "end": 42.32
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 42.32,
+    "end": 42.36
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 42.36,
+    "end": 42.4
+   },
+   {
+    "text": "แอ",
+    "type": "word",
+    "start": 42.4,
+    "end": 42.56
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 42.56,
+    "end": 42.72
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 42.72,
+    "end": 42.88
+   },
+   {
+    "text": "จ",
+    "type": "word",
+    "start": 43.2,
+    "end": 43.32
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 43.32,
+    "end": 43.44
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 43.44,
+    "end": 43.6
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 43.6,
+    "end": 43.68
+   },
+   {
+    "text": "ทั้",
+    "type": "word",
+    "start": 43.68,
+    "end": 43.867
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 43.867,
+    "end": 43.92
+   },
+   {
+    "text": "สี่",
+    "type": "word",
+    "start": 43.92,
+    "end": 44.24
+   },
+   {
+    "text": "เริ่",
+    "type": "word",
+    "start": 44.24,
+    "end": 44.4
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 44.4,
+    "end": 44.48
+   },
+   {
+    "text": "แต",
+    "type": "word",
+    "start": 44.48,
+    "end": 44.64
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 44.64,
+    "end": 44.72
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 44.72,
+    "end": 44.88
+   },
+   {
+    "text": "ลา",
+    "type": "word",
+    "start": 44.88,
+    "end": 45.04
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 45.04,
+    "end": 45.12
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 45.12,
+    "end": 45.16
+   },
+   {
+    "text": "ย่า",
+    "type": "word",
+    "start": 45.16,
+    "end": 45.307
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 45.307,
+    "end": 45.36
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 45.36,
+    "end": 45.44
+   },
+   {
+    "text": "เกิ",
+    "type": "word",
+    "start": 45.44,
+    "end": 45.68
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 45.68,
+    "end": 45.76
+   },
+   {
+    "text": "ขึ้",
+    "type": "word",
+    "start": 45.76,
+    "end": 45.88
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 45.88,
+    "end": 45.92
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 45.92,
+    "end": 46.08
+   },
+   {
+    "text": "วั",
+    "type": "word",
+    "start": 46.08,
+    "end": 46.2
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 46.2,
+    "end": 46.24
+   },
+   {
+    "text": "นี้",
+    "type": "word",
+    "start": 46.24,
+    "end": 46.48
+   },
+   {
+    "text": "[tense]",
+    "type": "word",
+    "start": 47.04,
+    "end": 47.16
+   },
+   {
+    "text": "ทั",
+    "type": "word",
+    "start": 47.18,
+    "end": 47.24
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 47.24,
+    "end": 47.28
+   },
+   {
+    "text": "ใด",
+    "type": "word",
+    "start": 47.28,
+    "end": 47.52
+   },
+   {
+    "text": "นั้",
+    "type": "word",
+    "start": 47.52,
+    "end": 47.8
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 47.8,
+    "end": 48
+   },
+   {
+    "text": "พื้",
+    "type": "word",
+    "start": 48.08,
+    "end": 48.24
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 48.24,
+    "end": 48.32
+   },
+   {
+    "text": "วิ",
+    "type": "word",
+    "start": 48.32,
+    "end": 48.48
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 48.48,
+    "end": 48.64
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 48.64,
+    "end": 48.72
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 48.72,
+    "end": 48.88
+   },
+   {
+    "text": "สั่",
+    "type": "word",
+    "start": 48.88,
+    "end": 49.067
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 49.067,
+    "end": 49.12
+   },
+   {
+    "text": "สะ",
+    "type": "word",
+    "start": 49.12,
+    "end": 49.2
+   },
+   {
+    "text": "เทื",
+    "type": "word",
+    "start": 49.2,
+    "end": 49.44
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 49.44,
+    "end": 49.52
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 49.52,
+    "end": 49.6
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 50,
+    "end": 50.08
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 50.08,
+    "end": 50.16
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 50.16,
+    "end": 50.24
+   },
+   {
+    "text": "ทั",
+    "type": "word",
+    "start": 50.24,
+    "end": 50.36
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 50.36,
+    "end": 50.4
+   },
+   {
+    "text": "ป",
+    "type": "word",
+    "start": 50.4,
+    "end": 50.44
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 50.44,
+    "end": 50.56
+   },
+   {
+    "text": "ศ",
+    "type": "word",
+    "start": 50.56,
+    "end": 50.64
+   },
+   {
+    "text": "นา",
+    "type": "word",
+    "start": 50.64,
+    "end": 50.88
+   },
+   {
+    "text": "ชุ",
+    "type": "word",
+    "start": 50.88,
+    "end": 51.04
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 51.04,
+    "end": 51.12
+   },
+   {
+    "text": "ดำ",
+    "type": "word",
+    "start": 51.12,
+    "end": 51.36
+   },
+   {
+    "text": "ตา",
+    "type": "word",
+    "start": 51.36,
+    "end": 51.52
+   },
+   {
+    "text": "แด",
+    "type": "word",
+    "start": 51.52,
+    "end": 51.893
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 51.893,
+    "end": 52.08
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 52.16,
+    "end": 52.36
+   },
+   {
+    "text": "ตา",
+    "type": "word",
+    "start": 52.36,
+    "end": 52.44
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 52.44,
+    "end": 52.48
+   },
+   {
+    "text": "แส",
+    "type": "word",
+    "start": 52.48,
+    "end": 52.64
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 52.64,
+    "end": 52.72
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 52.72,
+    "end": 52.8
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 52.8,
+    "end": 52.987
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 52.987,
+    "end": 53.04
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 53.04,
+    "end": 53.12
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 53.12,
+    "end": 53.2
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 53.2,
+    "end": 53.28
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 53.28,
+    "end": 53.32
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 53.32,
+    "end": 53.44
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 53.44,
+    "end": 53.52
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 53.52,
+    "end": 53.68
+   },
+   {
+    "text": "จ",
+    "type": "word",
+    "start": 53.68,
+    "end": 53.76
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 53.76,
+    "end": 53.84
+   },
+   {
+    "text": "ถึ",
+    "type": "word",
+    "start": 53.84,
+    "end": 53.96
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 53.96,
+    "end": 54
+   },
+   {
+    "text": "วิ",
+    "type": "word",
+    "start": 54,
+    "end": 54.16
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 54.16,
+    "end": 54.747
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 54.747,
+    "end": 55.04
+   },
+   {
+    "text": "ผู้",
+    "type": "word",
+    "start": 55.08,
+    "end": 55.28
+   },
+   {
+    "text": "นำ",
+    "type": "word",
+    "start": 55.28,
+    "end": 55.44
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 55.44,
+    "end": 55.493
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 55.493,
+    "end": 55.547
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 55.547,
+    "end": 55.6
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 55.6,
+    "end": 55.653
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 55.653,
+    "end": 55.707
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 55.707,
+    "end": 55.76
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 55.76,
+    "end": 55.92
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 55.92,
+    "end": 56
+   },
+   {
+    "text": "ก้า",
+    "type": "word",
+    "start": 56,
+    "end": 56.16
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 56.16,
+    "end": 56.24
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 56.24,
+    "end": 56.368
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 56.368,
+    "end": 56.496
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 56.496,
+    "end": 56.624
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 56.624,
+    "end": 56.88
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 56.96,
+    "end": 57.12
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 57.12,
+    "end": 57.28
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 57.28,
+    "end": 57.36
+   },
+   {
+    "text": "ลุ",
+    "type": "word",
+    "start": 57.36,
+    "end": 57.44
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 57.44,
+    "end": 57.6
+   },
+   {
+    "text": "โช",
+    "type": "word",
+    "start": 57.6,
+    "end": 57.78
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 57.78,
+    "end": 57.84
+   },
+   {
+    "text": "ด้",
+    "type": "word",
+    "start": 57.84,
+    "end": 57.92
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 57.92,
+    "end": 57.96
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 57.96,
+    "end": 58
+   },
+   {
+    "text": "เป",
+    "type": "word",
+    "start": 58,
+    "end": 58.107
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 58.107,
+    "end": 58.16
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 58.16,
+    "end": 58.24
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 58.24,
+    "end": 58.48
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 58.48,
+    "end": 58.64
+   },
+   {
+    "text": "ดำ",
+    "type": "word",
+    "start": 58.64,
+    "end": 58.96
+   },
+   {
+    "text": "[menacing]",
+    "type": "word",
+    "start": 59.36,
+    "end": 59.48
+   },
+   {
+    "text": "\"",
+    "type": "word",
+    "start": 59.493,
+    "end": 59.507
+   },
+   {
+    "text": "ส่",
+    "type": "word",
+    "start": 59.507,
+    "end": 59.64
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 59.64,
+    "end": 59.76
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 59.76,
+    "end": 59.84
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 59.84,
+    "end": 60
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 60,
+    "end": 60.08
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 60.08,
+    "end": 60.32
+   },
+   {
+    "text": "แล้",
+    "type": "word",
+    "start": 60.64,
+    "end": 60.8
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 60.8,
+    "end": 60.88
+   },
+   {
+    "text": "ข้า",
+    "type": "word",
+    "start": 60.88,
+    "end": 61.12
+   },
+   {
+    "text": "จะ",
+    "type": "word",
+    "start": 61.12,
+    "end": 61.28
+   },
+   {
+    "text": "ไว้",
+    "type": "word",
+    "start": 61.28,
+    "end": 61.52
+   },
+   {
+    "text": "ชี",
+    "type": "word",
+    "start": 61.52,
+    "end": 61.6
+   },
+   {
+    "text": "วิ",
+    "type": "word",
+    "start": 61.6,
+    "end": 61.76
+   },
+   {
+    "text": "ต",
+    "type": "word",
+    "start": 61.76,
+    "end": 61.84
+   },
+   {
+    "text": "เจ้า\"",
+    "type": "word",
+    "start": 61.84,
+    "end": 62.36
+   },
+   {
+    "text": "โอ",
+    "type": "word",
+    "start": 62.64,
+    "end": 62.82
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 62.82,
+    "end": 62.88
+   },
+   {
+    "text": "ถ",
+    "type": "word",
+    "start": 62.88,
+    "end": 62.96
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 62.96,
+    "end": 63.04
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 63.04,
+    "end": 63.12
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 63.12,
+    "end": 63.16
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 63.16,
+    "end": 63.24
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 63.24,
+    "end": 63.28
+   },
+   {
+    "text": "จ",
+    "type": "word",
+    "start": 63.28,
+    "end": 63.36
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 63.36,
+    "end": 63.44
+   },
+   {
+    "text": "ติ",
+    "type": "word",
+    "start": 63.44,
+    "end": 63.56
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 63.56,
+    "end": 63.6
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 63.6,
+    "end": 63.76
+   },
+   {
+    "text": "นั",
+    "type": "word",
+    "start": 63.76,
+    "end": 64.04
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 64.04,
+    "end": 64.24
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 64.28,
+    "end": 64.36
+   },
+   {
+    "text": "มี",
+    "type": "word",
+    "start": 64.36,
+    "end": 64.56
+   },
+   {
+    "text": "ทา",
+    "type": "word",
+    "start": 64.56,
+    "end": 64.72
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 64.72,
+    "end": 64.8
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 64.8,
+    "end": 64.84
+   },
+   {
+    "text": "นี",
+    "type": "word",
+    "start": 64.84,
+    "end": 64.96
+   },
+   {
+    "text": "อี",
+    "type": "word",
+    "start": 64.96,
+    "end": 65.04
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 65.04,
+    "end": 65.12
+   },
+   {
+    "text": "แล้",
+    "type": "word",
+    "start": 65.12,
+    "end": 65.48
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 65.48,
+    "end": 65.76
+   },
+   {
+    "text": "เป",
+    "type": "word",
+    "start": 65.84,
+    "end": 65.947
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 65.947,
+    "end": 66
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 66,
+    "end": 66.08
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 66.08,
+    "end": 66.32
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 66.32,
+    "end": 66.48
+   },
+   {
+    "text": "ดำ",
+    "type": "word",
+    "start": 66.48,
+    "end": 66.72
+   },
+   {
+    "text": "พุ่",
+    "type": "word",
+    "start": 66.72,
+    "end": 66.907
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 66.907,
+    "end": 66.96
+   },
+   {
+    "text": "ต",
+    "type": "word",
+    "start": 66.96,
+    "end": 67.04
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 67.04,
+    "end": 67.12
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 67.12,
+    "end": 67.2
+   },
+   {
+    "text": "เข้า",
+    "type": "word",
+    "start": 67.2,
+    "end": 67.36
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 67.36,
+    "end": 67.52
+   },
+   {
+    "text": "เขา",
+    "type": "word",
+    "start": 67.52,
+    "end": 68.16
+   },
+   {
+    "text": "โอ",
+    "type": "word",
+    "start": 68.2,
+    "end": 68.36
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 68.36,
+    "end": 68.48
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 68.48,
+    "end": 68.56
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 68.56,
+    "end": 68.64
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 68.64,
+    "end": 68.8
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 68.8,
+    "end": 68.88
+   },
+   {
+    "text": "ขึ้",
+    "type": "word",
+    "start": 68.88,
+    "end": 68.96
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 68.96,
+    "end": 69.04
+   },
+   {
+    "text": "บั",
+    "type": "word",
+    "start": 69.04,
+    "end": 69.16
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 69.16,
+    "end": 69.2
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 69.2,
+    "end": 69.24
+   },
+   {
+    "text": "น้า",
+    "type": "word",
+    "start": 69.24,
+    "end": 69.44
+   },
+   {
+    "text": "โด",
+    "type": "word",
+    "start": 69.44,
+    "end": 69.547
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 69.547,
+    "end": 69.6
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 69.6,
+    "end": 69.76
+   },
+   {
+    "text": "รู้",
+    "type": "word",
+    "start": 69.76,
+    "end": 69.92
+   },
+   {
+    "text": "ตั",
+    "type": "word",
+    "start": 69.92,
+    "end": 70.24
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 70.24,
+    "end": 70.48
+   },
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 70.493,
+    "end": 70.547
+   },
+   {
+    "text": "และ",
+    "type": "word",
+    "start": 70.56,
+    "end": 70.72
+   },
+   {
+    "text": "แส",
+    "type": "word",
+    "start": 70.72,
+    "end": 70.88
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 70.88,
+    "end": 70.96
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 70.96,
+    "end": 71.2
+   },
+   {
+    "text": "ขา",
+    "type": "word",
+    "start": 71.2,
+    "end": 71.36
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 71.36,
+    "end": 71.44
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 71.44,
+    "end": 71.6
+   },
+   {
+    "text": "ระ",
+    "type": "word",
+    "start": 71.6,
+    "end": 71.68
+   },
+   {
+    "text": "เบิ",
+    "type": "word",
+    "start": 71.68,
+    "end": 71.88
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 71.88,
+    "end": 71.92
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 71.92,
+    "end": 71.987
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 71.987,
+    "end": 72.053
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 72.053,
+    "end": 72.12
+   },
+   {
+    "text": "จา",
+    "type": "word",
+    "start": 72.12,
+    "end": 72.253
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 72.253,
+    "end": 72.32
+   },
+   {
+    "text": "ฝ่า",
+    "type": "word",
+    "start": 72.32,
+    "end": 72.48
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 72.48,
+    "end": 72.84
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 72.84,
+    "end": 73.12
+   },
+   {
+    "text": "เป",
+    "type": "word",
+    "start": 73.2,
+    "end": 73.253
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 73.253,
+    "end": 73.28
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 73.28,
+    "end": 73.36
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 73.36,
+    "end": 73.6
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 73.6,
+    "end": 73.76
+   },
+   {
+    "text": "ดำ",
+    "type": "word",
+    "start": 73.76,
+    "end": 74.08
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 74.08,
+    "end": 74.16
+   },
+   {
+    "text": "ลา",
+    "type": "word",
+    "start": 74.16,
+    "end": 74.373
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 74.373,
+    "end": 74.48
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 74.48,
+    "end": 74.64
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 74.64,
+    "end": 74.72
+   },
+   {
+    "text": "ไป",
+    "type": "word",
+    "start": 74.72,
+    "end": 74.8
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 74.8,
+    "end": 74.86
+   },
+   {
+    "text": "ลา",
+    "type": "word",
+    "start": 74.86,
+    "end": 74.98
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 74.98,
+    "end": 75.04
+   },
+   {
+    "text": "อา",
+    "type": "word",
+    "start": 75.04,
+    "end": 75.296
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 75.296,
+    "end": 75.552
+   },
+   {
+    "text": "ศ",
+    "type": "word",
+    "start": 75.552,
+    "end": 75.68
+   },
+   {
+    "text": "รา",
+    "type": "word",
+    "start": 75.76,
+    "end": 75.92
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 75.92,
+    "end": 75.96
+   },
+   {
+    "text": "กั",
+    "type": "word",
+    "start": 75.96,
+    "end": 76.04
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 76.04,
+    "end": 76.08
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 76.08,
+    "end": 76.24
+   },
+   {
+    "text": "เค",
+    "type": "word",
+    "start": 76.24,
+    "end": 76.4
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 76.4,
+    "end": 76.48
+   },
+   {
+    "text": "มี",
+    "type": "word",
+    "start": 76.48,
+    "end": 76.64
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 76.64,
+    "end": 76.68
+   },
+   {
+    "text": "ยู่",
+    "type": "word",
+    "start": 76.68,
+    "end": 76.8
+   },
+   {
+    "text": "จ",
+    "type": "word",
+    "start": 76.8,
+    "end": 76.84
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 76.84,
+    "end": 77.2
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 77.2,
+    "end": 77.52
+   },
+   {
+    "text": "ท",
+    "type": "word",
+    "start": 77.6,
+    "end": 77.68
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 77.68,
+    "end": 77.84
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 77.84,
+    "end": 77.92
+   },
+   {
+    "text": "ทุ",
+    "type": "word",
+    "start": 77.92,
+    "end": 78
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 78,
+    "end": 78.12
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 78.12,
+    "end": 78.18
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 78.18,
+    "end": 78.24
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 78.24,
+    "end": 78.4
+   },
+   {
+    "text": "งั",
+    "type": "word",
+    "start": 78.4,
+    "end": 78.68
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 78.68,
+    "end": 78.88
+   },
+   {
+    "text": "แม้",
+    "type": "word",
+    "start": 78.96,
+    "end": 79.12
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 79.12,
+    "end": 79.28
+   },
+   {
+    "text": "ผู้",
+    "type": "word",
+    "start": 79.28,
+    "end": 79.44
+   },
+   {
+    "text": "นำ",
+    "type": "word",
+    "start": 79.44,
+    "end": 79.68
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 79.68,
+    "end": 79.733
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 79.733,
+    "end": 79.787
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 79.787,
+    "end": 79.84
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 79.84,
+    "end": 79.893
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 79.893,
+    "end": 79.947
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 79.947,
+    "end": 80
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 80,
+    "end": 80.18
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 80.18,
+    "end": 80.24
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 80.24,
+    "end": 80.4
+   },
+   {
+    "text": "ยั",
+    "type": "word",
+    "start": 80.4,
+    "end": 80.52
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 80.52,
+    "end": 80.56
+   },
+   {
+    "text": "ถ",
+    "type": "word",
+    "start": 80.56,
+    "end": 80.64
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 80.64,
+    "end": 80.72
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 80.72,
+    "end": 80.8
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 80.8,
+    "end": 80.84
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 80.84,
+    "end": 80.92
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 80.92,
+    "end": 80.96
+   },
+   {
+    "text": "ด้",
+    "type": "word",
+    "start": 80.96,
+    "end": 81.067
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 81.067,
+    "end": 81.093
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 81.093,
+    "end": 81.12
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 81.12,
+    "end": 81.18
+   },
+   {
+    "text": "วา",
+    "type": "word",
+    "start": 81.18,
+    "end": 81.3
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 81.3,
+    "end": 81.36
+   },
+   {
+    "text": "ต",
+    "type": "word",
+    "start": 81.36,
+    "end": 81.44
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 81.44,
+    "end": 81.52
+   },
+   {
+    "text": "ใจ",
+    "type": "word",
+    "start": 81.52,
+    "end": 82.16
+   },
+   {
+    "text": "[shaky]",
+    "type": "word",
+    "start": 82.171,
+    "end": 82.217
+   },
+   {
+    "text": "\"",
+    "type": "word",
+    "start": 82.229,
+    "end": 82.24
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 82.24,
+    "end": 82.4
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 82.4,
+    "end": 82.56
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 82.56,
+    "end": 82.72
+   },
+   {
+    "text": "ห้า...",
+    "type": "word",
+    "start": 82.72,
+    "end": 83.6
+   },
+   {
+    "text": "เป็",
+    "type": "word",
+    "start": 83.64,
+    "end": 83.72
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 83.72,
+    "end": 83.76
+   },
+   {
+    "text": "ไป",
+    "type": "word",
+    "start": 83.76,
+    "end": 83.92
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 83.92,
+    "end": 84
+   },
+   {
+    "text": "ได้\"",
+    "type": "word",
+    "start": 84,
+    "end": 84.4
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 84.8,
+    "end": 84.92
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 84.92,
+    "end": 84.96
+   },
+   {
+    "text": "พู",
+    "type": "word",
+    "start": 84.96,
+    "end": 85.12
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 85.12,
+    "end": 85.2
+   },
+   {
+    "text": "เสี",
+    "type": "word",
+    "start": 85.2,
+    "end": 85.36
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 85.36,
+    "end": 85.44
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 85.44,
+    "end": 85.52
+   },
+   {
+    "text": "สั่",
+    "type": "word",
+    "start": 85.52,
+    "end": 85.76
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 85.76,
+    "end": 85.84
+   },
+   {
+    "text": "ก่",
+    "type": "word",
+    "start": 86.08,
+    "end": 86.213
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 86.213,
+    "end": 86.267
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 86.267,
+    "end": 86.32
+   },
+   {
+    "text": "จะ",
+    "type": "word",
+    "start": 86.32,
+    "end": 86.48
+   },
+   {
+    "text": "สั่",
+    "type": "word",
+    "start": 86.48,
+    "end": 86.613
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 86.613,
+    "end": 86.64
+   },
+   {
+    "text": "ให้",
+    "type": "word",
+    "start": 86.64,
+    "end": 86.8
+   },
+   {
+    "text": "ทั้",
+    "type": "word",
+    "start": 86.8,
+    "end": 86.92
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 86.92,
+    "end": 86.96
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 86.96,
+    "end": 87.04
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 87.04,
+    "end": 87.12
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 87.12,
+    "end": 87.2
+   },
+   {
+    "text": "ทั",
+    "type": "word",
+    "start": 87.2,
+    "end": 87.28
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 87.28,
+    "end": 87.44
+   },
+   {
+    "text": "ถ",
+    "type": "word",
+    "start": 87.44,
+    "end": 87.52
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 87.52,
+    "end": 87.6
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 87.6,
+    "end": 87.68
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 87.68,
+    "end": 87.72
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 87.72,
+    "end": 87.84
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 87.84,
+    "end": 87.92
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 88.32,
+    "end": 88.48
+   },
+   {
+    "text": "ก่",
+    "type": "word",
+    "start": 88.48,
+    "end": 88.613
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 88.613,
+    "end": 88.667
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 88.667,
+    "end": 88.72
+   },
+   {
+    "text": "จะ",
+    "type": "word",
+    "start": 88.72,
+    "end": 88.88
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 88.88,
+    "end": 89.04
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 89.04,
+    "end": 89.12
+   },
+   {
+    "text": "ไป",
+    "type": "word",
+    "start": 89.12,
+    "end": 89.28
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 89.28,
+    "end": 89.36
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 89.36,
+    "end": 89.44
+   },
+   {
+    "text": "วา",
+    "type": "word",
+    "start": 89.44,
+    "end": 89.6
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 89.6,
+    "end": 89.68
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 89.68,
+    "end": 89.84
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 89.84,
+    "end": 90.16
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 90.2,
+    "end": 90.32
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 90.32,
+    "end": 90.4
+   },
+   {
+    "text": "หั",
+    "type": "word",
+    "start": 90.4,
+    "end": 90.52
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 90.52,
+    "end": 90.56
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 90.56,
+    "end": 90.72
+   },
+   {
+    "text": "ทิ้",
+    "type": "word",
+    "start": 90.72,
+    "end": 90.84
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 90.84,
+    "end": 90.88
+   },
+   {
+    "text": "ท้า",
+    "type": "word",
+    "start": 90.88,
+    "end": 91.147
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 91.147,
+    "end": 91.2
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 91.2,
+    "end": 91.44
+   },
+   {
+    "text": "[whispering]",
+    "type": "word",
+    "start": 91.84,
+    "end": 91.897
+   },
+   {
+    "text": "\"",
+    "type": "word",
+    "start": 91.909,
+    "end": 91.92
+   },
+   {
+    "text": "นา",
+    "type": "word",
+    "start": 91.92,
+    "end": 92.08
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 92.08,
+    "end": 92.16
+   },
+   {
+    "text": "ท่า",
+    "type": "word",
+    "start": 92.16,
+    "end": 92.347
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 92.347,
+    "end": 92.4
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 92.4,
+    "end": 92.48
+   }
+  ],
+  "words_download_url": "https://elevenlabsusercontent.com/database/workspace/c8cc1a384bb649e9ac652978d7ed2ccd/content_generation/L9oIjC9P3EYO6SpUYBph/DnX53wBhixg2wVJy6OYP/words.json?response-content-disposition=attachment%3B%20filename%3D%22transcript-DnX53wBhixg2wVJy6OYP-words.json%22&Expires=1797483600&KeyName=assets-cdn-key-1&Signature=Pu1V-VJSekxj_umxqQ4rZWYz9Yo=",
+  "spoken_duration_secs": 117.36,
+  "source": {
+   "kind": "audio",
+   "url": "https://elevenlabsusercontent.com/database/workspace/c8cc1a384bb649e9ac652978d7ed2ccd/content_generation/0RtOQteT361rLPoYf2Lp/q64df957BSe9hH4vTJDm/content.mp3?Expires=1797483600&KeyName=assets-cdn-key-1&Signature=SR9-5lwQ9MJBqGCTtU4_8_1iaWM="
+  },
+  "product_link": {
+   "product": "speech_to_text",
+   "url": "https://elevenlabs.io/app/speech-to-text?mode=switchWorkspace&oobCode=c8cc1a384bb649e9ac652978d7ed2ccd"
+  }
+ },
+ {
+  "generation_id": "DYFc1Td9fRqMHme6TE4j",
+  "text": "สงครามสี่อาณาจักร อีพีสอง ... ผลึกแห่งธาตุที่ห้า\n\nแสงจากผลึกค่อย ๆ จางลง เหลือเพียงประกายสีขาวที่ฝังอยู่ในฝ่ามือของโอม\n\nเสียงปริศนาดังขึ้นอีกครั้ง [whispering] \"เจ้าไม่ได้เกิดมาไร้พลัง... เจ้าเกิดมาเพื่อพลังที่ยิ่งใหญ่กว่านั้น\"\n\nเสียงนั้นเล่าว่า เมื่อพันปีก่อน โลกนี้เคยมีห้าธาตุ ไฟ น้ำ ลม ดิน และธาตุที่ห้า ธาตุแห่งความสมดุล ที่คอยยึดทั้งสี่ธาตุไว้ด้วยกัน\n\nแต่ผู้ครอบครองธาตุที่ห้าคนสุดท้ายได้หายสาบสูญไป และพลังของมันถูกผนึกไว้ในผลึกนี้\n\nตั้งแต่วันนั้น สมดุลของโลกก็ค่อย ๆ อ่อนแอลง จนธาตุทั้งสี่เริ่มแตกสลายอย่างที่เกิดขึ้นในวันนี้\n\n[tense] ทันใดนั้น พื้นวิหารก็สั่นสะเทือน\n\nกองทัพปริศนาชุดดำตาแดง ได้ตามแสงสว่างของผลึกมาจนถึงวิหาร\n\nผู้นำของพวกมันก้าวออกมา ในมือลุกโชนด้วยเปลวไฟสีดำ [menacing] \"ส่งผลึกมา แล้วข้าจะไว้ชีวิตเจ้า\"\n\nโอมถอยหลังจนติดผนัง ไม่มีทางหนีอีกแล้ว\n\nเปลวไฟสีดำพุ่งตรงเข้าหาเขา\n\nโอมยกมือขึ้นบังหน้าโดยไม่รู้ตัว [excited] และแสงสีขาวก็ระเบิดออกจากฝ่ามือ\n\nเปลวไฟสีดำสลายหายไปกลางอากาศ ราวกับไม่เคยมีอยู่จริง\n\nทหารทุกคนชะงัก แม้แต่ผู้นำของพวกมันก็ยังถอยหลังด้วยความตกใจ\n\n[shaky] \"ธาตุที่ห้า... เป็นไปไม่ได้\" มันพูดเสียงสั่น ก่อนจะสั่งให้ทั้งกองทัพถอยกลับ\n\nแต่ก่อนจะหายไปในความมืด มันหันมาทิ้งท้ายว่า [whispering] \"นายท่านของข้า ตามหาเจ้ามานานแล้ว\"\n\n[calm] เช้าวันต่อมา โอมเดินออกจากป่า กลับไปยังหมู่บ้านที่เหลือเพียงซากปรักหักพัง\n\nเขารู้แล้วว่า ถ้าอยากหยุดสงครามครั้งนี้ เขาต้องเดินทางไปพบกษัตริย์ทั้งสี่ให้ได้\n\n[mysterious] แต่สิ่งที่โอมยังไม่รู้ก็คือ ใครคือ \"นายท่าน\" ที่อยู่เบื้องหลังกองทัพปริศนา\n\nและคนผู้นั้น... อาจอยู่ใกล้ตัวเขามากกว่าที่คิด...",
+  "model_id": "eleven_scribe_v1",
+  "download_url": "https://elevenlabsusercontent.com/database/workspace/c8cc1a384bb649e9ac652978d7ed2ccd/content_generation/n5uaoWoFATUzO1cx3hxh/DYFc1Td9fRqMHme6TE4j/content.txt?response-content-disposition=attachment%3B%20filename%3D%22transcript-DYFc1Td9fRqMHme6TE4j.txt%22&Expires=1797483600&KeyName=assets-cdn-key-1&Signature=mDHOpMJmbmZBbQGCv-WYNNlos-0=",
+  "word_count": 760,
+  "words_truncated": true,
+  "words": [
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 0,
+    "end": 0.373
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 0.373,
+    "end": 0.427
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 0.427,
+    "end": 0.48
+   },
+   {
+    "text": "รา",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.587
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 0.587,
+    "end": 0.64
+   },
+   {
+    "text": "สี่",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.88
+   },
+   {
+    "text": "อา",
+    "type": "word",
+    "start": 0.88,
+    "end": 1
+   },
+   {
+    "text": "ณา",
+    "type": "word",
+    "start": 1,
+    "end": 1.12
+   },
+   {
+    "text": "จั",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.28
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.32
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 1.32,
+    "end": 1.36
+   },
+   {
+    "text": "อี",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "พี",
+    "type": "word",
+    "start": 1.76,
+    "end": 2.08
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.187
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 2.187,
+    "end": 2.293
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 2.293,
+    "end": 2.4
+   },
+   {
+    "text": "...",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.96
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 3.04,
+    "end": 3.08
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 3.08,
+    "end": 3.2
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 3.2,
+    "end": 3.28
+   },
+   {
+    "text": "แห่",
+    "type": "word",
+    "start": 3.28,
+    "end": 3.48
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 3.48,
+    "end": 3.6
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 3.6,
+    "end": 3.68
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 3.68,
+    "end": 3.84
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 3.84,
+    "end": 4.08
+   },
+   {
+    "text": "ห้า",
+    "type": "word",
+    "start": 4.08,
+    "end": 4.4
+   },
+   {
+    "text": "แส",
+    "type": "word",
+    "start": 4.96,
+    "end": 5.173
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 5.173,
+    "end": 5.28
+   },
+   {
+    "text": "จา",
+    "type": "word",
+    "start": 5.28,
+    "end": 5.44
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 5.44,
+    "end": 5.52
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 5.52,
+    "end": 5.56
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 5.56,
+    "end": 5.72
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 5.72,
+    "end": 5.84
+   },
+   {
+    "text": "ค่",
+    "type": "word",
+    "start": 5.84,
+    "end": 5.947
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 5.947,
+    "end": 5.973
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 5.973,
+    "end": 6
+   },
+   {
+    "text": "ๆ",
+    "type": "word",
+    "start": 6.12,
+    "end": 6.24
+   },
+   {
+    "text": "จา",
+    "type": "word",
+    "start": 6.32,
+    "end": 6.48
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 6.48,
+    "end": 6.56
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 6.56,
+    "end": 6.68
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 6.68,
+    "end": 6.8
+   },
+   {
+    "text": "เห",
+    "type": "word",
+    "start": 7.2,
+    "end": 7.307
+   },
+   {
+    "text": "ลื",
+    "type": "word",
+    "start": 7.307,
+    "end": 7.4
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 7.4,
+    "end": 7.44
+   },
+   {
+    "text": "เพี",
+    "type": "word",
+    "start": 7.44,
+    "end": 7.573
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 7.573,
+    "end": 7.627
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 7.627,
+    "end": 7.68
+   },
+   {
+    "text": "ป",
+    "type": "word",
+    "start": 7.68,
+    "end": 7.733
+   },
+   {
+    "text": "ระ",
+    "type": "word",
+    "start": 7.733,
+    "end": 7.84
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 7.84,
+    "end": 8.053
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 8.053,
+    "end": 8.16
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 8.16,
+    "end": 8.4
+   },
+   {
+    "text": "ขา",
+    "type": "word",
+    "start": 8.4,
+    "end": 8.613
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 8.613,
+    "end": 8.72
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 8.72,
+    "end": 8.96
+   },
+   {
+    "text": "ฝั",
+    "type": "word",
+    "start": 8.96,
+    "end": 9.12
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 9.12,
+    "end": 9.2
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 9.2,
+    "end": 9.22
+   },
+   {
+    "text": "ยู่",
+    "type": "word",
+    "start": 9.22,
+    "end": 9.28
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 9.28,
+    "end": 9.44
+   },
+   {
+    "text": "ฝ่า",
+    "type": "word",
+    "start": 9.44,
+    "end": 9.68
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 9.68,
+    "end": 9.8
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 9.8,
+    "end": 9.84
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 9.84,
+    "end": 9.92
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 9.92,
+    "end": 10
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 10,
+    "end": 10.08
+   },
+   {
+    "text": "โอ",
+    "type": "word",
+    "start": 10.08,
+    "end": 10.28
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 10.28,
+    "end": 10.4
+   },
+   {
+    "text": "เสี",
+    "type": "word",
+    "start": 10.88,
+    "end": 11.013
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 11.013,
+    "end": 11.067
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 11.067,
+    "end": 11.12
+   },
+   {
+    "text": "ป",
+    "type": "word",
+    "start": 11.12,
+    "end": 11.16
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 11.16,
+    "end": 11.28
+   },
+   {
+    "text": "ศ",
+    "type": "word",
+    "start": 11.28,
+    "end": 11.36
+   },
+   {
+    "text": "นา",
+    "type": "word",
+    "start": 11.36,
+    "end": 11.68
+   },
+   {
+    "text": "ดั",
+    "type": "word",
+    "start": 11.68,
+    "end": 11.84
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 11.84,
+    "end": 11.92
+   },
+   {
+    "text": "ขึ้",
+    "type": "word",
+    "start": 11.92,
+    "end": 12.053
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 12.053,
+    "end": 12.08
+   },
+   {
+    "text": "อี",
+    "type": "word",
+    "start": 12.08,
+    "end": 12.24
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 12.24,
+    "end": 12.28
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 12.28,
+    "end": 12.3
+   },
+   {
+    "text": "รั้",
+    "type": "word",
+    "start": 12.3,
+    "end": 12.48
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 12.48,
+    "end": 12.56
+   },
+   {
+    "text": "[whispering]",
+    "type": "word",
+    "start": 12.96,
+    "end": 13.017
+   },
+   {
+    "text": "\"",
+    "type": "word",
+    "start": 13.029,
+    "end": 13.04
+   },
+   {
+    "text": "เจ้า",
+    "type": "word",
+    "start": 13.04,
+    "end": 13.28
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 13.28,
+    "end": 13.44
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 13.44,
+    "end": 13.6
+   },
+   {
+    "text": "เกิ",
+    "type": "word",
+    "start": 13.6,
+    "end": 13.76
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 13.76,
+    "end": 13.84
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 13.84,
+    "end": 14
+   },
+   {
+    "text": "ไร้",
+    "type": "word",
+    "start": 14,
+    "end": 14.24
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 14.24,
+    "end": 14.32
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 14.32,
+    "end": 14.52
+   },
+   {
+    "text": "ง...",
+    "type": "word",
+    "start": 14.52,
+    "end": 15.28
+   },
+   {
+    "text": "เจ้า",
+    "type": "word",
+    "start": 15.36,
+    "end": 15.6
+   },
+   {
+    "text": "เกิ",
+    "type": "word",
+    "start": 15.6,
+    "end": 15.8
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 15.8,
+    "end": 15.92
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 15.92,
+    "end": 16.4
+   },
+   {
+    "text": "เพื่",
+    "type": "word",
+    "start": 16.4,
+    "end": 16.56
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 16.56,
+    "end": 16.64
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 16.64,
+    "end": 16.72
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 16.72,
+    "end": 16.88
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 16.88,
+    "end": 16.96
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 16.96,
+    "end": 17.2
+   },
+   {
+    "text": "ยิ่",
+    "type": "word",
+    "start": 17.2,
+    "end": 17.387
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 17.387,
+    "end": 17.44
+   },
+   {
+    "text": "ให",
+    "type": "word",
+    "start": 17.44,
+    "end": 17.547
+   },
+   {
+    "text": "ญ่",
+    "type": "word",
+    "start": 17.547,
+    "end": 17.68
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 17.68,
+    "end": 17.72
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 17.72,
+    "end": 17.867
+   },
+   {
+    "text": "นั้",
+    "type": "word",
+    "start": 17.867,
+    "end": 18.04
+   },
+   {
+    "text": "น\"",
+    "type": "word",
+    "start": 18.04,
+    "end": 18.16
+   },
+   {
+    "text": "เสี",
+    "type": "word",
+    "start": 18.72,
+    "end": 18.853
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 18.853,
+    "end": 18.907
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 18.907,
+    "end": 18.96
+   },
+   {
+    "text": "นั้",
+    "type": "word",
+    "start": 18.96,
+    "end": 19.12
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 19.12,
+    "end": 19.2
+   },
+   {
+    "text": "เล่า",
+    "type": "word",
+    "start": 19.2,
+    "end": 19.387
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 19.387,
+    "end": 19.76
+   },
+   {
+    "text": "เมื่",
+    "type": "word",
+    "start": 20.08,
+    "end": 20.24
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 20.24,
+    "end": 20.32
+   },
+   {
+    "text": "พั",
+    "type": "word",
+    "start": 20.32,
+    "end": 20.48
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 20.48,
+    "end": 20.56
+   },
+   {
+    "text": "ปี",
+    "type": "word",
+    "start": 20.56,
+    "end": 20.8
+   },
+   {
+    "text": "ก่",
+    "type": "word",
+    "start": 20.8,
+    "end": 20.96
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 20.96,
+    "end": 21.04
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 21.04,
+    "end": 21.12
+   },
+   {
+    "text": "โล",
+    "type": "word",
+    "start": 21.44,
+    "end": 21.653
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 21.653,
+    "end": 21.76
+   },
+   {
+    "text": "นี้",
+    "type": "word",
+    "start": 21.76,
+    "end": 22.08
+   },
+   {
+    "text": "เค",
+    "type": "word",
+    "start": 22.08,
+    "end": 22.24
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 22.24,
+    "end": 22.32
+   },
+   {
+    "text": "มี",
+    "type": "word",
+    "start": 22.32,
+    "end": 22.56
+   },
+   {
+    "text": "ห้า",
+    "type": "word",
+    "start": 22.56,
+    "end": 22.8
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 22.8,
+    "end": 23.04
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 23.04,
+    "end": 23.52
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 23.6,
+    "end": 24
+   },
+   {
+    "text": "น้ำ",
+    "type": "word",
+    "start": 24.4,
+    "end": 24.8
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 25.2,
+    "end": 25.36
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 25.36,
+    "end": 25.52
+   },
+   {
+    "text": "ดิ",
+    "type": "word",
+    "start": 25.92,
+    "end": 26.12
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 26.12,
+    "end": 26.24
+   },
+   {
+    "text": "และ",
+    "type": "word",
+    "start": 26.56,
+    "end": 26.8
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 26.8,
+    "end": 26.96
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 26.96,
+    "end": 27.04
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 27.04,
+    "end": 27.2
+   },
+   {
+    "text": "ห้า",
+    "type": "word",
+    "start": 27.2,
+    "end": 27.6
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 27.92,
+    "end": 28.08
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 28.08,
+    "end": 28.16
+   },
+   {
+    "text": "แห่",
+    "type": "word",
+    "start": 28.16,
+    "end": 28.32
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 28.32,
+    "end": 28.4
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 28.4,
+    "end": 28.46
+   },
+   {
+    "text": "วา",
+    "type": "word",
+    "start": 28.46,
+    "end": 28.58
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 28.58,
+    "end": 28.64
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 28.64,
+    "end": 28.76
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 28.76,
+    "end": 28.88
+   },
+   {
+    "text": "ดุ",
+    "type": "word",
+    "start": 28.88,
+    "end": 28.96
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 28.96,
+    "end": 29.12
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 29.36,
+    "end": 29.6
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 29.6,
+    "end": 29.68
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 29.68,
+    "end": 29.76
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 29.76,
+    "end": 29.84
+   },
+   {
+    "text": "ยึ",
+    "type": "word",
+    "start": 29.84,
+    "end": 29.92
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 29.92,
+    "end": 30
+   },
+   {
+    "text": "ทั้",
+    "type": "word",
+    "start": 30,
+    "end": 30.187
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 30.187,
+    "end": 30.24
+   },
+   {
+    "text": "สี่",
+    "type": "word",
+    "start": 30.24,
+    "end": 30.48
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 30.48,
+    "end": 30.64
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 30.64,
+    "end": 30.72
+   },
+   {
+    "text": "ไว้",
+    "type": "word",
+    "start": 30.72,
+    "end": 30.907
+   },
+   {
+    "text": "ด้",
+    "type": "word",
+    "start": 30.907,
+    "end": 30.96
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 30.96,
+    "end": 31
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 31,
+    "end": 31.04
+   },
+   {
+    "text": "กั",
+    "type": "word",
+    "start": 31.04,
+    "end": 31.2
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 31.2,
+    "end": 31.28
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 31.6,
+    "end": 31.84
+   },
+   {
+    "text": "ผู้",
+    "type": "word",
+    "start": 31.84,
+    "end": 32
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 32,
+    "end": 32.06
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 32.06,
+    "end": 32.12
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 32.12,
+    "end": 32.18
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 32.18,
+    "end": 32.24
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 32.24,
+    "end": 32.32
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 32.32,
+    "end": 32.4
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 32.4,
+    "end": 32.48
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 32.48,
+    "end": 32.56
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 32.56,
+    "end": 32.64
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 32.64,
+    "end": 32.8
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 32.8,
+    "end": 32.96
+   },
+   {
+    "text": "ห้า",
+    "type": "word",
+    "start": 32.96,
+    "end": 33.2
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 33.2,
+    "end": 33.28
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 33.28,
+    "end": 33.36
+   },
+   {
+    "text": "สุ",
+    "type": "word",
+    "start": 33.36,
+    "end": 33.48
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 33.48,
+    "end": 33.52
+   },
+   {
+    "text": "ท้า",
+    "type": "word",
+    "start": 33.52,
+    "end": 33.893
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 33.893,
+    "end": 34
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 34,
+    "end": 34.32
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 34.32,
+    "end": 34.427
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 34.427,
+    "end": 34.48
+   },
+   {
+    "text": "สา",
+    "type": "word",
+    "start": 34.48,
+    "end": 34.64
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 34.64,
+    "end": 34.72
+   },
+   {
+    "text": "สู",
+    "type": "word",
+    "start": 34.72,
+    "end": 34.88
+   },
+   {
+    "text": "ญ",
+    "type": "word",
+    "start": 34.88,
+    "end": 34.96
+   },
+   {
+    "text": "ไป",
+    "type": "word",
+    "start": 34.96,
+    "end": 35.28
+   },
+   {
+    "text": "และ",
+    "type": "word",
+    "start": 35.6,
+    "end": 35.76
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 35.76,
+    "end": 35.84
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 35.84,
+    "end": 36
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 36,
+    "end": 36.08
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 36.08,
+    "end": 36.133
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 36.133,
+    "end": 36.187
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 36.187,
+    "end": 36.24
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 36.24,
+    "end": 36.52
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 36.52,
+    "end": 36.72
+   },
+   {
+    "text": "ถู",
+    "type": "word",
+    "start": 36.72,
+    "end": 36.88
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 36.88,
+    "end": 36.96
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 36.96,
+    "end": 37.04
+   },
+   {
+    "text": "นึ",
+    "type": "word",
+    "start": 37.04,
+    "end": 37.16
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 37.16,
+    "end": 37.2
+   },
+   {
+    "text": "ไว้",
+    "type": "word",
+    "start": 37.2,
+    "end": 37.48
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 37.48,
+    "end": 37.6
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 37.6,
+    "end": 37.64
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 37.64,
+    "end": 37.76
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 37.76,
+    "end": 37.84
+   },
+   {
+    "text": "นี้",
+    "type": "word",
+    "start": 37.84,
+    "end": 38.16
+   },
+   {
+    "text": "ตั้",
+    "type": "word",
+    "start": 38.48,
+    "end": 38.64
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 38.64,
+    "end": 38.72
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 38.72,
+    "end": 38.84
+   },
+   {
+    "text": "วั",
+    "type": "word",
+    "start": 38.84,
+    "end": 38.96
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 38.96,
+    "end": 39.04
+   },
+   {
+    "text": "นั้",
+    "type": "word",
+    "start": 39.04,
+    "end": 39.2
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 39.2,
+    "end": 39.6
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 39.72,
+    "end": 39.78
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 39.78,
+    "end": 39.84
+   },
+   {
+    "text": "ดุ",
+    "type": "word",
+    "start": 39.84,
+    "end": 39.92
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 39.92,
+    "end": 40
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 40,
+    "end": 40.08
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 40.08,
+    "end": 40.16
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 40.16,
+    "end": 40.24
+   },
+   {
+    "text": "โล",
+    "type": "word",
+    "start": 40.24,
+    "end": 40.453
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 40.453,
+    "end": 40.56
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 40.56,
+    "end": 40.72
+   },
+   {
+    "text": "ค่",
+    "type": "word",
+    "start": 40.72,
+    "end": 40.827
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 40.827,
+    "end": 40.853
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 40.853,
+    "end": 40.88
+   },
+   {
+    "text": "ๆ",
+    "type": "word",
+    "start": 41,
+    "end": 41.12
+   },
+   {
+    "text": "อ่",
+    "type": "word",
+    "start": 41.2,
+    "end": 41.36
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 41.36,
+    "end": 41.4
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 41.4,
+    "end": 41.44
+   },
+   {
+    "text": "แอ",
+    "type": "word",
+    "start": 41.44,
+    "end": 41.6
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 41.6,
+    "end": 41.76
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 41.76,
+    "end": 41.92
+   },
+   {
+    "text": "จ",
+    "type": "word",
+    "start": 42.16,
+    "end": 42.24
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 42.24,
+    "end": 42.32
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 42.32,
+    "end": 42.48
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 42.48,
+    "end": 42.56
+   },
+   {
+    "text": "ทั้",
+    "type": "word",
+    "start": 42.56,
+    "end": 42.747
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 42.747,
+    "end": 42.8
+   },
+   {
+    "text": "สี่",
+    "type": "word",
+    "start": 42.8,
+    "end": 43.12
+   },
+   {
+    "text": "เริ่",
+    "type": "word",
+    "start": 43.12,
+    "end": 43.28
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 43.28,
+    "end": 43.36
+   },
+   {
+    "text": "แต",
+    "type": "word",
+    "start": 43.36,
+    "end": 43.52
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 43.52,
+    "end": 43.6
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 43.6,
+    "end": 43.76
+   },
+   {
+    "text": "ลา",
+    "type": "word",
+    "start": 43.76,
+    "end": 43.973
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 43.973,
+    "end": 44.08
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 44.08,
+    "end": 44.12
+   },
+   {
+    "text": "ย่า",
+    "type": "word",
+    "start": 44.12,
+    "end": 44.267
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 44.267,
+    "end": 44.32
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 44.32,
+    "end": 44.48
+   },
+   {
+    "text": "เกิ",
+    "type": "word",
+    "start": 44.48,
+    "end": 44.64
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 44.64,
+    "end": 44.72
+   },
+   {
+    "text": "ขึ้",
+    "type": "word",
+    "start": 44.72,
+    "end": 44.88
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 44.88,
+    "end": 44.96
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 44.96,
+    "end": 45.04
+   },
+   {
+    "text": "วั",
+    "type": "word",
+    "start": 45.04,
+    "end": 45.16
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 45.16,
+    "end": 45.2
+   },
+   {
+    "text": "นี้",
+    "type": "word",
+    "start": 45.2,
+    "end": 45.44
+   },
+   {
+    "text": "[tense]",
+    "type": "word",
+    "start": 45.84,
+    "end": 45.888
+   },
+   {
+    "text": "ทั",
+    "type": "word",
+    "start": 45.904,
+    "end": 46
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 46,
+    "end": 46.08
+   },
+   {
+    "text": "ใด",
+    "type": "word",
+    "start": 46.08,
+    "end": 46.24
+   },
+   {
+    "text": "นั้",
+    "type": "word",
+    "start": 46.24,
+    "end": 46.4
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 46.4,
+    "end": 46.48
+   },
+   {
+    "text": "พื้",
+    "type": "word",
+    "start": 46.72,
+    "end": 46.88
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 46.88,
+    "end": 46.96
+   },
+   {
+    "text": "วิ",
+    "type": "word",
+    "start": 46.96,
+    "end": 47.12
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 47.12,
+    "end": 47.28
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 47.28,
+    "end": 47.36
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 47.36,
+    "end": 47.52
+   },
+   {
+    "text": "สั่",
+    "type": "word",
+    "start": 47.52,
+    "end": 47.64
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 47.64,
+    "end": 47.68
+   },
+   {
+    "text": "สะ",
+    "type": "word",
+    "start": 47.68,
+    "end": 47.84
+   },
+   {
+    "text": "เทื",
+    "type": "word",
+    "start": 47.84,
+    "end": 48.053
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 48.053,
+    "end": 48.107
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 48.107,
+    "end": 48.16
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 48.48,
+    "end": 48.533
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 48.533,
+    "end": 48.587
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 48.587,
+    "end": 48.64
+   },
+   {
+    "text": "ทั",
+    "type": "word",
+    "start": 48.64,
+    "end": 48.8
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 48.8,
+    "end": 48.88
+   },
+   {
+    "text": "ป",
+    "type": "word",
+    "start": 48.88,
+    "end": 48.9
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 48.9,
+    "end": 48.96
+   },
+   {
+    "text": "ศ",
+    "type": "word",
+    "start": 48.96,
+    "end": 49.12
+   },
+   {
+    "text": "นา",
+    "type": "word",
+    "start": 49.12,
+    "end": 49.36
+   },
+   {
+    "text": "ชุ",
+    "type": "word",
+    "start": 49.36,
+    "end": 49.52
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 49.52,
+    "end": 49.6
+   },
+   {
+    "text": "ดำ",
+    "type": "word",
+    "start": 49.6,
+    "end": 49.84
+   },
+   {
+    "text": "ตา",
+    "type": "word",
+    "start": 49.84,
+    "end": 50
+   },
+   {
+    "text": "แด",
+    "type": "word",
+    "start": 50,
+    "end": 50.267
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 50.267,
+    "end": 50.4
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 50.48,
+    "end": 50.76
+   },
+   {
+    "text": "ตา",
+    "type": "word",
+    "start": 50.76,
+    "end": 50.84
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 50.84,
+    "end": 50.88
+   },
+   {
+    "text": "แส",
+    "type": "word",
+    "start": 50.88,
+    "end": 51.04
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 51.04,
+    "end": 51.12
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 51.12,
+    "end": 51.2
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 51.2,
+    "end": 51.387
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 51.387,
+    "end": 51.44
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 51.44,
+    "end": 51.52
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 51.52,
+    "end": 51.6
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 51.6,
+    "end": 51.68
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 51.68,
+    "end": 51.72
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 51.72,
+    "end": 51.84
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 51.84,
+    "end": 51.92
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 51.92,
+    "end": 52.08
+   },
+   {
+    "text": "จ",
+    "type": "word",
+    "start": 52.08,
+    "end": 52.16
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 52.16,
+    "end": 52.24
+   },
+   {
+    "text": "ถึ",
+    "type": "word",
+    "start": 52.24,
+    "end": 52.36
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 52.36,
+    "end": 52.4
+   },
+   {
+    "text": "วิ",
+    "type": "word",
+    "start": 52.4,
+    "end": 52.56
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 52.56,
+    "end": 52.933
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 52.933,
+    "end": 53.12
+   },
+   {
+    "text": "ผู้",
+    "type": "word",
+    "start": 53.16,
+    "end": 53.28
+   },
+   {
+    "text": "นำ",
+    "type": "word",
+    "start": 53.28,
+    "end": 53.52
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 53.52,
+    "end": 53.573
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 53.573,
+    "end": 53.627
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 53.627,
+    "end": 53.68
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 53.68,
+    "end": 53.733
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 53.733,
+    "end": 53.787
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 53.787,
+    "end": 53.84
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 53.84,
+    "end": 54.02
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 54.02,
+    "end": 54.08
+   },
+   {
+    "text": "ก้า",
+    "type": "word",
+    "start": 54.08,
+    "end": 54.24
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 54.24,
+    "end": 54.32
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 54.32,
+    "end": 54.4
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 54.4,
+    "end": 54.48
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 54.48,
+    "end": 54.56
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 54.56,
+    "end": 54.72
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 55.04,
+    "end": 55.2
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 55.2,
+    "end": 55.36
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 55.36,
+    "end": 55.44
+   },
+   {
+    "text": "ลุ",
+    "type": "word",
+    "start": 55.44,
+    "end": 55.52
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 55.52,
+    "end": 55.68
+   },
+   {
+    "text": "โช",
+    "type": "word",
+    "start": 55.68,
+    "end": 55.86
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 55.86,
+    "end": 55.92
+   },
+   {
+    "text": "ด้",
+    "type": "word",
+    "start": 55.92,
+    "end": 56.027
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 56.027,
+    "end": 56.053
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 56.053,
+    "end": 56.08
+   },
+   {
+    "text": "เป",
+    "type": "word",
+    "start": 56.08,
+    "end": 56.187
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 56.187,
+    "end": 56.24
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 56.24,
+    "end": 56.32
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 56.32,
+    "end": 56.56
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 56.56,
+    "end": 56.8
+   },
+   {
+    "text": "ดำ",
+    "type": "word",
+    "start": 56.8,
+    "end": 57.04
+   },
+   {
+    "text": "[menacing]",
+    "type": "word",
+    "start": 57.36,
+    "end": 57.413
+   },
+   {
+    "text": "\"",
+    "type": "word",
+    "start": 57.427,
+    "end": 57.44
+   },
+   {
+    "text": "ส่",
+    "type": "word",
+    "start": 57.44,
+    "end": 57.62
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 57.62,
+    "end": 57.68
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 57.68,
+    "end": 57.76
+   },
+   {
+    "text": "ลึ",
+    "type": "word",
+    "start": 57.76,
+    "end": 57.92
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 57.92,
+    "end": 58
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 58,
+    "end": 58.24
+   },
+   {
+    "text": "แล้",
+    "type": "word",
+    "start": 58.48,
+    "end": 58.64
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 58.64,
+    "end": 58.72
+   },
+   {
+    "text": "ข้า",
+    "type": "word",
+    "start": 58.72,
+    "end": 58.96
+   },
+   {
+    "text": "จะ",
+    "type": "word",
+    "start": 58.96,
+    "end": 59.12
+   },
+   {
+    "text": "ไว้",
+    "type": "word",
+    "start": 59.12,
+    "end": 59.36
+   },
+   {
+    "text": "ชี",
+    "type": "word",
+    "start": 59.36,
+    "end": 59.48
+   },
+   {
+    "text": "วิ",
+    "type": "word",
+    "start": 59.48,
+    "end": 59.6
+   },
+   {
+    "text": "ต",
+    "type": "word",
+    "start": 59.6,
+    "end": 59.68
+   },
+   {
+    "text": "เจ้า\"",
+    "type": "word",
+    "start": 59.68,
+    "end": 60
+   },
+   {
+    "text": "โอ",
+    "type": "word",
+    "start": 60.32,
+    "end": 60.5
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 60.5,
+    "end": 60.56
+   },
+   {
+    "text": "ถ",
+    "type": "word",
+    "start": 60.56,
+    "end": 60.64
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 60.64,
+    "end": 60.72
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 60.72,
+    "end": 60.8
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 60.8,
+    "end": 60.84
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 60.84,
+    "end": 60.92
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 60.92,
+    "end": 60.96
+   },
+   {
+    "text": "จ",
+    "type": "word",
+    "start": 60.96,
+    "end": 61.04
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 61.04,
+    "end": 61.12
+   },
+   {
+    "text": "ติ",
+    "type": "word",
+    "start": 61.12,
+    "end": 61.24
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 61.24,
+    "end": 61.28
+   },
+   {
+    "text": "ผ",
+    "type": "word",
+    "start": 61.28,
+    "end": 61.44
+   },
+   {
+    "text": "นั",
+    "type": "word",
+    "start": 61.44,
+    "end": 61.6
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 61.6,
+    "end": 61.68
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 61.92,
+    "end": 62.04
+   },
+   {
+    "text": "มี",
+    "type": "word",
+    "start": 62.04,
+    "end": 62.16
+   },
+   {
+    "text": "ทา",
+    "type": "word",
+    "start": 62.16,
+    "end": 62.32
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 62.32,
+    "end": 62.4
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 62.4,
+    "end": 62.44
+   },
+   {
+    "text": "นี",
+    "type": "word",
+    "start": 62.44,
+    "end": 62.56
+   },
+   {
+    "text": "อี",
+    "type": "word",
+    "start": 62.56,
+    "end": 62.64
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 62.64,
+    "end": 62.72
+   },
+   {
+    "text": "แล้",
+    "type": "word",
+    "start": 62.72,
+    "end": 62.88
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 62.88,
+    "end": 62.96
+   },
+   {
+    "text": "เป",
+    "type": "word",
+    "start": 63.28,
+    "end": 63.387
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 63.387,
+    "end": 63.44
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 63.44,
+    "end": 63.52
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 63.52,
+    "end": 63.76
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 63.76,
+    "end": 63.92
+   },
+   {
+    "text": "ดำ",
+    "type": "word",
+    "start": 63.92,
+    "end": 64.24
+   },
+   {
+    "text": "พุ่",
+    "type": "word",
+    "start": 64.24,
+    "end": 64.4
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 64.4,
+    "end": 64.48
+   },
+   {
+    "text": "ต",
+    "type": "word",
+    "start": 64.48,
+    "end": 64.56
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 64.56,
+    "end": 64.64
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 64.64,
+    "end": 64.72
+   },
+   {
+    "text": "เข้า",
+    "type": "word",
+    "start": 64.72,
+    "end": 64.88
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 64.88,
+    "end": 65.12
+   },
+   {
+    "text": "เขา",
+    "type": "word",
+    "start": 65.12,
+    "end": 65.36
+   },
+   {
+    "text": "โอ",
+    "type": "word",
+    "start": 65.6,
+    "end": 65.76
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 65.76,
+    "end": 65.84
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 65.84,
+    "end": 65.96
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 65.96,
+    "end": 66.08
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 66.08,
+    "end": 66.2
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 66.2,
+    "end": 66.24
+   },
+   {
+    "text": "ขึ้",
+    "type": "word",
+    "start": 66.24,
+    "end": 66.427
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 66.427,
+    "end": 66.48
+   },
+   {
+    "text": "บั",
+    "type": "word",
+    "start": 66.48,
+    "end": 66.6
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 66.6,
+    "end": 66.64
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 66.64,
+    "end": 66.68
+   },
+   {
+    "text": "น้า",
+    "type": "word",
+    "start": 66.68,
+    "end": 66.88
+   },
+   {
+    "text": "โด",
+    "type": "word",
+    "start": 66.88,
+    "end": 66.987
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 66.987,
+    "end": 67.04
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 67.04,
+    "end": 67.16
+   },
+   {
+    "text": "รู้",
+    "type": "word",
+    "start": 67.16,
+    "end": 67.36
+   },
+   {
+    "text": "ตั",
+    "type": "word",
+    "start": 67.36,
+    "end": 67.54
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 67.54,
+    "end": 67.6
+   },
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 67.84,
+    "end": 68.016
+   },
+   {
+    "text": "และ",
+    "type": "word",
+    "start": 68.048,
+    "end": 68.08
+   },
+   {
+    "text": "แส",
+    "type": "word",
+    "start": 68.08,
+    "end": 68.24
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 68.24,
+    "end": 68.32
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 68.32,
+    "end": 68.56
+   },
+   {
+    "text": "ขา",
+    "type": "word",
+    "start": 68.56,
+    "end": 68.72
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 68.72,
+    "end": 68.8
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 68.8,
+    "end": 68.96
+   },
+   {
+    "text": "ระ",
+    "type": "word",
+    "start": 68.96,
+    "end": 69.04
+   },
+   {
+    "text": "เบิ",
+    "type": "word",
+    "start": 69.04,
+    "end": 69.24
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 69.24,
+    "end": 69.28
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 69.28,
+    "end": 69.333
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 69.333,
+    "end": 69.387
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 69.387,
+    "end": 69.44
+   },
+   {
+    "text": "จา",
+    "type": "word",
+    "start": 69.44,
+    "end": 69.547
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 69.547,
+    "end": 69.6
+   },
+   {
+    "text": "ฝ่า",
+    "type": "word",
+    "start": 69.6,
+    "end": 69.84
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 69.84,
+    "end": 70
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 70,
+    "end": 70.08
+   },
+   {
+    "text": "เป",
+    "type": "word",
+    "start": 70.32,
+    "end": 70.427
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 70.427,
+    "end": 70.48
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 70.48,
+    "end": 70.64
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 70.64,
+    "end": 70.88
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 70.88,
+    "end": 71.04
+   },
+   {
+    "text": "ดำ",
+    "type": "word",
+    "start": 71.04,
+    "end": 71.28
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 71.28,
+    "end": 71.36
+   },
+   {
+    "text": "ลา",
+    "type": "word",
+    "start": 71.36,
+    "end": 71.573
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 71.573,
+    "end": 71.68
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 71.68,
+    "end": 71.84
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 71.84,
+    "end": 71.92
+   },
+   {
+    "text": "ไป",
+    "type": "word",
+    "start": 71.92,
+    "end": 72.08
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 72.08,
+    "end": 72.12
+   },
+   {
+    "text": "ลา",
+    "type": "word",
+    "start": 72.12,
+    "end": 72.2
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 72.2,
+    "end": 72.24
+   },
+   {
+    "text": "อา",
+    "type": "word",
+    "start": 72.24,
+    "end": 72.432
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 72.432,
+    "end": 72.624
+   },
+   {
+    "text": "ศ",
+    "type": "word",
+    "start": 72.624,
+    "end": 72.72
+   },
+   {
+    "text": "รา",
+    "type": "word",
+    "start": 72.96,
+    "end": 73.12
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 73.12,
+    "end": 73.16
+   },
+   {
+    "text": "กั",
+    "type": "word",
+    "start": 73.16,
+    "end": 73.24
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 73.24,
+    "end": 73.28
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 73.28,
+    "end": 73.52
+   },
+   {
+    "text": "เค",
+    "type": "word",
+    "start": 73.52,
+    "end": 73.627
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 73.627,
+    "end": 73.68
+   },
+   {
+    "text": "มี",
+    "type": "word",
+    "start": 73.68,
+    "end": 73.84
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 73.84,
+    "end": 73.88
+   },
+   {
+    "text": "ยู่",
+    "type": "word",
+    "start": 73.88,
+    "end": 74.08
+   },
+   {
+    "text": "จ",
+    "type": "word",
+    "start": 74.08,
+    "end": 74.12
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 74.12,
+    "end": 74.24
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 74.24,
+    "end": 74.32
+   },
+   {
+    "text": "ท",
+    "type": "word",
+    "start": 74.56,
+    "end": 74.66
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 74.66,
+    "end": 74.86
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 74.86,
+    "end": 74.96
+   },
+   {
+    "text": "ทุ",
+    "type": "word",
+    "start": 74.96,
+    "end": 75.04
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 75.04,
+    "end": 75.12
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 75.12,
+    "end": 75.24
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 75.24,
+    "end": 75.36
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 75.36,
+    "end": 75.52
+   },
+   {
+    "text": "งั",
+    "type": "word",
+    "start": 75.52,
+    "end": 75.7
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 75.7,
+    "end": 75.76
+   },
+   {
+    "text": "แม้",
+    "type": "word",
+    "start": 76,
+    "end": 76.16
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 76.16,
+    "end": 76.32
+   },
+   {
+    "text": "ผู้",
+    "type": "word",
+    "start": 76.32,
+    "end": 76.48
+   },
+   {
+    "text": "นำ",
+    "type": "word",
+    "start": 76.48,
+    "end": 76.72
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 76.72,
+    "end": 76.747
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 76.747,
+    "end": 76.773
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 76.773,
+    "end": 76.8
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 76.8,
+    "end": 76.853
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 76.853,
+    "end": 76.907
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 76.907,
+    "end": 76.96
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 76.96,
+    "end": 77.16
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 77.16,
+    "end": 77.28
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 77.28,
+    "end": 77.36
+   },
+   {
+    "text": "ยั",
+    "type": "word",
+    "start": 77.36,
+    "end": 77.52
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 77.52,
+    "end": 77.6
+   },
+   {
+    "text": "ถ",
+    "type": "word",
+    "start": 77.6,
+    "end": 77.68
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 77.68,
+    "end": 77.76
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 77.76,
+    "end": 77.84
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 77.84,
+    "end": 77.88
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 77.88,
+    "end": 77.96
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 77.96,
+    "end": 78
+   },
+   {
+    "text": "ด้",
+    "type": "word",
+    "start": 78,
+    "end": 78.08
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 78.08,
+    "end": 78.12
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 78.12,
+    "end": 78.16
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 78.16,
+    "end": 78.22
+   },
+   {
+    "text": "วา",
+    "type": "word",
+    "start": 78.22,
+    "end": 78.34
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 78.34,
+    "end": 78.4
+   },
+   {
+    "text": "ต",
+    "type": "word",
+    "start": 78.4,
+    "end": 78.52
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 78.52,
+    "end": 78.64
+   },
+   {
+    "text": "ใจ",
+    "type": "word",
+    "start": 78.64,
+    "end": 78.88
+   },
+   {
+    "text": "[shaky]",
+    "type": "word",
+    "start": 79.2,
+    "end": 79.253
+   },
+   {
+    "text": "\"",
+    "type": "word",
+    "start": 79.267,
+    "end": 79.28
+   },
+   {
+    "text": "ธา",
+    "type": "word",
+    "start": 79.28,
+    "end": 79.44
+   },
+   {
+    "text": "ตุ",
+    "type": "word",
+    "start": 79.44,
+    "end": 79.52
+   },
+   {
+    "text": "ที่",
+    "type": "word",
+    "start": 79.52,
+    "end": 79.76
+   },
+   {
+    "text": "ห้า...",
+    "type": "word",
+    "start": 79.76,
+    "end": 80.48
+   },
+   {
+    "text": "เป็",
+    "type": "word",
+    "start": 80.64,
+    "end": 80.76
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 80.76,
+    "end": 80.8
+   },
+   {
+    "text": "ไป",
+    "type": "word",
+    "start": 80.8,
+    "end": 80.96
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 80.96,
+    "end": 81.12
+   },
+   {
+    "text": "ได้\"",
+    "type": "word",
+    "start": 81.12,
+    "end": 81.44
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 81.76,
+    "end": 81.88
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 81.88,
+    "end": 81.92
+   },
+   {
+    "text": "พู",
+    "type": "word",
+    "start": 81.92,
+    "end": 82.08
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 82.08,
+    "end": 82.16
+   },
+   {
+    "text": "เสี",
+    "type": "word",
+    "start": 82.16,
+    "end": 82.32
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 82.32,
+    "end": 82.4
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 82.4,
+    "end": 82.48
+   },
+   {
+    "text": "สั่",
+    "type": "word",
+    "start": 82.48,
+    "end": 82.667
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 82.667,
+    "end": 82.72
+   },
+   {
+    "text": "ก่",
+    "type": "word",
+    "start": 82.96,
+    "end": 83.067
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 83.067,
+    "end": 83.093
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 83.093,
+    "end": 83.12
+   },
+   {
+    "text": "จะ",
+    "type": "word",
+    "start": 83.12,
+    "end": 83.28
+   },
+   {
+    "text": "สั่",
+    "type": "word",
+    "start": 83.28,
+    "end": 83.413
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 83.413,
+    "end": 83.44
+   },
+   {
+    "text": "ให้",
+    "type": "word",
+    "start": 83.44,
+    "end": 83.6
+   },
+   {
+    "text": "ทั้",
+    "type": "word",
+    "start": 83.6,
+    "end": 83.787
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 83.787,
+    "end": 83.84
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 83.84,
+    "end": 83.92
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 83.92,
+    "end": 84
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 84,
+    "end": 84.08
+   },
+   {
+    "text": "ทั",
+    "type": "word",
+    "start": 84.08,
+    "end": 84.16
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 84.16,
+    "end": 84.32
+   },
+   {
+    "text": "ถ",
+    "type": "word",
+    "start": 84.32,
+    "end": 84.4
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 84.4,
+    "end": 84.48
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 84.48,
+    "end": 84.56
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 84.56,
+    "end": 84.6
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 84.6,
+    "end": 84.72
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 84.72,
+    "end": 84.8
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 85.04,
+    "end": 85.2
+   },
+   {
+    "text": "ก่",
+    "type": "word",
+    "start": 85.2,
+    "end": 85.333
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 85.333,
+    "end": 85.387
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 85.387,
+    "end": 85.44
+   },
+   {
+    "text": "จะ",
+    "type": "word",
+    "start": 85.44,
+    "end": 85.6
+   },
+   {
+    "text": "หา",
+    "type": "word",
+    "start": 85.6,
+    "end": 85.76
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 85.76,
+    "end": 85.84
+   },
+   {
+    "text": "ไป",
+    "type": "word",
+    "start": 85.84,
+    "end": 85.92
+   },
+   {
+    "text": "ใน",
+    "type": "word",
+    "start": 85.92,
+    "end": 86.08
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 86.08,
+    "end": 86.16
+   },
+   {
+    "text": "วา",
+    "type": "word",
+    "start": 86.16,
+    "end": 86.32
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 86.32,
+    "end": 86.4
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 86.4,
+    "end": 86.48
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 86.48,
+    "end": 86.8
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 86.84,
+    "end": 86.96
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 86.96,
+    "end": 87.04
+   },
+   {
+    "text": "หั",
+    "type": "word",
+    "start": 87.04,
+    "end": 87.16
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 87.16,
+    "end": 87.2
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 87.2,
+    "end": 87.36
+   },
+   {
+    "text": "ทิ้",
+    "type": "word",
+    "start": 87.36,
+    "end": 87.547
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 87.547,
+    "end": 87.6
+   },
+   {
+    "text": "ท้า",
+    "type": "word",
+    "start": 87.6,
+    "end": 87.787
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 87.787,
+    "end": 87.84
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 87.84,
+    "end": 88.08
+   },
+   {
+    "text": "[whispering]",
+    "type": "word",
+    "start": 88.48,
+    "end": 88.537
+   },
+   {
+    "text": "\"",
+    "type": "word",
+    "start": 88.549,
+    "end": 88.56
+   },
+   {
+    "text": "นา",
+    "type": "word",
+    "start": 88.56,
+    "end": 88.72
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 88.72,
+    "end": 88.8
+   },
+   {
+    "text": "ท่า",
+    "type": "word",
+    "start": 88.8,
+    "end": 88.987
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 88.987,
+    "end": 89.04
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 89.04,
+    "end": 89.12
+   }
+  ],
+  "words_download_url": "https://elevenlabsusercontent.com/database/workspace/c8cc1a384bb649e9ac652978d7ed2ccd/content_generation/n5uaoWoFATUzO1cx3hxh/DYFc1Td9fRqMHme6TE4j/words.json?response-content-disposition=attachment%3B%20filename%3D%22transcript-DYFc1Td9fRqMHme6TE4j-words.json%22&Expires=1797483600&KeyName=assets-cdn-key-1&Signature=ORfiKlzdsGXSwBsN5kOlHM_PSpM=",
+  "spoken_duration_secs": 112.4,
+  "source": {
+   "kind": "audio",
+   "url": "https://elevenlabsusercontent.com/database/workspace/c8cc1a384bb649e9ac652978d7ed2ccd/content_generation/6Hrvp9eyDhJnGrWlX2ZP/LLWXv4ENYsA7ir3rFNWI/content.mp3?Expires=1797483600&KeyName=assets-cdn-key-1&Signature=mzwZdhiN0Ct0pihlgmqmVJSuTMY="
+  },
+  "product_link": {
+   "product": "speech_to_text",
+   "url": "https://elevenlabs.io/app/speech-to-text?mode=switchWorkspace&oobCode=c8cc1a384bb649e9ac652978d7ed2ccd"
+  }
+ }
+]
