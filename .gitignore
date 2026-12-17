@@ -8,3 +8,6 @@ __pycache__/
 node_modules/
 .claude/kit/.venv/
 .claude/kit/vendor/
+# generated audio (rebuild with the episode's audio/build_audio.py; keep vo/*.mp3 because they cost credits)
+episodes/**/audio/vo_proc/
+episodes/**/audio/*.wav

@@ -1,7 +1,7 @@
 // Spin Battle EP1, part 2: the fight + the ending (follows wheel_split.js; both fighters keep their final forms).
 // Ohm: dragon (wings/horns/tail) + WATER (after the swap) + banana + phoenix
 // Red: robot, 1.3x bigger + FIRE + giant hammer + wolf
-// Beats (seconds from the start of this shot), first pass before the narration arrives:
+// Beats (seconds from the start of this shot), timed to the narration in vo_cues.js:
 //  B1 0-3.2   Red charges with the hammer             B6 16-19   Red steps on the peel and slips (slow motion)
 //  B2 3.2-6   SLAM, Ohm spreads his wings and dodges  B7 19-21.5 Ohm blasts water at him
 //  B3 6-9     phoenix vs wolf                         B8 21.5-24.5 robot + water = short circuit, KO
@@ -11,13 +11,14 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createRival } from '../../lib/rival.js';
 import { createArena, ARENA_TOP } from '../../lib/arena.js';
-import { createHud, textCanvas, popScale } from '../../lib/hud.js';
+import { createHud, textCanvas, popScale, createSubs } from '../../lib/hud.js';
+import { CUES } from './vo_cues.js';
 import { setViews, rng } from '../../lib/stage.js';
 import * as F from '../../lib/forms.js';
 
-const DURATION = 32;
+const DURATION = 34.5;
 const RED_SCALE = 1.3;
-const T = { slam: 3.55, clash: 7.3, beamOn: 9.4, steam: 11.0, land: 13.3, bite: 13.9, toss: 14.9, peelLand: 15.7, slip: 17.0, fallEnd: 18.6, blast: 19.7, zap: 21.5, ko: 23.6, win: 24.9, end: 27.0, you: 29.2, follow: 30.0 };
+const T = { slam: 3.55, clash: 7.3, beamOn: 9.4, steam: 11.0, land: 13.3, bite: 13.9, toss: 14.9, peelLand: 15.7, slip: 17.0, fallEnd: 18.6, blast: 19.7, zap: 21.5, ko: 23.6, win: 24.9, end: 27.0, you: 30.1, follow: 31.5 };
 const PEEL = new THREE.Vector3(0.3, ARENA_TOP, 2.6);
 const IMPACT = new THREE.Vector3(0, ARENA_TOP, 7.6);
 
@@ -154,7 +155,7 @@ export default {
     const vMain = { camera: stage.camera, rect: [0, 0, 1, 1] };
     setViews(stage, [vMain, { scene: hud.scene, camera: hud.camera, overlay: true, keepAspect: true }]);
 
-    return { arena, ohm, red, kit, fx, ph, debris, crack, peel, zapLight, spot, ghost, q, hud: { winTxt, cta1, cta1b, cta2, btn, btn2 }, col: new THREE.Color() };
+    return { arena, ohm, red, kit, fx, ph, debris, crack, peel, zapLight, spot, ghost, q, hud: { winTxt, cta1, cta1b, cta2, btn, btn2, subs: createSubs(hud, CUES.fight) }, col: new THREE.Color() };
   },
 
   update(t, { camera, actions: A }, S) {
@@ -365,6 +366,7 @@ export default {
     H.cta1b.set({ scale: popScale(t, T.end + 0.5, { tOut: T.you - 0.2 }), opacity: t < T.you ? 1 : 0 });
     H.cta2.set({ scale: popScale(t, T.you), opacity: 1 });
     H.btn.set({ scale: popScale(t, T.follow) * (1 + Math.max(0, Math.sin((t - T.follow) * 6)) * 0.05), opacity: 1 });
-    H.btn2.set({ scale: popScale(t, T.follow + 0.35), opacity: 1 });
+    H.btn2.set({ scale: popScale(t, T.follow + 0.95), opacity: 1 });
+    H.subs(t);
   },
 };

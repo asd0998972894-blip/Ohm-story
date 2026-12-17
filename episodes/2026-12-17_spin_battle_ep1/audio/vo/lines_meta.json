@@ -1,0 +1,142 @@
+{
+ "r1a": {
+  "text": "[excited] วงแรก, เผ่า!",
+  "dur": 1.92,
+  "gen": "eGZag93uhcVHH4RdEG7p"
+ },
+ "r1b": {
+  "text": "[excited] เรดได้หุ่นยนต์!",
+  "dur": 1.68,
+  "gen": "9I3BW2Tv0WWGEM3sFicF"
+ },
+ "r1c": {
+  "text": "[excited] ส่วนโอม... มังกร!!",
+  "dur": 2.24,
+  "gen": "QfoqwsWMfrYf0kzov13c"
+ },
+ "r2a": {
+  "text": "[excited] วงสอง, พลัง!",
+  "dur": 2,
+  "gen": "wxAkYAxXHisMPsClXy7L"
+ },
+ "r2b": {
+  "text": "เรดได้น้ำ, โอมได้ไฟ!",
+  "dur": 2.56,
+  "gen": "jgJ10uA8myUK4aC0Pa4K"
+ },
+ "r2c": {
+  "text": "[nervous] เดี๋ยวนะ... น้ำชนะไฟนี่หว่า",
+  "dur": 3.12,
+  "gen": "mESrfitQppwUHaIvcrM8"
+ },
+ "r3a": {
+  "text": "[excited] วงสาม, อาวุธ!",
+  "dur": 2,
+  "gen": "z904bkqyrD0BcarLmMM2"
+ },
+ "r3b": {
+  "text": "เรดได้ค้อนยักษ์!",
+  "dur": 1.68,
+  "gen": "Eqk2IF4NhezZQDKQOVJe"
+ },
+ "r3c": {
+  "text": "[surprised] ส่วนโอมได้... กล้วย?",
+  "dur": 2.24,
+  "gen": "z0Xv2ZbEKo0CudUFecDU"
+ },
+ "r4a": {
+  "text": "[excited] วงสี่, คู่หู!",
+  "dur": 2.16,
+  "gen": "tKpIqmVf0b7djOmyOg3P"
+ },
+ "r4b": {
+  "text": "เรดได้หมาป่า!",
+  "dur": 1.84,
+  "gen": "QVXN4dPDup12XbRXejyJ"
+ },
+ "r4c": {
+  "text": "[excited] โอมได้... ฟีนิกซ์!",
+  "dur": 2,
+  "gen": "UQI6qvQl37uldHWsDO8E"
+ },
+ "r5a": {
+  "text": "[dramatically] วงสุดท้าย... ดวง!",
+  "dur": 2.64,
+  "gen": "GbVDlJ8mFRNhcSp9i4Wq"
+ },
+ "r5b": {
+  "text": "เรดตัวใหญ่ขึ้น!",
+  "dur": 1.68,
+  "gen": "7qPwwjbXgLqOcTFE4H36"
+ },
+ "r5c": {
+  "text": "[shouting] แต่โอมได้... สลับพลังกับศัตรู!",
+  "dur": 2.8,
+  "gen": "yiBMB1fUoySTfl19qUb0"
+ },
+ "r5d": {
+  "text": "ตอนนี้โอมมีน้ำ ส่วนหุ่นยนต์เรดได้ไฟ",
+  "dur": 3.6,
+  "gen": "VnGQumEuZuf5H6Pe3yCy"
+ },
+ "r5e": {
+  "text": "[shouting] สู้!",
+  "dur": 1.04,
+  "gen": "EUqfxICj247UJb1OphSx"
+ },
+ "f1": {
+  "text": "[excited] เรดพุ่งเข้ามาพร้อมค้อนยักษ์!",
+  "dur": 2.4,
+  "gen": "PDrJR4ShjR4fBFYARklN"
+ },
+ "f2": {
+  "text": "โอมกางปีก... หลบ!",
+  "dur": 2.16,
+  "gen": "mkS57FAKj949fSggNEgB"
+ },
+ "f3": {
+  "text": "[excited] ฟีนิกซ์ปะทะหมาป่า!",
+  "dur": 2,
+  "gen": "ZM0HcwNopHYjTZ7bvNSh"
+ },
+ "f4": {
+  "text": "เรดยิงไฟใส่... แต่โอมมีน้ำ!",
+  "dur": 3.04,
+  "gen": "SdI8LUbQyl20jR9ZCEWK"
+ },
+ "f5": {
+  "text": "[mischievously] แล้วกล้วยที่ดูไร้ค่า...",
+  "dur": 2.56,
+  "gen": "Li6LNT9mu2yPA2G17owr"
+ },
+ "f6": {
+  "text": "[laughs] เรดเหยียบเปลือกกล้วย!",
+  "dur": 2.8,
+  "gen": "2BXburewxsHgZB2gsoIO"
+ },
+ "f7": {
+  "text": "[shouting] โอมยิงน้ำใส่เต็มๆ!",
+  "dur": 2,
+  "gen": "svFxBXeXpBcJGu2Br75O"
+ },
+ "f8": {
+  "text": "หุ่นยนต์โดนน้ำ... ไฟช็อต!",
+  "dur": 2.48,
+  "gen": "P1PcTVl1mgeYJ9xtGnUS"
+ },
+ "f9": {
+  "text": "[excited] โอมชนะ!",
+  "dur": 1.28,
+  "gen": "IiDfCJdIyVJk9Tz9iKMK"
+ },
+ "e1": {
+  "text": "[warmly] ตอนหน้าอยากให้โอมสุ่มได้อะไร คอมเมนต์มาเลย!",
+  "dur": 3.44,
+  "gen": "xFPcgfIwqukh9vtZncqS"
+ },
+ "e2": {
+  "text": "ถ้าอยากมาอยู่ในนี้... ติดตามไว้เลย เดี๋ยวผมทำให้!",
+  "dur": 4,
+  "gen": "YXBc9QfkHLbXfDfJjrhv"
+ }
+}

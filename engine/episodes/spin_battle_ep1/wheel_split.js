@@ -1,12 +1,12 @@
 // Spin Battle EP1: the wheel round, split screen (top = Red, bottom = Ohm).
 // Both spin the same wheel at the same time, 5 rounds: race / power / weapon / pet / luck.
 // The moment a wheel stops, that fighter transforms on the spot (flash + parts pop in).
-// Timing is a first pass; re-time to the narration once the voice file arrives (see ROUND_START / STOP below).
 import * as THREE from 'three';
 import { createRival } from '../../lib/rival.js';
 import { createWheel, spinAngle, stopAngle, BATTLE_WHEELS } from '../../lib/wheel.js';
 import { createArena, ARENA_TOP } from '../../lib/arena.js';
-import { createHud, textCanvas, popScale } from '../../lib/hud.js';
+import { createHud, textCanvas, popScale, createSubs } from '../../lib/hud.js';
+import { CUES } from './vo_cues.js';
 import { setViews } from '../../lib/stage.js';
 import * as F from '../../lib/forms.js';
 
@@ -19,13 +19,17 @@ const ROUNDS = [
   { w: 3, red: { slot: 0, land: -0.4 }, ohm: { slot: 5, land: -0.8 } },   // Red: wolf       | Ohm: PHOENIX (rare)
   { w: 4, red: { slot: 1, land: 0.35 }, ohm: { slot: 3, land: 0.75 } },   // Red: grows big  | Ohm: SWAP POWERS (rare)
 ];
-const T0 = 3.0, ROUND_LEN = 3.7;
-const ROUND_START = ROUNDS.map((_, k) => T0 + ROUND_LEN * k);
+// Timed to the narration (audio/vo_proc, sped up x1.12): each round = "round N, <wheel>!" -> Red stops on
+// "Red got X" -> Ohm stops on the reveal word after the "..." pause of Ohm's line.
+const ROUND_START = [3.0, 8.3, 15.2, 20.8, 26.2];
+const RED_OFF = [2.0, 2.0, 2.0, 2.0, 2.4];
+const OHM_OFF = [4.24, 3.25, 4.79, 4.37, 4.83];
 const RELEASE = 0.6;                                          // wheel let go (after the arm swipe)
-const STOP_RED = (k) => ROUND_START[k] + 2.15;
-const STOP_OHM = (k) => ROUND_START[k] + (k === 4 ? 2.9 : 2.65);
-const MERGE = ROUND_START[4] + 4.6;                            // split -> one full frame again
-const DURATION = MERGE + 3.6;
+const STOP_RED = (k) => ROUND_START[k] + RED_OFF[k];
+const STOP_OHM = (k) => ROUND_START[k] + OHM_OFF[k];
+const MERGE = ROUND_START[4] + 6.5;                            // split -> one full frame again ("now Ohm has water...")
+const FIGHT_T = ROUND_START[4] + 9.45;                         // "FIGHT!"
+const DURATION = FIGHT_T + 1.4;
 const SPLIT_IN = [2.55, 2.95];
 
 const O = new THREE.Vector3(0, ARENA_TOP, 9), R = new THREE.Vector3(0, ARENA_TOP, -9);
@@ -158,7 +162,7 @@ export default {
     setViews(stage, [vTop, vBot, { scene: hud.scene, camera: hud.camera, overlay: true, keepAspect: true }]);
 
     return { arena, ohm, red, camO, camR, wO, wR, camOBase, camRBase, spins, kit, orbFire, orbWater, vTop, vBot, tracks: buildPoseTracks(),
-      hud: { band, line, vs, banners, tagR, tagO, results, title, sub, fight } };
+      hud: { band, line, vs, banners, tagR, tagO, results, title, sub, fight, subs: createSubs(hud, CUES.wheel_split) } };
   },
 
   update(t, { camera, actions: A, lib }, S) {
@@ -246,7 +250,7 @@ export default {
       camO.position.set(A.lerp(a.pos[0], b.pos[0], p), A.lerp(a.pos[1], b.pos[1], p), A.lerp(a.pos[2], b.pos[2], p));
       camO.fov = A.lerp(a.fov, b.fov, p); camO.updateProjectionMatrix();
       camO.lookAt(A.lerp(a.look[0], b.look[0], p), A.lerp(a.look[1], b.look[1], p), A.lerp(a.look[2], b.look[2], p));
-      const sh = intro ? 0 : shake(MERGE + 1.1, 0.25);
+      const sh = intro ? 0 : shake(FIGHT_T, 0.25);
       camO.position.x += Math.sin(t * 61) * sh; camO.position.y += Math.cos(t * 53) * sh;
     }
 
@@ -285,6 +289,7 @@ export default {
         chip.set({ x: to[0], y: to[1], scale: on && fly >= 1 ? fit : 0, opacity: on && fly >= 1 ? 1 : 0 });
       });
     }
-    H.fight.set({ scale: popScale(t, MERGE + 1.1, { dur: 0.4 }), opacity: t > MERGE ? 1 : 0, rot: -0.06 });
+    H.fight.set({ scale: popScale(t, FIGHT_T, { dur: 0.4 }), opacity: t > FIGHT_T - 0.1 ? 1 : 0, rot: -0.06 });
+    H.subs(t);
   },
 };

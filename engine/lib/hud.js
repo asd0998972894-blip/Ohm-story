@@ -74,3 +74,22 @@ export function popScale(t, t0, { dur = 0.35, tOut = null, outDur = 0.25 } = {})
   if (tOut !== null && t > tOut) s *= 1 - ease.in(clamp01((t - tOut) / outDur));
   return Math.max(0, s);
 }
+
+// Subtitles: one small pill per narration cue, kept low on the screen (y from the bottom, in px).
+// cues = [{ t, d, text, noSub? }]; returns update(t). Lines that already appear as big titles use noSub.
+// Size is kept modest so faces and action stay clear; text is not split or animated word by word.
+export function createSubs(hud, cues, { y = 210, size = 50, maxW = 960, z = 9 } = {}) {
+  const items = cues.filter((c) => !c.noSub).map((c) => {
+    const canvas = textCanvas(c.text, { size, color: '#ffffff', stroke: '#000000', strokeWidth: 8, bg: 'rgba(8,6,16,0.55)', pad: 16, radius: 22 });
+    const fit = Math.min(1, maxW / canvas.width);
+    return { c, fit, item: hud.add(canvas, { x: 540, y, z, opacity: 0 }) };
+  });
+  return function update(t, { y: yNow = y, hide = false } = {}) {
+    for (const { c, fit, item } of items) {
+      const t0 = c.t - 0.05, t1 = c.t + c.d + 0.25;
+      const on = !hide && t >= t0 && t < t1;
+      const fade = on ? Math.min(1, (t - t0) / 0.08, (t1 - t) / 0.12) : 0;
+      item.set({ x: 540, y: yNow, scale: fit * (0.94 + 0.06 * Math.min(1, (t - t0) / 0.12)), opacity: fade });
+    }
+  };
+}
