@@ -175,20 +175,30 @@
     ctx.lineWidth = B.LIMB_W + grow * 2;
     handShapes(ctx, W, pose, grow, () => ctx.fill());
   }
-  function eyes(ctx, W, color, coreColor, zoom, glow = 1) {
-    const hx = W.H[0] + 12 * W.sx, hy = W.H[1] + 2;
+  /* eyes. profile 0 = both eyes side by side (EP1 look); profile 1 = side view, eyes at the front of the head so
+     the fighter looks straight at whoever it faces (the far eye is small and half hidden) */
+  function eyes(ctx, W, color, coreColor, zoom, glow = 1, profile = 0) {
+    const hy = W.H[1] + 2;
     ctx.save(); ctx.fillStyle = coreColor; ctx.shadowColor = color; ctx.shadowBlur = 26 * zoom * glow;
-    for (const sg of [-1, 1]) {
-      const ex = hx + sg * 21 * Math.abs(W.sx) ;
-      const k = sg * Math.max(0.35, Math.abs(W.sx));
+    const eye = (ex, k, sc) => {
       ctx.beginPath();
-      ctx.moveTo(ex + k * 14, hy - 9); ctx.lineTo(ex - k * 11, hy - 1); ctx.lineTo(ex - k * 10, hy + 5); ctx.lineTo(ex + k * 12, hy + 4);
-      ctx.closePath(); ctx.fill(); ctx.fill();
+      ctx.moveTo(ex + k * 14 * sc, hy - 9 * sc); ctx.lineTo(ex - k * 11 * sc, hy - 1 * sc); ctx.lineTo(ex - k * 10 * sc, hy + 5 * sc);
+      ctx.lineTo(ex + k * 12 * sc, hy + 4 * sc); ctx.closePath(); ctx.fill(); ctx.fill();
+    };
+    if (profile > 0) {
+      const f = Math.sign(W.sx) || 1, a = Math.abs(W.sx);
+      const front = W.H[0] + lerp(12, 34, profile) * W.sx;
+      eye(front, -f * Math.max(0.35, a), 1);                         // near eye, high corner points backwards (angry look)
+      ctx.globalAlpha = 1 - profile * 0.45;
+      eye(front + f * lerp(42, 20, profile) * a, -f * Math.max(0.35, a), lerp(1, 0.55, profile)); // far eye peeking at the edge
+    } else {
+      const hx = W.H[0] + 12 * W.sx;
+      for (const sg of [-1, 1]) eye(hx + sg * 21 * Math.abs(W.sx), sg * Math.max(0.35, Math.abs(W.sx)), 1);
     }
     ctx.restore();
   }
 
-  /* draw one fighter. opt: {zoom, aura (0..2), flash (0..1 white), dim (0..1), noGlow, eyeGlow} */
+  /* draw one fighter. opt: {zoom, aura (0..2), flash (0..1 white), dim (0..1), noGlow, eyeGlow, profile (0..1, see eyes)} */
   function drawFighter(ctx, ch, st, opt = {}) {
     const W = worldJoints(st), c = ch.color, zoom = opt.zoom || 1, aura = opt.aura === undefined ? 1 : opt.aura;
     if (!opt.noGlow && aura > 0) {
@@ -200,7 +210,7 @@
     }
     const bodyCol = opt.flash ? rgba(mixc([0, 0, 0], [255, 255, 255], opt.flash), 1) : '#000';
     drawSilhouette(ctx, W, st.pose, bodyCol, 0);
-    if (!opt.noEyes) eyes(ctx, W, c, ch.eye || rgba(mixc(c, [255, 255, 255], 0.6), 1), zoom, opt.eyeGlow || 1);
+    if (!opt.noEyes) eyes(ctx, W, c, ch.eye || rgba(mixc(c, [255, 255, 255], 0.6), 1), zoom, opt.eyeGlow || 1, opt.profile || 0);
     return W;
   }
 
@@ -319,6 +329,99 @@
     ctx.restore();
   }
 
+  function star4(ctx, x, y, r, ang = 0) { // 4-point sparkle
+    ctx.beginPath();
+    for (let i = 0; i < 8; i++) { const a = ang + i * Math.PI / 4, rr = i % 2 ? r * 0.22 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+    ctx.closePath(); ctx.fill();
+  }
+  /* divine light aura (WHITE): soft white-violet body glow, halo disc + rays behind the head, rising sparkles.
+     front: false = parts behind the body, true = parts in front. level 0..3 */
+  function divineAura(ctx, W, t, level, zoom, front, seed = 7) {
+    if (level <= 0) return;
+    const cx = (W.S[0] + W.P[0]) / 2, cy = (W.S[1] + W.P[1]) / 2, L = Math.min(level, 3);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    if (!front) {
+      // tall body glow
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(1, 1.9);
+      const g = ctx.createRadialGradient(0, 0, 20, 0, 0, 170 + 40 * L);
+      g.addColorStop(0, `rgba(235,230,255,${0.34 * L})`); g.addColorStop(0.55, `rgba(170,160,255,${0.16 * L})`); g.addColorStop(1, 'rgba(120,110,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 170 + 40 * L, 0, 7); ctx.fill(); ctx.restore();
+      // halo disc + slowly turning rays behind the head
+      const hx = W.H[0], hy = W.H[1], R = 95 + 18 * L;
+      const hg = ctx.createRadialGradient(hx, hy, 10, hx, hy, R * 1.5);
+      hg.addColorStop(0, `rgba(255,250,225,${0.5 * Math.min(1, L)})`); hg.addColorStop(0.5, `rgba(255,236,170,${0.22 * Math.min(1, L)})`); hg.addColorStop(1, 'rgba(255,220,140,0)');
+      ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(hx, hy, R * 1.5, 0, 7); ctx.fill();
+      ctx.fillStyle = `rgba(255,245,210,${0.16 * Math.min(1.5, L)})`;
+      for (let i = 0; i < 18; i++) {
+        const a = i / 18 * 6.283 + t * 0.25, w = 0.05, r1 = R * (1.9 + 0.5 * Math.sin(i * 2.7 + t * 1.3)) * Math.min(1.4, 0.6 + 0.4 * L);
+        ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.cos(a - w) * r1, hy + Math.sin(a - w) * r1); ctx.lineTo(hx + Math.cos(a + w) * r1, hy + Math.sin(a + w) * r1); ctx.fill();
+      }
+      ctx.strokeStyle = `rgba(255,236,170,${0.55 * Math.min(1, L)})`; ctx.lineWidth = 5; ctx.shadowColor = 'rgba(255,220,140,1)'; ctx.shadowBlur = 24 * zoom;
+      ctx.beginPath(); ctx.arc(hx, hy, R, 0, 7); ctx.stroke();
+      ctx.shadowBlur = 0;
+      // light pool on the ground
+      ctx.save(); ctx.translate(cx, 0); ctx.scale(1, 0.2);
+      const pg = ctx.createRadialGradient(0, 0, 10, 0, 0, 300);
+      pg.addColorStop(0, `rgba(255,245,220,${0.3 * L})`); pg.addColorStop(1, 'rgba(200,190,255,0)');
+      ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, 300, 0, 7); ctx.fill(); ctx.restore();
+    } else {
+      emitter(ctx, t, { t0: -10, t1: 1e9, rate: 16 * L, life: 1.8, seed: seed + 3,
+        spawn: (r) => ({ x: cx + (r() - 0.5) * 300, y: 0 - r() * 80, vx: (r() - 0.5) * 30, vy: -180 - r() * 160, s: 5 + r() * 9, ph: r() * 6 }),
+        draw: (c, p, age, u) => { c.fillStyle = `rgba(255,250,230,${Math.sin(Math.PI * u)})`; star4(c, p.x + Math.sin(age * 2 + p.ph) * 14, p.y, p.s * (1 - u * 0.4), age * 2); } });
+      for (let i = 0; i < Math.round(6 * L); i++) { // orbiting specks
+        const r = rng(seed * 50 + i), a = r() * 6.283 + t * (0.8 + r()), R = 140 + r() * 80;
+        const x = cx + Math.cos(a) * R, y = cy + (r() - 0.5) * 380 + Math.sin(a) * 20;
+        if (Math.sin(a) < 0) continue;
+        ctx.fillStyle = 'rgba(255,255,255,0.9)'; star4(ctx, x, y, 6 + r() * 6, t * 3);
+      }
+    }
+    ctx.restore();
+  }
+  /* void aura (VOID): a dark violet column around the body, tilted orbit rings, specks pulled INTO the body.
+     front: false = behind the body (glow + back half of rings), true = front half + inward specks. level 0..3 */
+  function voidAura(ctx, W, t, level, zoom, front, seed = 8) {
+    if (level <= 0) return;
+    const cx = (W.S[0] + W.P[0]) / 2, cy = (W.S[1] + W.P[1]) / 2, L = Math.min(level, 3);
+    if (!front) {
+      ctx.save(); ctx.translate(cx, cy); ctx.scale(1, 2.0);
+      const g = ctx.createRadialGradient(0, 0, 20, 0, 0, 160 + 40 * L);
+      g.addColorStop(0, `rgba(10,0,25,${Math.min(0.85, 0.45 * L)})`); g.addColorStop(0.7, `rgba(40,0,80,${0.3 * L})`); g.addColorStop(1, 'rgba(40,0,80,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 160 + 40 * L, 0, 7); ctx.fill();
+      ctx.globalCompositeOperation = 'lighter';
+      const g2 = ctx.createRadialGradient(0, 0, 100 + 30 * L, 0, 0, 175 + 45 * L);
+      g2.addColorStop(0, 'rgba(110,30,220,0)'); g2.addColorStop(0.7, `rgba(120,40,230,${0.22 * L})`); g2.addColorStop(1, 'rgba(90,20,200,0)');
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(0, 0, 175 + 45 * L, 0, 7); ctx.fill();
+      ctx.restore();
+      // dark pool on the ground that eats the floor light
+      ctx.save(); ctx.translate(cx, 0); ctx.scale(1, 0.2);
+      const pg = ctx.createRadialGradient(0, 0, 10, 0, 0, 320);
+      pg.addColorStop(0, `rgba(0,0,0,${Math.min(0.8, 0.35 * L)})`); pg.addColorStop(0.75, `rgba(60,10,120,${0.18 * L})`); pg.addColorStop(1, 'rgba(60,10,120,0)');
+      ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(0, 0, 320, 0, 7); ctx.fill(); ctx.restore();
+    }
+    // tilted orbit rings, back half or front half
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    [[-0.42, 200, 1.4], [0.5, 170, -1.1]].forEach(([tilt, rx, sp], k) => {
+      ctx.save(); ctx.translate(cx, cy - 20 + k * 60); ctx.rotate(tilt);
+      const a0 = front ? 0 : Math.PI, segs = 24;
+      for (let i = 0; i < segs; i++) {
+        const a = a0 + i / segs * Math.PI, a1 = a0 + (i + 1) / segs * Math.PI;
+        const head = (((a - t * sp) % 6.283) + 6.283) % 6.283 / 6.283;       // brighter moving streak
+        ctx.strokeStyle = `rgba(170,90,255,${(0.25 + 0.55 * Math.pow(head, 3)) * Math.min(1, L)})`; ctx.lineWidth = 6 + 8 * Math.pow(head, 3);
+        ctx.beginPath(); ctx.ellipse(0, 0, rx * (0.8 + 0.1 * L), 46, 0, a, a1); ctx.stroke();
+      }
+      ctx.restore();
+    });
+    ctx.restore();
+    if (front) {
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      emitter(ctx, t, { t0: -10, t1: 1e9, rate: 22 * L, life: 0.9, seed: seed + 9,
+        spawn: (r) => { const a = r() * 6.283, R = 260 + r() * 200; return { x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * 1.2, ax: a, R, s: 3 + r() * 4 }; },
+        draw: (c, p, age, u) => { const k = 1 - Math.pow(u, 1.6), x = cx + Math.cos(p.ax + u * 1.2) * p.R * k, y = cy + Math.sin(p.ax + u * 1.2) * p.R * 1.2 * k;
+          c.fillStyle = `rgba(190,120,255,${Math.sin(Math.PI * u)})`; c.beginPath(); c.arc(x, y, p.s * (0.4 + k), 0, 7); c.fill(); } });
+      ctx.restore();
+    }
+  }
+
   // ---------------------------------------------------------------- generic effects
   function jagged(r, a, b, disp, depth = 5) {
     let pts = [a, b];
@@ -350,5 +453,5 @@
 
   G.Stickman = { B, CHARS, POSES, ease, clamp, lerp, vec, rng, rgba, mixc, hexRgb, noise1, lerpPose, sampleTrack, sampleValue,
     skeleton, worldJoints, dirOf, palm, drawSilhouette, drawFighter, eyes, emitter, burst, fireAura, iceAura, fireTongue, flameShape,
-    iceShard, diamond, jagged, polyline, shockwave, glowOrb, samplePath };
+    iceShard, diamond, star4, divineAura, voidAura, jagged, polyline, shockwave, glowOrb, samplePath };
 })(typeof window !== 'undefined' ? window : globalThis);

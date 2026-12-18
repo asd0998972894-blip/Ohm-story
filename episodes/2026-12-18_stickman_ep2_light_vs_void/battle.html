@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Stickman Battle EP2 — LIGHT vs VOID</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../formats/stickman_battle/lib/stickman.js"></script>
+<script src="../../formats/stickman_battle/lib/effects.js"></script>
+<script>
+/* Stickman Battle EP2: WHITE (divine light) vs VOID (void), 1080x1920.
+ * Built scene by scene (rule 11). Done so far: scene 1 (hook, 0-3 s).
+ * Beat times here are mirrored in audio/build_audio.py (B). Change both together.
+ * Fighters face each other in side view: WHITE faces right (+1), VOID faces left (-1), eyes drawn in profile.
+ * Render: node formats/stickman_battle/lib/render.mjs episodes/2026-12-18_stickman_ep2_light_vs_void/battle.html --out .../renders/scene01.mp4
+ */
+'use strict';
+const S = Stickman, F = FX, { rgba, ease, lerp, clamp, sampleTrack, sampleValue, worldJoints } = S;
+window.DURATION = 3.0;
+const Wd = 1080, Hd = 1920, TAU = Math.PI * 2;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const WHITE = Object.assign({ name: 'WHITE' }, S.CHARS.WHITE), VOID = Object.assign({ name: 'VOID' }, S.CHARS.VOID);
+const WX = -360, VX = 360;
+const PROFILE = 1;            // eyes in side view: the two fighters look straight at each other
+const B = { eyeW: 0.3, eyeV: 0.6, burst: 0.95, title: 1.15, end1: 3.0 };
+
+// ======================================================================== fighter tracks
+const Wt = [ // WHITE, left, faces right
+  { t: 0, pose: 'powerup', x: WX, facing: 1 }, { t: 0.8, pose: 'powerup', x: WX }, { t: B.burst, pose: 'roar', x: WX, ease: 'snap' },
+  { t: 2.4, pose: 'roar', x: WX }, { t: 3.0, pose: 'stance', x: WX },
+];
+const Vt = [ // VOID, right, faces left
+  { t: 0, pose: 'powerup', x: VX, facing: -1 }, { t: 0.8, pose: 'charge', x: VX }, { t: B.burst, pose: 'roar', x: VX, ease: 'snap' },
+  { t: 2.4, pose: 'roar', x: VX }, { t: 3.0, pose: 'guard', x: VX },
+];
+
+// ======================================================================== value tracks
+const AURA_W = [[0, 0], [0.85, 0], [B.burst, 2.3, 'snap'], [2.8, 1.3], [3, 1.2]];
+const AURA_V = [[0, 0], [0.7, 0], [0.9, 0.5], [B.burst, 2.3, 'snap'], [2.8, 1.3], [3, 1.2]];
+const EYE_W = [[0, 0], [B.eyeW - 0.05, 0], [B.eyeW + 0.05, 1.7, 'snap'], [0.7, 1.2]];
+const EYE_V = [[0, 0], [B.eyeV - 0.05, 0], [B.eyeV + 0.05, 1.7, 'snap'], [0.9, 1.2]];
+const WARM = [[0, 0], [B.burst - 0.05, 0], [B.burst, 0.9, 'snap'], [3, 0.6]];     // light side of the sky
+const VIOL = [[0, 0], [0.7, 0.05], [B.burst, 0.9, 'snap'], [3, 0.6]];             // void side of the sky
+const DARK = [[0, 1], [0.88, 1], [B.burst, 0, 'snap'], [3, 0]];
+
+// camera [t, x, y, zoom, ease]; 'hold' = hard cut at t
+const CAM = [
+  [0, 0, -330, 1.12], [0.9, 0, -330, 1.04, 'in'], [B.burst + 0.1, 0, -340, 1.0, 'snap'], [3.0, 0, -350, 0.94, 'linear'],
+];
+const SHAKES = [[B.burst, 34], [B.title, 16], [B.title + 0.15, 10], [B.title + 0.3, 16]];
+const FLASHES = [[B.burst, 0.75, 0.55]];
+
+// ======================================================================== helpers
+const stW = (t) => sampleTrack(Wt, t), stV = (t) => sampleTrack(Vt, t);
+function breathe(st, t, amp, ph) {
+  const p = st.pose, s = Math.sin(t * 2.6 + ph) * amp;
+  st.pose = Object.assign({}, p, { lean: p.lean + s, armR: [p.armR[0] + s * 1.2, p.armR[1]], armL: [p.armL[0] - s * 1.2, p.armL[1]] });
+  return st;
+}
+function camAt(t) {
+  let i = 0; while (i < CAM.length - 1 && CAM[i + 1][0] <= t) i++;
+  const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
+  if (a === b || t <= a[0]) return { x: a[1], y: a[2], z: a[3] };
+  const e = b[4] || 'inOut', u = e === 'hold' ? 0 : ease[e](clamp((t - a[0]) / (b[0] - a[0]), 0, 1));
+  return { x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), z: lerp(a[3], b[3], u) };
+}
+function shakeAt(t) {
+  let amp = 0;
+  for (const [t0, a] of SHAKES) if (t >= t0 && t < t0 + 1.5) amp += a * Math.exp(-(t - t0) * 5);
+  return [S.noise1(t * 38, 1) * amp, S.noise1(t * 38, 7) * amp, S.noise1(t * 20, 3) * amp * 0.0012];
+}
+let CAMV;
+function toScreen(p) { return [(p[0] - CAMV.x) * CAMV.z + Wd / 2, (p[1] - CAMV.y) * CAMV.z + Hd / 2]; }
+function worldXform(sh) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.translate(Wd / 2 + sh[0], Hd / 2 + sh[1]); ctx.rotate(sh[2]); ctx.scale(CAMV.z, CAMV.z); ctx.translate(-CAMV.x, -CAMV.y);
+}
+function screenXform() { ctx.setTransform(1, 0, 0, 1, 0, 0); }
+
+// ======================================================================== background: ruined temple at night (wide arena)
+/* The arena is wide (about x -3000..3000) so later fight scenes can travel. Background layers use parallax. */
+function sideTint(wx, warm, viol, a) { // rim light colour: light side on the left, void side on the right
+  const k = clamp(0.5 + wx / 2400, 0, 1);
+  return rgba(S.mixc([255, 236, 190], [150, 80, 255], k), a * lerp(warm, viol, k));
+}
+function drawSky(t, warm, viol) {
+  const g = ctx.createLinearGradient(0, 0, 0, Hd);
+  g.addColorStop(0, '#05040d'); g.addColorStop(0.55, '#0d0b1d'); g.addColorStop(1, '#05050b');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, Wd, Hd);
+  const hy = toScreen([0, 0])[1];
+  // stars
+  const r = S.rng(77);
+  for (let i = 0; i < 140; i++) {
+    const x = ((r() * 3000 - CAMV.x * 0.03) % Wd + Wd) % Wd, y = r() * (hy - 200), tw = 0.5 + 0.5 * Math.sin(t * (1 + r() * 3) + i);
+    ctx.fillStyle = `rgba(220,220,255,${0.15 + 0.45 * tw * r()})`; ctx.fillRect(x, y, 2, 2);
+  }
+  // light side / void side glow
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const lw = ctx.createRadialGradient(toScreen([-800, 0])[0], hy - 260, 50, toScreen([-800, 0])[0], hy - 260, 1300);
+  lw.addColorStop(0, `rgba(255,236,190,${0.32 * warm})`); lw.addColorStop(1, 'rgba(255,220,160,0)');
+  ctx.fillStyle = lw; ctx.fillRect(0, 0, Wd, Hd);
+  const lv = ctx.createRadialGradient(toScreen([800, 0])[0], hy - 260, 50, toScreen([800, 0])[0], hy - 260, 1300);
+  lv.addColorStop(0, `rgba(120,40,230,${0.38 * viol})`); lv.addColorStop(1, 'rgba(80,0,180,0)');
+  ctx.fillStyle = lv; ctx.fillRect(0, 0, Wd, Hd);
+  ctx.restore();
+  // big moon
+  const mx = Wd / 2 - CAMV.x * 0.04 - 120, my = hy - 980 * Math.min(1.2, CAMV.z) - 60;
+  const mg = ctx.createRadialGradient(mx, my, 80, mx, my, 620);
+  mg.addColorStop(0, 'rgba(215,215,255,0.28)'); mg.addColorStop(1, 'rgba(130,120,210,0)');
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 620, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#d3d4ec'; ctx.beginPath(); ctx.arc(mx, my, 190, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(150,152,190,0.45)';
+  [[-50, -40, 38], [60, 25, 28], [-15, 75, 20], [80, -60, 15], [20, -10, 12]].forEach(([dx, dy, rr]) => { ctx.beginPath(); ctx.arc(mx + dx, my + dy, rr, 0, TAU); ctx.fill(); });
+  // layers: far mountains, the great temple ruin, then the colonnade right behind the arena
+  const L = (par) => ({ ox: Wd / 2 - CAMV.x * CAMV.z * par, z: 0.55 + CAMV.z * 0.45 * par });
+  { // far mountains
+    const { ox, z } = L(0.1); ctx.fillStyle = '#0a0a17'; ctx.beginPath(); ctx.moveTo(-50, hy + 4);
+    for (let i = -16; i <= 16; i++) ctx.lineTo(ox + i * 150 * z, hy - (140 + 150 * Math.abs(Math.sin(i * 1.7)) + 70 * Math.sin(i * 0.9)) * 1.3 * z);
+    ctx.lineTo(Wd + 50, hy + 4); ctx.closePath(); ctx.fill();
+  }
+  { // great temple ruin: stepped base, broken dome, standing towers
+    const { ox, z } = L(0.25); ctx.fillStyle = '#08081a';
+    const X = (x) => ox + x * z, Y = (y) => hy - y * z;
+    ctx.beginPath(); ctx.moveTo(X(-1500), Y(0));
+    [[-1500, 120], [-1200, 120], [-1200, 220], [-900, 220], [-900, 300], [-520, 300], [-520, 420]].forEach(([x, y]) => ctx.lineTo(X(x), Y(y)));
+    for (let a = 0; a <= 1; a += 0.05) { const ang = Math.PI * (1 - a); if (a > 0.58 && a < 0.74) { ctx.lineTo(X(Math.cos(ang) * 520), Y(420 + Math.sin(ang) * 260 * (a < 0.66 ? 0.6 : 0.45))); continue; } ctx.lineTo(X(Math.cos(ang) * 520), Y(420 + Math.sin(ang) * 400)); }
+    [[520, 420], [520, 300], [900, 300], [900, 220], [1200, 220], [1200, 120], [1500, 120], [1500, 0]].forEach(([x, y]) => ctx.lineTo(X(x), Y(y)));
+    ctx.closePath(); ctx.fill();
+    for (const [x, h, w] of [[-1050, 760, 90], [-700, 640, 70], [700, 700, 70], [1080, 560, 90], [-2100, 520, 80], [2100, 600, 80]]) {
+      ctx.fillRect(X(x - w / 2), Y(h), w * z, h * z);
+      ctx.beginPath(); ctx.moveTo(X(x - w / 2 - 10), Y(h)); ctx.lineTo(X(x), Y(h + 70)); ctx.lineTo(X(x + w / 2 + 10), Y(h)); ctx.fill();
+    }
+  }
+  { // colonnade: columns along the back of the arena, some broken, with rim light from each side
+    const { ox, z } = L(0.6), X = (x) => ox + x * z, Y = (y) => hy - y * z;
+    for (let i = -9; i <= 9; i++) {
+      const x = i * 380 + 190, rr = S.rng(300 + i), broken = rr() < 0.4, h = broken ? 260 + rr() * 260 : 640, w = 70;
+      ctx.fillStyle = '#06060f';
+      ctx.fillRect(X(x - w / 2 - 14), Y(34), (w + 28) * z, 34 * z);             // base
+      ctx.beginPath(); ctx.moveTo(X(x - w / 2), Y(30));                        // shaft (broken = jagged top)
+      if (broken) { ctx.lineTo(X(x - w / 2), Y(h)); ctx.lineTo(X(x - 10), Y(h + 40)); ctx.lineTo(X(x + 8), Y(h - 25)); ctx.lineTo(X(x + w / 2), Y(h + 20)); }
+      else { ctx.lineTo(X(x - w / 2), Y(h)); ctx.lineTo(X(x + w / 2), Y(h)); }
+      ctx.lineTo(X(x + w / 2), Y(30)); ctx.closePath(); ctx.fill();
+      if (!broken) { ctx.fillRect(X(x - w / 2 - 18), Y(h + 34), (w + 36) * z, 34 * z); }  // capital
+      if (!broken && i < 9) { // lintel / broken arch to the next column
+        const r2 = S.rng(500 + i); if (r2() < 0.55) { ctx.fillRect(X(x - w / 2 - 18), Y(h + 70), (380 * (0.45 + r2() * 0.6)) * z, 36 * z); }
+      }
+      ctx.save(); ctx.globalCompositeOperation = 'lighter'; // rim light on the edge that faces the arena centre
+      ctx.fillStyle = sideTint(x, warm, viol, 0.55);
+      const edge = x < 0 ? x + w / 2 - 6 : x - w / 2; ctx.fillRect(X(edge), Y(broken ? h - 20 : h), 6 * z, ((broken ? h - 20 : h) - 30) * z);
+      ctx.restore();
+    }
+  }
+}
+function drawGround(t, warm, viol) {
+  ctx.fillStyle = '#06060c'; ctx.fillRect(-8000, 0, 16000, 4000);
+  const g = ctx.createLinearGradient(0, 0, 0, 900);
+  g.addColorStop(0, 'rgba(44,40,74,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(-8000, 0, 16000, 900);
+  // temple floor tiles in perspective
+  ctx.strokeStyle = 'rgba(140,130,200,0.08)'; ctx.lineWidth = 2;
+  for (let k = 1; k < 14; k++) { const y = Math.pow(k, 1.7) * 9; ctx.beginPath(); ctx.moveTo(-8000, y); ctx.lineTo(8000, y); ctx.stroke(); }
+  for (let i = -40; i <= 40; i++) { ctx.beginPath(); ctx.moveTo(i * 180, 0); ctx.lineTo(i * 180 * 4, 900); ctx.stroke(); }
+  // horizon rim light: warm on the light side, violet on the void side
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const hl = ctx.createLinearGradient(-1500, 0, 1500, 0);
+  hl.addColorStop(0, `rgba(255,236,190,${0.2 + 0.5 * warm})`); hl.addColorStop(0.5, 'rgba(180,170,255,0.18)'); hl.addColorStop(1, `rgba(150,70,255,${0.2 + 0.5 * viol})`);
+  ctx.fillStyle = hl; ctx.fillRect(-8000, -2, 16000, 4);
+  ctx.restore();
+  // fallen column pieces on the arena floor (away from the fighters' start marks)
+  for (const [x, len, rot] of [[-1250, 260, 0.05], [1300, 220, -0.08], [-2300, 300, 0.02], [2250, 280, -0.03], [-60, 90, 0.3]]) {
+    ctx.save(); ctx.translate(x, -28); ctx.rotate(rot); ctx.fillStyle = '#05050b';
+    ctx.fillRect(-len / 2, -28, len, 56); ctx.beginPath(); ctx.ellipse(len / 2, 0, 12, 28, 0, 0, TAU); ctx.fill();
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = sideTint(x, warm, viol, 0.35); ctx.fillRect(-len / 2, -28, len, 3);
+    ctx.restore();
+  }
+}
+
+// ======================================================================== text
+function slam(t, str, x, y, size, color, t0, t1, font, glow) {
+  if (t < t0 || t > t1) return;
+  const u = clamp((t - t0) / 0.16, 0, 1), sc = 1 + 1.6 * (1 - ease.out(u)), a = Math.min(u * 1.5, 1, (t1 - t) / 0.25);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = clamp(a, 0, 1);
+  ctx.font = font || `italic 900 ${size}px "Inter Display", "Inter", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.lineWidth = size * 0.16; ctx.strokeText(str, 0, 0);
+  ctx.shadowColor = glow || color; ctx.shadowBlur = 44; ctx.fillStyle = color; ctx.fillText(str, 0, 0);
+  ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillText(str, 0, -size * 0.03);
+  ctx.restore();
+}
+
+// ======================================================================== the frame
+function debris(t, t0, x, seed) { // rock chunks thrown up from the floor by an aura burst
+  S.burst(ctx, t, { t0, n: 14, life: 1.6, seed,
+    spawn: (r) => ({ x: x + (r() - 0.5) * 360, y: -6, vx: (r() - 0.5) * 500, vy: -500 - r() * 700, g: 1500, s: 8 + r() * 16, rot: r() * 6, sp: (r() - 0.5) * 12 }),
+    draw: (c, p, age, u) => { if (p.y > 0) return; c.save(); c.translate(p.x, p.y); c.rotate(p.rot + p.sp * age); c.fillStyle = '#0b0a14';
+      c.fillRect(-p.s, -p.s * 0.7, p.s * 2, p.s * 1.4); c.restore(); } });
+}
+function drawEffectsBack(t, ww, wv, Z) {
+  S.divineAura(ctx, ww, t, sampleValue(AURA_W, t), Z, false, 7);
+  S.voidAura(ctx, wv, t, sampleValue(AURA_V, t), Z, false, 8);
+  F.voidImplode(ctx, t, { t0: B.burst, dur: 1.0, x: VX, y: -320, r: 520, seed: 8, zoom: Z }); // behind VOID's body
+  F.auraClash(ctx, t, { t0: B.burst, t1: B.end1 + 0.5, x: (tt) => 30 * Math.sin(tt * 3.1) + 14 * Math.sin(tt * 7.3), y: -500, h: 2600, seed: 3, zoom: Z });
+}
+function drawEffectsFront(t, ww, wv, Z) {
+  S.divineAura(ctx, ww, t, sampleValue(AURA_W, t), Z, true, 7);
+  S.voidAura(ctx, wv, t, sampleValue(AURA_V, t), Z, true, 8);
+  F.lightBurst(ctx, t, { t0: B.burst, dur: 1.1, x: WX, y: -320, r: 900, n: 26, seed: 5, zoom: Z });
+  F.dust(ctx, t, { t0: B.burst, x: WX, n: 14, w: 300, color: [200, 190, 170], seed: 2 });
+  F.dust(ctx, t, { t0: B.burst, x: VX, n: 14, w: 300, color: [90, 50, 140], seed: 3 });
+  debris(t, B.burst, WX, 11); debris(t, B.burst, VX, 12);
+  F.sparks(ctx, t, { t0: B.burst, x: 0, y: -420, n: 50, speed: 1400, color: [255, 250, 230], seed: 4 });
+  F.sparks(ctx, t, { t0: B.burst + 0.03, x: 0, y: -420, n: 40, speed: 1200, color: [170, 90, 255], seed: 6 });
+}
+
+window.renderFrame = function (t) {
+  CAMV = camAt(t);
+  const sh = shakeAt(t), Z = CAMV.z;
+  const sw = breathe(stW(t), t, 1.2, 0), sv = breathe(stV(t), t, 1.2, 1.7);
+  const ww = worldJoints(sw), wv = worldJoints(sv);
+  const warm = sampleValue(WARM, t), viol = sampleValue(VIOL, t);
+  const auraW = sampleValue(AURA_W, t), auraV = sampleValue(AURA_V, t);
+
+  screenXform(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  drawSky(t, warm, viol);
+  worldXform(sh);
+  drawGround(t, warm, viol);
+  // glossy floor reflection
+  ctx.save(); ctx.scale(1, -1); ctx.globalAlpha = 0.08;
+  S.drawFighter(ctx, VOID, sv, { zoom: Z, aura: auraV * 0.7, noEyes: true }); S.drawFighter(ctx, WHITE, sw, { zoom: Z, aura: auraW * 0.7, noEyes: true });
+  ctx.restore();
+  drawEffectsBack(t, ww, wv, Z);
+  S.drawFighter(ctx, VOID, sv, { zoom: Z, aura: auraV, eyeGlow: sampleValue(EYE_V, t), profile: PROFILE });
+  S.drawFighter(ctx, WHITE, sw, { zoom: Z, aura: auraW, eyeGlow: sampleValue(EYE_W, t), profile: PROFILE });
+  drawEffectsFront(t, ww, wv, Z);
+
+  screenXform();
+  for (const [t0, a, dur] of FLASHES) if (t >= t0 && t < t0 + dur) {
+    ctx.fillStyle = `rgba(255,255,255,${a * Math.pow(1 - (t - t0) / dur, 2)})`; ctx.fillRect(0, 0, Wd, Hd); }
+  // darkness (hook): only the eyes shine through, looking straight at each other
+  const dk = sampleValue(DARK, t);
+  if (dk > 0) {
+    ctx.fillStyle = `rgba(0,0,0,${dk})`; ctx.fillRect(0, 0, Wd, Hd);
+    worldXform(sh);
+    const eW = sampleValue(EYE_W, t), eV = sampleValue(EYE_V, t);
+    // soft light the eyes throw on the dark head, so they read clearly in the black hook
+    if (eW > 0.1) S.glowOrb(ctx, ww.H[0] + 30 * ww.sx, ww.H[1], 70, '#FFFFFF', 0.35 * dk * Math.min(1, eW));
+    if (eV > 0.1) S.glowOrb(ctx, wv.H[0] + 30 * wv.sx, wv.H[1], 70, '#9B4DFF', 0.45 * dk * Math.min(1, eV));
+    S.eyes(ctx, ww, WHITE.color, `rgba(255,255,255,${eW > 0.1 ? dk : 0})`, Z, eW, PROFILE);
+    S.eyes(ctx, wv, '#9B4DFF', eV > 0.1 ? VOID.eye : 'rgba(0,0,0,0)', Z, eV, PROFILE);
+    // the void starts pulling in light just before the burst
+    if (t > 0.65 && t < B.burst) { ctx.save(); ctx.globalAlpha = dk * clamp((t - 0.65) / 0.3, 0, 1);
+      S.voidAura(ctx, wv, t, 0.6, Z, true, 8); ctx.restore(); }
+    screenXform();
+  }
+  // vignette
+  const vg = ctx.createRadialGradient(Wd / 2, Hd / 2, Hd * 0.3, Wd / 2, Hd / 2, Hd * 0.75);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, Wd, Hd);
+  // titles
+  slam(t, 'LIGHT', 320, 330, 180, '#FFFFFF', B.title, 2.85, null, '#FFE3A0');
+  slam(t, 'VS', 540, 470, 110, '#FFFFFF', B.title + 0.15, 2.85);
+  slam(t, 'VOID', 780, 600, 190, '#B57BFF', B.title + 0.3, 2.85, null, '#7A2BFF');
+};
+renderFrame(0);
+</script></body></html>

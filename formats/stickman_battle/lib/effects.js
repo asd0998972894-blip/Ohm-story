@@ -343,6 +343,79 @@
         else S.iceShard(c, pp.x, pp.y, pp.s * 5, age * 8, 1 - u); c.restore(); } });
   }
 
+  // ---------------------------------------------------------------- light (WHITE) and void (VOID)
+  const LIGHT = [255, 248, 225], VIOLET = [170, 90, 255];
+  function lightBurst(ctx, t, o) { // god rays bursting from a point {t0, dur, x, y, r, n, seed, zoom}
+    const dur = o.dur || 1.0, u = (t - o.t0) / dur; if (u < 0 || u > 1) return;
+    const r = rng(o.seed || 5), R = (o.r || 700) * ease.out(Math.min(1, u * 2.2)), a = Math.pow(1 - u, 1.5);
+    ctx.save(); add(ctx);
+    for (let i = 0; i < (o.n || 22); i++) {
+      const ang = r() * TAU, w = 0.03 + r() * 0.06, L = R * (0.5 + r() * 0.7);
+      const g = ctx.createLinearGradient(o.x, o.y, o.x + Math.cos(ang) * L, o.y + Math.sin(ang) * L);
+      g.addColorStop(0, rgba(LIGHT, 0.85 * a)); g.addColorStop(1, rgba([200, 190, 255], 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(o.x, o.y);
+      ctx.lineTo(o.x + Math.cos(ang - w) * L, o.y + Math.sin(ang - w) * L); ctx.lineTo(o.x + Math.cos(ang + w) * L, o.y + Math.sin(ang + w) * L); ctx.fill();
+    }
+    ctx.restore();
+    flashOrb(ctx, t, { t0: o.t0, dur: dur * 0.6, x: o.x, y: o.y, r: (o.r || 700) * 0.45, color: '#FFF4D6' });
+    S.shockwave(ctx, t, { t0: o.t0, dur: dur * 0.6, x: o.x, y: o.y, r: (o.r || 700) * 0.8, color: '#FFE9A8', width: 22, zoom: o.zoom });
+    ctx.save(); add(ctx); ctx.fillStyle = 'rgba(255,255,255,1)';
+    S.burst(ctx, t, { t0: o.t0, n: 30, life: 1.2, seed: (o.seed || 5) + 2,
+      spawn: (q) => { const an = q() * TAU, v = 300 + q() * 900; return { x: o.x, y: o.y, vx: Math.cos(an) * v, vy: Math.sin(an) * v, drag: 2.5, s: 6 + q() * 10 }; },
+      draw: (c, p, age, uu) => { c.globalAlpha = 1 - uu; S.star4(c, p.x, p.y, p.s * (1 - uu * 0.5), age * 4); } });
+    ctx.restore();
+  }
+  function voidImplode(ctx, t, o) { // rings collapse INTO a point, a black sphere opens, then a violet shockwave {t0, dur, x, y, r, core, seed, zoom}
+    const dur = o.dur || 1.0, u = (t - o.t0) / dur; if (u < -0.35 || u > 1) return;
+    const R = o.r || 500;
+    ctx.save(); add(ctx); ctx.lineCap = 'round';
+    if (u < 0.15) for (let k = 0; k < 3; k++) { // rings shrinking in (start a bit before t0)
+      const v = clamp((u + 0.35 - k * 0.08) / 0.45, 0, 1); if (v <= 0 || v >= 1) continue;
+      ctx.strokeStyle = rgba(VIOLET, 0.8 * Math.sin(Math.PI * v)); ctx.lineWidth = 4 + 14 * v;
+      ctx.shadowColor = rgba(VIOLET, 1); ctx.shadowBlur = 24 * (o.zoom || 1);
+      ctx.beginPath(); ctx.arc(o.x, o.y, R * (1 - ease.in(v)), 0, TAU); ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    S.burst(ctx, t, { t0: o.t0 - 0.35, n: 40, life: 0.4, seed: o.seed || 8,
+      spawn: (q) => { const an = q() * TAU; return { x: o.x, y: o.y, an, R: R * (0.5 + q() * 0.6), s: 3 + q() * 4 }; },
+      draw: (c, p, age, uu) => { const k = 1 - ease.in(uu); c.fillStyle = rgba(VIOLET, Math.sin(Math.PI * uu));
+        c.beginPath(); c.arc(p.x + Math.cos(p.an) * p.R * k, p.y + Math.sin(p.an) * p.R * k, p.s, 0, TAU); c.fill(); } });
+    ctx.restore();
+    if (u >= 0) {
+      S.shockwave(ctx, t, { t0: o.t0, dur: dur * 0.55, x: o.x, y: o.y, r: R * 1.4, color: '#9B4DFF', width: 34, zoom: o.zoom });
+      const sr = R * (o.core || 0.12) * Math.sin(Math.PI * Math.min(1, u * 1.4)); // black sphere with violet rim
+      if (sr > 1) {
+        ctx.save(); ctx.fillStyle = '#000'; ctx.shadowColor = rgba(VIOLET, 1); ctx.shadowBlur = 50 * (o.zoom || 1);
+        ctx.beginPath(); ctx.arc(o.x, o.y, sr, 0, TAU); ctx.fill(); ctx.restore();
+        ctx.save(); add(ctx); ctx.strokeStyle = rgba([220, 180, 255], 0.9); ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(o.x, o.y, sr, 0, TAU); ctx.stroke(); ctx.restore();
+      }
+    }
+  }
+  function auraClash(ctx, t, o) { // seam where light meets void: light on the left, void on the right {t0, t1, x(t)|x, y, h, seed, zoom}
+    if (!win(t, o.t0, o.t1)) return;
+    const a = Math.min(1, (t - o.t0) / 0.12) * Math.min(1, (o.t1 - t) / 0.3);
+    const x = typeof o.x === 'function' ? o.x(t) : o.x, y = o.y || -400, h = o.h || 1300;
+    const half = (side, inner, outer, mode) => { // soft oval glow on one side of the seam, fading up, down and sideways
+      ctx.save(); ctx.beginPath(); ctx.rect(side < 0 ? x - 400 : x, y - h / 2, 400, h); ctx.clip();
+      ctx.globalCompositeOperation = mode; ctx.translate(x, y); ctx.scale(1, h / 2 / 240);
+      const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 240); g.addColorStop(0, inner); g.addColorStop(1, outer);
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 240, 0, TAU); ctx.fill(); ctx.restore();
+    };
+    half(1, `rgba(15,0,35,${0.5 * a})`, 'rgba(15,0,35,0)', 'source-over');   // void side darkens
+    half(-1, `rgba(255,245,220,${0.28 * a})`, 'rgba(255,240,200,0)', 'lighter');
+    half(1, `rgba(150,70,255,${0.3 * a})`, 'rgba(120,40,230,0)', 'lighter');
+    ctx.save(); add(ctx);
+    const r = rng(Math.floor(t * 20) * 13 + (o.seed || 1)); // crackling seam, re-drawn 20x per second
+    for (let k = 0; k < 3; k++) {
+      const pts = S.jagged(r, [x, y - h / 2], [x, y + h / 2], 70, 6);
+      ctx.strokeStyle = k ? rgba(VIOLET, 0.7 * a) : `rgba(255,255,255,${0.95 * a})`; ctx.lineWidth = k ? 6 : 4;
+      ctx.shadowColor = k ? rgba(VIOLET, 1) : 'rgba(255,240,200,1)'; ctx.shadowBlur = 30 * (o.zoom || 1);
+      S.polyline(ctx, pts); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   // ---------------------------------------------------------------- screen-space
   function speedLines(ctx, t, o, Wd, Hd) { // {t0, t1, x, y (screen), color, n, radial|horizontal}
     if (!win(t, o.t0, o.t1)) return;
@@ -358,5 +431,5 @@
   }
 
   G.FX = { sparks, shardBurst, dust, flashOrb, explosion, fireBall, steam, fireballShot, firePillar, tornado, scorch, groundCracks,
-    crystalCluster, iceWall, iceSpikes, shardVolley, iceDome, frostGround, iceBlock, magicCircle, beam, clashPoint, speedLines };
+    crystalCluster, iceWall, iceSpikes, shardVolley, iceDome, frostGround, iceBlock, magicCircle, beam, clashPoint, lightBurst, voidImplode, auraClash, speedLines };
 })(typeof window !== 'undefined' ? window : globalThis);
