@@ -1,0 +1,11 @@
+[PASS] resolution 9:16: 1080x1920
+[PASS] codec: h264 yuv420p
+[PASS] frame rate: 30.00 fps
+[PASS] duration: 90.00 s
+[PASS] audio format: aac 48000 Hz
+[PASS] loudness: -15.0 LUFS (target -14)
+[PASS] true peak: -1.5 dBTP (max -1.0)
+[PASS] silence gaps: none
+[PASS] no still/slideshow shots: none
+[WARN] black frames: at 0, 86.1333
+contact sheet: episodes/2026-12-18_stickman_ep2_shadow_vs_lightning/qc_sheet.jpg  (check Ohm's face, hair, outfit in every frame)

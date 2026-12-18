@@ -16,7 +16,7 @@ Reference the user gave (2026-12-18): a stick-fight short in the hand-animated s
 | Overlapping action | arms arrive a frame after the body | `armLag` (default 0.035 s), `lag` per key (0.06 for hit reactions) |
 | Moving hold | never frozen: breathing, sway, knee bob | on by default (`idle: 1`). Set `idle: 0` only for a deliberate freeze |
 | Weight in walking | a real stride, arms swing against the legs, hips bob | `gait: 'walk' / 'run' / 'sprint' / 'sneak'` + `ease: 'linear'` |
-| Impact | the fight freezes for 2–3 frames on contact | `StickMotion.timewarp(t, [[tHit, 0.07], ...])` for fighters, real t for effects |
+| Impact | the fight freezes for 2–3 frames on contact | `StickMotion.timewarp(t, [[tHit, 0.07], ...])` for fighters (freezes, then catches up so it stays in sync), real t for effects |
 | Speed | trails behind fast fists, feet and head | `drawSmear` (and `drawGhosts` for dashes) before `drawFighter` |
 
 The character look does NOT change: black round head, glowing eyes, aura in the power colour, Dark Anime night scene (see `formats/stickman_battle/FORMAT.md`).

@@ -120,19 +120,17 @@
      opts: { seed, armLag (s, default 0.035), idle (0..2, default 1), footLock (default true) } */
   function track(keys, opts = {}) {
     keys = keys.slice().sort((p, q) => p.t - q.t);
-    const K = keys.map((k, i) => {
-      const prev = keys[i - 1] || {};
-      const q = Object.assign({}, k);
+    const K = [];
+    keys.forEach((k, i) => {                       // x / facing carry over from the previous (filled) key
+      const prev = K[i - 1], q = Object.assign({}, k);
       q.P = poseOf(k.pose);
-      if (q.x === undefined) q.x = prev.x !== undefined ? prev.x : 0;
-      if (q.facing === undefined) q.facing = i ? null : 1;
-      return q;
+      if (q.x === undefined) q.x = prev ? prev.x : 0;
+      if (q.facing === undefined) q.facing = prev ? prev.facing : 1;
+      K.push(q);
     });
     for (let i = 0; i < K.length; i++) {
-      if (K[i].facing === null) K[i].facing = K[i - 1].facing;
       if (K[i].air === undefined) K[i].air = 0;
       if (K[i].spin === undefined) K[i].spin = i ? K[i - 1].spin : 0;   // spin carries over (whole turns = upright)
-      if (i && K[i].x === undefined) K[i].x = K[i - 1].x;
       const W = S.worldJoints({ pose: K[i].P, x: K[i].x, air: 0, facing: K[i].facing, spin: 0 });
       K[i].feet = { R: W.aR, L: W.aL };
       K[i].grounded = K[i].air <= 0.5 && Math.abs(K[i].P.lean) < 50 && Math.abs(K[i].spin - Math.round(K[i].spin)) < 1e-6;
@@ -211,11 +209,11 @@
   }
 
   // ---------------------------------------------------------------- hit-stop / time warp
-  /* freeze characters for `dur` seconds at each stop time (effects keep running on real t).
-     stops: [[t, dur], ...]  →  warped time to pass to the track. */
+  /* freeze characters for `dur` seconds at each stop time, then run 1.5x for 2·dur to catch up, so the
+     fighters stay in sync with effects/camera (which use real t). stops: [[t, dur], ...] → time for the track. */
   function timewarp(t, stops) {
     let tw = t;
-    for (const [ts, d] of stops) tw -= clamp(t - ts, 0, d);
+    for (const [ts, d] of stops) tw -= d * clamp((t - ts) / d, 0, 1) - d * clamp((t - ts - d) / (2 * d), 0, 1);
     return tw;
   }
 
