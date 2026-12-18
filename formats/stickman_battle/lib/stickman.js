@@ -89,6 +89,11 @@
 
   // keyframe track: [{t, pose:'name'|obj, x, air, facing, ease, spin}] → state at t
   function sampleTrack(track, t) {
+    if (!track._filled) { // a keyframe without `facing` keeps the last facing given (default 1 = right)
+      let f = 1;
+      for (const k of track) { if (k.facing === undefined) k.facing = f; else f = k.facing; }
+      track._filled = true;
+    }
     let i = 0;
     while (i < track.length - 1 && track[i + 1].t <= t) i++;
     const a = track[i], b = track[Math.min(i + 1, track.length - 1)];
