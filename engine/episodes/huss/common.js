@@ -81,7 +81,7 @@ export function pulse(t, t0, a = 0.08, h = 0.18, b = 0.25) {
 }
 
 // ---------- Huss effect: puffs of air rings + spray from Ohm's mouth to the target ----------
-export function hussFx(scene, { rings = 4, sparks = 90 } = {}) {
+export function hussFx(scene, { rings = 4, sparks = 90, scale = 1 } = {}) {
   const R = [];
   for (let i = 0; i < rings * 3; i++) {
     const m = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.09, 8, 32), new THREE.MeshBasicMaterial({ color: 0xdff6ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
@@ -101,14 +101,14 @@ export function hussFx(scene, { rings = 4, sparks = 90 } = {}) {
         const f = a - k * 0.12; if (f < 0 || f > 1.2) continue;
         const m = R[si * rings + k]; m.visible = true;
         m.position.copy(s.from).addScaledVector(dir, Math.min(1, f) * len); m.quaternion.copy(q);
-        m.scale.setScalar(0.6 + f * 2.4); m.material.opacity = Math.max(0, 0.85 * (1 - f / 1.2));
+        m.scale.setScalar((0.6 + f * 2.4) * scale); m.material.opacity = Math.max(0, 0.85 * (1 - f / 1.2));
       }
       for (let k = 0; k < sparks; k++) {
         const ph = (k * 0.618) % 1, f = a - ph * 0.3; if (f < 0 || f > 1.1) continue;
-        const ang = k * 2.4, rad = f * 1.2 * (0.3 + (k % 5) / 5);
+        const ang = k * 2.4, rad = f * 1.2 * scale * (0.3 + (k % 5) / 5);
         const px = s.from.x + dir.x * f * len + Math.cos(ang) * rad, py = s.from.y + dir.y * f * len + Math.sin(ang) * rad, pz = s.from.z + dir.z * f * len + Math.sin(ang * 1.3) * rad * 0.5;
         c.set(k % 3 ? 0xffffff : 0x9fe8ff);
-        P.set(si * sparks + k, px, py, pz, 0.22 * (1.1 - f), 0.9 * (1.1 - f), c);
+        P.set(si * sparks + k, px, py, pz, 0.22 * Math.sqrt(scale) * (1.1 - f), 0.9 * (1.1 - f), c);
       }
     });
     P.commit();
@@ -138,4 +138,35 @@ export function shake(camera, t, hits, amt = 0.35) {
   if (!e) return;
   camera.position.x += Math.sin(t * 91) * amt * e; camera.position.y += Math.sin(t * 73 + 1) * amt * e;
   camera.rotation.z += Math.sin(t * 57) * 0.02 * e;
+}
+
+// ---------- part 2: the monster ----------
+export { createMonster, monsterWalk, monsterRoar, monsterLaugh, monsterIdle } from '../../lib/monster.js';
+export const MZ = -48;                     // where the monster stands on the road (x = 0)
+// darker, purple-tinted picture while the monster is in town (scenes 8-13)
+export const MENACE = { saturation: 0.8, wash: [0.74, 0.6, 1.0], washMix: 0.35 };
+export const WARM = { saturation: 1.08, wash: [1.0, 0.86, 0.62], washMix: 0.14 };
+// extra darkening / fade from black (grade 'fade' uniform), call after lib.gradeAt
+export function darken(stage, v) { stage.grade.uniforms.fade.value = Math.max(stage.grade.uniforms.fade.value, v); }
+// people running away from the monster: spread over both lanes and sidewalks, each its own speed and start
+export function panic(ctx, { n = 10, seed = 41, zFrom = [-40, -5], zTo = 60, start = [0, 0.6] } = {}) {
+  const r = ctx.lib.rng(seed), paths = [];
+  const xs = [-17, -12, -7, -3, 3, 7, 12, 17];
+  for (let i = 0; i < n; i++) {
+    const x = xs[i % xs.length] + (r() - 0.5) * 2, z = zFrom[0] + r() * (zFrom[1] - zFrom[0]);
+    paths.push({ from: [x, z], to: [Math.sign(x) * 34, z + zTo * 0.5], y: Math.abs(x) > 10.8 ? SW : ROAD, start: start[0] + r() * (start[1] - start[0]) });
+  }
+  const c = createCrowd(ctx.scene, r, { paths, speed: [9, 12] });
+  return {
+    people: c.people,
+    update(t) {
+      c.update(t);
+      c.people.forEach((q, i) => {   // scared: arms up, looking back
+        const s = Math.sin(t * 14 + i);
+        const j = q.p.joints; j.shoulderL.rotation.set(-2.6 + s * 0.3, 0, 0.3); j.shoulderR.rotation.set(-2.6 - s * 0.3, 0, -0.3);
+        j.elbowL.rotation.set(-0.3, 0, 0); j.elbowR.rotation.set(-0.3, 0, 0);
+        q.p.setExpression('surprised', false);
+      });
+    },
+  };
 }

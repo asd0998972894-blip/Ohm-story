@@ -61,5 +61,6 @@ export default {
 
 - `lib/rival.js`: เรด `createRival({ style })` ค่าเริ่มต้น `'white'` (ชุดขาว ล็อกแล้ว), `'ep1'` ชุดแจ็กเก็ตแดงของ EP1
 - `lib/townsfolk.js`: ตัวประกอบทั่วไปของแนวเล่าเรื่อง `createTownsperson({ shirt, pants, skin, hair, hairStyle })` (สีหน้ามี `laugh` ขำ) และฝูงคน `createCrowd()` เดินเป็นธรรมชาติตามกฎข้อ 9 (คนละเลน คนละทิศ คนละความเร็ว ยืนคุย/มองของ ข้ามถนน)
+- `lib/monster.js`: มอนสเตอร์ยักษ์ทรงบล็อกสไตล์ Toon World `createMonster({ size })` (ข้อต่อชื่อเดียวกับโอม + หาง, `setSize()` ย่อ/ขยายได้, สีหน้า angry roar eat chew happy relaxed laugh surprised dizzy) และท่า `monsterWalk` `monsterRoar` `monsterLaugh` `monsterIdle`
 - `lib/viewer.js`: คนดู `createViewer({ name, accent, skin, hair })` ฮู้ดคลุมหัว + สีนีออนประจำตัว + ป้ายชื่อ
 - `shots/lineup_cast.js`, `shots/lineup_viewers.js`: ภาพอ้างอิงตัวละคร (โอม/เรด/คนดู) และคนดูหลายสี

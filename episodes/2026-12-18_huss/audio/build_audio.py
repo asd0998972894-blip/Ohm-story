@@ -2,7 +2,7 @@
 
     python3 episodes/2026-12-18_huss/audio/build_audio.py
 
-SHOTS lists every shot in order (all 7 scenes).
+SHOTS lists every shot in order (17 scenes: part 1 = 1-7, part 2 'the monster' = 8-17).
 Inputs : audio/vo_proc/<id>.wav (ElevenLabs Ohm voice, trimmed, x1.12) + engine/episodes/huss/vo_cues.js
 Outputs: audio/narration.wav, audio/music_full.wav, audio/sfx_bed.wav, audio/mix.wav
 """
@@ -17,7 +17,10 @@ sys.path.insert(0, str(ROOT / '.claude/skills/ohm-audio-mix/scripts'))
 import ohm_synth as S  # noqa: E402
 
 SHOTS = [('shot01', 3.8), ('shot02', 1.8), ('shot03', 1.7), ('shot04', 2.0),   # (cue table key, shot length)
-         ('shot05', 3.3), ('shot06', 4.0), ('shot07', 7.2)]
+         ('shot05', 3.3), ('shot06', 4.0), ('shot07', 7.2),
+         # part 2: the monster (scenes 8-17)
+         ('shot08', 3.4), ('shot09', 3.2), ('shot10', 3.6), ('shot11', 2.9), ('shot12', 3.8),
+         ('shot13', 2.6), ('shot14', 2.0), ('shot15', 3.8), ('shot16', 3.9), ('shot17', 8.0)]
 OFF = {}; acc = 0.0
 for k, d in SHOTS: OFF[k] = acc; acc += d
 TOTAL = acc
@@ -110,6 +113,72 @@ def music_funny(length):
     return S.fade(out, 0.05, 0.8)
 
 
+def music_monster(length):
+    """Scenes 8-11: the monster. Dark and heavy but still cartoon: 96 BPM, Cm - Ab - Bb - G, low brass stabs,
+    toms on the beat, a creeping bass line."""
+    out = blank(int(length * S.SR))
+    bpm = 96; bar = 4 * 60 / bpm
+    prog = [(36, [48, 51, 55]), (32, [44, 48, 51]), (34, [46, 50, 53]), (31, [43, 47, 50])]
+    K = S.kick(0.5, 100, 38, 1.0)
+    def step(i, t):
+        b = int((t + 1e-6) // bar); root, ch = prog[b % 4]; s = i % 8
+        if s == 0: S.place(out, S.brass(ch, 0.5, 1400) * 0.35, t); S.place(out, K, t, 0.6)
+        if s == 4: S.place(out, S.tom(90, 0.4), t, 0.45)
+        if s in (2, 6): S.place(out, S.tom(70, 0.35), t, 0.3)
+        S.place(out, S.bass(root + [0, 0, 3, 0, 5, 0, 3, 2][s], 0.2, 450, 1.8) * 0.35, t)
+    seq(0, length, bpm, step, spb=2)
+    return S.fade(out, 0.02, 0.5)
+
+
+def music_tension(length):
+    """Scenes 12-14: everyone looks at Ohm, he walks in. Low drone, then a heartbeat that speeds up and a rising pad."""
+    out = blank(int(length * S.SR))
+    S.place(out, S.pad([36, 43, 48], length, 600) * 0.22, 0)
+    walk = OFF['shot13'] - OFF['shot12']
+    rise = S.pad([48, 51, 55, 60], length - walk, 2200)
+    rise = rise * np.linspace(0.05, 0.35, len(rise))
+    S.place(out, rise.astype(np.float32), walk)
+    t, gap = walk, 0.62
+    while t < length - 0.15:                                    # lub-dub, faster and faster
+        S.place(out, S.kick(0.3, 70, 35, 0.8), t, 0.55); S.place(out, S.kick(0.25, 60, 32, 0.6), t + 0.16, 0.35)
+        t += gap; gap = max(0.32, gap * 0.9)
+    return S.fade(out, 0.3, 0.05)
+
+
+def music_warm(length):
+    """Scene 16: warm and gentle. F - C - Dm - Bb, soft pad and slow music-box plucks, 80 BPM."""
+    out = blank(int(length * S.SR))
+    bpm = 80; bar = 4 * 60 / bpm
+    prog = [[65, 69, 72], [64, 67, 72], [62, 65, 69], [62, 65, 70]]
+    for b in range(int(length / bar) + 1):
+        S.place(out, S.pad(prog[b % 4], bar + 0.4, 1300) * 0.3, b * bar)
+    def step(i, t):
+        b = int((t + 1e-6) // bar); ch = prog[b % 4]
+        S.place(out, S.pluck([ch[0], ch[2], ch[1] + 12, ch[2]][i % 4] + 12, 0.6, 2600) * 0.16, t)
+    seq(0, length, bpm, step, spb=2)
+    return S.fade(out, 0.4, 0.4)
+
+
+def music_hero(length, badge):
+    """Scene 17: hero celebration. C - F - G - C at 120 BPM, drums, brass hits; a fanfare when the badge turns
+    LEGENDARY (`badge` seconds in), then the bed carries on under the closing line."""
+    out = blank(int(length * S.SR))
+    bpm = 120; bar = 4 * 60 / bpm
+    prog = [(36, [60, 64, 67]), (41, [60, 65, 69]), (43, [62, 67, 71]), (36, [60, 64, 67])]
+    K, C, H = S.kick(0.35, 130, 45, 0.9), S.clap(), S.hat()
+    def step(i, t):
+        b = int((t + 1e-6) // bar); root, ch = prog[b % 4]; s = i % 8
+        if s == 0: S.place(out, S.pad(ch, bar, 2000) * 0.25, t)
+        if s % 2 == 0: S.place(out, K, t, 0.45)
+        if s in (2, 6): S.place(out, C, t, 0.3)
+        S.place(out, H, t, 0.15)
+        if s in (0, 3, 6): S.place(out, S.bass(root, 0.2, 700, 1.4) * 0.4, t)
+        S.place(out, S.pluck(ch[i % 3] + 12, 0.15, 4200) * 0.14, t)
+    seq(0, length, bpm, step, spb=2)
+    S.place(out, S.fanfare() * 0.7, badge)
+    return S.fade(out, 0.05, 1.0)
+
+
 def music_full():
     """Whole clip on one track: town theme (scenes 1-4) -> stops on 'แต่ผม...' -> sad pad (scene 5)
     -> funny theme from the first real Huss hit (scenes 6-7)."""
@@ -119,7 +188,16 @@ def music_full():
     town[int((t5 - 0.05) * S.SR):] *= np.linspace(1, 0, len(town) - int((t5 - 0.05) * S.SR))
     S.place(out, town, 0)
     S.place(out, music_sad(t6 - t5 + 0.2), t5 + 0.1)
-    S.place(out, music_funny(TOTAL - t6 + 0.5 - 0.95), t6 + 0.95)
+    t8 = OFF['shot08']
+    S.place(out, music_funny(t8 - t6 - 0.95), t6 + 0.95)        # part 1 ends with the picture fading out
+    # part 2
+    t12, t14, t15, t16, t17 = OFF['shot12'], OFF['shot14'], OFF['shot15'], OFF['shot16'], OFF['shot17']
+    huss = t14 + 1.04
+    S.place(out, music_monster(t12 - t8 + 0.2), t8 + 0.05)
+    tens = music_tension(huss - t12); S.place(out, tens, t12)     # cut dead on the big Huss
+    S.place(out, music_funny(t16 - t15 + 0.3), t15)
+    S.place(out, music_warm(t17 - t16 + 0.3), t16)
+    S.place(out, music_hero(TOTAL - t17 + 0.5, 2.09), t17)
     return out
 
 
@@ -154,6 +232,40 @@ def sfx_bed():
     for k in range(6):                                       # people tumbling down laughing
         S.place(out, S.thud(0.3) * 0.18, o + 5.35 + k * 0.08)
     S.place(out, S.magic_sweep(1.4) * 0.35, o + 5.4)        # camera flies up
+    # ---- part 2 ----
+    o = OFF['shot08']                                        # monster arrives: rumble, stomps, roar
+    S.place(out, S.rumble_rise(1.2) * 0.22, o)
+    for t, g in ((0.25, 0.18), (0.7, 0.22), (1.15, 0.3)):
+        S.place(out, S.impact(1.0, 0.5) * g, o + t)
+    S.place(out, S.growl(1.4) * 0.55, o + 1.26); S.place(out, S.roar(1.4) * 0.25, o + 1.26)
+    o = OFF['shot09']                                        # fire beam, gulp, burp
+    S.place(out, S.roar(1.5) * 0.4, o + 0.45)
+    S.place(out, S.pop(300, 120, 0.15) * 0.5, o + 1.88)
+    S.place(out, repitch(S.growl(0.5), 1.6) * 0.5, o + 2.55)
+    o = OFF['shot10']                                        # water jet, happy shower
+    S.place(out, S.water_blast(1.6) * 0.4, o + 0.45); S.place(out, S.water_blast(1.6) * 0.3, o + 1.9)
+    S.place(out, S.shimmer(1.0, 2400) * 0.2, o + 2.03)
+    o = OFF['shot11']                                        # dash, flick, fly away, twinkle
+    S.place(out, S.whoosh(1.2, 300, 2500) * 0.4, o + 0.2)
+    S.place(out, S.pop(700, 1400, 0.06) * 0.6, o + 1.66); S.place(out, S.boing() * 0.4, o + 1.68)
+    S.place(out, S.whoosh(0.9, 2500, 600) * 0.35, o + 1.7); S.place(out, S.ding() * 0.35, o + 2.6)
+    o = OFF['shot12']                                        # empty wind
+    S.place(out, S.whoosh(3.5, 150, 450, 0.8) * 0.2, o + 0.1)
+    o = OFF['shot14']                                        # the big Huss
+    S.place(out, S.whoosh(0.5, 400, 4000) * 0.6, o + 1.04)
+    S.place(out, S.impact(1.6, 1.0) * 0.55, o + 1.49); S.place(out, S.shimmer(1.2, 2600) * 0.35, o + 1.49)
+    o = OFF['shot15']                                        # laugh and shrink
+    S.place(out, S.boing() * 0.35, o + 0.3); S.place(out, S.transform() * 0.45, o + 0.9)
+    S.place(out, S.pop() * 0.4, o + 2.6); S.place(out, S.pop(600, 1300) * 0.35, o + 2.75)
+    o = OFF['shot16']                                        # warm little bells
+    for k, t in enumerate((0.2, 1.1, 2.4)):
+        S.place(out, S.bell(1568 * (1.12 ** k), 1.0) * 0.12, o + t)
+    o = OFF['shot17']                                        # cheering crowd (claps), badge sparkle, fly-up
+    r = np.random.default_rng(17)
+    for t in np.sort(r.uniform(0.2, 4.4, 70)):
+        S.place(out, S.clap() * float(r.uniform(0.08, 0.2)), o + float(t))
+    S.place(out, S.shimmer(1.2, 3000) * 0.35, o + 2.09)
+    S.place(out, S.magic_sweep(1.4) * 0.3, o + 4.1)
     return out
 
 
