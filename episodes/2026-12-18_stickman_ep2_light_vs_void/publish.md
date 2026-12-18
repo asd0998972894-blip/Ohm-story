@@ -1,28 +1,28 @@
 # Stickman Battle EP2 (LIGHT vs VOID): ข้อมูลสำหรับอัปโหลด
 
-ทุกส่วนใช้คำชุดเดียวกับปก: **LIGHT VS VOID**, **แสง ปะทะ ความว่างเปล่า**, **ใครจะชนะ?!**
+ภาษาอังกฤษทั้งหมด (ผู้ใช้เลือก) ทุกส่วนใช้คำชุดเดียวกับปก: **LIGHT VS VOID**, **STICKMAN POWER BATTLE**, **WHO WINS?!**
 ไม่บอกหรือใบ้ว่าใครชนะ และไม่พูดถึงตอนหน้า (ผู้ใช้ทำตอนจบเอง)
 
 ## ชื่อคลิป (เลือก 1)
-1. **LIGHT VS VOID ⚡ แสง ปะทะ ความว่างเปล่า ใครจะชนะ?!** ← แนะนำ (ตรงกับปกทุกคำ)
-2. แสง ปะทะ ความว่างเปล่า! สติ๊กแมนพลังพิเศษ ใครจะชนะ?! ⚡🌑
-3. WHITE vs VOID | ไฟต์สติ๊กแมนอนิเมะ 2 นาทีเต็ม ใครจะชนะ?!
+1. **LIGHT VS VOID ⚡ Stickman Power Battle: Who Wins?!** ← แนะนำ (ตรงกับปกทุกคำ)
+2. Divine Light vs The Void ⚡ Who Wins This Stickman Battle?!
+3. WHITE vs VOID | 2-Minute Anime Stickman Fight: Who Wins?!
 
 ## คำบรรยาย + แฮชแท็ก
 ### YouTube Shorts
 ```
-LIGHT VS VOID ⚡ แสง ปะทะ ความว่างเปล่า ใครจะชนะ?!
-WHITE พลังแสงศักดิ์สิทธิ์ ✨ หอกแสง ปีกแสง เสาแสงจากฟ้า
-VOID พลังความว่างเปล่า 🌑 หลุมดำ รอยฉีกมิติ หนวดเงา
-ทายก่อนดูจบ ใครชนะ? คอมเมนต์มาเลย 👇
+LIGHT VS VOID ⚡ Stickman Power Battle: Who Wins?!
+WHITE, Divine Light ✨ light spears, wings of light, a pillar from the sky
+VOID, Void Manipulation 🌑 black holes, space rifts, shadow tendrils
+Guess the winner before the end. Comment below 👇
 
-#shorts #LIGHTvsVOID #stickman #สติ๊กแมน #stickmanfight #anime #อนิเมะ #animation #แอนิเมชัน #ต่อสู้ #พลังพิเศษ #โอมสตอรี่ #OHMSTORY
+#shorts #LIGHTvsVOID #stickman #stickmanfight #stickmanbattle #anime #animefight #animation #superpowers #battle #OHMSTORY
 ```
 
-### TikTok (สั้นกว่า)
+### TikTok (shorter)
 ```
-LIGHT VS VOID ⚡ แสง ปะทะ ความว่างเปล่า ใครจะชนะ?! ทายมาเลย 👇
-#LIGHTvsVOID #สติ๊กแมน #stickman #อนิเมะ #anime #แอนิเมชัน #ต่อสู้ #พลังพิเศษ #โอมสตอรี่ #fyp
+LIGHT VS VOID ⚡ Stickman Power Battle: Who Wins?! Guess below 👇
+#LIGHTvsVOID #stickman #stickmanfight #anime #animefight #animation #superpowers #fyp #foryou
 ```
 
 ## ปก
