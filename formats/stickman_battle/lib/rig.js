@@ -10,7 +10,7 @@
  *   pose  : name in Stickman.POSES (or a pose object)
  *   rot   : whole-body rotation in degrees (positive = forward flip for the way the fighter faces). 360 = full flip.
  *   ease  : 'flow' (default: smooth monotone spline through neighbouring keys, continuous speed),
- *           or any Stickman / StickMotion ease for this segment ('quick' = impact, 'linear', 'in', 'out', 'hold')
+ *           or any Stickman / StickMotion ease for this segment ('quick' = impact: holds, then snaps in during the last 0.07 s, 'linear', 'in', 'out', 'hold')
  *   arc   : extra jump height (parabola across the segment)
  *   curl  : spine curve (deg), added to the pose's own
  *   plant : false = let the feet slide (dash, knee slide)
@@ -113,6 +113,9 @@
         const w2 = w * w, w3 = w2 * w, h00 = 2 * w3 - 3 * w2 + 1, h10 = w3 - 2 * w2 + w, h01 = -2 * w3 + 3 * w2, h11 = w3 - w2;
         const Ta = T[i], Tb = T[i + 1];
         for (let c = 0; c < D; c++) v[c] = h00 * a.V[c] + h10 * h * Ta[c] + h01 * b.V[c] + h11 * h * Tb[c];
+      } else if (e === 'quick') {      // impact: hold the previous pose, snap in during the last frames (not at the start)
+        const d = Math.min(h, 0.07), x = clamp((t - (b.t - d)) / d, 0, 1), u = 1 - (1 - x) * (1 - x);
+        for (let c = 0; c < D; c++) v[c] = lerp(a.V[c], b.V[c], u);
       } else {
         const u = M.shape(w, b);
         for (let c = 0; c < D; c++) v[c] = lerp(a.V[c], b.V[c], u);
@@ -137,12 +140,20 @@
       }
       const st = { pose, x: r.x, air: r.air, rot: r.rot, facing: r.facing, spin: 0 };
       const both = a !== b && a.grounded && b.grounded && a.facing === b.facing && b.plant !== false && r.air <= 0.5;
-      if (b.gait && both) {
-        const g = M.GAITS[b.gait] || M.GAITS.run, gp = M.gaitPose(g, (r.x - a.x) * a.facing);
-        const bl = clamp(Math.min((t - a.t) / 0.1, (b.t - t) / 0.1), 0, 1);
+      if (b.gait && both) { // natural walk / run: upright body, stride matched to the speed
+        const sp = Math.abs(b.x - a.x) / Math.max(0.01, b.t - a.t), back = (b.x - a.x) * a.facing < 0;
+        const g = Object.assign({}, M.GAITS[b.gait] || M.GAITS.run), running = b.gait === 'run' || b.gait === 'sprint';
+        g.stride = running ? clamp(sp / 3.0, 150, 260) : clamp(sp / 1.8, 70, 130);   // ~3 steps/s running, ~1.8 walking
+        if (back) { g.lean = running ? 6 : -2; g.kick = 0; g.lift *= 0.7; }          // backing away while facing the opponent
+        const gp = M.gaitPose(g, (r.x - a.x) * a.facing);
+        const bl = clamp(Math.min((t - a.t) / 0.12, (b.t - t) / 0.12), 0, 1);
         const L2 = (p, q) => [lerp(p[0], q[0], bl), lerp(p[1], q[1], bl)];
         pose.legR = L2(pose.legR, gp.legR); pose.legL = L2(pose.legL, gp.legL);
-        pose.armR = L2(pose.armR, gp.arms.armR); pose.armL = L2(pose.armL, gp.arms.armL); pose.lean += g.lean * bl;
+        if (back) { pose.armR = L2(pose.armR, POSES.fightIdle.armR); pose.armL = L2(pose.armL, POSES.fightIdle.armL); }
+        else { pose.armR = L2(pose.armR, gp.arms.armR); pose.armL = L2(pose.armL, gp.arms.armL); }
+        pose.lean = lerp(pose.lean, g.lean, bl);               // replace the stance lean (adding it made the run a hunched crawl)
+        pose.curl = lerp(pose.curl || 0, 0, bl);
+        st.gait = bl;
         return st;
       }
       if (both) { // planted feet: keep world x, swing the moving foot in an arc, legs by IK
@@ -207,9 +218,9 @@
 
   // ---------------------------------------------------------------- drawing (rubbery limbs)
   /* limb through 3 points as a curve; drag: [dx,dy] pushes the middle back against the motion */
-  function limb(ctx, a, m, b, drag) {
+  function limb(ctx, a, m, b, drag, kk) {
     // round the joint without looping past it on sharp bends (k < 1 keeps the curve near the knee/elbow)
-    const k = 0.55, cx = m[0] + k * (m[0] - (a[0] + b[0]) / 2) + drag[0], cy = m[1] + k * (m[1] - (a[1] + b[1]) / 2) + drag[1];
+    const k = kk === undefined ? 0.42 : kk, cx = m[0] + k * (m[0] - (a[0] + b[0]) / 2) + drag[0], cy = m[1] + k * (m[1] - (a[1] + b[1]) / 2) + drag[1];
     ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(cx, cy, b[0], b[1]);
   }
   function dragOf(W, Wp, k, amt) {
@@ -219,11 +230,11 @@
     const m = Math.min(1, L / 120) * amt;
     return [-dx / L * m * 38, -dy / L * m * 38];
   }
-  function bodyPath(ctx, W, Wp) {
+  function bodyPath(ctx, W, Wp, dk) {
     ctx.beginPath();
     for (const s of ['L', 'R']) {
-      limb(ctx, W.S, W['e' + s], W['h' + s], dragOf(W, Wp, 'h' + s, 1));
-      limb(ctx, W.P, W['k' + s], W['a' + s], dragOf(W, Wp, 'a' + s, 0.7));
+      limb(ctx, W.S, W['e' + s], W['h' + s], dragOf(W, Wp, 'h' + s, dk ? dk.arm : 1));
+      limb(ctx, W.P, W['k' + s], W['a' + s], dragOf(W, Wp, 'a' + s, dk ? dk.leg : 0.7), dk ? dk.k : 0.42);
       ctx.moveTo(W['a' + s][0], W['a' + s][1]); ctx.lineTo(W['t' + s][0], W['t' + s][1]);
     }
   }
@@ -238,9 +249,9 @@
       ctx.beginPath(); ctx.arc(h[0] + dx / L * 5, h[1] + dy / L * 5, ((pose.hands || {})[s] === 'open' ? 14 : B.FIST_R) + grow, 0, TAU); ctx.fill();
     }
   }
-  function silhouette(ctx, W, Wp, pose, color, grow = 0) {
+  function silhouette(ctx, W, Wp, pose, color, grow = 0, dk) {
     ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    bodyPath(ctx, W, Wp); ctx.lineWidth = B.LIMB_W + grow * 2; ctx.stroke();
+    bodyPath(ctx, W, Wp, dk); ctx.lineWidth = B.LIMB_W + grow * 2; ctx.stroke();
     spinePath(ctx, W); ctx.lineWidth = B.TORSO_W + grow * 2; ctx.stroke();
     ctx.beginPath(); ctx.arc(W.H[0], W.H[1], B.HEAD_R + grow, 0, TAU); ctx.fill();
     fists(ctx, W, pose, grow);
@@ -260,6 +271,7 @@
   function draw(ctx, ch, trk, t, opt = {}) {
     const st = trk(t), W = joints(st), Wp = joints(trk(t - 1 / 30)), c = ch.color, zoom = opt.zoom || 1;
     const aura = opt.aura === undefined ? 1 : opt.aura;
+    const g = st.gait || 0, dk = { arm: 1 - 0.6 * g, leg: 0.7 * (1 - g), k: 0.42 - 0.3 * g };  // walking/running: firm legs
     // whole-body motion blur when the body travels fast
     const speed = Math.hypot(W.C[0] - Wp.C[0], W.C[1] - Wp.C[1]) * 30;
     if (opt.blur !== false && speed > 700) {
@@ -274,11 +286,11 @@
     if (aura > 0) {
       ctx.save(); ctx.globalCompositeOperation = 'lighter';
       ctx.shadowColor = rgba(c, Math.min(1, 0.9 * aura)); ctx.shadowBlur = 55 * zoom * (0.6 + 0.4 * aura);
-      silhouette(ctx, W, Wp, st.pose, rgba(c, Math.min(1, 0.55 * aura)), 6);
-      ctx.shadowBlur = 18 * zoom; silhouette(ctx, W, Wp, st.pose, rgba(c, Math.min(1, 0.8 * aura)), 3);
+      silhouette(ctx, W, Wp, st.pose, rgba(c, Math.min(1, 0.55 * aura)), 6, dk);
+      ctx.shadowBlur = 18 * zoom; silhouette(ctx, W, Wp, st.pose, rgba(c, Math.min(1, 0.8 * aura)), 3, dk);
       ctx.restore();
     }
-    silhouette(ctx, W, Wp, st.pose, opt.flash ? rgba(mixc([0, 0, 0], [255, 255, 255], opt.flash), 1) : '#000', 0);
+    silhouette(ctx, W, Wp, st.pose, opt.flash ? rgba(mixc([0, 0, 0], [255, 255, 255], opt.flash), 1) : '#000', 0, dk);
     if (!opt.noEyes) eyes(ctx, W, c, ch.eye || rgba(mixc(c, [255, 255, 255], 0.6), 1), zoom, opt.eyeGlow || 1, st.rot);
     return W;
   }

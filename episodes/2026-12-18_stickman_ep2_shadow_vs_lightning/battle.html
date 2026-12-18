@@ -9,7 +9,8 @@
 <script src="../../formats/stickman_battle/lib/powers.js"></script>
 <script>
 /* Stickman Battle EP2: PURPLE (shadow) vs CYAN (lightning), 90 s, 1080x1920.
- * Motion: StickRig v2 (skill stickman-motion): rubbery curved limbs, flips, flowing splines, motion blur, follow camera. PURPLE always on the left facing right, CYAN always on the right
+ * Motion: StickRig v2 (skill stickman-motion): rubbery curved limbs, flips, flowing splines, motion blur.
+ * Camera: locked shots + hard cuts (SHOTS), like the reference; walk/run use natural gaits. PURPLE always on the left facing right, CYAN always on the right
  * facing left: they face each other the whole clip (user rule).
  * Beat times are mirrored in audio/build_audio.py (B). Change both together.
  * Render: node formats/stickman_battle/lib/render.mjs episodes/2026-12-18_stickman_ep2_shadow_vs_lightning/battle.html --out .../renders/edit.mp4
@@ -43,8 +44,8 @@ const KP = [ // PURPLE, left, faces right (never turns). rot < 0 = back-flip (kn
   { t: 18.15, pose: 'airGuard', x: -330, air: 560, rot: -360 }, { t: 18.3, pose: 'jab', x: -290, air: 560, ease: 'quick' },
   { t: 18.45, pose: 'sprawl', x: -380, air: 560 }, { t: 18.75, pose: 'tuck', x: -430, air: 300, rot: -560 },
   { t: 19.02, pose: 'landCrouch', x: -450, air: 0, rot: -720 }, { t: 19.45, pose: 'fightIdle', x: -400 },
-  { t: 20.4, pose: 'fightIdle', x: -400 }, { t: 21.15, pose: 'lowGuard', x: -130, gait: 'run', ease: 'linear' },
-  { t: 21.25, pose: 'windUp', x: -130 }, { t: 21.35, pose: 'jab', x: -90, ease: 'quick' }, { t: 21.45, pose: 'jab', x: -92 },
+  { t: 20.4, pose: 'fightIdle', x: -400 }, { t: 21.15, pose: 'lowGuard', x: -175, gait: 'run', ease: 'linear' },
+  { t: 21.25, pose: 'windUp', x: -140 }, { t: 21.35, pose: 'jab', x: -90, ease: 'quick' }, { t: 21.45, pose: 'jab', x: -92 },
   { t: 21.65, pose: 'headSnap', x: -160, ease: 'quick' }, { t: 21.85, pose: 'fightIdle', x: -170 },
   { t: 21.95, pose: 'windUp', x: -170 }, { t: 22.05, pose: 'hook', x: -130, ease: 'quick' }, { t: 22.2, pose: 'fightIdle', x: -165 },
   { t: 22.42, pose: 'blockHigh', x: -180, ease: 'quick' }, { t: 22.62, pose: 'fightIdle', x: -175 },
@@ -91,7 +92,7 @@ const KC = [ // CYAN, right, faces left (never turns)
   { t: 18.45, pose: 'sprawl', x: 380, air: 560 }, { t: 18.75, pose: 'tuck', x: 430, air: 300, rot: -200 },
   { t: 19.02, pose: 'landCrouch', x: 450, air: 0, rot: -360 }, { t: 19.45, pose: 'fightIdle', x: 400 },
   { t: 19.8, pose: 'beckon', x: 400 }, { t: 20.25, pose: 'fightIdle', x: 400 },
-  { t: 20.4, pose: 'fightIdle', x: 400 }, { t: 21.15, pose: 'lowGuard', x: 150, gait: 'run', ease: 'linear' },
+  { t: 20.4, pose: 'fightIdle', x: 400 }, { t: 21.15, pose: 'lowGuard', x: 195, gait: 'run', ease: 'linear' },
   { t: 21.35, pose: 'headSnap', x: 170, ease: 'quick' }, { t: 21.5, pose: 'fightIdle', x: 180 },
   { t: 21.57, pose: 'windUp', x: 180 }, { t: 21.65, pose: 'cross', x: 145, ease: 'quick' }, { t: 21.8, pose: 'fightIdle', x: 178 },
   { t: 22.02, pose: 'blockHigh', x: 182, ease: 'quick' }, { t: 22.2, pose: 'fightIdle', x: 180 },
@@ -99,6 +100,7 @@ const KC = [ // CYAN, right, faces left (never turns)
   { t: 22.66, pose: 'fightIdle', x: 180 }, { t: 22.73, pose: 'bigWind', x: 185 }, { t: 22.8, pose: 'throwR', x: 145, ease: 'quick' },
   { t: 23.15, pose: 'throwR', x: 148 }, { t: 23.6, pose: 'fightIdle', x: 180 },
   { t: 24.5, pose: 'fightIdle', x: 180 }, { t: 25.8, pose: 'lowGuard', x: 420, gait: 'walk', ease: 'linear' },
+  { t: 26.25, pose: 'fightIdle', x: 420 },                                   // stands in guard, looking for PURPLE
   // uppercut from the portal: back-flip
   { t: 27.25, pose: 'headSnap', x: 440, air: 70, ease: 'quick' }, { t: 27.7, pose: 'tuck', x: 560, air: 320, rot: -630 },
   { t: 28.05, pose: 'landCrouch', x: 600, air: 0, rot: -720 }, { t: 28.45, pose: 'fightIdle', x: 600 },
@@ -163,28 +165,106 @@ const SHADOWFLOOR = [[0, 0], [50.2, 0], [51.6, 1, 'out'], [76.2, 1], [77.8, 0]];
 const DARK = [[0, 1], [0.88, 1], [0.95, 0, 'snap'], [85.6, 0], [86.2, 0.94]];
 const BEAM_SHAKE = [[0, 0], [34.2, 0], [36, 4], [39.0, 8], [39.8, 0, 'hold'], [53.9, 0], [51, 3], [54, 6], [54.2, 0], [65.5, 0], [65.6, 8], [70.6, 12], [75.9, 18], [76.0, 0, 'hold']];
 
-// camera [t, x, y, zoom, ease]; 'hold' = hard cut at t
-const CAM = [
-  [0, 0, -330, 1.25], [0.9, 0, -330, 1.05, 'snap'], [3.9, 0, -330, 0.98, 'linear'],
-  [3.95, -420, -380, 1.6, 'hold'], [7.9, -420, -400, 1.75, 'linear'],
-  [7.95, 420, -900, 0.75, 'hold'], [8.6, 420, -700, 0.85, 'linear'], [8.75, 420, -420, 1.55, 'snap'], [11.9, 420, -430, 1.75, 'linear'],
-  [12.0, 0, -330, 0.95, 'out'], [12.9, -150, -340, 1.0],
-  [13.0, -150, -360, 1.05], [13.3, -200, -380, 1.3, 'snap'], [14.8, -250, -380, 1.35, 'linear'],
-  [15.05, -50, -360, 1.0, 'snap'], [16.4, -50, -340, 1.0], [17.35, -50, -360, 1.15],
-  [17.5, -50, -650, 0.85, 'out'], [18.3, 0, -850, 1.0], [19.1, 0, -380, 0.9], [20.4, 0, -360, 1.0, 'linear'],
-  [21.2, -20, -380, 1.25], [22.75, -20, -380, 1.35, 'linear'], [23.3, -250, -360, 1.0, 'out'], [25.9, -380, -400, 1.2, 'linear'],
-  [26.0, -480, -320, 1.4, 'hold'], [26.85, -440, -300, 1.3, 'linear'], [26.9, 300, -420, 1.3, 'hold'], [27.3, 330, -500, 1.1, 'snap'],
-  [28.25, 330, -780, 0.62, 'out'], [30.45, 360, -800, 0.58, 'linear'], [30.65, 150, -600, 0.6, 'snap'], [32, 0, -400, 0.9], [33.9, 0, -380, 0.95, 'linear'],
-  [34.0, 380, -430, 1.4, 'hold'], [35.6, 0, -1500, 0.42], [38.8, 0, -1600, 0.4, 'linear'], [39.6, -450, -520, 0.8, 'in'], [39.85, -520, -420, 0.9],
-  [41, -420, -520, 0.65, 'out'], [43.9, -300, -460, 0.7, 'linear'],
-  [44.0, -640, -260, 1.6, 'hold'], [46.95, -640, -250, 1.8, 'linear'], [47.0, 420, -400, 1.5, 'hold'], [49.95, 420, -400, 1.6, 'linear'],
-  [50.0, -640, -300, 1.9, 'hold'], [50.6, -640, -350, 1.4, 'snap'], [51.2, -700, -500, 0.9], [54.0, -650, -1050, 0.45], [55.5, -600, -1050, 0.45],
-  [56.2, -350, -900, 0.5], [57.8, -250, -900, 0.5, 'linear'], [58.4, 400, -650, 0.75], [59.6, 450, -480, 1.05], [61.9, 450, -450, 1.15, 'linear'],
-  [62.0, 520, -900, 0.7, 'hold'], [62.6, 520, -1000, 0.6, 'snap'], [64.4, 350, -850, 0.6, 'linear'], [65.5, -420, -1050, 0.45], [70.5, -400, -1000, 0.47, 'linear'],
-  [70.55, -1300, -1650, 0.75, 'hold'], [71.55, -1300, -1650, 0.8, 'linear'], [71.6, -420, -1050, 0.45, 'hold'], [75.9, -380, -1000, 0.48, 'linear'],
-  [76.1, 300, -600, 0.7, 'snap'], [78.0, 300, -500, 0.75],
-  [78.05, 800, -260, 1.4, 'hold'], [81.5, 810, -250, 1.55, 'linear'], [82.0, -620, -380, 1.3], [85.9, -620, -380, 1.45, 'linear'],
-  [86.5, 0, -400, 0.9], [90, 0, -400, 0.85, 'linear'],
+// camera: locked shots + hard cuts, like the hand-animated reference (no gliding, no auto-zoom).
+// [t, x, y, zoom, opt]  x,y = world point at screen centre. opt.follow = 'P'|'C' (chase shot: x tracks that fighter + opt.ox)
+// zoom guide: 0.4–0.7 huge powers / sky · 1.0–1.3 both fighters full body · 1.8–2.4 one fighter full body · 2.8–3.6 upper body / face
+const SHOTS = [
+  [0, 0, -330, 1.0],                          // dark hook: only eyes
+  [0.95, 0, -380, 1.0],                       // both power up (titles)
+  [2.0, -330, -470, 3.0],                     // PURPLE close
+  [2.9, 330, -470, 3.0],                      // CYAN close
+  [3.95, -420, -300, 1.7],                    // PURPLE rises from his shadow pool
+  [5.6, -330, -330, 2.2],                     // full body, name card
+  [6.25, -420, -470, 3.3],                    // roar (close)
+  [7.3, -380, -360, 2.0],
+  [7.95, 420, -900, 0.7],                     // sky over the empty spot... the bolt falls
+  [8.62, 420, -380, 1.4],                     // CYAN lands
+  [9.3, 470, -350, 2.3],
+  [10.25, 420, -480, 3.3],                    // roar (close)
+  [11.3, 450, -360, 2.0],
+  [12.0, 0, -340, 1.0],                       // FIGHT! both
+  [12.85, -250, -330, 1.8],                   // on PURPLE: CYAN streaks in from off-screen right
+  [13.3, -220, -400, 1.7],                    // flurry
+  [13.95, -360, -470, 3.0],                   // PURPLE blocking, close
+  [14.4, -250, -390, 1.95],
+  [14.95, -40, -380, 1.15],                   // side kick sends CYAN flipping away
+  [15.75, 0, -340, 2.0, { follow: 'P', ox: 130 }], // chase PURPLE's run
+  [16.42, 80, -400, 1.85],                     // punches
+  [17.36, 0, -560, 1.35],                     // uppercut launches PURPLE
+  [17.9, 0, -880, 1.35],                      // mid-air
+  [18.5, 0, -520, 0.95],                      // both fall + flip
+  [19.1, 0, -310, 1.15],
+  [19.7, 420, -440, 3.0],                     // CYAN beckons (close)
+  [20.35, 0, -340, 1.1],                      // both run in
+  [21.2, 10, -400, 1.7],
+  [21.6, 10, -430, 2.2],                      // CYAN's cross (closer)
+  [22.0, -10, -400, 1.7],
+  [22.75, -220, -380, 1.1],                   // lightning palm: PURPLE flies away
+  [23.75, -420, -330, 2.6],                   // PURPLE on his knee
+  [24.5, -60, -350, 1.1],                     // CYAN backs away
+  [25.4, -500, -430, 3.0],                    // PURPLE powers up (close)
+  [25.95, -500, -300, 1.6],                   // sinks into the shadow
+  [26.6, 470, -430, 2.4],                     // CYAN looks around (close)
+  [26.9, 330, -420, 1.35],                     // PURPLE comes up under him
+  [27.25, 400, -560, 1.25],                   // uppercut
+  [28.25, 340, -780, 0.62],                   // SHADOW SERPENTS (huge)
+  [29.0, 650, -500, 1.5],                     // CYAN flips away
+  [29.55, 700, -450, 2.6],                    // CYAN blocks
+  [30.0, 720, -500, 3.2],                     // CYAN charges (close)
+  [30.58, 300, -600, 0.62],                   // lightning burst
+  [31.35, -260, -360, 2.4],                   // PURPLE lands
+  [32.0, 150, -380, 0.8],                    // both walk
+  [33.3, 400, -400, 2.2],                     // CYAN walks in
+  [34.0, 420, -460, 2.4],                     // CYAN raises his hands
+  [34.6, 200, -900, 0.75],                    // the storm forms
+  [35.4, -420, -470, 3.0],                    // PURPLE looks up (close)
+  [36.0, 0, -1550, 0.42],                     // THUNDER DRAGON circles (title over the dragon)
+  [37.7, 250, -1350, 0.5],
+  [39.0, -300, -900, 0.6],                    // the dragon dives
+  [39.6, -460, -420, 1.2],                    // hit
+  [40.0, -420, -500, 0.65],                   // aftermath
+  [41.2, -640, -250, 2.0],                    // PURPLE down
+  [42.4, 420, -450, 2.6],                     // CYAN points (close)
+  [43.0, -200, -400, 0.85],
+  [44.0, -640, -260, 1.8],
+  [47.0, 420, -400, 1.6],
+  [48.6, -560, -340, 3.0],                    // PURPLE's face
+  [50.0, -580, -360, 2.8],                    // eyes flare
+  [50.6, -660, -380, 1.6],
+  [51.5, -700, -560, 0.85],
+  [52.0, 420, -500, 2.2],                     // CYAN looks up
+  [52.6, -650, -1050, 0.45],                  // SHADOW TITAN rises (title over the titan)
+  [54.2, -500, -1150, 0.42],
+  [55.6, -300, -950, 0.48],                   // the slam
+  [56.4, 700, -400, 1.6],                     // CYAN escaped
+  [57.0, -250, -900, 0.5],
+  [57.7, 650, -700, 0.75],                    // tendrils
+  [59.05, 560, -440, 2.4],                    // CYAN blocks (close)
+  [59.9, 450, -450, 1.15],
+  [61.0, 520, -450, 2.2],
+  [62.0, 520, -900, 0.7],                     // RAIJIN MODE
+  [62.6, 520, -1000, 0.6],
+  [63.6, 520, -480, 3.0],                     // roar (close)
+  [64.4, 350, -850, 0.6],
+  [65.5, -420, -1050, 0.45],                  // beam clash
+  [67.0, 500, -480, 2.4],                     // CYAN strains
+  [68.2, -560, -470, 2.4],                    // PURPLE feeds the titan
+  [69.2, -400, -1000, 0.47],
+  [70.55, -1300, -1650, 0.75],                // titan's face: ABYSS CANNON
+  [71.6, -420, -1050, 0.45],
+  [72.8, 540, -480, 2.8],                     // CYAN strains (close)
+  [73.8, 0, -800, 0.7],
+  [74.8, -380, -1000, 0.48],
+  [75.6, 560, -560, 3.6],                     // CYAN's face before the end
+  [76.0, 400, -600, 0.65],                    // explosion
+  [77.0, 350, -500, 0.7],
+  [78.05, 800, -260, 1.6],                    // CYAN down
+  [79.6, 800, -330, 2.8],
+  [80.5, 640, -300, 1.2],                     // falls
+  [81.6, -620, -420, 2.4],                    // PURPLE
+  [82.45, -620, -400, 1.4],                   // victory
+  [84.2, -560, -480, 2.2],
+  [85.6, 0, -400, 0.9],                       // outro in the dark
 ];
 const SHAKES = [[0.95, 30], [6.3, 22], [8.6, 50], [10.3, 20], [12.0, 22], [13.3, 30], ...FL.map((t) => [t, 9]), [15.05, 35], [16.9, 14], [17.4, 35],
   [18.3, 45], [19.06, 14], [21.35, 12], [21.65, 12], [22.8, 40], [23.3, 14], [27.25, 45], [28.3, 30], [29.25, 18], [30.6, 60], [31.18, 12],
@@ -203,19 +283,17 @@ const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 const palms = (W) => mid(palm(W, 'R', 22), palm(W, 'L', 22));
 const fist = (W, side) => palm(W, side, 14);
 const punchSide = (st) => (st.pose.armR[0] > st.pose.armL[0] ? 'R' : 'L');
-function camAt(t) {
-  let i = 0; while (i < CAM.length - 1 && CAM[i + 1][0] <= t) i++;
-  const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
-  if (a === b || t <= a[0]) return { x: a[1], y: a[2], z: a[3] };
-  const e = b[4] || 'inOut', u = e === 'hold' ? 0 : ease[e](clamp((t - a[0]) / (b[0] - a[0]), 0, 1));
-  return { x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), z: lerp(a[3], b[3], u) };
+function camAt(t) { // the current locked shot (hard cuts between shots)
+  let i = 0; while (i < SHOTS.length - 1 && SHOTS[i + 1][0] <= t) i++;
+  const [, x, y, z, o] = SHOTS[i];
+  if (o && o.follow) { const w = (o.follow === 'P' ? WP : WC)(t); return { x: w.C[0] + (o.ox || 0), y, z }; }
+  return { x, y, z };
 }
 function shakeAt(t) {
   let amp = sampleValue(BEAM_SHAKE, t);
   for (const [t0, a] of SHAKES) if (t >= t0 && t < t0 + 1.5) amp += a * Math.exp(-(t - t0) * 5);
-  // handheld drift so the camera is never dead still
-  const hx = S.noise1(t * 0.6, 11) * 8, hy = S.noise1(t * 0.5, 13) * 6;
-  return [S.noise1(t * 38, 1) * amp + hx, S.noise1(t * 38, 7) * amp + hy, S.noise1(t * 20, 3) * amp * 0.0012];
+  // locked camera like the reference: it only shakes on impacts
+  return [S.noise1(t * 38, 1) * amp, S.noise1(t * 38, 7) * amp, S.noise1(t * 20, 3) * amp * 0.0012];
 }
 let CAMV;
 function toScreen(p) { return [(p[0] - CAMV.x) * CAMV.z + Wd / 2, (p[1] - CAMV.y) * CAMV.z + Hd / 2]; }
@@ -232,20 +310,6 @@ function drawTitan(t, rise, al, Z, eyeGlow) { // huge rubbery shadow giant, legs
   ctx.globalAlpha = al; ctx.translate(TX, yoff); ctx.scale(TK, TK);
   R.draw(ctx, PUR, titanTrk, t, { zoom: Z * TK * 0.5, aura: 1.8, eyeGlow, blur: false });
   ctx.restore();
-}
-// follow camera: lagged middle of both fighters, zooms in when they are close (like a hand-drawn fight)
-const FOLLOW = [[0, 0], [12.0, 0], [12.6, 1], [25.9, 1], [25.95, 0, 'hold'], [27.27, 0], [27.3, 1, 'hold'], [28.0, 1], [28.4, 0],
-  [30.65, 0], [31.4, 1], [33.95, 1], [34.0, 0, 'hold']];
-function followCam(t) {
-  let cx = 0, cy = 0, dx = 0, dy = 0; const N = 7;
-  for (let k = 0; k < N; k++) {
-    const tt = t - k * 0.05, a = WP(tt).C, b = WC(tt).C;
-    cx += (a[0] + b[0]) / 2; cy += (a[1] + b[1]) / 2; dx += Math.abs(a[0] - b[0]); dy += Math.abs(a[1] - b[1]);
-  }
-  cx /= N; cy /= N; dx /= N; dy /= N;
-  let z = Math.min(1150 / (dx + 420), 1700 / (dy + 760));
-  for (const [t0, amp] of SHAKES) if (amp >= 30 && t >= t0 && t < t0 + 0.8) z *= 1 + 0.1 * Math.exp(-(t - t0) * 6);
-  return { x: cx, y: Math.min(-260, cy + 10), z: clamp(z, 0.8, 1.85) };
 }
 function titanJoints(t) { // world joints of the titan (for aiming effects), without drawing
   const st = Object.assign({}, titanState(t), { x: 0, air: 0 }), J = R.joints(st), hp = -J.P[1], rise = sampleValue(RISE_T, t);
@@ -559,8 +623,7 @@ function otherEyes(t) {
 }
 
 window.renderFrame = function (t) {
-  const cs = camAt(t), fw = sampleValue(FOLLOW, t);
-  if (fw > 0) { const cf = followCam(t); CAMV = { x: lerp(cs.x, cf.x, fw), y: lerp(cs.y, cf.y, fw), z: lerp(cs.z, cf.z, fw) }; } else CAMV = cs;
+  CAMV = camAt(t);
   const sh = shakeAt(t), Z = CAMV.z;
   const sp = stP(t), sc = stC(t), wp = R.joints(sp), wc = R.joints(sc);
   const purp = sampleValue(PURP_L, t), cyan = sampleValue(CYAN_L, t);

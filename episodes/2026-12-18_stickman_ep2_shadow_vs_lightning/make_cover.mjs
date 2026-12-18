@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'url';
 
 const { chromium } = createRequire(import.meta.url)('playwright'); // pre-installed globally (NODE_PATH)
 const dir = path.dirname(fileURLToPath(import.meta.url));
-const T = 74.0; // frame of battle.html used as the picture (shadow titan vs lightning beam clash)
+const T = 75.0; // frame of battle.html used as the picture (shadow titan vs lightning beam clash)
 const browser = await chromium.launch();
 try {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } });

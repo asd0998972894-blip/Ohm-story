@@ -32,7 +32,9 @@ What the reference really has, and what StickRig adds:
 | the whole body flips and tumbles in the air | `rot` per key in degrees, around the torso middle. **Cumulative**: count up from the previous key (back-flip from -360 is -720). Negative = back-flip (knocked away), positive = forward flip |
 | one continuous flow, no stop-start between poses | default ease `'flow'` = smooth monotone spline through all keys. Use `'quick'` only for the contact frame |
 | whole-body motion blur on fast moves | automatic when the torso moves > 700 px/s |
-| close camera, big characters | follow camera: lagged middle of both torsos, zoom = 1150 / (distance + 420), clamp 0.8–1.85 (see EP2 `followCam`) |
+| camera (user feedback 2026-12-18: the gliding follow camera made good poses look wrong) | **locked shots + hard cuts** (EP2 `SHOTS`): the camera never glides or auto-zooms. Cut every 0.5–2.5 s, mix wide (z 0.4–0.7, tiny figures / huge powers), two-shot (z 1.0–1.3), one fighter full body (z 1.8–2.4) and very close (z 2.8–3.6, head and arms cropped by the frame). Fighters may leave the frame (a streak crosses an empty shot, then cut). Shake only on impacts. Chase shots (`follow`) only for a run. Put a power's title over a shot that shows that power |
+| walking / running | `gait: 'walk'` / `'run'` + `ease: 'linear'`: body upright (the gait lean replaces the stance lean), stride matched to the speed (~1.8 steps/s walking, ~3 running), arms swing; walking backwards = guard arms. Legs are drawn firmer while walking |
+| impacts | `ease: 'quick'` holds the previous pose and snaps in during the last 0.07 s before the key (so a hit reaction never starts early) |
 
 ```html
 <script src="../../formats/stickman_battle/lib/motion.js"></script>
@@ -52,7 +54,7 @@ M.drawSmear(ctx, stP, t, { color, joints: R.joints });
 ```
 - Poses added by rig.js: `fightIdle lowGuard lunge jab cross hook elbow kneeUp sideKick spinKick flyKick tuck sprawl flung hurtBend headSnap dashLow landCrouch slideKneel cartwheel blockHigh parry windUp bigWind taunt beckon shrug exhausted`.
 - Feet still lock and gaits still work (`gait`, `plant: false`) when a key is on the ground (air 0, rot a whole turn, |lean| < 55).
-- Check in node before rendering: facing never changes, `P.x < C.x` always, no joint below the floor, flips count up correctly (see EP2).
+- Check in node before rendering: facing never changes, `P.x < C.x` always, no joint below the floor, flips count up correctly, and for every shot which fighter is in frame (head / body / feet on screen).
 
 ## How to use (v1, motion.js only)
 ```html
