@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover for Stickman Battle EP2 LIGHT vs VOID (1080x1920). plate.png = battle.html at 105 s (beam clash).
+     Same words as the title and hashtags in ../publish.md: LIGHT VS VOID / แสง ปะทะ ความว่างเปล่า / ใครจะชนะ?!
+     Does not show or hint at the winner. Make with: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #07040d; font-family: "Loma", sans-serif; font-weight: bold; }
+  .plate { position: absolute; left: -200px; top: -430px; width: 1620px; }            /* zoom in on the clash */
+  .shade { position: absolute; inset: 0; background:
+           linear-gradient(#07040d 0%, rgba(7,4,13,0.9) 17%, rgba(7,4,13,0) 34%, rgba(7,4,13,0) 66%, rgba(7,4,13,0.92) 84%, #07040d 100%); }
+  .en { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Inter Display", sans-serif; font-style: italic; font-weight: 900;
+        paint-order: stroke fill; line-height: 1; }
+  .light { top: 70px; font-size: 190px; color: #fff; -webkit-text-stroke: 18px #000; text-shadow: 0 0 40px rgba(255,225,150,0.95), 0 0 90px rgba(255,210,120,0.7); transform: rotate(-4deg) translateX(110px); }
+  .vs { top: 250px; font-size: 110px; color: #fff; -webkit-text-stroke: 14px #000; transform: rotate(-4deg); }
+  .void { top: 345px; font-size: 190px; color: #c58cff; -webkit-text-stroke: 18px #000; text-shadow: 0 0 40px rgba(170,90,255,1), 0 0 90px rgba(120,40,230,0.8); transform: rotate(-4deg) translateX(-110px); }
+  .th { position: absolute; left: 0; top: 1495px; width: 1080px; text-align: center; font-size: 84px; color: #fff; -webkit-text-stroke: 16px #000; paint-order: stroke fill; }
+  .th .w { color: #ffe9a8; } .th .v { color: #c58cff; }
+  .hook { position: absolute; left: 50%; top: 1660px; transform: translateX(-50%) rotate(-3deg); font-size: 120px; color: #fff; white-space: nowrap;
+          background: linear-gradient(90deg, #f3e2b0, #fff 45%, #b07cff 55%, #5a1fb0); border: 8px solid #000; border-radius: 34px; padding: 4px 44px 22px;
+          -webkit-text-stroke: 16px #000; paint-order: stroke fill; box-shadow: 0 0 60px rgba(170,90,255,0.6); }
+  .tag { position: absolute; top: 640px; font-family: "Inter Display", sans-serif; font-style: italic; font-weight: 900; font-size: 64px; padding: 6px 28px 10px;
+         border-radius: 20px; border: 5px solid #000; paint-order: stroke fill; -webkit-text-stroke: 10px #000; }
+  .tagV { left: 40px; background: #4B0082; color: #e6ccff; transform: rotate(-4deg); box-shadow: 0 0 40px rgba(170,90,255,0.9); }
+  .tagW { right: 40px; background: #d9c27a; color: #fff; transform: rotate(4deg); box-shadow: 0 0 40px rgba(255,225,150,0.95); }
+</style></head>
+<body>
+  <img class="plate" src="plate.png">
+  <div class="shade"></div>
+  <div class="en light">LIGHT</div>
+  <div class="en vs">VS</div>
+  <div class="en void">VOID</div>
+  <div class="tag tagV">VOID</div>
+  <div class="tag tagW">WHITE</div>
+  <div class="th"><span class="w">แสง</span> ปะทะ <span class="v">ความว่างเปล่า</span></div>
+  <div class="hook">ใครจะชนะ?!</div>
+</body></html>
