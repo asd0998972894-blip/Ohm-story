@@ -60,5 +60,6 @@ export default {
 - เช็กด้วย `--sheet` ก่อนเรนเดอร์จริงทุกครั้ง: ดูว่าหน้าโอมได้แสงไหม กล้องติดวัตถุไหม และฉากหลังมีอะไรหรือเปล่า
 
 - `lib/rival.js`: เรด `createRival({ style })` ค่าเริ่มต้น `'white'` (ชุดขาว ล็อกแล้ว), `'ep1'` ชุดแจ็กเก็ตแดงของ EP1
+- `lib/townsfolk.js`: ตัวประกอบทั่วไปของแนวเล่าเรื่อง `createTownsperson({ shirt, pants, skin, hair, hairStyle })` (สีหน้ามี `laugh` ขำ) และฝูงคน `createCrowd()` เดินเป็นธรรมชาติตามกฎข้อ 9 (คนละเลน คนละทิศ คนละความเร็ว ยืนคุย/มองของ ข้ามถนน)
 - `lib/viewer.js`: คนดู `createViewer({ name, accent, skin, hair })` ฮู้ดคลุมหัว + สีนีออนประจำตัว + ป้ายชื่อ
 - `shots/lineup_cast.js`, `shots/lineup_viewers.js`: ภาพอ้างอิงตัวละคร (โอม/เรด/คนดู) และคนดูหลายสี
