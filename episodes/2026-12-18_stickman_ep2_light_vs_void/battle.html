@@ -5,65 +5,543 @@
 <script src="../../formats/stickman_battle/lib/stickman.js"></script>
 <script src="../../formats/stickman_battle/lib/effects.js"></script>
 <script>
-/* Stickman Battle EP2: WHITE (divine light) vs VOID (void), 1080x1920.
- * Built scene by scene (rule 11). Done so far: scene 1 (hook, 0-3 s).
- * Beat times here are mirrored in audio/build_audio.py (B). Change both together.
- * Fighters face each other in side view: WHITE faces right (+1), VOID faces left (-1), eyes drawn in profile.
- * Render: node formats/stickman_battle/lib/render.mjs episodes/2026-12-18_stickman_ep2_light_vs_void/battle.html --out .../renders/scene01.mp4
+/* Stickman Battle EP2: WHITE (divine light) vs VOID (void), ~129 s, 1080x1920.
+ * The fight (FIGHT! -> big explosion) runs about 2 minutes across a wide ruined-temple arena (x about -1200..2600).
+ * Fighters ALWAYS face each other: facing is computed from the opponent's position every frame (FACE locks only
+ * while dashing past each other). Eyes are drawn in profile so they look straight at each other.
+ * Sound: window.SFX / window.B are dumped by audio/dump_events.mjs and read by audio/build_audio.py.
+ * Render: node formats/stickman_battle/lib/render.mjs episodes/2026-12-18_stickman_ep2_light_vs_void/battle.html --out .../renders/edit.mp4
  */
 'use strict';
-const S = Stickman, F = FX, { rgba, ease, lerp, clamp, sampleTrack, sampleValue, worldJoints } = S;
-window.DURATION = 3.0;
+const S = Stickman, F = FX, { rgba, ease, lerp, clamp, sampleTrack, sampleValue, worldJoints, palm } = S;
 const Wd = 1080, Hd = 1920, TAU = Math.PI * 2;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const WHITE = Object.assign({ name: 'WHITE' }, S.CHARS.WHITE), VOID = Object.assign({ name: 'VOID' }, S.CHARS.VOID);
-const WX = -360, VX = 360;
-const PROFILE = 1;            // eyes in side view: the two fighters look straight at each other
-const B = { eyeW: 0.3, eyeV: 0.6, burst: 0.95, title: 1.15, end1: 3.0 };
+const PROFILE = 1;
+const B = { eyeW: 0.3, eyeV: 0.6, burst: 0.95, title: 1.15, introW: 3.55, pan: 5.45, introV: 5.95, fight: 8.45,
+  ult1: 92.5, judgment: 94.6, cut: 95.3, rise: 99.55, burst2: 101.2, beams: 104.05, surgeW: 110.2, abyss: 113.05, boom: 116.8,
+  halo: 118.6, win: 121.1, dark: 126.2, end: 129 };
+window.DURATION = B.end; window.B = B;
+const SFX = []; window.SFX = SFX;
+const sfx = (t, name, gain = 1) => SFX.push([+t.toFixed(3), name, gain]);
 
 // ======================================================================== fighter tracks
-const Wt = [ // WHITE, left, faces right
-  { t: 0, pose: 'powerup', x: WX, facing: 1 }, { t: 0.8, pose: 'powerup', x: WX }, { t: B.burst, pose: 'roar', x: WX, ease: 'snap' },
-  { t: 2.4, pose: 'roar', x: WX }, { t: 3.0, pose: 'stance', x: WX },
-];
-const Vt = [ // VOID, right, faces left
-  { t: 0, pose: 'powerup', x: VX, facing: -1 }, { t: 0.8, pose: 'charge', x: VX }, { t: B.burst, pose: 'roar', x: VX, ease: 'snap' },
-  { t: 2.4, pose: 'roar', x: VX }, { t: 3.0, pose: 'guard', x: VX },
-];
+const Wt = [], Vt = [];
+const kw = (t, pose, x, o = {}) => Wt.push(Object.assign({ t, pose, x }, o));
+const kv = (t, pose, x, o = {}) => Vt.push(Object.assign({ t, pose, x }, o));
+
+// ---- scene 1: hook
+kw(0, 'powerup', -360); kw(0.8, 'powerup', -360); kw(B.burst, 'flare', -360, { ease: 'snap' }); kw(2.4, 'flare', -360); kw(3.0, 'stance', -360);
+kv(0, 'powerup', 360); kv(0.8, 'charge', 360); kv(B.burst, 'flare', 360, { ease: 'snap' }); kv(2.4, 'flare', 360); kv(3.0, 'guard', 360);
+// ---- scene 2: intros
+kw(3.4, 'stance', -360); kw(B.introW, 'skyPoint', -360, { ease: 'snap' }); kw(5.2, 'skyPoint', -360); kw(5.6, 'stance', -360); kw(9.0, 'stance', -360);
+kv(5.8, 'guard', 360); kv(B.introV, 'flare', 360, { ease: 'snap' }); kv(7.7, 'flare', 360); kv(8.1, 'guard', 360); kv(9.0, 'stance', 360);
+// ---- scene 4A: dash clash + flurry, VOID kick
+kw(9.15, 'dash', -320); kw(9.5, 'dash', -110, { ease: 'in' }); kw(9.58, 'punchR', -100, { ease: 'snap' });
+kv(9.15, 'dash', 320); kv(9.5, 'dash', 110, { ease: 'in' }); kv(9.58, 'punchR', 100, { ease: 'snap' });
+const FLURRY1 = [9.9, 10.1, 10.3, 10.5, 10.7, 10.9, 11.1];
+FLURRY1.forEach((tc, i) => {
+  kw(tc - 0.1, 'guard', -108); kw(tc, i % 2 ? 'punchR' : 'punchL', -96, { ease: 'snap' });
+  kv(tc - 0.1, 'guard', 108); kv(tc, i % 2 ? 'punchL' : 'punchR', 96, { ease: 'snap' });
+});
+kw(11.3, 'guard', -105); kw(11.42, 'hurt', -140, { ease: 'snap' }); kw(11.85, 'hurt', -420, { ease: 'out' }); kw(12.0, 'stance', -420);
+kv(11.2, 'guard', 105); kv(11.38, 'kick', 95, { ease: 'snap' }); kv(11.8, 'kick', 100); kv(12.0, 'guard', 110); kv(12.4, 'stance', 400, { ease: 'out' });
+// ---- 4B: light spears vs black hole, void orb vs hex shield
+const SPEARS1 = [12.4, 12.8, 13.2];
+kw(12.3, 'stance', -420);
+SPEARS1.forEach((t) => { kw(t - 0.06, 'stance', -420); kw(t, 'throwR', -420, { ease: 'snap' }); kw(t + 0.22, 'stance', -420); });
+kw(14.3, 'stance', -420); kw(14.5, 'block', -420, { ease: 'snap' }); kw(14.9, 'block', -420); kw(15.3, 'block', -540, { ease: 'out' }); kw(15.6, 'stance', -540);
+kv(12.45, 'stance', 400); kv(12.55, 'flare', 400, { ease: 'snap' }); kv(13.9, 'flare', 400); kv(14.05, 'charge', 400); kv(14.25, 'throwR', 400, { ease: 'snap' }); kv(14.9, 'throwR', 400); kv(15.3, 'stance', 400);
+// ---- 4C: VOID steps through a rift and kicks WHITE across the arena
+kv(15.6, 'stance', 400); kv(15.8, 'charge', 400); kv(16.25, 'charge', 400);
+kv(16.9, 'guard', -760, { ease: 'hold' }); kv(17.0, 'kick', -740, { ease: 'snap' }); kv(17.4, 'kick', -740); kv(17.7, 'stance', -720);
+kw(16.8, 'stance', -540); kw(17.0, 'stance', -540); kw(17.05, 'hurt', -500, { air: 40, ease: 'snap' }); kw(17.45, 'hurt', 50, { air: 320, ease: 'out' });
+kw(17.8, 'hurt', 600, { air: 0, ease: 'in' }); kw(17.9, 'lyingBack', 640, { ease: 'snap' }); kw(18.15, 'lyingBack', 760, { ease: 'out' }); kw(18.8, 'lyingBack', 760);
+kw(19.1, 'kneelUp', 760); kw(19.6, 'stance', 760);
+// ---- 4D: void tendrils chase, WHITE spreads light wings and dives
+kv(19.6, 'stance', -720); kv(19.75, 'palmSlam', -720, { ease: 'snap' }); kv(21.3, 'palmSlam', -720); kv(21.6, 'stance', -720);
+kv(21.85, 'block', -720, { ease: 'snap' }); kv(22.0, 'block', -720); kv(22.05, 'hurt', -760, { ease: 'snap' }); kv(22.45, 'hurt', -1150, { ease: 'out' });
+kv(22.6, 'kneelUp', -1150); kv(23.3, 'stance', -1150);
+kw(19.85, 'stance', 760); kw(19.95, 'jumpTuck', 740, { air: 200, ease: 'out' }); kw(20.35, 'jumpTuck', 700, { air: 520, ease: 'out' });
+kw(20.6, 'flyPose', 600, { air: 650 }); kw(21.3, 'flyPose', 200, { air: 780 }); kw(21.55, 'diveKick', 100, { air: 760 });
+kw(22.0, 'diveKick', -660, { air: 0, ease: 'in' }); kw(22.08, 'kneelUp', -660, { ease: 'snap' }); kw(22.8, 'stance', -690);
+// ---- 4E: super-speed mid-air clashes across the arena
+const AIRC = [[23.9, -950, 250], [24.5, -500, 480], [25.1, -100, 280], [25.7, 350, 560], [26.3, 750, 320], [26.9, 1150, 520]];
+kw(23.4, 'stance', -690); kv(23.4, 'stance', -1150);
+AIRC.forEach(([tc, x, air], i) => {
+  const wr = i % 2 === 0 ? 1 : -1; // WHITE on the right of the clash when i is even
+  kw(tc - 0.3, 'jumpTuck', x + wr * 260, { air: air * 0.8 }); kw(tc - 0.08, 'dash', x + wr * 150, { air }); kw(tc, i % 2 ? 'punchR' : 'kick', x + wr * 85, { air, ease: 'snap' }); kw(tc + 0.2, 'airGuard', x + wr * 115, { air });
+  kv(tc - 0.3, 'jumpTuck', x - wr * 260, { air: air * 0.8 }); kv(tc - 0.08, 'dash', x - wr * 150, { air }); kv(tc, i % 2 ? 'kick' : 'punchR', x - wr * 85, { air, ease: 'snap' }); kv(tc + 0.2, 'airGuard', x - wr * 115, { air });
+});
+kw(27.25, 'jumpTuck', 1150, { air: 700 }); kw(27.45, 'kick', 1200, { air: 640, ease: 'snap' }); kw(27.8, 'jumpTuck', 1000, { air: 200 }); kw(28.1, 'stance', 900, { air: 0, ease: 'in' }); kw(29.6, 'stance', 900);
+kv(27.4, 'airGuard', 1235, { air: 520 }); kv(27.5, 'hurt', 1260, { air: 480, ease: 'snap' }); kv(27.9, 'hurt', 1320, { air: 0, ease: 'in' }); kv(28.0, 'lyingBack', 1340, { ease: 'snap' });
+kv(28.8, 'lyingBack', 1340); kv(29.1, 'kneelUp', 1340); kv(29.6, 'stance', 1340);
+// ---- 4F: void slash wave, WHITE jumps it and counters at light speed
+kv(29.75, 'slashR', 1340, { ease: 'snap' }); kv(30.3, 'slashR', 1340); kv(30.6, 'stance', 1340); kv(30.95, 'stance', 1340);
+kv(31.0, 'hurt', 1380, { ease: 'snap' }); kv(31.45, 'hurt', 1760, { ease: 'out' }); kv(31.6, 'kneelHurt', 1760); kv(32.3, 'kneelHurt', 1760); kv(32.7, 'stance', 1760);
+kw(29.9, 'stance', 900); kw(30.0, 'jumpTuck', 900, { air: 280, ease: 'out' }); kw(30.35, 'jumpTuck', 900, { air: 120 }); kw(30.5, 'stance', 900, { air: 0, ease: 'in' });
+kw(30.8, 'stance', 900); kw(30.85, 'dash', 1050, { ease: 'in' }); kw(30.98, 'throwR', 1210, { ease: 'snap' }); kw(31.3, 'throwR', 1210); kw(31.6, 'stance', 1200);
+// ---- 4G: rain of light spears, VOID dodges until the last one hits
+const SPEARS2 = Array.from({ length: 8 }, (_, i) => 33.45 + i * 0.2);
+kw(32.5, 'stance', 1200); kw(32.65, 'skyPoint', 1200, { ease: 'snap' }); kw(33.35, 'skyPoint', 1200); kw(33.45, 'throwR', 1200, { ease: 'snap' }); kw(35.1, 'throwR', 1200); kw(35.5, 'stance', 1200);
+kv(33.55, 'stance', 1760); kv(33.7, 'jumpTuck', 1870, { air: 120 }); kv(33.85, 'stance', 1980); kv(34.05, 'jumpTuck', 1840, { air: 120 }); kv(34.2, 'stance', 1700);
+kv(34.45, 'jumpTuck', 1900, { air: 140 }); kv(34.6, 'stance', 2080); kv(34.85, 'jumpTuck', 1960, { air: 100 }); kv(35.0, 'stance', 1850); kv(35.15, 'stance', 1850);
+kv(35.2, 'hurt', 1900, { air: 60, ease: 'snap' }); kv(35.6, 'hurt', 2150, { air: 0, ease: 'out' }); kv(35.7, 'lyingBack', 2170, { ease: 'snap' }); kv(36.3, 'lyingBack', 2170);
+kv(36.7, 'kneelUp', 2170); kv(37.1, 'charge', 2170, { ease: 'snap' }); kv(37.8, 'stance', 2170);
+// ---- 4H: black-hole trap, uppercut, rift smash from the sky
+kv(37.95, 'flare', 2170, { ease: 'snap' }); kv(38.6, 'flare', 2170); kv(39.0, 'stance', 2170); kv(39.35, 'dash', 2000); kv(39.7, 'dash', 1400, { ease: 'in' });
+kv(39.8, 'uppercut', 1340, { ease: 'snap' }); kv(40.1, 'uppercut', 1340); kv(40.25, 'stance', 1340);
+kv(40.5, 'raise', 1180, { air: 1100, ease: 'hold' }); kv(40.62, 'palmSlam', 1170, { air: 1030, ease: 'snap' }); kv(40.8, 'palmSlam', 1170, { air: 900 });
+kv(41.2, 'stance', 1300, { air: 0, ease: 'in' }); kv(42.6, 'stance', 1300);
+kw(38.2, 'stance', 1200); kw(38.35, 'guard', 1210); kw(38.6, 'hurt', 1230, { air: 80 }); kw(38.9, 'guard', 1240, { air: 150 }); kw(39.2, 'hurt', 1260, { air: 200 });
+kw(39.6, 'guard', 1260, { air: 200 }); kw(39.8, 'hurt', 1240, { air: 240, ease: 'snap' }); kw(40.5, 'hurt', 1170, { air: 900, ease: 'out', spin: 1 });
+kw(40.62, 'hurt', 1170, { air: 910, spin: 1 }); kw(40.66, 'hurt', 1170, { air: 880, ease: 'snap', spin: 1 }); kw(40.95, 'lyingBack', 1120, { air: 0, ease: 'in', spin: 1 }); kw(42.6, 'lyingBack', 1120, { spin: 1 });
+// ---- 4I: halo nova, fists locked in an aura push
+kw(42.7, 'lyingBack', 1120); kw(43.0, 'kneelUp', 1120); kw(43.3, 'skyPoint', 1120, { ease: 'snap' }); kw(43.9, 'skyPoint', 1120); kw(44.3, 'stance', 1100);
+kw(44.6, 'dash', 1250); kw(44.95, 'punchR', 1430, { ease: 'in' }); kw(45.0, 'punchR', 1440, { ease: 'snap' }); kw(46.0, 'beamPush', 1420); kw(46.8, 'beamPush', 1470);
+kw(47.15, 'beamPush', 1450); kw(47.25, 'hurt', 1400, { ease: 'snap' }); kw(47.7, 'hurt', 1000, { ease: 'out' }); kw(47.9, 'stance', 1000); kw(48.3, 'stance', 1000);
+kv(42.9, 'stance', 1300); kv(43.35, 'hurt', 1340, { ease: 'snap' }); kv(43.85, 'hurt', 1900, { ease: 'out' }); kv(44.0, 'stance', 1900);
+kv(44.6, 'dash', 1750); kv(44.95, 'punchR', 1560, { ease: 'in' }); kv(45.0, 'punchR', 1550, { ease: 'snap' }); kv(46.0, 'beamPush', 1570); kv(46.8, 'beamPush', 1520);
+kv(47.15, 'beamPush', 1540); kv(47.25, 'hurt', 1600, { ease: 'snap' }); kv(47.7, 'hurt', 2000, { ease: 'out' }); kv(47.9, 'stance', 2000); kv(48.3, 'stance', 2000);
+// ---- 4J: orb duel across the arena, charge through the smoke, combo
+const ORBW = [48.6, 49.0, 49.4, 49.8, 50.2], ORBV = ORBW.map((t) => t + 0.1);
+ORBW.forEach((t, i) => { kw(t - 0.05, 'stance', 1000); kw(t, i % 2 ? 'punchL' : 'throwR', 1000, { ease: 'snap' }); kw(t + 0.22, 'stance', 1000); });
+ORBV.forEach((t, i) => { kv(t - 0.05, 'stance', 2000); kv(t, i % 2 ? 'punchL' : 'throwR', 2000, { ease: 'snap' }); kv(t + 0.22, 'stance', 2000); });
+kw(50.7, 'stance', 1000); kw(50.85, 'dash', 1150); kw(51.15, 'dash', 1420, { ease: 'in' }); kw(51.2, 'punchR', 1430, { ease: 'snap' });
+kv(50.7, 'stance', 2000); kv(50.85, 'dash', 1850); kv(51.15, 'dash', 1580, { ease: 'in' }); kv(51.2, 'punchR', 1570, { ease: 'snap' });
+const FLURRY2 = Array.from({ length: 8 }, (_, i) => 51.45 + i * 0.165);
+FLURRY2.forEach((tc, i) => {
+  kw(tc - 0.08, 'guard', 1418); kw(tc, i % 2 ? 'punchR' : 'punchL', 1428, { ease: 'snap' });
+  kv(tc - 0.08, 'guard', 1582); kv(tc, i % 2 ? 'punchL' : 'punchR', 1572, { ease: 'snap' });
+});
+kw(52.7, 'guard', 1425); kw(52.8, 'uppercut', 1440, { ease: 'snap' }); kw(53.0, 'jumpTuck', 1470, { air: 300, ease: 'out' }); kw(53.3, 'kick', 1520, { air: 560, ease: 'snap' });
+kw(53.6, 'jumpTuck', 1560, { air: 300 }); kw(53.95, 'stance', 1600, { air: 0, ease: 'in' }); kw(55.6, 'stance', 1600);
+kv(52.7, 'guard', 1575); kv(52.8, 'hurt', 1560, { air: 60, ease: 'snap' }); kv(53.3, 'hurt', 1640, { air: 520, ease: 'out' }); kv(53.35, 'hurt', 1660, { air: 500, ease: 'snap' });
+kv(53.75, 'hurt', 2050, { air: 0, ease: 'in' }); kv(53.85, 'lyingBack', 2070, { ease: 'snap' }); kv(54.6, 'lyingBack', 2070); kv(54.9, 'kneelUp', 2070); kv(55.6, 'stance', 2070);
+// ---- 4K: tendrils grab WHITE's ankle and slam, WHITE cuts free with a light blade
+kv(55.8, 'palmSlam', 2070, { ease: 'snap' }); kv(58.9, 'palmSlam', 2070); kv(59.3, 'stance', 2070);
+kw(56.0, 'stance', 1600); kw(56.25, 'hurt', 1600, { air: 20, ease: 'snap' }); kw(56.75, 'hurt', 1350, { air: 520, ease: 'out' }); kw(57.05, 'lyingBack', 1050, { air: 0, ease: 'in' });
+kw(57.45, 'hurt', 1400, { air: 500, ease: 'out' }); kw(57.8, 'lyingFace', 1750, { air: 0, ease: 'in' }); kw(58.15, 'hurt', 1450, { air: 420, ease: 'out' });
+kw(58.45, 'lyingBack', 1150, { air: 0, ease: 'in' }); kw(58.6, 'kneelUp', 1150, { ease: 'snap' }); kw(58.8, 'slashR', 1150, { ease: 'snap' }); kw(59.2, 'slashR', 1150); kw(59.7, 'stance', 1150);
+// ---- 4L: light dome blocks an orb barrage, then explodes as a nova
+const ORBS3 = Array.from({ length: 8 }, (_, i) => 60.3 + i * 0.25);
+kw(59.9, 'charge', 1150); kw(60.15, 'block', 1150, { ease: 'snap' }); kw(62.9, 'block', 1130); kw(63.2, 'charge', 1120); kw(63.6, 'flare', 1120, { ease: 'snap' }); kw(64.3, 'stance', 1120); kw(66.0, 'stance', 1120);
+kv(60.2, 'stance', 2070);
+ORBS3.forEach((t, i) => { kv(t, i % 2 ? 'punchL' : 'throwR', 2070, { ease: 'snap' }); kv(t + 0.13, 'stance', 2070); });
+kv(63.65, 'stance', 2070); kv(63.7, 'hurt', 2110, { air: 40, ease: 'snap' }); kv(64.2, 'hurt', 2450, { air: 180, ease: 'out' }); kv(64.45, 'lyingBack', 2500, { air: 0, ease: 'in' });
+kv(65.1, 'lyingBack', 2500); kv(65.4, 'kneelUp', 2500); kv(66.0, 'stance', 2480);
+// ---- 4M1: VOID hops through rifts around WHITE
+kv(66.3, 'charge', 2480); kv(66.55, 'charge', 2480); kv(67.0, 'dash', 880, { ease: 'hold' }); kv(67.1, 'punchR', 920, { ease: 'snap' }); kv(67.35, 'guard', 900);
+kv(67.42, 'hurt', 870, { ease: 'snap' }); kv(67.8, 'hurt', 520, { ease: 'out' }); kv(67.9, 'stance', 520); kv(68.0, 'charge', 520); kv(68.3, 'charge', 520);
+kv(68.7, 'diveKick', 1120, { air: 600, ease: 'hold' }); kv(69.0, 'diveKick', 1160, { air: 0, ease: 'in' }); kv(69.08, 'kneelUp', 1160, { ease: 'snap' }); kv(69.45, 'kneelUp', 1160);
+kv(69.5, 'hurt', 1120, { ease: 'snap' }); kv(69.9, 'hurt', 780, { ease: 'out' }); kv(70.0, 'stance', 780); kv(70.6, 'stance', 780);
+kw(66.9, 'stance', 1120); kw(67.05, 'block', 1110, { ease: 'snap' }); kw(67.3, 'block', 1110); kw(67.42, 'kick', 1100, { ease: 'snap' }); kw(67.8, 'kick', 1100); kw(68.0, 'stance', 1110);
+kw(68.7, 'stance', 1110); kw(68.75, 'dash', 1200); kw(69.0, 'stance', 1450, { ease: 'out' }); kw(69.2, 'stance', 1450); kw(69.3, 'throwR', 1420, { ease: 'snap' }); kw(69.8, 'throwR', 1420); kw(70.1, 'stance', 1420);
+// ---- 4M2: WHITE's light-speed blink strikes, final kick launches VOID across the arena
+const BLINK = [[71.0, 900, 0, 'punchR'], [71.35, 660, 250, 'kick'], [71.7, 900, 0, 'slashR'], [72.05, 660, 300, 'kick'], [72.4, 900, 0, 'punchL'], [72.85, 900, 0, 'kick']];
+kw(70.7, 'stance', 1420);
+BLINK.forEach(([tc, x, air, pose]) => { kw(tc - 0.1, 'dash', x + (x > 780 ? 120 : -120), { air }); kw(tc, pose, x, { air, ease: 'snap' }); kw(tc + 0.15, 'airGuard', x, { air }); });
+kw(73.2, 'stance', 900); kw(73.6, 'dash', 800); kw(74.3, 'stance', 250, { ease: 'out' }); kw(75.6, 'stance', 250);
+BLINK.slice(0, 5).forEach(([tc, x]) => { kv(tc - 0.02, 'guard', 780); kv(tc + 0.03, 'hurt', 780 + (x > 780 ? -18 : 18), { ease: 'snap' }); kv(tc + 0.25, 'guard', 780); });
+kv(72.8, 'guard', 780); kv(72.85, 'hurt', 740, { air: 60, ease: 'snap' }); kv(73.4, 'hurt', 100, { air: 350, ease: 'out' }); kv(73.75, 'hurt', -300, { air: 0, ease: 'in' });
+kv(73.85, 'lyingBack', -330, { ease: 'snap' }); kv(74.1, 'lyingBack', -450, { ease: 'out' }); kv(74.8, 'lyingBack', -450); kv(75.0, 'kneelUp', -450); kv(75.6, 'stance', -450);
+// ---- 4M3: giant black hole pulls WHITE in, combo, void slash breaks the shield
+kv(75.7, 'charge', -450, { ease: 'snap' }); kv(77.5, 'charge', -450); kv(77.65, 'dash', -350); kv(77.85, 'punchR', -200, { ease: 'in' }); kv(78.1, 'punchL', -180, { ease: 'snap' });
+kv(78.35, 'kick', -170, { ease: 'snap' }); kv(78.7, 'kick', -170); kv(78.9, 'stance', -250); kv(79.15, 'slashR', -250, { ease: 'snap' }); kv(79.6, 'slashR', -250); kv(80.0, 'stance', -250); kv(81.0, 'stance', -250);
+kw(75.8, 'guard', 250); kw(77.6, 'guard', -60); kw(77.85, 'guard', -60); kw(77.9, 'hurt', -50, { ease: 'snap' }); kw(78.1, 'guard', -50); kw(78.15, 'hurt', -40, { ease: 'snap' });
+kw(78.35, 'guard', -40); kw(78.4, 'hurt', 0, { air: 40, ease: 'snap' }); kw(78.95, 'hurt', 480, { air: 0, ease: 'out' }); kw(79.1, 'stance', 500); kw(79.3, 'block', 500, { ease: 'snap' });
+kw(79.6, 'block', 500); kw(79.65, 'hurt', 540, { ease: 'snap' }); kw(80.0, 'kneelHurt', 800, { ease: 'out' }); kw(80.6, 'kneelHurt', 800); kw(81.0, 'stance', 800);
+// ---- 4M4: three dash-past slashes, then a huge aura stand-off
+kw(81.2, 'dash', 750); kw(81.5, 'slashR', 300, { ease: 'in' }); kw(81.8, 'dash', -500, { ease: 'out' }); kw(82.1, 'stance', -500);
+kv(81.2, 'dash', -200); kv(81.5, 'slashR', 250, { ease: 'in' }); kv(81.8, 'dash', 1050, { ease: 'out' }); kv(82.1, 'stance', 1050);
+kw(82.4, 'dash', -450); kw(82.7, 'slashR', 250, { ease: 'in' }); kw(83.0, 'dash', 1050, { ease: 'out' }); kw(83.3, 'stance', 1050);
+kv(82.4, 'dash', 1000); kv(82.7, 'slashR', 300, { ease: 'in' }); kv(83.0, 'dash', -500, { ease: 'out' }); kv(83.3, 'stance', -500);
+kw(83.6, 'dash', 1000); kw(83.85, 'dash', 380, { ease: 'in' }); kw(83.9, 'punchR', 360, { ease: 'snap' }); kw(84.4, 'hurt', 750, { ease: 'out' }); kw(84.6, 'charge', 750, { ease: 'snap' }); kw(88.8, 'charge', 750);
+kv(83.6, 'dash', -450); kv(83.85, 'dash', 170, { ease: 'in' }); kv(83.9, 'punchR', 190, { ease: 'snap' }); kv(84.4, 'hurt', -200, { ease: 'out' }); kv(84.6, 'charge', -200, { ease: 'snap' }); kv(88.8, 'charge', -200);
+const FACE = { W: [[81.5, 81.85, -1], [82.7, 83.05, 1]], V: [[81.5, 81.85, 1], [82.7, 83.05, -1]] }; // face the way they dash past
+// ---- 4M5: final rush, palm strike, WHITE flies up
+kw(89.0, 'dash', 650); kw(89.3, 'punchR', 340, { ease: 'in' }); kv(89.0, 'dash', -100); kv(89.3, 'punchR', 210, { ease: 'in' });
+const FLURRY3 = [89.55, 89.7, 89.85, 90.0, 90.15, 90.3];
+FLURRY3.forEach((tc, i) => {
+  kw(tc - 0.07, 'guard', 352); kw(tc, i % 2 ? 'punchR' : 'punchL', 342, { ease: 'snap' });
+  kv(tc - 0.07, 'guard', 198); kv(tc, i % 2 ? 'punchL' : 'punchR', 208, { ease: 'snap' });
+});
+kv(90.45, 'guard', 205); kv(90.55, 'kick', 215, { ease: 'snap' }); kv(90.9, 'guard', 205); kv(91.0, 'guard', 205); kv(91.05, 'hurt', 170, { ease: 'snap' });
+kv(91.5, 'hurt', -400, { ease: 'out' }); kv(91.65, 'kneelHurt', -400); kv(92.5, 'kneelHurt', -400);
+kw(90.45, 'guard', 345); kw(90.55, 'block', 350, { ease: 'snap' }); kw(90.85, 'block', 350); kw(91.0, 'throwR', 320, { ease: 'snap' }); kw(91.4, 'throwR', 320);
+kw(91.6, 'jumpTuck', 300, { air: 300, ease: 'out' }); kw(92.1, 'flyPose', 280, { air: 850, ease: 'out' }); kw(B.ult1, 'skyPoint', 280, { air: 900 });
+// ---- scene 5: HEAVEN'S JUDGMENT
+kw(94.5, 'skyPoint', 280, { air: 900 }); kw(B.judgment, 'throwR', 280, { air: 900, ease: 'snap' }); kw(95.3, 'throwR', 280, { air: 880 }); kw(95.8, 'stance', 300, { air: 0, ease: 'in' }); kw(99.5, 'stance', 300);
+kv(93.2, 'stance', -400); kv(94.4, 'block', -400, { ease: 'snap' }); kv(B.judgment, 'block', -400); kv(94.65, 'hurt', -410, { ease: 'snap' }); kv(95.2, 'kneelHurt', -420);
+kv(95.9, 'kneelHurt', -420); kv(96.4, 'lyingFace', -430, { ease: 'in' }); kv(99.5, 'lyingFace', -430);
+// ---- scene 6: VOID rises, beam clash, ABYSS COLLAPSE
+kv(100.2, 'kneelUp', -430); kv(100.9, 'stance', -420); kv(B.burst2, 'flare', -420, { ease: 'snap' }); kv(102.3, 'flare', -420); kv(102.6, 'charge', -420); kv(104.0, 'charge', -420);
+kv(B.beams, 'beam', -420, { ease: 'snap' }); kv(105, 'beamStrain', -430); kv(107, 'beamStrain', -445); kv(107.3, 'beamPush', -440); kv(110, 'beamPush', -420); kv(110.3, 'beamStrain', -440);
+kv(112.8, 'beamStrain', -460); kv(B.abyss, 'beamPush', -450, { ease: 'snap' }); kv(116.5, 'beamPush', -400); kv(B.boom, 'beam', -400); kv(117.6, 'stance', -410); kv(120.9, 'stance', -410);
+kv(B.win, 'victory', -410, { ease: 'snap' }); kv(B.end, 'victory', -410);
+kw(100.0, 'stance', 300); kw(B.burst2 + 0.05, 'guard', 320, { ease: 'snap' }); kw(101.6, 'guard', 380); kw(102.6, 'charge', 380); kw(104.0, 'charge', 380);
+kw(B.beams, 'beam', 380, { ease: 'snap' }); kw(105, 'beamPush', 380); kw(107, 'beamPush', 390); kw(107.5, 'beamStrain', 400); kw(110, 'beamStrain', 420); kw(B.surgeW, 'beamPush', 410, { ease: 'snap' });
+kw(112.8, 'beamPush', 400); kw(113.1, 'beamStrain', 410); kw(116.5, 'beamStrain', 470); kw(116.75, 'hurt', 490, { ease: 'snap' }); kw(117.0, 'kneelHurt', 480, { ease: 'snap' });
+kw(119.6, 'kneelHurt', 480); kw(120.3, 'lyingFace', 490, { ease: 'in' }); kw(B.end, 'lyingFace', 490);
+Wt.sort((a, b) => a.t - b.t); Vt.sort((a, b) => a.t - b.t);
+
+// visibility (rift teleports)
+const VIS_V = [[0, 1], [16.15, 1], [16.25, 0, 'linear'], [16.88, 0], [16.95, 1, 'linear'], [40.15, 1], [40.25, 0, 'linear'], [40.45, 0], [40.5, 1, 'linear'],
+  [66.45, 1], [66.55, 0, 'linear'], [66.95, 0], [67.0, 1, 'linear'], [68.2, 1], [68.3, 0, 'linear'], [68.65, 0], [68.7, 1, 'linear']];
+const AFTER = [[23.5, 27.6, 'W'], [23.5, 27.6, 'V'], [30.8, 31.05, 'W'], [39.3, 39.8, 'V'], [44.6, 45.0, 'W'], [44.6, 45.0, 'V'], [68.7, 69.05, 'W'],
+  [70.8, 72.9, 'W'], [77.6, 77.9, 'V'], [81.2, 81.85, 'W'], [81.2, 81.85, 'V'], [82.4, 83.05, 'W'], [82.4, 83.05, 'V'], [83.6, 83.9, 'W'], [83.6, 83.9, 'V'], [89.0, 89.3, 'W'], [89.0, 89.3, 'V']];
 
 // ======================================================================== value tracks
-const AURA_W = [[0, 0], [0.85, 0], [B.burst, 2.3, 'snap'], [2.8, 1.3], [3, 1.2]];
-const AURA_V = [[0, 0], [0.7, 0], [0.9, 0.5], [B.burst, 2.3, 'snap'], [2.8, 1.3], [3, 1.2]];
-const EYE_W = [[0, 0], [B.eyeW - 0.05, 0], [B.eyeW + 0.05, 1.7, 'snap'], [0.7, 1.2]];
-const EYE_V = [[0, 0], [B.eyeV - 0.05, 0], [B.eyeV + 0.05, 1.7, 'snap'], [0.9, 1.2]];
-const WARM = [[0, 0], [B.burst - 0.05, 0], [B.burst, 0.9, 'snap'], [3, 0.6]];     // light side of the sky
-const VIOL = [[0, 0], [0.7, 0.05], [B.burst, 0.9, 'snap'], [3, 0.6]];             // void side of the sky
-const DARK = [[0, 1], [0.88, 1], [B.burst, 0, 'snap'], [3, 0]];
+const AURA_W = [[0, 0], [0.85, 0], [B.burst, 2.3, 'snap'], [2.8, 1.3], [3.5, 1.2], [B.introW, 2.5, 'snap'], [5.3, 1.3], [9, 1.2], [21.9, 1.2], [22.0, 2.0, 'snap'], [23, 1.2],
+  [43.25, 1.0], [43.3, 2.7, 'snap'], [44.5, 1.4], [59.8, 1.3], [59.95, 2.6, 'snap'], [63.5, 2.2], [63.6, 3.0, 'snap'], [65, 1.4], [84.5, 1.3], [84.6, 2.6, 'snap'], [88.8, 2.8],
+  [90, 1.5], [B.ult1, 2.5], [96, 1.6], [104, 2.2], [B.surgeW - 0.05, 1.8], [B.surgeW, 3.0, 'snap'], [112.8, 2.4], [B.abyss, 1.6], [B.boom, 0.7], [B.halo, 0.6],
+  [119.0, 0.25], [119.8, 0], [B.end, 0]];
+const AURA_V = [[0, 0], [0.7, 0], [0.9, 0.5], [B.burst, 2.3, 'snap'], [2.8, 1.3], [5.9, 1.2], [B.introV, 2.5, 'snap'], [7.8, 1.3], [9, 1.2], [37.05, 1.1], [37.1, 2.8, 'snap'],
+  [38.6, 1.5], [40.6, 1.4], [40.65, 2.2, 'snap'], [41.6, 1.3], [66.25, 1.3], [66.3, 2.1, 'snap'], [67, 1.3], [75.65, 1.3], [75.7, 2.7, 'snap'], [78, 1.6], [84.5, 1.4],
+  [84.6, 2.6, 'snap'], [88.8, 2.8], [90, 1.5], [94.6, 1.3], [95.3, 0.6], [96.5, 0], [B.rise - 0.05, 0], [B.rise, 0.7, 'snap'], [B.burst2 - 0.05, 0.8], [B.burst2, 3.0, 'snap'],
+  [103, 2.0], [104, 2.2], [B.abyss - 0.05, 2.0], [B.abyss, 3.2, 'snap'], [B.boom, 2.8], [118, 1.6], [B.win - 0.05, 1.4], [B.win, 2.6, 'snap'], [123, 1.6], [B.end, 1.6]];
+const EYE_W = [[0, 0], [B.eyeW - 0.05, 0], [B.eyeW + 0.05, 1.7, 'snap'], [0.7, 1.2], [43.25, 1.2], [43.3, 2.4, 'snap'], [44.5, 1.2], [B.surgeW, 2.4, 'snap'], [111.5, 1.2],
+  [119.6, 1.0], [120.4, 0], [B.end, 0]];
+const EYE_V = [[0, 0], [B.eyeV - 0.05, 0], [B.eyeV + 0.05, 1.7, 'snap'], [0.9, 1.2], [37.05, 1.2], [37.1, 2.4, 'snap'], [38, 1.2], [96.5, 1.0], [97.5, 0.25], [B.rise - 0.05, 0.25],
+  [B.rise, 2.6, 'snap'], [101, 1.5], [B.abyss, 2.4, 'snap'], [115, 1.4], [127.6, 1.4], [128.4, 0]];
+const WINGS = [[0, 0], [3.45, 0], [3.65, 1, 'snap'], [7.9, 1], [8.4, 0], [19.9, 0], [20.2, 1, 'snap'], [22.2, 1], [22.6, 0], [91.6, 0], [91.9, 1, 'snap'], [96.2, 1], [96.8, 0]];
+const WARM = [[0, 0], [B.burst - 0.05, 0], [B.burst, 0.9, 'snap'], [3, 0.6], [B.introW, 1.0, 'snap'], [5.4, 0.6], [22.0, 1.0, 'snap'], [24, 0.55], [43.3, 1.0, 'snap'], [45, 0.6],
+  [63.6, 1.1, 'snap'], [66, 0.6], [75.7, 0.3], [80, 0.55], [84.6, 1.0], [88.8, 1.0], [91, 0.6], [B.ult1, 1.0], [B.judgment, 1.3, 'snap'], [98, 0.9], [B.rise, 0.6], [B.burst2, 0.2, 'snap'],
+  [104, 0.8], [B.surgeW, 1.1, 'snap'], [112.8, 0.8], [B.abyss, 0.25, 'snap'], [B.boom, 0.1], [B.end, 0.05]];
+const VIOL = [[0, 0], [0.7, 0.05], [B.burst, 0.9, 'snap'], [3, 0.6], [B.introV, 1.0, 'snap'], [7.9, 0.6], [40.64, 1.0, 'snap'], [42, 0.6], [63.6, 0.3, 'snap'], [66, 0.6],
+  [75.7, 1.2, 'snap'], [80, 0.7], [84.6, 1.0], [88.8, 1.0], [91, 0.6], [B.ult1, 0.4], [B.judgment, 0.1, 'snap'], [B.rise - 0.05, 0.1], [B.rise, 0.6, 'snap'], [B.burst2, 1.3, 'snap'],
+  [104, 0.8], [B.surgeW, 0.5, 'snap'], [112.8, 0.7], [B.abyss, 1.4, 'snap'], [B.boom, 1.2], [119, 0.9], [B.end, 0.9]];
+const DARK = [[0, 1], [0.88, 1], [B.burst, 0, 'snap'], [B.dark, 0], [127.4, 0.95], [128.3, 0.95], [128.6, 1]];
+// beam clash point (x) during scene 6
+const CLASH = [[B.beams, -20], [107, -260], [110, 40], [112.8, -300], [113.1, -300], [116.5, 330, 'in'], [B.boom, 380]];
 
-// camera [t, x, y, zoom, ease]; 'hold' = hard cut at t
-const CAM = [
-  [0, 0, -330, 1.12], [0.9, 0, -330, 1.04, 'in'], [B.burst + 0.1, 0, -340, 1.0, 'snap'], [3.0, 0, -350, 0.94, 'linear'],
-];
-const SHAKES = [[B.burst, 34], [B.title, 16], [B.title + 0.15, 10], [B.title + 0.3, 16]];
-const FLASHES = [[B.burst, 0.75, 0.55]];
-
-// ======================================================================== helpers
-const stW = (t) => sampleTrack(Wt, t), stV = (t) => sampleTrack(Vt, t);
-function breathe(st, t, amp, ph) {
-  const p = st.pose, s = Math.sin(t * 2.6 + ph) * amp;
-  st.pose = Object.assign({}, p, { lean: p.lean + s, armR: [p.armR[0] + s * 1.2, p.armR[1]], armL: [p.armL[0] - s * 1.2, p.armL[1]] });
-  return st;
+// ======================================================================== fighter state (always facing each other)
+const stRaw = (who, t) => sampleTrack(who === 'W' ? Wt : Vt, t);
+function faceOf(who, t, a, b) {
+  for (const [t0, t1, f] of FACE[who]) if (t >= t0 && t < t1) return f;
+  return b.x >= a.x ? 1 : -1;
 }
+/* keep fighting distance: fists reach about 260 px, so bodies closer than MIN_GAP are pushed apart evenly
+   (not while they dash past each other, while VOID is inside a rift, or when one is far above the other) */
+const MIN_GAP = 400, NOPUSH = [[81.2, 81.9], [82.4, 83.1]];
+function st(who, t) {
+  const a = stRaw(who, t), b = stRaw(who === 'W' ? 'V' : 'W', t);
+  a.facing = faceOf(who, t, a, b);
+  const dx = b.x - a.x, d = Math.abs(dx);
+  if (d < MIN_GAP && !NOPUSH.some(([t0, t1]) => t >= t0 && t < t1) && sampleValue(VIS_V, t) > 0.5 && Math.abs(a.air - b.air) < 350) a.x -= (dx >= 0 ? 1 : -1) * (MIN_GAP - d) / 2;
+  return a;
+}
+const WJ = (who, t) => worldJoints(st(who, t));
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+const chest = (who, t) => { const J = WJ(who, t); return mid(J.S, J.P); };
+const head = (who, t) => WJ(who, t).H;
+function frontPalm(who, t) { // the hand reaching furthest toward the opponent
+  const J = WJ(who, t), r = palm(J, 'R', 22), l = palm(J, 'L', 22);
+  return (r[0] - l[0]) * J.facing >= 0 ? r : l;
+}
+const palms = (who, t) => { const J = WJ(who, t); return mid(palm(J, 'R', 22), palm(J, 'L', 22)); };
+const foot = (who, t) => { const J = WJ(who, t); return J.aR[1] > J.aL[1] ? J.aR : J.aL; };
+function breathe(s, t, amp, ph) {
+  const p = s.pose, k = Math.sin(t * 2.6 + ph) * amp;
+  s.pose = Object.assign({}, p, { lean: p.lean + k, armR: [p.armR[0] + k * 1.2, p.armR[1]], armL: [p.armL[0] - k * 1.2, p.armL[1]] });
+  return s;
+}
+
+// ======================================================================== effect events (built once, drawn by time)
+const EV = []; // {t0, t1, back: bool, draw(t, Z)}
+const ev = (t0, t1, draw, back = false) => EV.push({ t0, t1, draw, back });
+const SHAKES = [], FLASHES = [], IMPACTS = [], PUNCH = [];
+function hit(t, p, o = {}) { // generic hit: flash + shockwave + sparks (+ shake, sfx, zoom punch, impact frame)
+  const big = o.big || 1, col = o.color || '#FFFFFF', rgb = S.hexRgb(col);
+  ev(t, t + 2.2, (tt, Z) => {
+    F.flashOrb(ctx, tt, { t0: t, dur: 0.35 * big, x: p[0], y: p[1], r: 150 * big, color: col });
+    S.shockwave(ctx, tt, { t0: t, dur: 0.4, x: p[0], y: p[1], r: 260 * big, color: col, width: 22, zoom: Z });
+    F.sparks(ctx, tt, { t0: t, x: p[0], y: p[1], n: Math.round(26 * big), speed: 900 * big, color: rgb, seed: Math.round(t * 100) });
+    if (o.color2) F.sparks(ctx, tt, { t0: t, x: p[0], y: p[1], n: Math.round(18 * big), speed: 800 * big, color: S.hexRgb(o.color2), seed: Math.round(t * 100) + 7 });
+    if (o.ground) { F.dust(ctx, tt, { t0: t, x: p[0], n: 16, w: 260 * big, color: [120, 110, 140], seed: Math.round(t * 10) }); }
+  });
+  if (o.cracks) ev(t, t + 8, (tt) => F.groundCracks(ctx, tt, { t0: t, x: p[0], n: 10, len: 320 * big, color: o.cracks, seed: Math.round(t * 10), until: t + 8 }), true);
+  SHAKES.push([t, o.shake === undefined ? 14 * big : o.shake]);
+  if (o.punch !== false) PUNCH.push([t, 0.05 * Math.min(2, big)]);
+  if (o.impact) IMPACTS.push([t, 0.067, o.impact]);
+  sfx(t, o.sfx || (big >= 1.5 ? 'impact_big' : 'impact'), o.gain || Math.min(1, 0.55 + 0.25 * big));
+}
+const VIO = '#9B4DFF', GOLD = '#FFE9A8';
+
+// ---- scene 1
+ev(B.burst, B.end, (t, Z) => F.lightBurst(ctx, t, { t0: B.burst, dur: 1.1, x: -360, y: -320, r: 900, n: 26, seed: 5, zoom: Z }));
+ev(B.burst - 0.4, B.end, (t, Z) => F.voidImplode(ctx, t, { t0: B.burst, dur: 1.0, x: 360, y: -320, r: 520, seed: 8, zoom: Z }), true);
+ev(B.burst, 3.6, (t, Z) => F.auraClash(ctx, t, { t0: B.burst, t1: 3.5, x: (tt) => 30 * Math.sin(tt * 3.1) + 14 * Math.sin(tt * 7.3), y: -500, h: 2600, seed: 3, zoom: Z }), true);
+ev(B.burst, 3, (t) => { F.dust(ctx, t, { t0: B.burst, x: -360, n: 14, w: 300, color: [200, 190, 170], seed: 2 }); F.dust(ctx, t, { t0: B.burst, x: 360, n: 14, w: 300, color: [90, 50, 140], seed: 3 });
+  debris(t, B.burst, -360, 11); debris(t, B.burst, 360, 12);
+  F.sparks(ctx, t, { t0: B.burst, x: 0, y: -420, n: 50, speed: 1400, color: [255, 250, 230], seed: 4 }); F.sparks(ctx, t, { t0: B.burst + 0.03, x: 0, y: -420, n: 40, speed: 1200, color: [170, 90, 255], seed: 6 }); });
+SHAKES.push([B.burst, 34], [B.title, 16], [B.title + 0.15, 10], [B.title + 0.3, 16]); FLASHES.push([B.burst, 0.75, 0.55]);
+sfx(B.eyeW, 'shimmer', 0.45); sfx(B.eyeV, 'suck', 0.55); sfx(B.burst, 'impact_big', 1); sfx(B.burst, 'magic', 0.6); sfx(B.burst + 0.05, 'zap', 0.25);
+[B.title, B.title + 0.15, B.title + 0.3].forEach((t) => sfx(t, 'thud', 0.6));
+// ---- scene 2
+{ const p = frontPalm('W', B.introW + 0.1); ev(B.introW, 6, (t, Z) => F.lightBurst(ctx, t, { t0: B.introW, dur: 0.9, x: p[0], y: p[1], r: 520, n: 20, seed: 9, zoom: Z })); }
+{ const p = frontPalm('V', B.introV + 0.1); ev(B.introV, 8.1, (t, Z) => F.blackHole(ctx, t, { x: p[0] - 50, y: p[1], t0: B.introV, t1: 8.0, r: 60, seed: 2, zoom: Z })); }
+SHAKES.push([B.introW, 18], [B.introV, 14]); sfx(B.introW, 'shimmer', 0.6); sfx(B.introW, 'magic', 0.6); sfx(B.pan, 'whoosh', 0.6); sfx(B.introV, 'suck', 0.7);
+// ---- scene 3
+ev(B.fight, 9.5, (t, Z) => S.shockwave(ctx, t, { t0: B.fight, dur: 0.6, x: 0, y: -10, r: 900, color: '#FFFFFF', squash: 0.2, zoom: Z }));
+SHAKES.push([B.fight, 22]); FLASHES.push([B.fight, 0.3, 0.4]); sfx(B.fight, 'gong', 0.8); sfx(B.fight, 'impact_big', 0.7);
+// ---- 4A
+sfx(9.15, 'whoosh', 0.6);
+hit(9.58, [0, -470], { big: 1.6, color: '#FFFFFF', color2: VIO, impact: 'white' });
+ev(9.58, 10.3, (t, Z) => F.auraClash(ctx, t, { t0: 9.58, t1: 10.2, x: 0, y: -500, h: 1600, seed: 9, zoom: Z }), true);
+FLURRY1.forEach((tc, i) => hit(tc, [0, -470 + (i % 3) * 30], { big: 0.6, color: i % 2 ? GOLD : VIO, shake: 9, sfx: 'thud' }));
+hit(11.42, chest('W', 11.42), { big: 1, color: VIO }); sfx(11.45, 'whoosh_down', 0.5);
+ev(11.42, 13, (t) => F.dust(ctx, t, { t0: 11.6, x: -380, n: 12, w: 200, seed: 4 }));
+// ---- 4B
+const BH1 = [400 - 170, -330];
+ev(12.55, 14.4, (t, Z) => F.blackHole(ctx, t, { x: BH1[0], y: BH1[1], t0: 12.55, t1: 14.35, r: 85, seed: 3, zoom: Z }), true); sfx(12.55, 'suck', 0.7);
+SPEARS1.forEach((t0, i) => { const p = frontPalm('W', t0 + 0.02);
+  ev(t0, t0 + 0.5, (t) => F.lightSpear(ctx, t, { t0, dur: 0.42, from: p, to: BH1, len: 170 })); sfx(t0, 'spear', 0.6);
+  ev(t0 + 0.42, t0 + 1, (t) => F.flashOrb(ctx, t, { t0: t0 + 0.42, dur: 0.3, x: BH1[0], y: BH1[1], r: 120, color: VIO })); sfx(t0 + 0.42, 'suck', 0.35); });
+ev(14.25, 14.95, (t) => F.voidOrbShot(ctx, t, { t0: 14.3, dur: 0.6, from: BH1, to: [-140, -310], r: 70 })); sfx(14.3, 'orb', 0.7);
+ev(14.5, 16.8, (t) => F.hexShield(ctx, t, { x: -350, y: -310, t0: 14.5, t1: 15.6, r: 230, facing: 1, seed: 2 })); sfx(14.5, 'shimmer', 0.5);
+hit(14.9, [-140, -310], { big: 1.5, color: VIO, color2: GOLD, impact: 'violet' });
+// ---- 4C
+ev(15.9, 16.6, (t, Z) => F.rift(ctx, t, { x: 400, t0: 15.9, t1: 16.5, h: 420, w: 130, seed: 1, zoom: Z }), true);
+ev(16.55, 17.3, (t, Z) => F.rift(ctx, t, { x: -760, t0: 16.55, t1: 17.25, h: 420, w: 130, seed: 2, zoom: Z }), true);
+sfx(15.9, 'rift', 0.7); sfx(16.55, 'rift', 0.7);
+hit(17.0, chest('W', 17.02), { big: 1.4, color: VIO, impact: 'invert' }); sfx(17.05, 'whoosh', 0.6);
+hit(17.85, [620, -20], { big: 1.2, color: '#C8B8FF', ground: true, cracks: VIO, sfx: 'thud' });
+// ---- 4D
+sfx(19.75, 'thud', 0.6);
+ev(19.85, 21.0, (t) => F.voidTendrils(ctx, t, { x0: 760, t0: 19.85, t1: 20.9, n: 4, spread: 260, seed: 3, target: (tt) => { const f = foot('W', tt - 0.3); return [f[0], Math.min(-40, f[1] + 60)]; } }));
+ev(20.5, 21.7, (t) => F.voidTendrils(ctx, t, { x0: 430, t0: 20.5, t1: 21.6, n: 4, spread: 260, seed: 5, target: (tt) => { const f = foot('W', tt - 0.35); return [f[0], Math.min(-40, f[1] + 120)]; } }));
+sfx(19.85, 'tendril', 0.7); sfx(20.5, 'tendril', 0.7); sfx(20.2, 'wings', 0.6); sfx(21.55, 'whoosh_down', 0.6);
+hit(22.0, chest('V', 22.0), { big: 2, color: GOLD, color2: '#FFFFFF', impact: 'white', cracks: '#FFE08A' });
+ev(22.0, 24, (t, Z) => F.lightBurst(ctx, t, { t0: 22.0, dur: 0.8, x: -700, y: -150, r: 700, n: 18, seed: 13, zoom: Z }));
+// ---- 4E
+AIRC.forEach(([tc, x, air], i) => { const y = -air - 320;
+  sfx(tc - 0.3, 'whoosh', 0.5);
+  hit(tc, [x, y], { big: 1.3, color: i % 2 ? VIO : GOLD, color2: i % 2 ? GOLD : VIO, impact: i === 1 ? 'white' : i === 3 ? 'invert' : i === 5 ? 'violet' : null }); });
+hit(27.5, chest('V', 27.5), { big: 1.3, color: GOLD });
+hit(27.95, [1330, -20], { big: 1.6, color: VIO, ground: true, cracks: VIO });
+// ---- 4F
+ev(29.85, 30.6, (t) => F.voidSlashWave(ctx, t, { t0: 29.85, dur: 0.7, from: [1250, -130], to: [200, -130], r: 170 })); sfx(29.85, 'slash_void', 0.8);
+sfx(30.85, 'dash_light', 0.7);
+hit(31.0, chest('V', 31.0), { big: 1.6, color: GOLD, color2: '#FFFFFF', impact: 'white' });
+ev(31.0, 33, (t, Z) => F.lightBurst(ctx, t, { t0: 31.0, dur: 0.6, x: chest('V', 31.0)[0], y: chest('V', 31.0)[1], r: 500, n: 14, seed: 17, zoom: Z }));
+// ---- 4G
+const HOVER = Array.from({ length: 8 }, (_, i) => [1200 + (i - 3.5) * 115, -1050 + Math.pow(i - 3.5, 2) * 14]);
+sfx(32.65, 'magic', 0.7);
+SPEARS2.forEach((L, i) => { const from = HOVER[i], tgt = i < 7 ? [stRaw('V', L).x, -30] : chest('V', 35.15), arr = L + 0.3;
+  ev(32.7, L, (t) => { const a = clamp((t - 32.7 - i * 0.05) / 0.2, 0, 1); if (a <= 0) return;
+    ctx.save(); ctx.globalAlpha = a; const ang = Math.atan2(tgt[1] - from[1], tgt[0] - from[0]);
+    F.lightSpear(ctx, 0.5, { t0: 0, dur: 1, from: [from[0] - Math.cos(ang), from[1] - Math.sin(ang)], to: [from[0] + Math.cos(ang), from[1] + Math.sin(ang)], len: 150 }); ctx.restore(); });
+  ev(L, arr + 0.05, (t) => F.lightSpear(ctx, t, { t0: L, dur: 0.3, from, to: tgt, len: 160 })); sfx(L, 'spear', 0.5);
+  if (i < 7) hit(arr, tgt, { big: 0.9, color: GOLD, ground: true, cracks: '#FFE08A', shake: 10 });
+  else hit(arr, tgt, { big: 1.6, color: GOLD, color2: '#FFFFFF', impact: 'white' }); });
+sfx(37.1, 'roar_void', 0.7);
+// ---- 4H
+{ const c = [1200, -300]; const BH = [[c[0] - 260, -560], [c[0] + 260, -560], [c[0], -900]];
+  BH.forEach((p, i) => ev(38.05, 40.0, (t, Z) => F.blackHole(ctx, t, { x: p[0], y: p[1], t0: 38.1 + i * 0.1, t1: 39.9, r: 70, seed: 20 + i, zoom: Z }), true));
+  sfx(38.1, 'suck', 0.8); sfx(38.6, 'rumble', 0.6); }
+sfx(39.35, 'whoosh', 0.6);
+hit(39.8, chest('W', 39.8), { big: 1.4, color: VIO, impact: 'invert' });
+ev(40.0, 40.5, (t, Z) => F.rift(ctx, t, { x: 1340, t0: 40.0, t1: 40.4, h: 420, w: 130, seed: 4, zoom: Z }), true);
+ev(40.3, 40.9, (t, Z) => F.rift(ctx, t, { x: 1180, y: -1100 - 230, t0: 40.3, t1: 40.85, h: 400, w: 130, seed: 5, zoom: Z }), true);
+sfx(40.0, 'rift', 0.6); sfx(40.3, 'rift', 0.6);
+hit(40.64, head('W', 40.64), { big: 1.6, color: VIO, impact: 'violet', shake: 30 });
+hit(40.95, [1120, -20], { big: 2.2, color: VIO, ground: true, cracks: VIO, impact: 'invert', shake: 60 });
+// ---- 4I
+hit(43.3, chest('W', 43.3), { big: 1.2, color: GOLD, shake: 30, sfx: 'magic' });
+ev(43.3, 45, (t, Z) => F.lightBurst(ctx, t, { t0: 43.3, dur: 1.1, x: 1120, y: -320, r: 1100, n: 26, seed: 21, zoom: Z }));
+sfx(44.6, 'whoosh', 0.6);
+hit(45.0, [1500, -470], { big: 1.8, color: '#FFFFFF', color2: VIO, impact: 'white', cracks: '#C8B8FF' });
+ev(45.0, 47.6, (t, Z) => F.auraClash(ctx, t, { t0: 45.0, t1: 47.25, x: (tt) => (stRaw('W', tt).x + stRaw('V', tt).x) / 2, y: -500, h: 2600, seed: 11, zoom: Z }), true);
+ev(45.0, 48, (t) => floatRocks(t, 45.0, 47.25, 1500, 31)); sfx(45.0, 'rumble', 0.8); sfx(45.1, 'zap', 0.4);
+hit(47.25, [1500, -470], { big: 2, color: '#FFFFFF', color2: VIO, impact: 'invert', shake: 40 });
+// ---- 4J
+ORBW.forEach((tw, i) => { const tv = ORBV[i], tc = tv + 0.35, m = [1500 + (i % 2 ? 60 : -60), -440 - 90 * (i % 3)];
+  const pw = frontPalm('W', tw + 0.02), pv = frontPalm('V', tv + 0.02);
+  ev(tw, tc + 0.02, (t) => F.lightOrbShot(ctx, t, { t0: tw, dur: tc - tw, from: pw, to: m, r: 44, arc: 120 + 60 * (i % 2) }));
+  ev(tv, tc + 0.02, (t) => F.voidOrbShot(ctx, t, { t0: tv, dur: tc - tv, from: pv, to: m, r: 44, arc: 100 + 70 * ((i + 1) % 2) }));
+  sfx(tw, 'orb', 0.45); sfx(tv, 'orb', 0.45);
+  hit(tc, m, { big: 1.3, color: GOLD, color2: VIO, shake: 16 }); });
+sfx(50.85, 'whoosh', 0.6);
+hit(51.2, [1500, -470], { big: 1.5, color: '#FFFFFF', color2: VIO, impact: 'white' });
+FLURRY2.forEach((tc, i) => hit(tc, [1500, -480 + (i % 3) * 30], { big: 0.6, color: i % 2 ? GOLD : VIO, shake: 9, sfx: 'thud' }));
+hit(52.8, chest('V', 52.8), { big: 1.2, color: GOLD });
+hit(53.33, chest('V', 53.33), { big: 1.5, color: GOLD, color2: '#FFFFFF', impact: 'white' });
+hit(53.8, [2060, -20], { big: 1.5, color: VIO, ground: true, cracks: VIO, sfx: 'thud' });
+// ---- 4K
+sfx(55.8, 'thud', 0.6);
+ev(55.9, 59.1, (t) => F.voidTendrils(ctx, t, { x0: 1600, t0: 55.95, t1: 58.95, n: 3, spread: 120, seed: 9, target: (tt) => foot('W', tt) }));
+sfx(55.95, 'tendril', 0.8);
+[57.05, 57.8, 58.45].forEach((t) => { const x = stRaw('W', t).x; hit(t, [x, -20], { big: 1.4, color: VIO, ground: true, cracks: VIO, impact: t === 57.8 ? 'invert' : null, sfx: 'thud' }); sfx(t, 'impact', 0.7); });
+sfx(56.4, 'whoosh', 0.5); sfx(57.15, 'whoosh', 0.5); sfx(57.9, 'whoosh', 0.5);
+{ const p = frontPalm('W', 58.82); ev(58.8, 59.3, (t) => F.slashArc(ctx, t, { t0: 58.8, dur: 0.35, x: p[0] - 60, y: p[1] + 80, r: 240, facing: 1, kind: 'light', tilt: 0.6 })); }
+hit(58.85, [1230, -120], { big: 1.1, color: GOLD, color2: VIO, sfx: 'slash_light' });
+// ---- 4L
+ev(60.15, 65, (t) => F.hexShield(ctx, t, { x: 1140, y: -300, t0: 60.15, t1: 63.6, breakAt: 63.6, r: 300, dome: true, cracks: [61.3, 61.8, 62.3], seed: 4 }));
+sfx(60.15, 'shimmer', 0.6);
+const DOMEA = [-0.3, 0.2, -0.6, 0.1, -0.2, -0.5, 0.3, 0];
+ORBS3.forEach((t0, i) => { const p = frontPalm('V', t0 + 0.02), tg = [1140 + 300 * Math.cos(DOMEA[i]), -300 + 300 * Math.sin(DOMEA[i])];
+  ev(t0, t0 + 0.42, (t) => F.voidOrbShot(ctx, t, { t0, dur: 0.4, from: p, to: tg, r: 40, arc: 40 * (i % 3) }));
+  sfx(t0, 'orb', 0.4); hit(t0 + 0.4, tg, { big: 1.0, color: VIO, shake: 12 }); });
+[61.3, 61.8, 62.3].forEach((t) => sfx(t, 'crack', 0.6));
+sfx(63.2, 'rumble', 0.6);
+hit(63.6, [1140, -320], { big: 2.4, color: GOLD, color2: '#FFFFFF', impact: 'white', shake: 45, sfx: 'impact_big' }); sfx(63.6, 'glass', 0.7);
+ev(63.6, 66, (t, Z) => F.lightBurst(ctx, t, { t0: 63.6, dur: 1.3, x: 1140, y: -320, r: 1500, n: 30, seed: 23, zoom: Z }));
+hit(64.45, [2500, -20], { big: 1.2, color: '#C8B8FF', ground: true, cracks: VIO, sfx: 'thud' });
+// ---- 4M1
+ev(66.2, 66.9, (t, Z) => F.rift(ctx, t, { x: 2480, t0: 66.2, t1: 66.8, h: 420, w: 130, seed: 6, zoom: Z }), true);
+ev(66.8, 67.5, (t, Z) => F.rift(ctx, t, { x: 880, t0: 66.8, t1: 67.4, h: 420, w: 130, seed: 7, zoom: Z }), true);
+sfx(66.2, 'rift', 0.6); sfx(66.8, 'rift', 0.6);
+hit(67.1, [1010, -470], { big: 0.9, color: GOLD, color2: VIO, sfx: 'thud' });
+hit(67.42, chest('V', 67.42), { big: 1.2, color: GOLD });
+ev(67.95, 68.5, (t, Z) => F.rift(ctx, t, { x: 520, t0: 67.95, t1: 68.45, h: 420, w: 130, seed: 8, zoom: Z }), true);
+ev(68.45, 69.1, (t, Z) => F.rift(ctx, t, { x: 1120, y: -600 - 250, t0: 68.45, t1: 69.0, h: 400, w: 130, seed: 9, zoom: Z }), true);
+sfx(67.95, 'rift', 0.6); sfx(68.45, 'rift', 0.6); sfx(68.75, 'dash_light', 0.6);
+hit(69.0, [1160, -20], { big: 1.4, color: VIO, ground: true, cracks: VIO, sfx: 'thud' });
+{ const p = frontPalm('W', 69.32); ev(69.3, 69.55, (t) => F.lightSpear(ctx, t, { t0: 69.3, dur: 0.18, from: p, to: chest('V', 69.5), len: 180 })); sfx(69.3, 'spear', 0.6); }
+hit(69.5, chest('V', 69.5), { big: 1.5, color: GOLD, impact: 'white' });
+// ---- 4M2
+BLINK.forEach(([tc, x, air, pose], i) => { const c = chest('V', tc);
+  sfx(tc - 0.1, 'dash_light', 0.45);
+  ev(tc, tc + 0.5, (t) => F.slashArc(ctx, t, { t0: tc, dur: 0.3, x: c[0], y: c[1], r: 150, facing: x > 780 ? -1 : 1, kind: 'light', tilt: (i % 3 - 1) * 0.5 }));
+  hit(tc, c, { big: i === 5 ? 1.8 : 0.9, color: GOLD, color2: '#FFFFFF', impact: i === 5 ? 'white' : null, sfx: i === 5 ? 'impact_big' : 'slash_light' }); });
+hit(73.8, [-310, -20], { big: 1.4, color: '#C8B8FF', ground: true, cracks: VIO, sfx: 'thud' });
+// ---- 4M3
+ev(75.7, 78.1, (t, Z) => F.blackHole(ctx, t, { x: -720, y: -650, t0: 75.7, t1: 78.0, r: 150, seed: 31, zoom: Z }), true);
+ev(75.8, 77.7, (t) => pullStreaks(t, 75.8, 77.6, [-720, -650]));
+sfx(75.7, 'roar_void', 0.8); sfx(75.8, 'suck', 0.9); sfx(76.4, 'rumble', 0.7);
+hit(77.9, chest('W', 77.9), { big: 0.9, color: VIO, sfx: 'thud' }); hit(78.15, chest('W', 78.15), { big: 0.9, color: VIO, sfx: 'thud' });
+hit(78.4, chest('W', 78.4), { big: 1.4, color: VIO, impact: 'violet' });
+ev(79.15, 79.7, (t) => F.voidSlashWave(ctx, t, { t0: 79.2, dur: 0.45, from: [-180, -260], to: [215, -300], r: 160 })); sfx(79.2, 'slash_void', 0.8);
+ev(79.3, 81, (t) => F.hexShield(ctx, t, { x: 430, y: -310, t0: 79.3, t1: 79.65, breakAt: 79.65, r: 220, facing: -1, seed: 6 }));
+hit(79.65, [215, -300], { big: 1.5, color: VIO, color2: GOLD, impact: 'invert' }); sfx(79.65, 'glass', 0.6);
+// ---- 4M4
+[[81.5, 275], [82.7, 275]].forEach(([tc, x]) => { sfx(tc - 0.3, 'whoosh', 0.6);
+  ev(tc, tc + 0.5, (t) => { F.slashArc(ctx, t, { t0: tc, dur: 0.3, x, y: -470, r: 200, facing: 1, kind: 'light', tilt: -0.4 }); F.slashArc(ctx, t, { t0: tc + 0.03, dur: 0.3, x, y: -440, r: 190, facing: -1, kind: 'void', tilt: 0.4 }); });
+  hit(tc, [x, -460], { big: 1.2, color: '#FFFFFF', color2: VIO, impact: tc < 82 ? 'invert' : 'violet', sfx: 'slash_light' }); sfx(tc + 0.02, 'slash_void', 0.5); });
+sfx(83.6, 'whoosh', 0.7);
+hit(83.9, [275, -470], { big: 2, color: '#FFFFFF', color2: VIO, impact: 'white', shake: 40 });
+ev(84.6, 89, (t, Z) => F.auraClash(ctx, t, { t0: 84.6, t1: 88.8, x: (tt) => 275 + 40 * Math.sin(tt * 2.3), y: -500, h: 2600, seed: 13, zoom: Z }), true);
+ev(84.6, 89.5, (t) => floatRocks(t, 84.6, 88.8, 275, 41));
+ev(84.6, 92, (t) => F.groundCracks(ctx, t, { t0: 84.7, x: 275, n: 14, len: 700, color: '#C8B8FF', seed: 7, until: 92 }), true);
+SHAKES.push([84.6, 20]); sfx(84.6, 'roar_void', 0.6); sfx(84.6, 'magic', 0.6); sfx(84.7, 'rumble', 0.9); sfx(86.2, 'rumble', 0.9); sfx(87.4, 'zap', 0.4);
+// ---- 4M5
+sfx(89.0, 'whoosh', 0.7);
+hit(89.33, [275, -470], { big: 1.6, color: '#FFFFFF', color2: VIO, impact: 'invert' });
+FLURRY3.forEach((tc, i) => hit(tc, [275, -480 + (i % 3) * 30], { big: 0.6, color: i % 2 ? GOLD : VIO, shake: 9, sfx: 'thud' }));
+hit(90.6, [300, -450], { big: 0.9, color: GOLD, color2: VIO, sfx: 'thud' });
+hit(91.05, chest('V', 91.05), { big: 1.7, color: GOLD, color2: '#FFFFFF', impact: 'white' });
+ev(91.05, 93, (t, Z) => F.lightBurst(ctx, t, { t0: 91.05, dur: 0.7, x: chest('V', 91.05)[0], y: chest('V', 91.05)[1], r: 600, n: 16, seed: 29, zoom: Z }));
+sfx(91.6, 'wings', 0.7);
+// ---- scene 5
+ev(B.ult1, 95.4, (t, Z) => { F.magicCircle(ctx, t, { x: -400, y: -1500, r: 460, color: '#FFE08A', t0: B.ult1 + 0.1, t1: 95.2, spin: 0.4, flat: true, zoom: Z });
+  F.magicCircle(ctx, t, { x: -400, y: -1500, r: 300, color: '#FFFFFF', t0: B.ult1 + 0.4, t1: 95.2, spin: -0.7, flat: true, zoom: Z }); }, true);
+sfx(B.ult1 + 0.1, 'magic', 0.8); sfx(B.ult1 + 0.3, 'riser2', 0.8);
+ev(B.judgment, 97, (t, Z) => F.lightPillar(ctx, t, { x: -400, t0: B.judgment, dur: 2.0, w: 340 }), true);
+IMPACTS.push([B.judgment, 0.067, 'white'], [B.judgment + 0.067, 0.067, 'gold']); SHAKES.push([B.judgment, 70]); FLASHES.push([B.judgment, 0.8, 1.0]);
+sfx(B.judgment, 'impact_big', 1); sfx(B.judgment, 'judgment', 1);
+ev(B.judgment, 100, (t) => F.groundCracks(ctx, t, { t0: B.judgment, x: -400, n: 16, len: 650, color: '#FFE08A', seed: 33, until: 100 }), true);
+sfx(96.4, 'thud', 0.7);
+// ---- scene 6
+sfx(B.rise, 'roar_void', 0.6); sfx(B.rise, 'suck', 0.6);
+ev(B.burst2 - 0.4, 104, (t, Z) => F.voidImplode(ctx, t, { t0: B.burst2, dur: 1.2, x: -420, y: -330, r: 800, core: 0.1, seed: 37, zoom: Z }), true);
+ev(B.burst2, 104.1, (t, Z) => F.blackHole(ctx, t, { x: -700, y: -700, t0: B.burst2, t1: 104.0, r: 180, seed: 39, zoom: Z }), true);
+IMPACTS.push([B.burst2, 0.067, 'invert'], [B.burst2 + 0.067, 0.067, 'violet']); SHAKES.push([B.burst2, 55]); sfx(B.burst2, 'impact_big', 1); sfx(B.burst2, 'roar_void', 0.9);
+ev(102.6, 104.2, (t) => { const a = clamp((t - 102.6) / 1.4, 0, 1);
+  S.glowOrb(ctx, ...palms('W', t), 60 + 80 * a, '#FFE9B0', 0.9); S.glowOrb(ctx, ...palms('V', t), 60 + 80 * a, VIO, 0.9);
+  ctx.save(); ctx.fillStyle = '#000'; const pv = palms('V', t); ctx.beginPath(); ctx.arc(pv[0], pv[1], 18 + 26 * a, 0, TAU); ctx.fill(); ctx.restore(); });
+sfx(102.6, 'charge', 0.8);
+ev(B.beams, B.boom + 0.05, (t, Z) => drawBeams(t, Z));
+SHAKES.push([B.beams, 40]); IMPACTS.push([B.beams, 0.05, 'white']); sfx(B.beams, 'impact_big', 0.9); sfx(B.beams, 'beam', 0.9);
+IMPACTS.push([B.surgeW, 0.05, 'gold']); SHAKES.push([B.surgeW, 35]); sfx(B.surgeW, 'magic', 0.8); sfx(B.surgeW, 'impact', 0.8);
+ev(B.surgeW, 112, (t, Z) => F.lightBurst(ctx, t, { t0: B.surgeW, dur: 0.9, x: 410, y: -420, r: 800, n: 22, seed: 41, zoom: Z }));
+IMPACTS.push([B.abyss, 0.067, 'invert'], [B.abyss + 0.067, 0.067, 'violet']); SHAKES.push([B.abyss, 55]); sfx(B.abyss, 'impact_big', 1); sfx(B.abyss, 'roar_void', 1); sfx(B.abyss, 'suck', 0.9);
+// ---- scene 7
+IMPACTS.push([B.boom, 0.067, 'white'], [B.boom + 0.067, 0.067, 'invert'], [B.boom + 0.134, 0.067, 'violet']);
+SHAKES.push([B.boom, 85]); FLASHES.push([B.boom, 1.0, 1.6]); sfx(B.boom, 'impact_big', 1); sfx(B.boom + 0.07, 'impact_big', 0.9); sfx(B.boom, 'gong', 0.5);
+ev(B.boom, 121, (t, Z) => { F.voidImplode(ctx, t, { t0: B.boom, dur: 1.6, x: 420, y: -400, r: 1200, core: 0.2, seed: 43, zoom: Z });
+  F.lightBurst(ctx, t, { t0: B.boom, dur: 1.4, x: 420, y: -400, r: 1300, n: 30, seed: 45, zoom: Z });
+  F.dust(ctx, t, { t0: B.boom, x: 400, n: 24, w: 900, color: [110, 90, 150], seed: 47 }); debris(t, B.boom, 420, 49); });
+ev(B.boom, B.end, (t) => F.groundCracks(ctx, t, { t0: B.boom, x: 420, n: 18, len: 800, color: VIO, seed: 51, until: B.end }), true);
+// ---- scene 8
+ev(B.halo, 121, (t) => { const h = head('W', B.halo); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  S.burst(ctx, t, { t0: B.halo, n: 24, life: 1.4, seed: 53, spawn: (r) => { const a = r() * TAU; return { x: h[0] + Math.cos(a) * 110, y: h[1] + Math.sin(a) * 110, vx: Math.cos(a) * (200 + r() * 300), vy: Math.sin(a) * 300 - 100, g: 900, drag: 1, rot: r() * 6 }; },
+    draw: (c, p, age, u) => { c.save(); c.translate(p.x, p.y); c.rotate(p.rot + age * 6); c.fillStyle = `rgba(255,236,170,${1 - u})`; c.fillRect(-14, -3, 28, 6); c.restore(); } });
+  ctx.restore(); });
+sfx(B.halo, 'glass', 0.6); sfx(120.3, 'thud', 0.7);
+sfx(B.win, 'fanfare', 0.9); sfx(B.win, 'roar_void', 0.6); SHAKES.push([B.win, 25]);
+ev(B.win, 124, (t, Z) => F.voidImplode(ctx, t, { t0: B.win, dur: 1.0, x: -410, y: -330, r: 600, core: 0.08, seed: 55, zoom: Z }), true);
+sfx(127.4, 'bell', 0.3);
+
+// ======================================================================== small effect helpers used above
+function debris(t, t0, x, seed) { // rock chunks thrown up from the floor
+  S.burst(ctx, t, { t0, n: 14, life: 1.6, seed,
+    spawn: (r) => ({ x: x + (r() - 0.5) * 360, y: -6, vx: (r() - 0.5) * 500, vy: -500 - r() * 700, g: 1500, s: 8 + r() * 16, rot: r() * 6, sp: (r() - 0.5) * 12 }),
+    draw: (c, p, age, u) => { if (p.y > 0) return; c.save(); c.translate(p.x, p.y); c.rotate(p.rot + p.sp * age); c.fillStyle = '#0b0a14';
+      c.fillRect(-p.s, -p.s * 0.7, p.s * 2, p.s * 1.4); c.restore(); } });
+}
+function floatRocks(t, t0, t1, x, seed) { // rocks lifting slowly off the floor from the pressure, falling when it ends
+  const r = S.rng(seed);
+  for (let i = 0; i < 18; i++) {
+    const rx = x + (r() - 0.5) * 1400, s = 8 + r() * 22, delay = r() * 0.8, sp = 60 + r() * 90, rot0 = r() * 6;
+    const up = clamp(t - t0 - delay, 0, t1 - t0), fall = Math.max(0, t - t1);
+    const y = -up * sp + 0.5 * 1800 * fall * fall; if (t < t0 + delay || y > 0) continue;
+    ctx.save(); ctx.translate(rx + Math.sin(t * 2 + i) * 6, y); ctx.rotate(rot0 + t * 0.6); ctx.fillStyle = '#0b0a14'; ctx.fillRect(-s, -s * 0.7, s * 2, s * 1.4);
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = rx < x ? 'rgba(255,236,190,0.35)' : 'rgba(150,80,255,0.4)'; ctx.fillRect(-s, -s * 0.7, s * 2, 3); ctx.restore();
+  }
+}
+function pullStreaks(t, t0, t1, c) { // dust and light streaks sucked toward a black hole
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  S.emitter(ctx, t, { t0, t1, rate: 50, life: 0.8, seed: 61,
+    spawn: (r) => ({ x: c[0] + 300 + r() * 1300, y: -r() * 900, s: 2 + r() * 4 }),
+    draw: (cc, p, age, u) => { const k = ease.in(u), x = lerp(p.x, c[0], k), y = lerp(p.y, c[1], k);
+      cc.strokeStyle = `rgba(200,160,255,${Math.sin(Math.PI * u)})`; cc.lineWidth = p.s; cc.beginPath(); cc.moveTo(x, y); cc.lineTo(x + 40 * (1 - k), y + (p.y - c[1]) * 0.02); cc.stroke(); } });
+  ctx.restore();
+}
+function drawBeams(t, Z) { // scene 6 beam clash
+  const cx = sampleValue(CLASH, t), pw = palms('W', t), pv = palms('V', t), cy = (pw[1] + pv[1]) / 2 + 10 * Math.sin(t * 7);
+  const abyss = clamp((t - B.abyss) / 0.6, 0, 1), endA = t > B.boom - 0.05 ? 0 : 1;
+  F.beam(ctx, t, { from: pw, to: [cx, cy], width: 80 + (t > B.surgeW && t < 112.8 ? 30 : 0) - 30 * abyss, kind: 'light', seed: 3, a: endA });
+  F.beam(ctx, t, { from: pv, to: [cx, cy], width: 85 + 70 * abyss, kind: 'void', seed: 5, a: endA });
+  F.clashPoint(ctx, t, { x: cx, y: cy, r: 120 + 40 * abyss, seed: 7, t0: B.beams, t1: B.boom, colors: ['#FFE9B0', VIO] });
+  if (abyss > 0) F.blackHole(ctx, t, { x: cx, y: cy, t0: B.abyss, t1: B.boom + 0.05, r: 120 + 140 * abyss, seed: 59, zoom: Z });
+}
+
+// ======================================================================== camera: follows both fighters, with set shots
+function rawCam(t) {
+  const a = st('W', t), b = st('V', t), vv = sampleValue(VIS_V, t);
+  let x0 = a.x, x1 = b.x, y0 = -a.air, y1 = -b.air;
+  if (vv < 0.5) { x1 = x0; y1 = y0; }
+  const dx = Math.abs(x1 - x0), minY = Math.min(y0, y1), cy = -330 + minY * 0.55;
+  const z = clamp(Math.min(1.05, 540 / (dx / 2 + 400), 960 / (cy - minY + 640)), 0.48, 1.2);
+  return { x: (x0 + x1) / 2, y: cy, z };
+}
+function autoCam(t) { let x = 0, y = 0, z = 0; for (let i = 0; i < 8; i++) { const c = rawCam(t - i * 0.05); x += c.x; y += c.y; z += c.z; } return { x: x / 8, y: y / 8, z: z / 8 }; }
+// set shots [t0, t1, from{x,y,z}, to{x,y,z}, ease]; between shots the camera follows the fight
+const SHOTS = [
+  [0, 0.9, { x: 0, y: -330, z: 1.12 }, { x: 0, y: -330, z: 1.04 }, 'in'], [0.9, 3.0, { x: 0, y: -340, z: 1.0 }, { x: 0, y: -350, z: 0.94 }, 'linear'],
+  [3.0, 5.45, { x: -360, y: -430, z: 1.7 }, { x: -350, y: -440, z: 1.85 }, 'linear'], [5.45, 5.75, { x: -350, y: -440, z: 1.85 }, { x: 360, y: -430, z: 1.7 }, 'snap'],
+  [5.75, 8.0, { x: 360, y: -430, z: 1.7 }, { x: 370, y: -435, z: 1.85 }, 'linear'], [8.0, 9.0, { x: 370, y: -435, z: 1.85 }, { x: 0, y: -330, z: 0.95 }, 'out'],
+  [84.4, 88.8, { x: 275, y: -420, z: 0.72 }, { x: 275, y: -560, z: 0.55 }, 'inOut'],
+  [B.ult1, B.judgment, { x: 0, y: -900, z: 0.7 }, { x: -60, y: -1000, z: 0.62 }, 'linear'], [B.judgment, 96.6, { x: -300, y: -650, z: 0.72 }, { x: -320, y: -600, z: 0.78 }, 'linear'],
+  [96.6, B.rise, { x: -430, y: -250, z: 1.3 }, { x: -430, y: -230, z: 1.6 }, 'linear'], [B.rise, B.burst2, { x: -430, y: -260, z: 1.65 }, { x: -420, y: -360, z: 1.4 }, 'out'],
+  [107.0, 108.3, { x: -230, y: -480, z: 1.55 }, { x: -260, y: -480, z: 1.7 }, 'linear'], [B.surgeW, 111.4, { x: 400, y: -470, z: 1.75 }, { x: 400, y: -470, z: 1.9 }, 'linear'],
+  [B.abyss, 114.6, { x: -430, y: -470, z: 1.7 }, { x: -430, y: -470, z: 1.85 }, 'linear'],
+  [B.boom, 117.6, { x: 0, y: -380, z: 0.85 }, { x: 0, y: -380, z: 0.8 }, 'linear'], [117.6, 120.6, { x: 470, y: -290, z: 1.3 }, { x: 480, y: -270, z: 1.45 }, 'linear'],
+  [120.6, B.end, { x: -410, y: -420, z: 1.3 }, { x: -410, y: -430, z: 1.5 }, 'linear'],
+];
 function camAt(t) {
-  let i = 0; while (i < CAM.length - 1 && CAM[i + 1][0] <= t) i++;
-  const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
-  if (a === b || t <= a[0]) return { x: a[1], y: a[2], z: a[3] };
-  const e = b[4] || 'inOut', u = e === 'hold' ? 0 : ease[e](clamp((t - a[0]) / (b[0] - a[0]), 0, 1));
-  return { x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), z: lerp(a[3], b[3], u) };
+  let c = null;
+  for (const [t0, t1, a, b, e] of SHOTS) if (t >= t0 && t < t1) { const u = ease[e || 'inOut']((t - t0) / (t1 - t0)); c = { x: lerp(a.x, b.x, u), y: lerp(a.y, b.y, u), z: lerp(a.z, b.z, u) }; break; }
+  if (!c) c = autoCam(t);
+  for (const [t0, k] of PUNCH) if (t >= t0 && t < t0 + 0.6) c.z *= 1 + k * Math.exp(-(t - t0) * 9);
+  return c;
 }
 function shakeAt(t) {
   let amp = 0;
   for (const [t0, a] of SHAKES) if (t >= t0 && t < t0 + 1.5) amp += a * Math.exp(-(t - t0) * 5);
+  if (t > B.beams && t < B.boom) amp += 6 + 8 * clamp((t - B.abyss) / 3.7, 0, 1);
+  if (t > 84.6 && t < 88.8) amp += 4;
   return [S.noise1(t * 38, 1) * amp, S.noise1(t * 38, 7) * amp, S.noise1(t * 20, 3) * amp * 0.0012];
 }
 let CAMV;
@@ -75,8 +553,7 @@ function worldXform(sh) {
 function screenXform() { ctx.setTransform(1, 0, 0, 1, 0, 0); }
 
 // ======================================================================== background: ruined temple at night (wide arena)
-/* The arena is wide (about x -3000..3000) so later fight scenes can travel. Background layers use parallax. */
-function sideTint(wx, warm, viol, a) { // rim light colour: light side on the left, void side on the right
+function sideTint(wx, warm, viol, a) {
   const k = clamp(0.5 + wx / 2400, 0, 1);
   return rgba(S.mixc([255, 236, 190], [150, 80, 255], k), a * lerp(warm, viol, k));
 }
@@ -85,22 +562,19 @@ function drawSky(t, warm, viol) {
   g.addColorStop(0, '#05040d'); g.addColorStop(0.55, '#0d0b1d'); g.addColorStop(1, '#05050b');
   ctx.fillStyle = g; ctx.fillRect(0, 0, Wd, Hd);
   const hy = toScreen([0, 0])[1];
-  // stars
   const r = S.rng(77);
   for (let i = 0; i < 140; i++) {
     const x = ((r() * 3000 - CAMV.x * 0.03) % Wd + Wd) % Wd, y = r() * (hy - 200), tw = 0.5 + 0.5 * Math.sin(t * (1 + r() * 3) + i);
     ctx.fillStyle = `rgba(220,220,255,${0.15 + 0.45 * tw * r()})`; ctx.fillRect(x, y, 2, 2);
   }
-  // light side / void side glow
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const lw = ctx.createRadialGradient(toScreen([-800, 0])[0], hy - 260, 50, toScreen([-800, 0])[0], hy - 260, 1300);
+  const lw = ctx.createRadialGradient(Wd * 0.15, hy - 260, 50, Wd * 0.15, hy - 260, 1300);
   lw.addColorStop(0, `rgba(255,236,190,${0.32 * warm})`); lw.addColorStop(1, 'rgba(255,220,160,0)');
   ctx.fillStyle = lw; ctx.fillRect(0, 0, Wd, Hd);
-  const lv = ctx.createRadialGradient(toScreen([800, 0])[0], hy - 260, 50, toScreen([800, 0])[0], hy - 260, 1300);
+  const lv = ctx.createRadialGradient(Wd * 0.85, hy - 260, 50, Wd * 0.85, hy - 260, 1300);
   lv.addColorStop(0, `rgba(120,40,230,${0.38 * viol})`); lv.addColorStop(1, 'rgba(80,0,180,0)');
   ctx.fillStyle = lv; ctx.fillRect(0, 0, Wd, Hd);
   ctx.restore();
-  // big moon
   const mx = Wd / 2 - CAMV.x * 0.04 - 120, my = hy - 980 * Math.min(1.2, CAMV.z) - 60;
   const mg = ctx.createRadialGradient(mx, my, 80, mx, my, 620);
   mg.addColorStop(0, 'rgba(215,215,255,0.28)'); mg.addColorStop(1, 'rgba(130,120,210,0)');
@@ -108,67 +582,59 @@ function drawSky(t, warm, viol) {
   ctx.fillStyle = '#d3d4ec'; ctx.beginPath(); ctx.arc(mx, my, 190, 0, TAU); ctx.fill();
   ctx.fillStyle = 'rgba(150,152,190,0.45)';
   [[-50, -40, 38], [60, 25, 28], [-15, 75, 20], [80, -60, 15], [20, -10, 12]].forEach(([dx, dy, rr]) => { ctx.beginPath(); ctx.arc(mx + dx, my + dy, rr, 0, TAU); ctx.fill(); });
-  // layers: far mountains, the great temple ruin, then the colonnade right behind the arena
   const L = (par) => ({ ox: Wd / 2 - CAMV.x * CAMV.z * par, z: 0.55 + CAMV.z * 0.45 * par });
-  { // far mountains
-    const { ox, z } = L(0.1); ctx.fillStyle = '#0a0a17'; ctx.beginPath(); ctx.moveTo(-50, hy + 4);
-    for (let i = -16; i <= 16; i++) ctx.lineTo(ox + i * 150 * z, hy - (140 + 150 * Math.abs(Math.sin(i * 1.7)) + 70 * Math.sin(i * 0.9)) * 1.3 * z);
-    ctx.lineTo(Wd + 50, hy + 4); ctx.closePath(); ctx.fill();
-  }
-  { // great temple ruin: stepped base, broken dome, standing towers
-    const { ox, z } = L(0.25); ctx.fillStyle = '#08081a';
+  { const { ox, z } = L(0.1); ctx.fillStyle = '#0a0a17'; ctx.beginPath(); ctx.moveTo(-50, hy + 4);
+    for (let i = -24; i <= 24; i++) ctx.lineTo(ox + i * 150 * z, hy - (140 + 150 * Math.abs(Math.sin(i * 1.7)) + 70 * Math.sin(i * 0.9)) * 1.3 * z);
+    ctx.lineTo(Wd + 50, hy + 4); ctx.closePath(); ctx.fill(); }
+  { const { ox, z } = L(0.25); ctx.fillStyle = '#08081a';
     const X = (x) => ox + x * z, Y = (y) => hy - y * z;
-    ctx.beginPath(); ctx.moveTo(X(-1500), Y(0));
-    [[-1500, 120], [-1200, 120], [-1200, 220], [-900, 220], [-900, 300], [-520, 300], [-520, 420]].forEach(([x, y]) => ctx.lineTo(X(x), Y(y)));
-    for (let a = 0; a <= 1; a += 0.05) { const ang = Math.PI * (1 - a); if (a > 0.58 && a < 0.74) { ctx.lineTo(X(Math.cos(ang) * 520), Y(420 + Math.sin(ang) * 260 * (a < 0.66 ? 0.6 : 0.45))); continue; } ctx.lineTo(X(Math.cos(ang) * 520), Y(420 + Math.sin(ang) * 400)); }
-    [[520, 420], [520, 300], [900, 300], [900, 220], [1200, 220], [1200, 120], [1500, 120], [1500, 0]].forEach(([x, y]) => ctx.lineTo(X(x), Y(y)));
-    ctx.closePath(); ctx.fill();
-    for (const [x, h, w] of [[-1050, 760, 90], [-700, 640, 70], [700, 700, 70], [1080, 560, 90], [-2100, 520, 80], [2100, 600, 80]]) {
+    for (const cx0 of [0, 4200]) { // two great temple ruins along the wide arena
+      const X2 = (x) => X(x + cx0);
+      ctx.beginPath(); ctx.moveTo(X2(-1500), Y(0));
+      [[-1500, 120], [-1200, 120], [-1200, 220], [-900, 220], [-900, 300], [-520, 300], [-520, 420]].forEach(([x, y]) => ctx.lineTo(X2(x), Y(y)));
+      for (let a = 0; a <= 1; a += 0.05) { const ang = Math.PI * (1 - a); const k = a > 0.58 && a < 0.74 ? (a < 0.66 ? 0.6 : 0.45) * 0.65 : 1; ctx.lineTo(X2(Math.cos(ang) * 520), Y(420 + Math.sin(ang) * 400 * k)); }
+      [[520, 420], [520, 300], [900, 300], [900, 220], [1200, 220], [1200, 120], [1500, 120], [1500, 0]].forEach(([x, y]) => ctx.lineTo(X2(x), Y(y)));
+      ctx.closePath(); ctx.fill();
+    }
+    for (const [x, h, w] of [[-1050, 760, 90], [-700, 640, 70], [700, 700, 70], [1080, 560, 90], [-2100, 520, 80], [2100, 600, 80], [3300, 680, 80], [5200, 600, 90], [-3200, 560, 80]]) {
       ctx.fillRect(X(x - w / 2), Y(h), w * z, h * z);
       ctx.beginPath(); ctx.moveTo(X(x - w / 2 - 10), Y(h)); ctx.lineTo(X(x), Y(h + 70)); ctx.lineTo(X(x + w / 2 + 10), Y(h)); ctx.fill();
-    }
-  }
-  { // colonnade: columns along the back of the arena, some broken, with rim light from each side
-    const { ox, z } = L(0.6), X = (x) => ox + x * z, Y = (y) => hy - y * z;
-    for (let i = -9; i <= 9; i++) {
+    } }
+  { const { ox, z } = L(0.6), X = (x) => ox + x * z, Y = (y) => hy - y * z;
+    for (let i = -12; i <= 14; i++) {
       const x = i * 380 + 190, rr = S.rng(300 + i), broken = rr() < 0.4, h = broken ? 260 + rr() * 260 : 640, w = 70;
+      const sx = X(x); if (sx < -300 || sx > Wd + 300) continue;
       ctx.fillStyle = '#06060f';
-      ctx.fillRect(X(x - w / 2 - 14), Y(34), (w + 28) * z, 34 * z);             // base
-      ctx.beginPath(); ctx.moveTo(X(x - w / 2), Y(30));                        // shaft (broken = jagged top)
+      ctx.fillRect(X(x - w / 2 - 14), Y(34), (w + 28) * z, 34 * z);
+      ctx.beginPath(); ctx.moveTo(X(x - w / 2), Y(30));
       if (broken) { ctx.lineTo(X(x - w / 2), Y(h)); ctx.lineTo(X(x - 10), Y(h + 40)); ctx.lineTo(X(x + 8), Y(h - 25)); ctx.lineTo(X(x + w / 2), Y(h + 20)); }
       else { ctx.lineTo(X(x - w / 2), Y(h)); ctx.lineTo(X(x + w / 2), Y(h)); }
       ctx.lineTo(X(x + w / 2), Y(30)); ctx.closePath(); ctx.fill();
-      if (!broken) { ctx.fillRect(X(x - w / 2 - 18), Y(h + 34), (w + 36) * z, 34 * z); }  // capital
-      if (!broken && i < 9) { // lintel / broken arch to the next column
-        const r2 = S.rng(500 + i); if (r2() < 0.55) { ctx.fillRect(X(x - w / 2 - 18), Y(h + 70), (380 * (0.45 + r2() * 0.6)) * z, 36 * z); }
-      }
-      ctx.save(); ctx.globalCompositeOperation = 'lighter'; // rim light on the edge that faces the arena centre
-      ctx.fillStyle = sideTint(x, warm, viol, 0.55);
-      const edge = x < 0 ? x + w / 2 - 6 : x - w / 2; ctx.fillRect(X(edge), Y(broken ? h - 20 : h), 6 * z, ((broken ? h - 20 : h) - 30) * z);
+      if (!broken) ctx.fillRect(X(x - w / 2 - 18), Y(h + 34), (w + 36) * z, 34 * z);
+      if (!broken) { const r2 = S.rng(500 + i); if (r2() < 0.55) ctx.fillRect(X(x - w / 2 - 18), Y(h + 70), (380 * (0.45 + r2() * 0.6)) * z, 36 * z); }
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = sideTint(x - CAMV.x * 0.6, warm, viol, 0.55);
+      const edge = x < CAMV.x * 0.6 ? x + w / 2 - 6 : x - w / 2; ctx.fillRect(X(edge), Y(broken ? h - 20 : h), 6 * z, ((broken ? h - 20 : h) - 30) * z);
       ctx.restore();
-    }
-  }
+    } }
 }
 function drawGround(t, warm, viol) {
   ctx.fillStyle = '#06060c'; ctx.fillRect(-8000, 0, 16000, 4000);
   const g = ctx.createLinearGradient(0, 0, 0, 900);
   g.addColorStop(0, 'rgba(44,40,74,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
   ctx.fillStyle = g; ctx.fillRect(-8000, 0, 16000, 900);
-  // temple floor tiles in perspective
   ctx.strokeStyle = 'rgba(140,130,200,0.08)'; ctx.lineWidth = 2;
   for (let k = 1; k < 14; k++) { const y = Math.pow(k, 1.7) * 9; ctx.beginPath(); ctx.moveTo(-8000, y); ctx.lineTo(8000, y); ctx.stroke(); }
   for (let i = -40; i <= 40; i++) { ctx.beginPath(); ctx.moveTo(i * 180, 0); ctx.lineTo(i * 180 * 4, 900); ctx.stroke(); }
-  // horizon rim light: warm on the light side, violet on the void side
   ctx.save(); ctx.globalCompositeOperation = 'lighter';
-  const hl = ctx.createLinearGradient(-1500, 0, 1500, 0);
+  const hl = ctx.createLinearGradient(CAMV.x - 1500, 0, CAMV.x + 1500, 0);
   hl.addColorStop(0, `rgba(255,236,190,${0.2 + 0.5 * warm})`); hl.addColorStop(0.5, 'rgba(180,170,255,0.18)'); hl.addColorStop(1, `rgba(150,70,255,${0.2 + 0.5 * viol})`);
   ctx.fillStyle = hl; ctx.fillRect(-8000, -2, 16000, 4);
   ctx.restore();
-  // fallen column pieces on the arena floor (away from the fighters' start marks)
-  for (const [x, len, rot] of [[-1250, 260, 0.05], [1300, 220, -0.08], [-2300, 300, 0.02], [2250, 280, -0.03], [-60, 90, 0.3]]) {
+  for (const [x, len, rot] of [[-1500, 260, 0.05], [2850, 220, -0.08], [-2600, 300, 0.02], [3400, 280, -0.03], [-60, 90, 0.3], [650, 70, -0.2], [1750, 110, 0.15]]) {
     ctx.save(); ctx.translate(x, -28); ctx.rotate(rot); ctx.fillStyle = '#05050b';
     ctx.fillRect(-len / 2, -28, len, 56); ctx.beginPath(); ctx.ellipse(len / 2, 0, 12, 28, 0, 0, TAU); ctx.fill();
-    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = sideTint(x, warm, viol, 0.35); ctx.fillRect(-len / 2, -28, len, 3);
+    ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = sideTint(x - CAMV.x, warm, viol, 0.35); ctx.fillRect(-len / 2, -28, len, 3);
     ctx.restore();
   }
 }
@@ -184,79 +650,109 @@ function slam(t, str, x, y, size, color, t0, t1, font, glow) {
   ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillText(str, 0, -size * 0.03);
   ctx.restore();
 }
+function nameCard(t, name, power, color, t0, t1, right, glow) {
+  if (t < t0 || t > t1) return;
+  const u = clamp((t - t0) / 0.3, 0, 1), a = Math.min(1, (t1 - t) / 0.3), slide = (1 - ease.out(u)) * 400 * (right ? 1 : -1);
+  const x = right ? Wd - 70 : 70;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(slide, 0); ctx.textAlign = right ? 'right' : 'left';
+  ctx.fillStyle = rgba(color, 0.9); ctx.fillRect(right ? x - 520 : x, 1508, 520, 8);
+  ctx.font = 'italic 900 150px "Inter Display", sans-serif'; ctx.lineWidth = 22; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round';
+  ctx.strokeText(name, x, 1470); ctx.shadowColor = glow || color; ctx.shadowBlur = 40; ctx.fillStyle = color; ctx.fillText(name, x, 1470);
+  ctx.shadowBlur = 0; ctx.font = '800 44px "Inter Display", sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(power, x, 1580);
+  ctx.restore();
+}
+
+// ======================================================================== impact frames (anime: flat colour + silhouettes)
+function impactFrame(t, sw, sv) {
+  for (const [t0, dur, mode] of IMPACTS) if (t >= t0 && t < t0 + dur) {
+    const bg = { white: '#FFFFFF', invert: '#000000', violet: '#6A1BFF', gold: '#FFE08A' }[mode], fg = mode === 'invert' ? '#FFFFFF' : '#000000';
+    screenXform(); ctx.fillStyle = bg; ctx.fillRect(0, 0, Wd, Hd);
+    worldXform([0, 0, 0]);
+    for (const [s, vis] of [[sw, 1], [sv, sampleValue(VIS_V, t)]]) if (vis > 0.5) S.drawSilhouette(ctx, worldJoints(s), s.pose, fg, 4);
+    screenXform();
+    const r = S.rng(Math.floor(t0 * 100)); ctx.strokeStyle = fg; ctx.lineCap = 'round';
+    for (let i = 0; i < 40; i++) { const a = r() * TAU, r0 = 350 + r() * 300, r1 = r0 + 500 + r() * 700; ctx.lineWidth = 3 + r() * 8;
+      ctx.beginPath(); ctx.moveTo(Wd / 2 + Math.cos(a) * r0, Hd / 2 + Math.sin(a) * r0); ctx.lineTo(Wd / 2 + Math.cos(a) * r1, Hd / 2 + Math.sin(a) * r1); ctx.stroke(); }
+    return true;
+  }
+  return false;
+}
 
 // ======================================================================== the frame
-function debris(t, t0, x, seed) { // rock chunks thrown up from the floor by an aura burst
-  S.burst(ctx, t, { t0, n: 14, life: 1.6, seed,
-    spawn: (r) => ({ x: x + (r() - 0.5) * 360, y: -6, vx: (r() - 0.5) * 500, vy: -500 - r() * 700, g: 1500, s: 8 + r() * 16, rot: r() * 6, sp: (r() - 0.5) * 12 }),
-    draw: (c, p, age, u) => { if (p.y > 0) return; c.save(); c.translate(p.x, p.y); c.rotate(p.rot + p.sp * age); c.fillStyle = '#0b0a14';
-      c.fillRect(-p.s, -p.s * 0.7, p.s * 2, p.s * 1.4); c.restore(); } });
+function ghosts(t, who) { // afterimages while moving at super speed
+  for (const [t0, t1, w] of AFTER) if (w === who && t >= t0 && t <= t1 + 0.15) {
+    for (let k = 4; k >= 1; k--) { const tk = t - k * 0.035; if (tk < t0) continue;
+      const s = st(who, tk);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      S.drawSilhouette(ctx, worldJoints(s), s.pose, rgba(who === 'W' ? [255, 236, 190] : [150, 80, 255], 0.28 * (1 - k / 5)), 2);
+      ctx.restore(); }
+  }
 }
-function drawEffectsBack(t, ww, wv, Z) {
-  S.divineAura(ctx, ww, t, sampleValue(AURA_W, t), Z, false, 7);
-  S.voidAura(ctx, wv, t, sampleValue(AURA_V, t), Z, false, 8);
-  F.voidImplode(ctx, t, { t0: B.burst, dur: 1.0, x: VX, y: -320, r: 520, seed: 8, zoom: Z }); // behind VOID's body
-  F.auraClash(ctx, t, { t0: B.burst, t1: B.end1 + 0.5, x: (tt) => 30 * Math.sin(tt * 3.1) + 14 * Math.sin(tt * 7.3), y: -500, h: 2600, seed: 3, zoom: Z });
-}
-function drawEffectsFront(t, ww, wv, Z) {
-  S.divineAura(ctx, ww, t, sampleValue(AURA_W, t), Z, true, 7);
-  S.voidAura(ctx, wv, t, sampleValue(AURA_V, t), Z, true, 8);
-  F.lightBurst(ctx, t, { t0: B.burst, dur: 1.1, x: WX, y: -320, r: 900, n: 26, seed: 5, zoom: Z });
-  F.dust(ctx, t, { t0: B.burst, x: WX, n: 14, w: 300, color: [200, 190, 170], seed: 2 });
-  F.dust(ctx, t, { t0: B.burst, x: VX, n: 14, w: 300, color: [90, 50, 140], seed: 3 });
-  debris(t, B.burst, WX, 11); debris(t, B.burst, VX, 12);
-  F.sparks(ctx, t, { t0: B.burst, x: 0, y: -420, n: 50, speed: 1400, color: [255, 250, 230], seed: 4 });
-  F.sparks(ctx, t, { t0: B.burst + 0.03, x: 0, y: -420, n: 40, speed: 1200, color: [170, 90, 255], seed: 6 });
-}
-
 window.renderFrame = function (t) {
   CAMV = camAt(t);
   const sh = shakeAt(t), Z = CAMV.z;
-  const sw = breathe(stW(t), t, 1.2, 0), sv = breathe(stV(t), t, 1.2, 1.7);
+  const sw = breathe(st('W', t), t, t > B.boom ? 3 : 1.2, 0), sv = breathe(st('V', t), t, 1.2, 1.7);
   const ww = worldJoints(sw), wv = worldJoints(sv);
-  const warm = sampleValue(WARM, t), viol = sampleValue(VIOL, t);
-  const auraW = sampleValue(AURA_W, t), auraV = sampleValue(AURA_V, t);
+  const warm = sampleValue(WARM, t), viol = sampleValue(VIOL, t), visV = sampleValue(VIS_V, t);
+  let auraW = sampleValue(AURA_W, t), auraV = sampleValue(AURA_V, t);
+  if (t > 95.3 && t < 96.6) auraV *= 0.5 + 0.5 * Math.sin(t * 37);
+  if (t > B.halo && t < 119.8) auraW *= 0.5 + 0.5 * Math.sin(t * 31);
+  const eyeW = sampleValue(EYE_W, t), eyeV = sampleValue(EYE_V, t);
+  const live = EV.filter((e) => t >= e.t0 && t <= e.t1);
 
   screenXform(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   drawSky(t, warm, viol);
   worldXform(sh);
   drawGround(t, warm, viol);
-  // glossy floor reflection
-  ctx.save(); ctx.scale(1, -1); ctx.globalAlpha = 0.08;
-  S.drawFighter(ctx, VOID, sv, { zoom: Z, aura: auraV * 0.7, noEyes: true }); S.drawFighter(ctx, WHITE, sw, { zoom: Z, aura: auraW * 0.7, noEyes: true });
+  ctx.save(); ctx.scale(1, -1); ctx.globalAlpha = 0.08 * visV;
+  S.drawFighter(ctx, VOID, sv, { zoom: Z, aura: auraV * 0.7, noEyes: true }); ctx.globalAlpha = 0.08;
+  S.drawFighter(ctx, WHITE, sw, { zoom: Z, aura: auraW * 0.7, noEyes: true });
   ctx.restore();
-  drawEffectsBack(t, ww, wv, Z);
-  S.drawFighter(ctx, VOID, sv, { zoom: Z, aura: auraV, eyeGlow: sampleValue(EYE_V, t), profile: PROFILE });
-  S.drawFighter(ctx, WHITE, sw, { zoom: Z, aura: auraW, eyeGlow: sampleValue(EYE_W, t), profile: PROFILE });
-  drawEffectsFront(t, ww, wv, Z);
+  live.forEach((e) => e.back && e.draw(t, Z));
+  S.divineAura(ctx, ww, t, auraW, Z, false, 7);
+  F.lightWings(ctx, ww, t, sampleValue(WINGS, t), Z);
+  ctx.save(); ctx.globalAlpha = visV; S.voidAura(ctx, wv, t, auraV, Z, false, 8); ctx.restore();
+  ghosts(t, 'W'); ghosts(t, 'V');
+  if (visV > 0.01) { ctx.save(); ctx.globalAlpha = visV; S.drawFighter(ctx, VOID, sv, { zoom: Z, aura: auraV, eyeGlow: Math.max(0.01, eyeV), profile: PROFILE, noEyes: eyeV < 0.05 }); ctx.restore(); }
+  S.drawFighter(ctx, WHITE, sw, { zoom: Z, aura: auraW, eyeGlow: Math.max(0.01, eyeW), profile: PROFILE, noEyes: eyeW < 0.05 });
+  S.divineAura(ctx, ww, t, auraW, Z, true, 7);
+  ctx.save(); ctx.globalAlpha = visV; S.voidAura(ctx, wv, t, auraV, Z, true, 8); ctx.restore();
+  live.forEach((e) => !e.back && e.draw(t, Z));
 
   screenXform();
+  if (impactFrame(t, sw, sv)) return;
   for (const [t0, a, dur] of FLASHES) if (t >= t0 && t < t0 + dur) {
     ctx.fillStyle = `rgba(255,255,255,${a * Math.pow(1 - (t - t0) / dur, 2)})`; ctx.fillRect(0, 0, Wd, Hd); }
-  // darkness (hook): only the eyes shine through, looking straight at each other
+  F.speedLines(ctx, t, { t0: B.pan, t1: B.pan + 0.35, horizontal: true, n: 70, seed: 2 }, Wd, Hd);
+  for (const [t0, t1, sd] of [[9.15, 9.55, 3], [23.5, 27.4, 4], [30.8, 31.0, 5], [39.35, 39.8, 6], [44.6, 45.0, 7], [50.85, 51.2, 8], [70.8, 72.9, 9], [81.2, 81.5, 10], [82.4, 82.7, 11], [83.6, 83.9, 12], [89.0, 89.3, 13], [B.abyss, 116.8, 14]])
+    F.speedLines(ctx, t, { t0, t1, x: Wd / 2, y: Hd * 0.45, n: 50, seed: sd }, Wd, Hd);
   const dk = sampleValue(DARK, t);
   if (dk > 0) {
     ctx.fillStyle = `rgba(0,0,0,${dk})`; ctx.fillRect(0, 0, Wd, Hd);
     worldXform(sh);
-    const eW = sampleValue(EYE_W, t), eV = sampleValue(EYE_V, t);
-    // soft light the eyes throw on the dark head, so they read clearly in the black hook
-    if (eW > 0.1) S.glowOrb(ctx, ww.H[0] + 30 * ww.sx, ww.H[1], 70, '#FFFFFF', 0.35 * dk * Math.min(1, eW));
-    if (eV > 0.1) S.glowOrb(ctx, wv.H[0] + 30 * wv.sx, wv.H[1], 70, '#9B4DFF', 0.45 * dk * Math.min(1, eV));
-    S.eyes(ctx, ww, WHITE.color, `rgba(255,255,255,${eW > 0.1 ? dk : 0})`, Z, eW, PROFILE);
-    S.eyes(ctx, wv, '#9B4DFF', eV > 0.1 ? VOID.eye : 'rgba(0,0,0,0)', Z, eV, PROFILE);
-    // the void starts pulling in light just before the burst
-    if (t > 0.65 && t < B.burst) { ctx.save(); ctx.globalAlpha = dk * clamp((t - 0.65) / 0.3, 0, 1);
-      S.voidAura(ctx, wv, t, 0.6, Z, true, 8); ctx.restore(); }
+    if (t < 10) { // hook: both pairs of eyes, looking straight at each other
+      if (eyeW > 0.1) S.glowOrb(ctx, ww.H[0] + 30 * ww.sx, ww.H[1], 70, '#FFFFFF', 0.35 * dk * Math.min(1, eyeW));
+      if (eyeV > 0.1) S.glowOrb(ctx, wv.H[0] + 30 * wv.sx, wv.H[1], 70, '#9B4DFF', 0.45 * dk * Math.min(1, eyeV));
+      S.eyes(ctx, ww, WHITE.color, `rgba(255,255,255,${eyeW > 0.1 ? dk : 0})`, Z, eyeW, PROFILE);
+      if (t > 0.65 && t < B.burst) { ctx.save(); ctx.globalAlpha = dk * clamp((t - 0.65) / 0.3, 0, 1); S.voidAura(ctx, wv, t, 0.6, Z, true, 8); ctx.restore(); }
+    }
+    if (eyeV > 0.1) S.eyes(ctx, wv, '#9B4DFF', VOID.eye, Z, eyeV, PROFILE); // the ending keeps only the winner's eyes
     screenXform();
   }
-  // vignette
   const vg = ctx.createRadialGradient(Wd / 2, Hd / 2, Hd * 0.3, Wd / 2, Hd / 2, Hd * 0.75);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, Wd, Hd);
-  // titles
   slam(t, 'LIGHT', 320, 330, 180, '#FFFFFF', B.title, 2.85, null, '#FFE3A0');
   slam(t, 'VS', 540, 470, 110, '#FFFFFF', B.title + 0.15, 2.85);
   slam(t, 'VOID', 780, 600, 190, '#B57BFF', B.title + 0.3, 2.85, null, '#7A2BFF');
+  nameCard(t, 'WHITE', 'DIVINE LIGHT', '#FFFFFF', B.introW - 0.05, B.pan, false, '#FFE3A0');
+  nameCard(t, 'VOID', 'VOID MANIPULATION', '#B57BFF', B.introV + 0.15, 8.05, true, '#7A2BFF');
+  slam(t, 'FIGHT!', 540, 560, 230, '#FFFFFF', B.fight, 9.15);
+  slam(t, "HEAVEN'S", 540, 300, 120, '#FFF1C8', 93.0, 94.6, null, '#FFD36B');
+  slam(t, 'JUDGMENT', 540, 430, 130, '#FFF1C8', 93.15, 94.6, null, '#FFD36B');
+  slam(t, 'ABYSS', 540, 300, 130, '#C9A0FF', B.abyss + 0.05, 114.8, null, '#7A2BFF');
+  slam(t, 'COLLAPSE', 540, 440, 130, '#C9A0FF', B.abyss + 0.2, 114.8, null, '#7A2BFF');
+  slam(t, 'VOID WINS!', 540, 380, 150, '#C9A0FF', B.win + 0.2, 126.0, null, '#7A2BFF');
 };
 renderFrame(0);
 </script></body></html>

@@ -80,6 +80,12 @@
     victory: P(-6, [166, 176], [-26, -10], [18, 5], [-18, -5]),
     frozenPose: P(10, [70, 150], [-10, 140], [30, 8], [-30, -12]),
     airGuard: P(12, [70, 160], [30, 165], [60, 10], [-20, -60]),
+    // EP2 additions: one-sided poses that read clearly in side view
+    flare: P(8, [95, 100], [-60, -80], [36, 10], [-36, -16], OPEN),       // front palm pushed at the opponent
+    skyPoint: P(-4, [176, 180], [-30, -12], [24, 8], [-24, -8], OPEN),    // one hand straight up (summon)
+    flyPose: P(55, [-50, -70], [-62, -80], [24, 12], [-14, -26]),         // flying, arms swept back
+    slashR: P(30, [118, 96], [-46, -70], [52, 10], [-44, -20], OPEN),     // blade-hand slash forward
+    crouch: P(26, [70, 150], [20, 155], [84, -30], [-30, -90]),
   };
   function lerpPose(a, b, t) {
     const L = (x, y) => [lerp(x[0], y[0], t), lerp(x[1], y[1], t)];
