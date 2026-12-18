@@ -107,6 +107,8 @@
       this.fx.endFrame();
       if (!this.intensityLog) this.intensityLog = [];
       while (this.intensityLog.length * 0.25 <= this.realTime) this.intensityLog.push(this.intensity());
+      if (!this.phaseAt) this.phaseAt = {};
+      if (this.phase && this.phaseAt[this.phase] == null) this.phaseAt[this.phase] = this.realTime; // ใช้วางท่อนเพลง
       this.cam.update(gdt);
       this.hud.update(dt);
       if (this.realTime >= this.opts.duration) this.finished = true;

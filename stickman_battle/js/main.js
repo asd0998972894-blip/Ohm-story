@@ -168,7 +168,7 @@
     events() { return App.B.sfx.events; },
     async audio(withMusic) {
       const B = App.B;
-      return SB.Audio.renderOffline(B.sfx.events, B.opts.duration, withMusic, (t) => B.intensityAt(t));
+      return SB.Audio.renderOffline(B.sfx.events, B.opts.duration, withMusic, (t) => B.intensityAt(t), B.phaseAt || {});
     },
   };
 

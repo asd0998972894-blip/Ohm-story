@@ -213,61 +213,11 @@
   S.step = (ac, out, t, o) => { nz(ac, out, t, 0.05, 0.12 * (o.power || 1), 'lowpass', 500, 200, 0.8); };
   S.flick = (ac, out, t, o) => { osc(ac, out, t, 'sine', 900, 300, 0.06, 0.5); nz(ac, out, t, 0.03, 0.5, 'highpass', 3000, 3000, 1); S.heavy(ac, out, t + 0.02, { power: 0.8 }); void o; };
 
-  // ---------- เพลงต่อสู้ (สังเคราะห์เอง ใช้เชิงพาณิชย์ได้) ----------
-  // 160 BPM คีย์ E minor คอร์ด i–VI–VII–V (Em C D B)
-  // intensityAt(t) = 0..1 : เบา (ช่วงพัก) -> เต็มวง (ช่วงบู๊/ท่าไม้ตาย)
-  SB.scheduleMusic = function (ac, out, t0, t1, intensityAt, startStep) {
-    const bpm = 160, beat = 60 / bpm, s16 = beat / 4;
-    const roots = [41.2, 32.7, 36.7, 30.87];            // E1 C1 D1 B0
-    const chords = [[0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 4, 7]]; // m, M, M, M
-    const riff = [0, 0, 12, 0, 0, 10, 0, 7, 0, 0, 12, 0, 15, 12, 10, 7]; // เบส 16 จังหวะย่อย
-    const arp = [0, 7, 12, 15, 12, 7, 19, 12];
-    const semi = (f, n) => f * Math.pow(2, n / 12);
-    let step = startStep || 0;
-    let t = t0;
-    while (t < t1) {
-      const bar = Math.floor(step / 16), i = step % 16;
-      const ci = Math.floor(bar / 2) % 4;                   // เปลี่ยนคอร์ดทุก 2 ห้อง
-      const root = roots[ci], ch = chords[ci];
-      const k = SB.clamp(intensityAt ? intensityAt(t) : 0.7, 0, 1);
-      // ---- กลอง ----
-      const kickHit = i % 4 === 0 || (k > 0.55 && (i === 7 || i === 10)) || (k > 0.85 && i === 14);
-      if (kickHit) { osc(ac, out, t, 'sine', 150, 42, 0.2, 0.55 + 0.2 * k); nz(ac, out, t, 0.012, 0.18, 'highpass', 3000, 3000, 0.7); }
-      if (k > 0.25 && (i === 4 || i === 12)) { nz(ac, out, t, 0.16, 0.3, 'bandpass', 1900, 1100, 0.7); osc(ac, out, t, 'triangle', 230, 150, 0.09, 0.16); }
-      if (k > 0.75 && i === 15 && bar % 2 === 1) nz(ac, out, t, 0.08, 0.18, 'bandpass', 2000, 1500, 0.8);
-      if (k > 0.35) nz(ac, out, t, 0.025, (i % 2 ? 0.035 : 0.07) * (0.6 + k), 'highpass', 8500, 8500, 0.7);
-      if (k > 0.6 && bar % 8 === 0 && i === 0) nz(ac, out, t, 1.4, 0.16, 'highpass', 5000, 3000, 0.5);   // crash
-      if (k > 0.8 && bar % 4 === 3 && i >= 12) osc(ac, out, t, 'sine', 180 - (i - 12) * 25, 70, 0.14, 0.32); // tom fill
-      // ---- เบส ----
-      if (k > 0.15 && (k > 0.5 || i % 2 === 0)) {
-        const x = ac.createOscillator(); x.type = 'sawtooth'; x.frequency.value = semi(root, riff[i]) * 2;
-        const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(250 + k * 900, t); f.frequency.exponentialRampToValueAtTime(180, t + s16 * 1.6); f.Q.value = 6;
-        const g = env(ac, t, 0.004, 0.13, s16 * 1.7);
-        x.connect(f); f.connect(g); g.connect(out); x.start(t); x.stop(t + s16 * 2);
-      }
-      // ---- อาร์เปจจิโอลีด (ช่วงดุเดือด) ----
-      if (k > 0.6 && i % 2 === 0) {
-        const n = arp[(i / 2) % 8] + (ch[1] === 3 ? 0 : arp[(i / 2) % 8] === 15 ? 1 : 0);
-        const x = ac.createOscillator(); x.type = 'square'; x.frequency.value = semi(root, n) * 16;
-        const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1600 + k * 1800;
-        const g = env(ac, t, 0.003, 0.035 * k, s16 * 1.8);
-        x.connect(f); f.connect(g); g.connect(out); x.start(t); x.stop(t + s16 * 2);
-      }
-      // ---- แพดคอร์ด (ทุกห้อง) ----
-      if (i === 0) {
-        for (const n of ch) for (const d of [1, 1.006]) {
-          const x = ac.createOscillator(); x.type = 'sawtooth'; x.frequency.value = semi(root, n) * 8 * d;
-          const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700 + k * 500;
-          const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.018 + 0.012 * (1 - k), t + 0.25); g.gain.linearRampToValueAtTime(0.0001, t + beat * 4);
-          x.connect(f); f.connect(g); g.connect(out); x.start(t); x.stop(t + beat * 4 + 0.05);
-        }
-      }
-      t += s16; step++;
-    }
-    return step;
-  };
+  // เพลงประกอบอยู่ใน music.js (SB.scheduleSong) ใช้ตัวช่วยชุดนี้ร่วมกัน
+  SB.audioKit = { env, osc, nz, noise };
 
   // ---------- เส้นทางสัญญาณ (master) ----------
+  const MUSIC_VOL = 0.62;   // ความดังเพลงเทียบกับ SFX (0.8)
   function buildMaster(ac) {
     const bus = ac.createGain(); bus.gain.value = 0.8;
     const comp = ac.createDynamicsCompressor();
@@ -279,7 +229,7 @@
     conv.buffer = ir;
     const wet = ac.createGain(); wet.gain.value = 0.16;
     bus.connect(comp); bus.connect(conv); conv.connect(wet); wet.connect(comp);
-    const musicBus = ac.createGain(); musicBus.gain.value = 0.38; musicBus.connect(comp);
+    const musicBus = ac.createGain(); musicBus.gain.value = MUSIC_VOL; musicBus.connect(comp);
     comp.connect(ac.destination);
     return { bus, musicBus, comp };
   }
@@ -315,24 +265,27 @@
     tickMusic() {
       if (!this.ac || !this.music || !this.enabled || this.B.paused) { this._musicUntil = null; return; }
       const now = this.ac.currentTime;
-      if (this._musicUntil == null || this._musicUntil < now) { this._musicUntil = now + 0.05; this._step = 0; }
+      if (this._musicUntil == null || this._musicUntil < now) {
+        this._musicUntil = now + 0.05;
+        this._off = now + 0.05 - this.B.realTime;   // ผูกเวลาเพลงกับเวลาในคลิป
+        this._step = null;
+      }
       if (this._musicUntil - now < 1) {
-        const k = this.B.intensity();
-        this._step = SB.scheduleMusic(this.ac, this.musicBus, this._musicUntil, this._musicUntil + 1.5, () => k, this._step);
+        this._step = SB.scheduleSong(this.ac, this.musicBus, this._musicUntil, this._musicUntil + 1.5, this.B.phaseAt || {}, this._step, this._off);
         this._musicUntil += 1.5;
       }
     }
     setMusic(on) { this.music = on; if (!on && this.musicBus) { /* เพลงที่จองไว้จะจบเองใน 2 วินาที */ } }
 
     // เรนเดอร์เสียงทั้งคลิปแบบออฟไลน์ -> WAV (base64)
-    static async renderOffline(events, duration, withMusic, intensityAt) {
+    static async renderOffline(events, duration, withMusic, intensityAt, phaseAt) {
       const sr = 48000;
       const ac = new OfflineAudioContext(2, Math.ceil(sr * (duration + 0.5)), sr);
       const m = buildMaster(ac);
       for (const e of events) if (SB.SFX[e.name] && e.t < duration) SB.SFX[e.name](ac, m.bus, Math.max(0, e.t) + 0.001, e.o || {});
       if (withMusic) {
-        SB.scheduleMusic(ac, m.musicBus, 0, duration, intensityAt);
-        m.musicBus.gain.setValueAtTime(0.38, Math.max(0, duration - 2.5));
+        SB.scheduleSong(ac, m.musicBus, 0, duration, phaseAt || {}, 0, 0);
+        m.musicBus.gain.setValueAtTime(MUSIC_VOL, Math.max(0, duration - 2.5));
         m.musicBus.gain.linearRampToValueAtTime(0.0001, duration);   // เพลงค่อย ๆ จางตอนจบ
       }
       const buf = await ac.startRendering();
