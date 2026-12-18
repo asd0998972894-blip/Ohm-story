@@ -88,6 +88,52 @@ export function walk(t, { speed = 1.1, amount = 1, run = false } = {}) {
   return amount >= 1 ? pose : blendPose({}, pose, amount);
 }
 
+// Blocky walks measured from the reference video (docs/research/2026-12-18_reference_video_breakdown.md):
+// legs swing straight from the hip (almost no knee), arms swing straight from the shoulder (~45°, no elbow),
+// one full cycle ≈ 0.8 s (1.25 cycles/s), very small bob, slight side sway.
+//   style 'blocky'  : the classic walk
+//   style 'swagger' : cool walk: right hand rests on the shoulder (holding a sword/bag), chest out, side sway
+//   style 'slow'    : slow determined walk ("ช้าๆ"), smaller swing, head a little down
+// phase (0..1) shifts the cycle so two people walking together are not in step.
+export function walkBlocky(t, { style = 'blocky', speed, amount = 1, phase = 0 } = {}) {
+  const sp = speed ?? (style === 'slow' ? 0.75 : style === 'swagger' ? 1.1 : 1.25);
+  const p = (t * sp + phase) * Math.PI * 2;
+  const s = Math.sin(p), c = Math.cos(p);
+  const leg = style === 'slow' ? 0.42 : 0.6, arm = style === 'slow' ? 0.5 : 0.8;
+  const pose = {
+    hipL: [s * leg, 0, 0.02], hipR: [-s * leg, 0, -0.02],
+    kneeL: [Math.max(0, -c) * 0.12, 0, 0], kneeR: [Math.max(0, c) * 0.12, 0, 0],
+    footL: [-s * 0.15, 0, 0], footR: [s * 0.15, 0, 0],
+    shoulderL: [-s * arm, 0, 0.07], shoulderR: [s * arm, 0, -0.07],
+    elbowL: [-0.05, 0, 0], elbowR: [-0.05, 0, 0],
+    torso: [0.02, s * 0.05, c * 0.025], head: [0, -s * 0.03, 0],
+    hipsY: -Math.abs(c) * 0.04 + 0.02,
+  };
+  if (style === 'swagger') {
+    Object.assign(pose, {
+      shoulderR: [-2.6, 0.25, -0.35], elbowR: [-1.9, 0, 0],            // hand on the shoulder
+      torso: [-0.06, s * 0.08, c * 0.06], head: [-0.08, -s * 0.05, -c * 0.03],
+      hipsY: -Math.abs(c) * 0.06 + 0.02,
+    });
+  }
+  if (style === 'slow') { pose.head = [0.1, 0, 0]; pose.torso = [0.06, s * 0.03, 0]; }
+  return amount >= 1 ? pose : blendPose({}, pose, amount);
+}
+
+// Floating / flying (the astronaut in the reference): legs dangle, one arm up, slow bob.
+// Move the character's root up and down with floatBob(t).
+export function floatPose(t, { amount = 1 } = {}) {
+  const w = Math.sin(t * 2.2);
+  const pose = {
+    hipL: [-0.25 + w * 0.08, 0, 0.08], hipR: [0.1 - w * 0.08, 0, -0.08], kneeL: [0.5, 0, 0], kneeR: [0.3, 0, 0],
+    footL: [0.4, 0, 0], footR: [0.4, 0, 0],
+    shoulderR: [-0.2, 0, -2.5 + w * 0.1], elbowR: [-0.3, 0, 0], shoulderL: [0.1, 0, 0.5 - w * 0.1], elbowL: [-0.3, 0, 0],
+    torso: [-0.05, 0, w * 0.04], head: [-0.1, 0, 0],
+  };
+  return amount >= 1 ? pose : blendPose({}, pose, amount);
+}
+export const floatBob = (t, height = 0.35) => Math.sin(t * 2.2) * height;
+
 // Automatic blinks every few seconds (deterministic).
 export function isBlinking(t, seed = 0) {
   const period = 3.3 + (seed % 3) * 0.4;

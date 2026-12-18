@@ -24,7 +24,9 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 | `lib/wheel.js` | **วงล้อสุ่ม 3D** 8 ช่อง (`createWheel`) มีภาษาไทย + อีโมจิ ช่องหายากสีทอง ไฟรอบวง และเข็มที่กระดิกเมื่อผ่านหมุด; วงทั้ง 5 ของซีรีส์อยู่ใน `BATTLE_WHEELS`; ใช้ `stopAngle()` + `spinAngle()` กำหนดว่าจะหยุดที่ช่องไหน |
 | `lib/forms.js` | **ชุดแปลงร่าง** (เพิ่มชิ้นส่วนอย่างเดียว ไม่แตะหน้า ผม หรือชุดของโอม): `dragonKit` (เขา ปีก หาง), `robotKit`, `createAura` (ไฟ/น้ำที่มือและเท้า), `bananaKit`, `hammerKit`, `phoenixKit`, `wolfKit`, `createBurst` (แฟลชตอนแปลงร่าง), `createOrb`, `createParticles` |
 | `lib/arena.js` | ลานต่อสู้หินตอนพลบค่ำ สไตล์ Toon World (สร้างจาก `toonworld.js`) มีเสาและคบไฟ ป่าสน ภูเขา (`createArena`) ใช้ซ้ำทุกตอนของซีรีส์ |
-| `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma) |
+| `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma), ข้อความกลางจอทีละวลี `createCaptions` (คำสำคัญใน `*ดอกจัน*` เป็นสีเหลือง), ป้ายระดับ `rarityBadge` |
+| `lib/stage.js` → สีภาพ/กล้อง | สีภาพตามอารมณ์ `gradeAt` / `colorGrade` (`normal` `bw` `fail` `success` `flashback` + แฟลชขาว + มืดลง), วาด HUD หลังเกรดสี `addHudPass`, ท่ากล้อง `MOVES` (`heroWalk` `followBehind` `pairWalk` `tiltReveal` `droneOut` `droneIn`) + `setCam` |
+| `lib/actions.js` → เดินแบบบล็อก | `walkBlocky(t, { style: 'blocky' \| 'swagger' \| 'slow', phase })`, ลอย `floatPose` + `floatBob` ตัวอย่างรวม: `shots/test_reference_techniques.js` |
 | `lib/stage.js` → `setViews()` | **แบ่งจอ**: เรนเดอร์หลายกล้องในเฟรมเดียว และขยับขนาดแต่ละช่องได้ทุกเฟรม |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `episodes/spin_battle_ep1/wheel_split.js` | สุ่มสู้ EP.1 ช่วงหมุนวงล้อ 5 วงแบบแบ่งจอ (ตัวอย่างการใช้ทุกอย่างข้างบนรวมกัน) |

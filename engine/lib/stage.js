@@ -35,13 +35,21 @@ export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 
   composer.addPass(bloomPass);
   // cinematic grade: vignette + slight contrast + warm/cool split
   const grade = new ShaderPass({
-    uniforms: { tDiffuse: { value: null }, vignette: { value: 0.35 }, contrast: { value: 1.06 }, tint: { value: new THREE.Vector3(1.0, 1.0, 1.0) } },
+    uniforms: { tDiffuse: { value: null }, vignette: { value: 0.35 }, contrast: { value: 1.06 }, tint: { value: new THREE.Vector3(1.0, 1.0, 1.0) },
+      // story grades (see colorGrade / GRADES below): saturation, colour wash, sepia, white flash, fade to black
+      saturation: { value: 1.0 }, wash: { value: new THREE.Vector3(1, 1, 1) }, washMix: { value: 0.0 }, sepia: { value: 0.0 }, flash: { value: 0.0 }, fade: { value: 0.0 } },
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette; uniform float contrast; uniform vec3 tint; varying vec2 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette; uniform float contrast; uniform vec3 tint;
+      uniform float saturation; uniform vec3 wash; uniform float washMix; uniform float sepia; uniform float flash; uniform float fade; varying vec2 vUv;
       void main(){ vec4 c = texture2D(tDiffuse, vUv);
         c.rgb = (c.rgb - 0.5) * contrast + 0.5; c.rgb *= tint;
+        float l = dot(c.rgb, vec3(0.299, 0.587, 0.114));
+        c.rgb = mix(vec3(l), c.rgb, saturation);
+        c.rgb = mix(c.rgb, l * wash * 1.25 + wash * 0.08, washMix);
+        c.rgb = mix(c.rgb, vec3(l * 1.07 + 0.05, l * 0.9 + 0.03, l * 0.68), sepia);
         vec2 d = vUv - 0.5; d.x *= 0.75; float v = smoothstep(0.85, 0.2, length(d) * (1.0 + vignette));
-        c.rgb *= mix(1.0 - vignette, 1.0, v); gl_FragColor = c; }`,
+        c.rgb *= mix(1.0 - vignette, 1.0, v);
+        c.rgb = mix(c.rgb, vec3(1.0), flash); c.rgb *= 1.0 - fade; gl_FragColor = c; }`,
   });
   composer.addPass(grade);
   composer.addPass(new OutputPass());
@@ -125,6 +133,53 @@ export function applyMood(stage, name = 'mystery') {
   return { hemi, key, rim, fill };
 }
 
+// ---------- story colour grades (from the reference video breakdown) ----------
+// Whole-frame colour that tells the feeling: grey = got nothing / ashamed, red = failed, green = passed,
+// sepia = flashback / the truth, plus a white flash (transformations, cut into a flashback) and fade to black.
+export const GRADES = {
+  normal:    { saturation: 1, wash: [1, 1, 1], washMix: 0, sepia: 0 },
+  bw:        { saturation: 0.05, wash: [1, 1, 1], washMix: 0, sepia: 0 },
+  fail:      { saturation: 0.7, wash: [1.0, 0.18, 0.12], washMix: 0.75, sepia: 0 },
+  success:   { saturation: 0.8, wash: [0.2, 1.0, 0.35], washMix: 0.7, sepia: 0 },
+  flashback: { saturation: 1, wash: [1, 1, 1], washMix: 0, sepia: 0.9 },
+};
+// colorGrade(stage, 'fail') or colorGrade(stage, { saturation: 0.5, ... , flash: 0.3, fade: 0 })
+export function colorGrade(stage, g = 'normal') {
+  const v = typeof g === 'string' ? GRADES[g] : { ...GRADES.normal, ...g };
+  const u = stage.grade.uniforms;
+  u.saturation.value = v.saturation; u.wash.value.set(...v.wash); u.washMix.value = v.washMix; u.sepia.value = v.sepia;
+  u.flash.value = v.flash || 0; u.fade.value = v.fade || 0;
+}
+// gradeAt(stage, [[0,'normal'], [1.2,'bw'], [3,'bw'], [3.3,'fail']], t, { flash: [[2.0, 0.35]], fade: [4.5, 5.0] })
+// Blends between keyframed grades. flash: list of [time, duration] white flashes (fast in, slower out).
+// fade: [start, end] fade to black.
+export function gradeAt(stage, track, t, { flash = [], fade = null } = {}) {
+  const G = (x) => (typeof x === 'string' ? GRADES[x] : { ...GRADES.normal, ...x });
+  let a = G(track[0][1]), b = a, k = 0;
+  if (t >= track[track.length - 1][0]) a = b = G(track[track.length - 1][1]);
+  else for (let i = 0; i < track.length - 1; i++) {
+    if (t >= track[i][0] && t <= track[i + 1][0]) { a = G(track[i][1]); b = G(track[i + 1][1]); k = progress(t, track[i][0], track[i + 1][0]); break; }
+  }
+  const mix = (x, y) => lerp(x, y, k);
+  let f = 0;
+  for (const [t0, d] of flash) { if (t >= t0 && t < t0 + d) { const x = (t - t0) / d; f = Math.max(f, x < 0.2 ? x / 0.2 : 1 - ease.out((x - 0.2) / 0.8)); } }
+  colorGrade(stage, {
+    saturation: mix(a.saturation, b.saturation), washMix: mix(a.washMix, b.washMix), sepia: mix(a.sepia, b.sepia),
+    wash: [mix(a.wash[0], b.wash[0]), mix(a.wash[1], b.wash[1]), mix(a.wash[2], b.wash[2])],
+    flash: f, fade: fade ? progress(t, fade[0], fade[1]) : 0,
+  });
+}
+
+// Draw a HUD (lib/hud.js createHud) AFTER the colour grade, so captions and badges keep their colours
+// when the picture turns grey / red / sepia. Use this instead of putting the HUD in setViews.
+export function addHudPass(stage, hud) {
+  const pass = new RenderPass(hud.scene, hud.camera);
+  pass.clear = false; pass.clearDepth = true;
+  const i = stage.composer.passes.indexOf(stage.grade);
+  stage.composer.insertPass(pass, i + 1);
+  return pass;
+}
+
 // ---------- studio floor ----------
 // Plain dark floor for reference / lineup / test shots (character turnarounds, wheels).
 // Story and battle scenes use the channel's standard Toon World sets in lib/toonworld.js (and lib/arena.js).
@@ -163,3 +218,37 @@ export const SHOTS = {
   highAngle:   (x = 0, z = 0) => ({ pos: [x, 14, z + 9], look: [x, 1.5, z], fov: 38 }),
   overShoulder:(x = 0, z = 0) => ({ pos: [x - 1.6, 5.6, z - 3.2], look: [x + 1, 4.5, z + 8], fov: 38 }),
 };
+
+// Camera moves from the reference video. The character walks toward +z (facing the default camera).
+// Follow presets take the character's CURRENT position, so call them every frame and pass to setCam:
+//   setCam(camera, MOVES.heroWalk(ohm.root.position.x, ohm.root.position.z), t)
+export const MOVES = {
+  // very low, looking up, in front; the camera backs away at the walker's speed (hero / cool walk)
+  heroWalk:     (x = 0, z = 0, { dist = 12, side = 1.2 } = {}) => ({ pos: [x + side, 1.2, z + dist], look: [x, 4.4, z], fov: 40 }),
+  // behind the walker, slightly high, looking where they are going (entering a gate / door)
+  followBehind: (x = 0, z = 0, { dist = 11 } = {}) => ({ pos: [x + 1.0, 5.4, z - dist], look: [x, 3.4, z + 8], fov: 40 }),
+  // two walkers side by side toward the camera (x is the middle between them)
+  pairWalk:     (x = 0, z = 0) => ({ pos: [x, 3.2, z + 10], look: [x, 3.6, z], fov: 40 }),
+  // tracks for cameraAt:
+  // reveal a body part by part, head -> shirt -> legs ("หัวเหลือง เสื้อฟ้า กางเกงเขียว"), times = [head, shirt, legs]
+  tiltReveal: (x = 0, z = 0, [t0, t1, t2] = [0, 1, 2]) => [
+    [t0, { pos: [x, 4.9, z + 10.5], look: [x, 4.85, z], fov: 28 }],
+    [t1, { pos: [x, 3.4, z + 10.5], look: [x, 3.3, z], fov: 28 }, ease.out],
+    [t2, { pos: [x, 1.5, z + 11], look: [x, 1.4, z], fov: 28 }, ease.out],
+  ],
+  // drone pull-out: from a medium shot of the character up into a high wide of the town (opening / ending bookend)
+  droneOut: (x = 0, z = 0, [t0, t1] = [0, 4]) => [
+    [t0, { pos: [x, 5.0, z + 7], look: [x, 4.6, z], fov: 36 }],
+    [t1, { pos: [x, 40, z + 55], look: [x, 2, z - 25], fov: 40 }],
+  ],
+  // drone push-in: the reverse, from high wide down toward a target (a gate, a house)
+  droneIn: (x = 0, z = 0, [t0, t1] = [0, 3]) => [
+    [t0, { pos: [x, 38, z + 60], look: [x, 4, z - 10], fov: 40 }],
+    [t1, { pos: [x, 9, z + 22], look: [x, 5, z], fov: 38 }],
+  ],
+};
+// apply one framing { pos, look, fov } (for the follow presets above)
+export function setCam(camera, f, t = 0) {
+  camera.position.set(...f.pos); camera.fov = f.fov || 35; camera.updateProjectionMatrix(); camera.lookAt(...f.look);
+  camera.rotation.z += Math.sin(t * 1.3) * 0.002;
+}
