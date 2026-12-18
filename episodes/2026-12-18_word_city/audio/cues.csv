@@ -1,0 +1,6 @@
+# start,end,file,volume_db
+0,22.0,music/theme.wav,-15
+22.9,34.4,music/mystery.wav,-15
+34.3,43.6,music/tension.wav,-14
+45.4,56.6,music/warm.wav,-15
+56.4,66.0,music/theme_end.wav,-15

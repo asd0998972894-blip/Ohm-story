@@ -1007,3 +1007,43 @@ export function street(scene, { mode = 'day', length = 260, lane = 3.6, lanes = 
   if (mist) groundMist(scene, { mode, opacity: 0.1 });
   return { root: scene, scale, half, sidewalkX: (half + sidewalk / 2) * scale, laneX: (lane / 2) * scale, parked };
 }
+
+// ---------- street furniture (added for "Word City") ----------
+// All in metres like car(): place inside a WORLD-scaled set (e.g. street().root) or pass scale: WORLD.
+// bench: wooden slats on dark metal legs, faces +z. Seat top is at y = 0.45 m (× scale).
+export function bench(scene, { x = 0, z = 0, ry = 0, scale = 1, color = 0xb5793f } = {}) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(scale);
+  const wood = mat(color, { rough: 0.8 }), iron = mat(0x2a2a30, { rough: 0.5 });
+  const add = (w, h, d, m, px, py, pz, rx = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(px, py, pz); o.rotation.x = rx; o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+  for (let i = 0; i < 3; i++) add(1.8, 0.05, 0.13, wood, 0, 0.45, -0.17 + i * 0.17);          // seat slats
+  for (let i = 0; i < 2; i++) add(1.8, 0.12, 0.04, wood, 0, 0.66 + i * 0.17, -0.3, -0.15);    // back slats
+  for (const sx of [-0.8, 0.8]) { add(0.06, 0.45, 0.5, iron, sx, 0.22, 0); add(0.06, 0.45, 0.06, iron, sx, 0.68, -0.32); add(0.06, 0.06, 0.45, iron, sx, 0.62, 0); }
+  scene.add(g);
+  return { group: g, seatY: 0.45 * scale };
+}
+
+// ball: striped toy ball (radius in metres). Roll it with rollBall(ball, dx, dz) after moving it.
+export function ball(scene, { x = 0, z = 0, radius = 0.22, colors = [0xff4a4a, 0xffffff, 0x3a7aff], scale = 1 } = {}) {
+  const c = document.createElement('canvas'); c.width = 128; c.height = 64; const gx = c.getContext('2d');
+  colors.forEach((col, i) => { gx.fillStyle = '#' + new THREE.Color(col).getHexString(); gx.fillRect(0, (i * 64) / colors.length, 128, 64 / colors.length + 1); });
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const m = new THREE.Mesh(new THREE.IcosahedronGeometry(radius, 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, flatShading: true }));
+  m.castShadow = true; const g = new THREE.Group(); g.add(m); g.position.set(x, radius, z); g.scale.setScalar(scale); scene.add(g);
+  return { group: g, mesh: m, radius };
+}
+
+// stall: market stand with a striped awning, counter and a few goods. Faces +z.
+export function stall(scene, { x = 0, z = 0, ry = 0, scale = 1, stripe = 0xe8574a, seed = 3 } = {}) {
+  const r = rng(seed);
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(scale);
+  const wood = mat(0xa86a3a, { rough: 0.8 }), white = mat(0xf6f1e6, { rough: 0.7 }), red = mat(stripe, { rough: 0.7 });
+  const add = (w, h, d, m, px, py, pz, rx = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(px, py, pz); o.rotation.x = rx; o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+  add(2.4, 0.9, 0.8, wood, 0, 0.45, 0);                                                     // counter
+  add(2.5, 0.06, 0.9, white, 0, 0.92, 0);
+  for (const sx of [-1.15, 1.15]) for (const sz of [-0.35, 0.35]) add(0.08, 2.2, 0.08, wood, sx, 1.1, sz);
+  for (let i = 0; i < 6; i++) add(0.42, 0.05, 1.3, i % 2 ? white : red, -1.05 + i * 0.42, 2.25, 0.15, 0.25);   // awning
+  const goods = [0xff6b3a, 0xffd23a, 0x6fcf97, 0xff4f7a, 0x8a5ad8];
+  for (let i = 0; i < 7; i++) { const s = 0.18 + r() * 0.1; const o = new THREE.Mesh(new THREE.IcosahedronGeometry(s, 0), mat(goods[i % goods.length], { rough: 0.5 })); o.position.set(-0.9 + i * 0.3, 0.95 + s, (r() - 0.5) * 0.4); o.castShadow = true; g.add(o); }
+  scene.add(g);
+  return { group: g };
+}
