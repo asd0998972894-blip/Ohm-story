@@ -192,7 +192,7 @@
   def.specials = [
     // --- Dagger Rush: หายตัวฟันไขว้หลายแผล แล้วแผลค่อยระเบิดทีหลัง ---
     { id: 'daggerRush', tier: 1, est: 3.6, *run(B, me, foe) {
-      if (B.dist(me, foe) < 350) yield* B.dashTo(me, foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 420, 1600);
+      if (B.dist(me, foe) < 350) yield* B.makeRoom(me, foe, 420, 1600);
       me.faceTo(foe);
       B.cam.setShot({ track: [me, foe], zoom: 1.5, rate: 4 });
       me.play('crouchSet', { blend: 0.1 });
@@ -280,7 +280,7 @@
 
     // --- ARISE: ปลุกกองทัพเงา ---
     { id: 'arise', tier: 2, est: 4.8, *run(B, me, foe) {
-      if (B.dist(me, foe) < 500) yield* B.dashTo(me, SB.clamp(foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 600, -B.stage.half + 60, B.stage.half - 60), 1800);
+      if (B.dist(me, foe) < 500) yield* B.makeRoom(me, foe, 600, 1800);
       me.faceTo(foe);
       const dir = me.facing;
       B.fx.barsTarget = 1;
@@ -291,7 +291,10 @@
       B.cam.shake(0.2);
       const xs = [me.pos.x + dir * 140, me.pos.x + dir * 250, me.pos.x - dir * 120, me.pos.x + dir * 360];
       const army = xs.map((x, i) => SB.JinWoo.raise(B, me, x, { delay: i * 0.18, plume: i === 1, scale: i === 1 ? 1.0 : undefined }));
-      yield 1.3;
+      foe.faceTo(me); foe.play('charge', { blend: 0.2 }); foe.aura = 0.6;   // อีกฝ่ายตั้งท่ารับ ไม่ยืนเฉย
+      yield 1.1;
+      foe.aura = 0; foe.play('idle', { blend: 0.2 });
+      me.play('castForward', { blend: 0.15 });                            // สั่งทหารบุก
       B.cam.setShot({ track: [me, foe], rate: 2.5, zoom: 0.95 });
       B.fx.barsTarget = 0;
       me.aura = 0.5;
@@ -319,8 +322,8 @@
     } },
 
     // --- Ruler's Authority: พลังจิตยก-ทุ่ม-ขว้างหิน ---
-    { id: 'rulers', tier: 2, est: 4.5, *run(B, me, foe) {
-      if (B.dist(me, foe) < 380) yield* B.dashTo(me, SB.clamp(foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 460, -B.stage.half + 60, B.stage.half - 60), 1700);
+    { id: 'rulers', tier: 2, est: 5.6, *run(B, me, foe) {
+      if (B.dist(me, foe) < 380) yield* B.makeRoom(me, foe, 460, 1700);
       me.faceTo(foe); me.lockFacing = true;
       me.play('grip', { blend: 0.12 });
       me.eyeGlow = 1.3;
@@ -400,13 +403,18 @@
       }
       rockObj.dead = true;
       me.lockFacing = false; me.eyeGlow = 0.6;
-      yield 0.5;
+      // ปิดท้าย: พุ่งเข้าไปฟันซ้ำ ไม่ยืนค้างท่าพลังจิต
+      if (foe.state === 'normal') {
+        yield* B.closeIn(me, foe, 160);
+        yield* B.attack(me, foe, 'xslash', 'knockback', { push: 1400, lift: 450, impact: 1 });
+      }
+      yield 0.3;
       B.cam.release();
     } },
 
     // --- Dragon's Fear: คำรามคลื่นความกลัว แล้วบุกด้วยกริช ---
     { id: 'fear', tier: 3, est: 4.1, *run(B, me, foe) {
-      if (B.dist(me, foe) < 350) yield* B.dashTo(me, SB.clamp(foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 420, -B.stage.half + 60, B.stage.half - 60), 1700);
+      if (B.dist(me, foe) < 350) yield* B.makeRoom(me, foe, 420, 1700);
       me.faceTo(foe);
       B.fx.barsTarget = 1;
       B.cam.setShot({ track: me, zoom: 1.8, rate: 3, offsetY: 60 });

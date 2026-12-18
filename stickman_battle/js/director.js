@@ -355,6 +355,8 @@
         Object.assign(f, { ghost: false, hidden: false, alpha: 1, sink: 0, lockFacing: false, aura: 0, tremble: 0, glow: 0, running: false, weaponGlow: 0 });
         f.mods.infForce = false;
         if (f.pos.y > 1) f.grounded = false;
+        // ท่าค้าง (ท่ารวมพลัง/ชี้/ยกมือ) ที่ยังวนอยู่ -> กลับท่ายืนปกติ ไม่ให้ค้างไปฉากถัดไป
+        if (f.state === 'normal' && f.action && f.action.mv.loop && !['idle', 'walk', 'run'].includes(f.action.name)) f.play('idle', { blend: 0.2 });
       }
       B.fx.barsTarget = 0;
       B.cam.release();

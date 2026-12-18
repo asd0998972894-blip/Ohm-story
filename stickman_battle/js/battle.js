@@ -189,11 +189,15 @@
       A.running = true;
       this.sfx.play('whoosh', { power: 1.2 });
       this.fx.dust(A.pos.x, 0, 5, 200, -A.facing);
-      let guard = 0;
+      x = SB.clamp(x, -this.stage.half + 40, this.stage.half - 40);   // ห้ามวิ่งออกนอกฉาก
+      let guard = 0, stuck = 0, lastX = A.pos.x;
       while (Math.abs(A.pos.x - x) > 30 && guard++ < 300) {
         A.vel.x = SB.sign(x - A.pos.x) * (speed || 2200);
         if (Math.abs(A.pos.x - x) < Math.abs(A.vel.x) * this.dt) { A.pos.x = x; break; }
         yield;
+        // ติดอะไรอยู่ (ชนตัวอื่น/ขอบ) ไม่ขยับเลย -> เลิกวิ่ง ไม่ยืนวิ่งค้าง
+        if (Math.abs(A.pos.x - lastX) < 2) { if (++stuck > 6) break; } else stuck = 0;
+        lastX = A.pos.x;
       }
       A.running = false;
       A.vel.x = A.facing * 150;
@@ -201,6 +205,21 @@
     }
 
     // หายตัวไปโผล่ตำแหน่งใหม่ (teleport)
+    // ถอยออกห่างคู่ต่อสู้เพื่อเตรียมปล่อยพลัง: ถ้าข้างหลังติดขอบ ให้วาร์ปไปอีกฝั่งแทน
+    *makeRoom(A, D, dist, speed) {
+      const lim = this.stage.half - 60;
+      const back = SB.sign(A.pos.x - D.pos.x) || -D.facing || 1;
+      let x = D.pos.x + back * dist;
+      if (Math.abs(x) <= lim) { yield* this.dashTo(A, x, speed); return; }
+      const other = D.pos.x - back * dist;
+      if (Math.abs(other) <= lim) {
+        this.sfx.play('teleport');
+        this.blink(A, other, 0);
+      } else x = SB.clamp(x, -lim, lim), yield* this.dashTo(A, x, speed);
+      A.faceTo(D);
+      yield 0.12;
+    }
+
     blink(A, x, y, color) {
       const c = color || A.def.color;
       this.fx.part({ kind: 'dot', x: A.J.chest[0], y: A.J.chest[1], max: 0.25, size: 180, color: c });

@@ -249,7 +249,7 @@
 
     // --- Blue: ดูดศัตรู + เศษหิน แล้วทุบ ---
     { id: 'blue', tier: 2, est: 4.4, *run(B, me, foe) {
-      if (B.dist(me, foe) < 380) yield* B.dashTo(me, foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 450);
+      if (B.dist(me, foe) < 380) yield* B.makeRoom(me, foe, 450);
       me.faceTo(foe);
       B.cam.setShot({ track: [me, foe], rate: 3 });
       me.play('point', { blend: 0.12 });
@@ -304,8 +304,19 @@
       const orb = SB.makeOrb(B, { color: RED, core: '#ffd0d0', r: 4, tr: 26, mode: 'out', follow: () => [me.J.handF[0] + me.facing * 22, me.J.handF[1] + 4] });
       B.sfx.play('charge', { dur: 0.95, f0: 90 });
       me.aura = 0.6; me.glow = 0.6;
+      // อีกฝ่ายวิ่งเข้ามาหวังขัดจังหวะ (แล้วโดน Red เต็ม ๆ) ไม่ยืนรอเฉย ๆ
+      const rush = foe.state === 'normal' && !foe.busy;
+      if (rush) { foe.faceTo(me); foe.play('run', { blend: 0.1 }); foe.running = true; }
       let t = 0;
-      while (t < 0.95) { t += B.dt; if (SB.rng.chance(0.4)) B.fx.chargeIn(orb.x, orb.y, RED, 1, 160); yield; }
+      while (t < 0.95) {
+        t += B.dt; if (SB.rng.chance(0.4)) B.fx.chargeIn(orb.x, orb.y, RED, 1, 160);
+        if (rush && foe.running) {
+          if (B.dist(me, foe) > 330) foe.vel.x = SB.sign(me.pos.x - foe.pos.x) * 700;
+          else { foe.running = false; foe.vel.x = 0; foe.play('dashStop', { blend: 0.05 }); }   // ถึงแล้วหยุด ไม่วิ่งอยู่กับที่
+        }
+        yield;
+      }
+      if (rush && foe.running) { foe.running = false; foe.play('idle', { blend: 0.1 }); }
       B.cam.setShot({ track: [me, foe], rate: 5 });
       me.play('redFire');
       B.sfx.play('whooshBig'); B.sfx.play('boom', { power: 0.6 });
@@ -335,7 +346,7 @@
 
     // --- Domain Expansion: Unlimited Void ---
     { id: 'domain', tier: 3, est: 6.6, *run(B, me, foe) {
-      if (B.dist(me, foe) < 300) yield* B.dashTo(me, foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 360, 1800);
+      if (B.dist(me, foe) < 300) yield* B.makeRoom(me, foe, 360, 1800);
       me.faceTo(foe);
       B.fx.barsTarget = 1;
       B.cam.setShot({ track: me, zoom: 2.0, rate: 2.5, offsetY: 80 });

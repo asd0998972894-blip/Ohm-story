@@ -177,6 +177,12 @@
         this.grounded = false;
       }
       if (this.float && this.pos.y < 0) this.pos.y = 0;
+      // กันค้าง: ถูกตั้งเป็น "ลอยกระเด็น" ทั้งที่อยู่บนพื้นแล้ว (เช่น ปล่อยจากการลอยตอนแตะพื้น)
+      // ถ้าไม่จับตรงนี้ ตัวละครจะค้างท่ากระเด็นบนพื้น และฉากต่อไปต้องรอจนหมดเวลา
+      if (this.state === 'fly' && this.grounded && !this.float && this.vel.y <= 0 && this.pos.y <= 0.5) {
+        this._flyStuck = (this._flyStuck || 0) + dt;
+        if (this._flyStuck > 0.08) { this._flyStuck = 0; this.onLand(0); }
+      } else this._flyStuck = 0;
 
       // กำแพง (ขอบฉาก)
       const half = B.stage.half;
