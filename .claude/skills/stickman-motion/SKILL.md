@@ -21,7 +21,40 @@ Reference the user gave (2026-12-18): a stick-fight short in the hand-animated s
 
 The character look does NOT change: black round head, glowing eyes, aura in the power colour, Dark Anime night scene (see `formats/stickman_battle/FORMAT.md`).
 
-## How to use
+## v2: hand-animated rig `lib/rig.js` (StickRig): USE THIS for new episodes
+EP2 v1 (motion.js + the old straight-limb drawFighter) was rejected: "it moves like every clip before, not like the reference".
+What the reference really has, and what StickRig adds:
+
+| Reference | StickRig |
+|---|---|
+| rubbery curved limbs that bend back when they swing | limbs drawn as curves with velocity drag (`R.draw`) |
+| bending spine | `curl` per pose/key |
+| the whole body flips and tumbles in the air | `rot` per key in degrees, around the torso middle. **Cumulative**: count up from the previous key (back-flip from -360 is -720). Negative = back-flip (knocked away), positive = forward flip |
+| one continuous flow, no stop-start between poses | default ease `'flow'` = smooth monotone spline through all keys. Use `'quick'` only for the contact frame |
+| whole-body motion blur on fast moves | automatic when the torso moves > 700 px/s |
+| close camera, big characters | follow camera: lagged middle of both torsos, zoom = 1150 / (distance + 420), clamp 0.8–1.85 (see EP2 `followCam`) |
+
+```html
+<script src="../../formats/stickman_battle/lib/motion.js"></script>
+<script src="../../formats/stickman_battle/lib/rig.js"></script>
+```
+```js
+const R = StickRig;
+const trP = R.track([{ t: 0, pose: 'fightIdle', x: -400, facing: 1 },
+  { t: 1.0, pose: 'jab', x: -300, ease: 'quick' },
+  { t: 1.4, pose: 'flung', x: -360, air: 40, ease: 'quick' },            // hit
+  { t: 1.8, pose: 'tuck', x: -520, air: 220, rot: -300 },                // back-flip in the air
+  { t: 1.95, pose: 'landCrouch', x: -560, air: 0, rot: -360 }], { seed: 4 });
+const stP = (t) => trP(M.timewarp(t, STOPS));
+R.draw(ctx, PURPLE, stP, t, { zoom, aura, eyeGlow });   // pass the track FUNCTION (needed for drag + blur)
+const W = R.joints(stP(t));                             // joints for aiming effects (same names as worldJoints + W.C)
+M.drawSmear(ctx, stP, t, { color, joints: R.joints });
+```
+- Poses added by rig.js: `fightIdle lowGuard lunge jab cross hook elbow kneeUp sideKick spinKick flyKick tuck sprawl flung hurtBend headSnap dashLow landCrouch slideKneel cartwheel blockHigh parry windUp bigWind taunt beckon shrug exhausted`.
+- Feet still lock and gaits still work (`gait`, `plant: false`) when a key is on the ground (air 0, rot a whole turn, |lean| < 55).
+- Check in node before rendering: facing never changes, `P.x < C.x` always, no joint below the floor, flips count up correctly (see EP2).
+
+## How to use (v1, motion.js only)
 ```html
 <script src="../../formats/stickman_battle/lib/stickman.js"></script>
 <script src="../../formats/stickman_battle/lib/effects.js"></script>

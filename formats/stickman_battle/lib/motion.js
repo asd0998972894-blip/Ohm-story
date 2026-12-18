@@ -222,7 +222,8 @@
      o: { color, alpha, span (s, default 0.08), min (px of travel to show, default 60), parts, width } */
   function drawSmear(ctx, stAt, t, o = {}) {
     const span = o.span || 0.08, n = 7, min = o.min || 60, parts = o.parts || ['hR', 'hL', 'tR', 'tL', 'H'];
-    const Ws = []; for (let k = 0; k <= n; k++) Ws.push(S.worldJoints(stAt(t - span * k / n)));
+    const JF = o.joints || S.worldJoints;  // StickRig.joints for the rotating rig
+    const Ws = []; for (let k = 0; k <= n; k++) Ws.push(JF(stAt(t - span * k / n)));
     ctx.save(); ctx.fillStyle = o.color ? (o.color.startsWith('rgba') ? o.color : rgba(o.color, o.alpha === undefined ? 0.9 : o.alpha)) : 'rgba(0,0,0,0.9)';
     if (o.glow) { ctx.shadowColor = o.glow; ctx.shadowBlur = 24; }
     for (const pt of parts) {

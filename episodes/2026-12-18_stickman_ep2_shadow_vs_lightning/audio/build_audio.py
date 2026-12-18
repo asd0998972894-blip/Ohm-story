@@ -164,6 +164,11 @@ def sfx_bed():
     P(S.thud(), 76.7, 0.6); P(S.thud(0.6), 80.7, 0.5)
     P(S.fanfare(), B['win'], 0.9); P(S.roar(1.2), B['win'], 0.5)
     for i in range(8): P(S.bell(1200 + 160 * i, 0.8), 86.3 + i * 0.22, 0.18)
+    # v2 acrobatics (StickRig flips): air whoosh at the flip start, light thud on landing (times match battle.html)
+    for t0, land in ((15.1, 15.68), (17.5, 19.02), (22.9, 23.38), (27.3, 28.05), (28.75, 29.22), (30.65, 31.2),
+                     (39.85, 40.4), (58.5, 58.92), (76.05, 76.7)):
+        P(S.whoosh(0.35, 400, 2600), t0, 0.45); P(S.whoosh(0.3, 2200, 500), t0 + 0.3, 0.3)
+        if land not in (76.7,): P(S.thud(0.3), land, 0.45)
     return S.norm(out, 0.9)
 
 
