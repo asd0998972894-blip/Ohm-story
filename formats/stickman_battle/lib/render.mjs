@@ -2,6 +2,7 @@
 //
 //   node formats/stickman_battle/lib/render.mjs <episode>/battle.html --out <episode>/renders/edit.mp4
 //   node formats/stickman_battle/lib/render.mjs <page> --sheet out.jpg --times 1,5,9   (preview stills)
+//   node formats/stickman_battle/lib/render.mjs <page> --cover cover.jpg [--t 0]   (one full-size still)
 //   options: --workers 4  --fps 30  --from 0 --to <sec>
 //
 // The page must define window.DURATION (seconds) and window.renderFrame(t) drawing into <canvas id="c">.
@@ -36,7 +37,11 @@ function ffmpeg(args) {
 
 const browser = await chromium.launch();
 try {
-  if (opt('sheet')) {
+  if (opt('cover')) { // one full-size 1080x1920 still (cover image): --cover out.jpg [--t seconds]
+    const p = await openPage(browser);
+    fs.writeFileSync(opt('cover'), Buffer.from((await grab(p, +opt('t', 0), 0.95)).split(',')[1], 'base64'));
+    console.log('cover:', opt('cover'));
+  } else if (opt('sheet')) {
     const times = opt('times').split(',').map(Number), p = await openPage(browser);
     const dir = fs.mkdtempSync('/tmp/stk_');
     for (let i = 0; i < times.length; i++) {
