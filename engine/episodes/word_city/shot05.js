@@ -7,7 +7,9 @@ import { buildSet, crowd, wordCounter, mouthZip, townie, cutCam, makeOhm, sitPos
 
 const OHM = [13.8, 4], OLD_END = [14.2, 10.2];
 
-export default {
+import { withSubs } from './subs.js';
+
+export default withSubs({
   duration: 10.3, mood: 'day', bloom: 0.35,
   setup({ scene, stage, lights, createOhm }) {
     const set = buildSet(scene, stage, lights, { mode: 'day', seed: 4 });
@@ -78,4 +80,4 @@ export default {
       [7.0, 10.3, { pos: [9.5, 6.4, 15], look: [13.8, 5.6, 5], fov: 38 }, { pos: [10.5, 6.2, 13], look: [13.8, 5.6, 5], fov: 34 }],
     ], t);
   },
-};
+}, 46.3);

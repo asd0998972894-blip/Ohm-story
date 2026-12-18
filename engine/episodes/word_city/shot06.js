@@ -3,7 +3,9 @@
 import * as T from '../../lib/toonworld.js';
 import { buildSet, crowd, traffic, wordCounter, mouthZip, townie, cutCam, makeOhm } from './common.js';
 
-export default {
+import { withSubs } from './subs.js';
+
+export default withSubs({
   duration: 8.5, mood: 'sunset', bloom: 0.45,
   setup({ scene, stage, lights, createOhm }) {
     const set = buildSet(scene, stage, lights, { mode: 'dusk', seed: 4 });
@@ -36,4 +38,4 @@ export default {
       [3.6, 8.5, { pos: [20, 9, 22], look: [16, 5, 4], fov: 40 }, { pos: [48, 85, 110], look: [14, 0, -30], fov: 44 }],
     ], t);
   },
-};
+}, 56.6);

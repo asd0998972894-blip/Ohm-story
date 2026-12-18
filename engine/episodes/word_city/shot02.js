@@ -6,7 +6,9 @@ import { buildSet, crowd, traffic, wordCounter, townie, cutCam, makeOhm, ohmTalk
 
 const drop = (t) => { if (t < 1.9) return 100; if (t > 5.9) return 3; const k = (t - 1.9) / 4.0; return 100 - 97 * (1 - Math.pow(1 - k, 1.6)); };
 
-export default {
+import { withSubs } from './subs.js';
+
+export default withSubs({
   duration: 10.4, mood: 'day', bloom: 0.3,
   setup({ scene, stage, lights, createOhm }) {
     const set = buildSet(scene, stage, lights, { mode: 'day', seed: 4 });
@@ -42,4 +44,4 @@ export default {
       [7.6, 10.4, { pos: [10.6, 5.8, -1.2], look: [17.8, 5.6, -4.2], fov: 38 }, { pos: [11.6, 5.7, -1.6], look: [17.8, 5.6, -4.2], fov: 35 }],
     ], t);
   },
-};
+}, 14.5);

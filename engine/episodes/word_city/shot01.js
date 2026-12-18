@@ -4,7 +4,9 @@ import * as T from '../../lib/toonworld.js';
 import { talking } from '../../lib/townsfolk.js';
 import { buildSet, crowd, traffic, wordCounter, mouthZip, townie, cutCam, signBoard, BOTH_HANDS_MOUTH } from './common.js';
 
-export default {
+import { withSubs } from './subs.js';
+
+export default withSubs({
   duration: 14.5, mood: 'day', bloom: 0.3,
   setup({ scene, stage, lights }) {
     const set = buildSet(scene, stage, lights, { mode: 'day', seed: 4 });
@@ -58,4 +60,4 @@ export default {
       [10.7, 14.5, { pos: [21.5, 9, 15], look: [15.5, 6.2, -12], fov: 38 }, { pos: [20.5, 9.2, 11], look: [15.5, 6.6, -12], fov: 38 }],
     ], t);
   },
-};
+}, 0);

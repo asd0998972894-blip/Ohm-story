@@ -3,7 +3,9 @@
 import * as T from '../../lib/toonworld.js';
 import { buildSet, crowd, traffic, wordCounter, townie, cutCam, makeOhm, sitPose, HAND_ON_MOUTH, pigeons, LAYOUT } from './common.js';
 
-export default {
+import { withSubs } from './subs.js';
+
+export default withSubs({
   duration: 9.4, mood: 'day', bloom: 0.3,
   setup({ scene, stage, lights, createOhm }) {
     const set = buildSet(scene, stage, lights, { mode: 'day', seed: 4 });
@@ -35,4 +37,4 @@ export default {
       [6.3, 9.4, { pos: [5, 5.0, 11], look: [16, 4.4, 16.5], fov: 38 }, { pos: [7, 5.2, 12], look: [16, 4.6, 16.5], fov: 34 }],
     ], t);
   },
-};
+}, 24.9);

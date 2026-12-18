@@ -9,7 +9,9 @@ const BALL0 = [18.5, 10], KID0 = [20.5, 10.5];
 const ballX = (t) => t < 0.9 ? BALL0[0] : t < 2.9 ? BALL0[0] - 12.5 * (1 - Math.pow(1 - (t - 0.9) / 2.0, 2)) : 6.0;
 const carZ = (t) => t < 10 ? -230 + 22 * t : -10 + 22 * Math.min(1, t - 10) - 11 * Math.pow(Math.min(1, t - 10), 2);
 
-export default {
+import { withSubs } from './subs.js';
+
+export default withSubs({
   duration: 12, mood: 'day', bloom: 0.3,
   setup({ scene, stage, lights, createOhm }) {
     const set = buildSet(scene, stage, lights, { mode: 'day', seed: 4 });
@@ -92,4 +94,4 @@ export default {
       [10.9, 12, { pos: [-2, 3, 36], look: [9.5, 2.8, 6], fov: 42 }, { pos: [-1.5, 3, 34], look: [9.5, 2.8, 6], fov: 42 }],
     ], t);
   },
-};
+}, 34.3);
