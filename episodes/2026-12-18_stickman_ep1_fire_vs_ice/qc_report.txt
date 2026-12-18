@@ -1,0 +1,11 @@
+[PASS] resolution 9:16: 1080x1920
+[PASS] codec: h264 yuv420p
+[PASS] frame rate: 30.00 fps
+[PASS] duration: 60.00 s
+[PASS] audio format: aac 48000 Hz
+[PASS] loudness: -15.0 LUFS (target -14)
+[PASS] true peak: -1.3 dBTP (max -1.0)
+[PASS] silence gaps: none
+[PASS] no still/slideshow shots: none
+[WARN] black frames: at 0, 55.5333
+contact sheet: episodes/2026-12-18_stickman_ep1_fire_vs_ice/qc_sheet.jpg  (check Ohm's face, hair, outfit in every frame)
