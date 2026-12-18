@@ -1,5 +1,6 @@
 // Cover / thumbnail for EP2 (1080x1920): the beam-clash frame + big Thai title. Does not reveal the winner.
-//   node episodes/2026-12-18_stickman_ep2_shadow_vs_lightning/make_cover.mjs
+//   node episodes/2026-12-18_stickman_ep2_shadow_vs_lightning/make_cover.mjs        (2D -> cover.png)
+//   node episodes/2026-12-18_stickman_ep2_shadow_vs_lightning/make_cover.mjs --3d   (3D -> cover3d.png)
 import { createRequire } from 'module';
 import fs from 'fs';
 import path from 'path';
@@ -8,11 +9,12 @@ import { fileURLToPath, pathToFileURL } from 'url';
 const { chromium } = createRequire(import.meta.url)('playwright'); // pre-installed globally (NODE_PATH)
 const dir = path.dirname(fileURLToPath(import.meta.url));
 const T = 75.0; // frame of battle.html used as the picture (shadow titan vs lightning beam clash)
-const browser = await chromium.launch();
+const D3 = process.argv.includes('--3d');
+const browser = await chromium.launch(D3 ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] } : {});
 try {
   const p = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.error('PAGE ERROR:', e.message));
-  await p.goto(pathToFileURL(path.join(dir, 'battle.html')).href);
+  await p.goto(pathToFileURL(path.join(dir, D3 ? 'battle3d.html' : 'battle.html')).href);
   await p.waitForFunction(() => typeof window.renderFrame === 'function' && document.fonts.status === 'loaded');
   const data = await p.evaluate((T) => {
     window.renderFrame(T);
@@ -37,7 +39,7 @@ try {
     txt('STICKMAN BATTLE', 540, 1780, 64, '#FFFFFF', '#00E5FF', 'italic 900 64px "Inter Display", sans-serif');
     return c.toDataURL('image/png');
   }, T);
-  const out = path.join(dir, 'cover.png');
+  const out = path.join(dir, D3 ? 'cover3d.png' : 'cover.png');
   fs.writeFileSync(out, Buffer.from(data.split(',')[1], 'base64'));
   console.log('cover:', out);
 } finally { await browser.close(); }

@@ -2,7 +2,7 @@
 //
 //   node formats/stickman_battle/lib/render.mjs <episode>/battle.html --out <episode>/renders/edit.mp4
 //   node formats/stickman_battle/lib/render.mjs <page> --sheet out.jpg --times 1,5,9   (preview stills)
-//   options: --workers 4  --fps 30  --from 0 --to <sec>
+//   options: --workers 4  --fps 30  --from 0 --to <sec>  --gl (3D page: WebGL + ES modules)
 //
 // The page must define window.DURATION (seconds) and window.renderFrame(t) drawing into <canvas id="c">.
 // Frames are pure functions of t, so the clip is split into contiguous ranges rendered by parallel pages,
@@ -34,7 +34,9 @@ function ffmpeg(args) {
   return { f, done };
 }
 
-const browser = await chromium.launch();
+// --gl: 3D pages (three.js / WebGL in software, ES modules from file://)
+const GL = args.includes('--gl');
+const browser = await chromium.launch(GL ? { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--allow-file-access-from-files'] } : {});
 try {
   if (opt('sheet')) {
     const times = opt('times').split(',').map(Number), p = await openPage(browser);

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Stickman Battle EP2 3D — SHADOW vs LIGHTNING</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../formats/stickman_battle/lib/stickman.js"></script>
+<script src="../../formats/stickman_battle/lib/effects.js"></script>
+<script src="../../formats/stickman_battle/lib/motion.js"></script>
+<script src="../../formats/stickman_battle/lib/rig.js"></script>
+<script src="../../formats/stickman_battle/lib/powers.js"></script>
+<script src="choreo.js"></script>
+<script>
+/* Stickman Battle EP2 in 3D: PURPLE (shadow) vs CYAN (lightning), 90 s, 1080x1920.
+ * Same choreography / beats / audio as battle.html (choreo.js). The world is three.js: a night city with real depth,
+ * 3D tube-bodied stickmen (black, rim lit by their power colour, glowing eyes, shadows on the ground), locked shots with
+ * yaw / low angles. Power effects are drawn by the 2D effect library onto "effect cards" that lie exactly in the fight
+ * plane (z = 0) behind and in front of the fighters, so every bolt, beam and shockwave sits where the fighters are.
+ * Render: node formats/stickman_battle/lib/render.mjs episodes/2026-12-18_stickman_ep2_shadow_vs_lightning/battle3d.html --gl --out .../renders/edit3d.mp4
+ */
+'use strict';
+const F = FX, X = POW, { rgba, palm } = S;
+const Wd = 1080, Hd = 1920, TAU = Math.PI * 2;
+const PUR = Object.assign({ name: 'PURPLE' }, S.CHARS.PURPLE), CYA = Object.assign({ name: 'CYAN' }, S.CHARS.CYAN);
+let ctx = null;          // the 2D context the effect code draws into (switched between effect cards)
+let titanJoints = null;  // set by the 3D part: titan joints projected onto the fight plane
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+const palms = (W) => mid(palm(W, 'R', 22), palm(W, 'L', 22));
+const fist = (W, side) => palm(W, side, 14);
+const punchSide = (st) => (st.pose.armR[0] > st.pose.armL[0] ? 'R' : 'L');
+function camAt(t) { // the current locked shot (hard cuts between shots)
+  let i = 0; while (i < SHOTS.length - 1 && SHOTS[i + 1][0] <= t) i++;
+  const [, x, y, z, o] = SHOTS[i];
+  if (o && o.follow) { const w = (o.follow === 'P' ? WP : WC)(t); return { x: w.C[0] + (o.ox || 0), y, z }; }
+  return { x, y, z };
+}
+function shakeAt(t) {
+  let amp = sampleValue(BEAM_SHAKE, t);
+  for (const [t0, a] of SHAKES) if (t >= t0 && t < t0 + 1.5) amp += a * Math.exp(-(t - t0) * 5);
+  // locked camera like the reference: it only shakes on impacts
+  return [S.noise1(t * 38, 1) * amp, S.noise1(t * 38, 7) * amp, S.noise1(t * 20, 3) * amp * 0.0012];
+}
+function titanState(t) { return trT(t); }
+const titanTrk = (tt) => Object.assign({}, trT(tt), { x: 0, air: 0 });
+function titanJoints2D(t) { // world joints of the titan (for aiming effects), without drawing
+  const st = Object.assign({}, titanState(t), { x: 0, air: 0 }), J = R.joints(st), hp = -J.P[1], rise = sampleValue(RISE_T, t);
+  const yoff = hp * TK + (1 - rise) * (620 + hp) * TK, W = {};
+  for (const k in J) if (Array.isArray(J[k])) W[k] = [TX + J[k][0] * TK, J[k][1] * TK + yoff];
+  return W;
+}
+
+function slam(t, str, x, y, size, color, t0, t1, font) {
+  if (t < t0 || t > t1) return;
+  const u = clamp((t - t0) / 0.16, 0, 1), sc = 1 + 1.6 * (1 - ease.out(u)), a = Math.min(u * 1.5, 1, (t1 - t) / 0.25);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = clamp(a, 0, 1);
+  ctx.font = font || `italic 900 ${size}px "Inter Display", "Inter", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.lineWidth = size * 0.16; ctx.strokeText(str, 0, 0);
+  ctx.shadowColor = color; ctx.shadowBlur = 40; ctx.fillStyle = color; ctx.fillText(str, 0, 0);
+  ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillText(str, 0, -size * 0.03);
+  ctx.restore();
+}
+function nameCard(t, name, power, color, t0, t1, right) {
+  if (t < t0 || t > t1) return;
+  const u = clamp((t - t0) / 0.3, 0, 1), a = Math.min(1, (t1 - t) / 0.3), slide = (1 - ease.out(u)) * 400 * (right ? 1 : -1);
+  const x = right ? Wd - 70 : 70;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(slide, 0); ctx.textAlign = right ? 'right' : 'left';
+  ctx.fillStyle = rgba(color, 0.9); ctx.fillRect(right ? x - 520 : x, 1508, 520, 8);
+  ctx.font = 'italic 900 150px "Inter Display", sans-serif'; ctx.lineWidth = 22; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round';
+  ctx.strokeText(name, x, 1470); ctx.shadowColor = color; ctx.shadowBlur = 40; ctx.fillStyle = color; ctx.fillText(name, x, 1470);
+  ctx.shadowBlur = 0; ctx.font = '800 44px "Inter Display", sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(power, x, 1580);
+  ctx.restore();
+}
+
+// ======================================================================== dragon path (huge, circling in the storm, then diving)
+const DCX = 0, DCY = -2700;
+function dragonPath(t) {
+  if (t < 39.0) {
+    const a = (t - 36) * 2.0 - 1.2;
+    return [DCX + Math.cos(a) * 950, DCY + Math.sin(a) * 420 + Math.sin(t * 3) * 120];
+  }
+  const p0 = dragonPath(38.999), tgt = [-420, -300], u = ease.in(clamp((t - 39.0) / 0.8, 0, 1));
+  return [lerp(p0[0], tgt[0], u) + Math.sin(u * 6) * 200 * (1 - u), lerp(p0[1], tgt[1], u)];
+}
+
+const cyanVisible = (t) => !(t > 3.95 && t < 8.6);
+
+function effectsBack(t, wp, wc, Z) {
+  // body auras (behind the body)
+  if (sampleValue(SINK_P, t) < 690) X.shadowAura(ctx, wp, t, Math.min(3, sampleValue(AURA_P, t)) * 0.8, Z, 4);
+  // storm + dragon (sky)
+  X.stormClouds(ctx, t, { t0: 34.2, t1: 44.5, x: DCX, y: DCY - 300, r: 3200, flashes: STORM_FLASH });
+  STORM_FLASH.forEach((tf, i) => X.bolt(ctx, t, { t0: tf, dur: 0.25, from: [-2200 + i * 480, -3200], to: [-1800 + i * 420 + (i % 2) * 300, 0], width: 16, seed: 70 + i }));
+  // titan rising behind PURPLE
+  const rise = sampleValue(RISE_T, t);
+  if (rise > 0 && t < 78) {
+    const al = sampleValue(ALPHA_T, t), tst = titanState(t);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const tw = titanJoints(t); S.glowOrb(ctx, tw.N[0], tw.N[1], 1900, PC, 0.35 * al * rise); ctx.restore();
+  }
+  X.thunderPillar(ctx, t, { x: 520, t0: 62.45, dur: 2.2, w: 520, seed: 7 });
+}
+function effectsFront(t, wp, wc, Z, sp, sc) {
+  if (cyanVisible(t)) X.lightningAura(ctx, wc, t, Math.min(3.4, sampleValue(AURA_C, t)), Z, 5);
+  // ---- hook
+  F.flashOrb(ctx, t, { t0: 0.95, dur: 0.5, x: -420, y: -300, r: 500, color: PC });
+  F.flashOrb(ctx, t, { t0: 0.95, dur: 0.5, x: 420, y: -300, r: 500, color: CC });
+  S.shockwave(ctx, t, { t0: 0.95, dur: 0.6, x: -420, y: -300, r: 520, color: PC, zoom: Z });
+  S.shockwave(ctx, t, { t0: 0.95, dur: 0.6, x: 420, y: -300, r: 520, color: CC, zoom: Z });
+  X.bolt(ctx, t, { t0: 0.95, dur: 0.35, from: [420, -2400], to: [420, -320], width: 22, seed: 2 });
+  X.darkSmoke(ctx, t, { t0: 0.95, dur: 1.4, x: -420, y: -300, r: 160, seed: 3 });
+  // ---- PURPLE intro: rises from a shadow pool
+  X.shadowPool(ctx, t, { x: -420, t0: 3.95, t1: 6.4, r: 320 });
+  X.darkSmoke(ctx, t, { t0: 6.3, dur: 1.0, x: -420, y: -120, r: 90, seed: 5 });
+  S.shockwave(ctx, t, { t0: 6.3, dur: 0.7, x: -420, y: -40, r: 700, color: PC, squash: 0.25, zoom: Z });
+  // ---- CYAN arrives as a lightning strike
+  X.bolt(ctx, t, { t0: 8.6, dur: 0.6, from: [360, -4200], to: [420, -10], width: 40, seed: 8, branches: 10 });
+  F.explosion(ctx, t, { t0: 8.6, x: 420, y: -60, r: 220, kind: 'ice', seed: 8, zoom: Z });
+  S.shockwave(ctx, t, { t0: 8.62, dur: 0.7, x: 420, y: 0, r: 1100, color: CC, squash: 0.22, width: 40, zoom: Z });
+  F.dust(ctx, t, { t0: 8.65, x: 420, n: 18, w: 300 });
+  F.sparks(ctx, t, { t0: 10.3, x: 420, y: -400, n: 60, speed: 1400, color: [150, 250, 255], seed: 9 });
+  [10.35, 10.5, 10.7, 10.95].forEach((t0, i) => X.bolt(ctx, t, { t0, dur: 0.22, from: [420, -420], to: [420 + (i % 2 ? 1 : -1) * (500 + i * 120), -900 - i * 200], width: 12, seed: 90 + i }));
+  S.shockwave(ctx, t, { t0: 12.0, dur: 0.6, x: 0, y: -10, r: 1000, color: '#FFFFFF', squash: 0.2, zoom: Z });
+  // ---- exchange: CYAN's speed streak, hits, flurry sparks
+  if (t > 12.98 && t < 13.35) {
+    const w = WC(t); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createLinearGradient(w.P[0], 0, w.P[0] + 900, 0); g.addColorStop(0, 'rgba(0,229,255,0.85)'); g.addColorStop(1, 'rgba(0,229,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(w.P[0], w.P[1] - 40, 900, 80); ctx.restore();
+  }
+  const hitFx = (t0, who, col, big) => {
+    if (t < t0 - 0.01 || t > t0 + 1) return;
+    const W = who === 'C' ? WC(t0) : WP(t0), st = who === 'C' ? stC(t0) : stP(t0), p = fist(W, punchSide(st));
+    F.flashOrb(ctx, t, { t0, dur: big ? 0.35 : 0.2, x: p[0], y: p[1], r: big ? 260 : 140, color: col });
+    F.sparks(ctx, t, { t0, x: p[0], y: p[1], n: big ? 40 : 18, speed: big ? 1300 : 900, color: col === CC ? [160, 250, 255] : [210, 140, 255], seed: Math.round(t0 * 10), life: 0.5 });
+    if (big) S.shockwave(ctx, t, { t0, dur: 0.45, x: p[0], y: p[1], r: 420, color: col, zoom: Z });
+  };
+  hitFx(13.3, 'C', CC, true); FL.forEach((tk) => hitFx(tk, 'C', CC, false));
+  hitFx(16.5, 'P', PC, false); hitFx(16.9, 'P', PC, false); hitFx(21.35, 'P', PC, false); hitFx(21.65, 'C', CC, false); hitFx(22.05, 'P', PC, false);
+  if (t > 15.0 && t < 16) { const p = WP(15.05).tR; F.flashOrb(ctx, t, { t0: 15.05, dur: 0.35, x: p[0], y: p[1], r: 280, color: PC });
+    S.shockwave(ctx, t, { t0: 15.05, dur: 0.45, x: p[0], y: p[1], r: 460, color: PC, zoom: Z }); X.darkSmoke(ctx, t, { t0: 15.05, dur: 0.9, x: p[0], y: p[1], r: 90 }); }
+  if (t > 17.3 && t < 18.4) { const p = fist(WC(17.4), 'R'); F.flashOrb(ctx, t, { t0: 17.4, dur: 0.35, x: p[0], y: p[1], r: 300, color: CC });
+    X.bolt(ctx, t, { t0: 17.4, dur: 0.3, from: [p[0], p[1]], to: [p[0] - 120, p[1] - 1100], width: 20, seed: 33 }); }
+  if (t > 18.2 && t < 19.4) { const c = mid(fist(WP(18.3), 'R'), fist(WC(18.3), 'R'));
+    F.flashOrb(ctx, t, { t0: 18.3, dur: 0.45, x: c[0], y: c[1], r: 420, color: '#FFFFFF' });
+    S.shockwave(ctx, t, { t0: 18.3, dur: 0.6, x: c[0], y: c[1], r: 900, color: PC, zoom: Z }); S.shockwave(ctx, t, { t0: 18.33, dur: 0.6, x: c[0], y: c[1], r: 800, color: CC, zoom: Z });
+    F.sparks(ctx, t, { t0: 18.3, x: c[0], y: c[1], n: 60, speed: 1600, color: [220, 200, 255], seed: 44 }); }
+  F.dust(ctx, t, { t0: 19.06, x: -400, n: 10, w: 160 }); F.dust(ctx, t, { t0: 19.06, x: 400, n: 10, w: 160, seed: 3 });
+  // lightning palm
+  if (t > 22.75 && t < 23.6) { const p = palm(WC(22.8), 'R', 30);
+    X.electricBall(ctx, t, p[0], p[1], 90 * clamp(1 - (t - 22.8) / 0.6, 0, 1), 1, 7);
+    X.bolt(ctx, t, { t0: 22.8, dur: 0.35, from: p, to: [-260, -330], width: 26, seed: 12, branches: 8 });
+    S.shockwave(ctx, t, { t0: 22.82, dur: 0.5, x: -230, y: -330, r: 500, color: CC, zoom: Z }); }
+  F.dust(ctx, t, { t0: 23.33, x: -500, n: 12, w: 200 });
+  // ---- shadow portal
+  X.shadowPool(ctx, t, { x: -500, t0: 25.95, t1: 26.95, r: 300 });
+  X.shadowPool(ctx, t, { x: 200, t0: 26.8, t1: 27.7, r: 300 });
+  X.darkSmoke(ctx, t, { t0: 27.22, dur: 1.0, x: 200, y: -100, r: 150, seed: 14 });
+  if (t > 27.2 && t < 28.3) { const p = fist(WP(27.25), 'R'); F.flashOrb(ctx, t, { t0: 27.25, dur: 0.4, x: p[0], y: p[1], r: 320, color: PC });
+    S.shockwave(ctx, t, { t0: 27.25, dur: 0.5, x: p[0], y: p[1], r: 600, color: PC, zoom: Z }); }
+  // giant tendrils around CYAN
+  X.tendrils(ctx, t, { t0: 28.3, t1: 30.55, roots: [150, 330, 480, 860, 1000, 1180, 1350], len: 1500, width: 120, seed: 3, whip: 1.6 });
+  F.groundCracks(ctx, t, { t0: 28.3, x: 700, n: 14, len: 600, color: PC, seed: 4, until: 34 });
+  // lightning burst cuts them
+  if (t > 30.5 && t < 32) {
+    const c = WC(30.6).N; S.shockwave(ctx, t, { t0: 30.6, dur: 0.6, x: c[0], y: c[1], r: 1400, color: CC, width: 60, zoom: Z });
+    F.flashOrb(ctx, t, { t0: 30.6, dur: 0.6, x: c[0], y: c[1], r: 1000, color: CC });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; X.bolt(ctx, t, { t0: 30.6 + (i % 3) * 0.04, dur: 0.35, from: c, to: [c[0] + Math.cos(a) * 1300, Math.min(0, c[1] + Math.sin(a) * 1300)], width: 18, seed: 100 + i, branches: 3 }); }
+  }
+  // ---- THUNDER DRAGON
+  if (t > 34.2 && t < 39.8) { const p = palms(WC(t)); X.electricBall(ctx, t, p[0], p[1] - 60, 60 + 40 * Math.sin(t * 8), 1, 9);
+    X.bolt(ctx, t, { t0: Math.floor(t * 6) / 6, dur: 0.16, from: [p[0], p[1] - 60], to: [DCX + 300, DCY + 300], width: 14, seed: Math.floor(t * 6) }); }
+  X.dragon(ctx, t, { t0: 36.0, t1: 39.85, path: dragonPath, width: 260, len: 1.6, seed: 5 });
+  if (t > 39.75 && t < 44) {
+    F.explosion(ctx, t, { t0: 39.8, x: -440, y: -250, r: 600, kind: 'ice', seed: 21, zoom: Z });
+    S.shockwave(ctx, t, { t0: 39.8, dur: 0.9, x: -440, y: -10, r: 2600, color: CC, squash: 0.22, width: 80, zoom: Z });
+    S.shockwave(ctx, t, { t0: 39.83, dur: 0.8, x: -440, y: -300, r: 1700, color: '#FFFFFF', width: 50, zoom: Z });
+    for (let i = 0; i < 8; i++) X.bolt(ctx, t, { t0: 39.8 + i * 0.12, dur: 0.3, from: [-440 + (i - 4) * 160, -80], to: [-440 + (i - 4) * 420, -40], width: 12, seed: 120 + i, branches: 2 });
+    F.steam(ctx, t, { t0: 39.9, dur: 2.2, x: -440, y: -250, r: 520, seed: 22 });
+  }
+  // ---- seems lost: smoke, crackles
+  X.darkSmoke(ctx, t, { t0: 43.6, dur: 3.0, x: -820, y: -60, r: 120, seed: 23 });
+  [44.6, 45.9, 47.3, 48.5].forEach((t0, i) => X.bolt(ctx, t, { t0, dur: 0.18, from: [-900 + i * 120, -30], to: [-500 + i * 90, -60], width: 8, seed: 140 + i, branches: 1 }));
+  // ---- titan: eyes flare, shadow rises
+  if (t > 49.95 && t < 51.5) { const e = WP(50.0).H; F.flashOrb(ctx, t, { t0: 50.0, dur: 0.6, x: e[0], y: e[1], r: 600, color: PC });
+    S.shockwave(ctx, t, { t0: 50.05, dur: 0.8, x: -640, y: -10, r: 2400, color: PC, squash: 0.2, width: 60, zoom: Z }); }
+  if (t > 50.8 && t < 54.5) {
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    S.emitter(ctx, t, { t0: 50.8, t1: 54.0, rate: 50, life: 1.4, seed: 61,
+      spawn: (r) => ({ x: TX + (r() - 0.5) * 1800, y: 0, vx: (r() - 0.5) * 100, vy: -500 - r() * 600, s: 6 + r() * 10 }),
+      draw: (c, p, age, u) => { c.fillStyle = `rgba(190,90,255,${1 - u})`; c.beginPath(); c.arc(p.x, p.y, p.s, 0, TAU); c.fill(); } });
+    ctx.restore();
+    F.groundCracks(ctx, t, { t0: 50.9, x: TX + 400, n: 20, len: 1400, color: PC, seed: 8, until: 78 });
+  }
+  // slam
+  if (t > 56.1 && t < 60) {
+    const x = 463; F.explosion(ctx, t, { t0: 56.2, x, y: -150, r: 520, kind: 'steam', seed: 31, zoom: Z });
+    X.darkSmoke(ctx, t, { t0: 56.2, dur: 2.0, x, y: -100, r: 420, seed: 31 });
+    S.shockwave(ctx, t, { t0: 56.2, dur: 0.9, x, y: -10, r: 2600, color: PC, squash: 0.2, width: 80, zoom: Z });
+    F.dust(ctx, t, { t0: 56.22, x, n: 30, w: 700 });
+  }
+  X.tendrils(ctx, t, { t0: 57.7, t1: 59.4, roots: [700, 880, 1060, 1240, 1420], len: 1900, width: 150, seed: 9, whip: 1.6 });
+  // ---- RAIJIN MODE + beam clash
+  if (t > 62.4 && t < 63.6) { S.shockwave(ctx, t, { t0: 62.5, dur: 0.9, x: 520, y: -10, r: 2400, color: CC, squash: 0.22, width: 80, zoom: Z });
+    F.sparks(ctx, t, { t0: 62.5, x: 520, y: -400, n: 90, speed: 2000, color: [170, 250, 255], seed: 51 }); }
+  if (t > 62.5 && t < 76.0) { // god-form crackle around CYAN
+    const c = WC(t).N;
+    for (let i = 0; i < 3; i++) X.bolt(ctx, t, { t0: Math.floor(t * 8) / 8, dur: 0.12, from: [c[0], c[1] - 100], to: [c[0] + (i - 1) * 500, -2600], width: 10, seed: Math.floor(t * 8) * 3 + i, branches: 2 });
+  }
+  if (t > 64.6 && t < 65.6) { const k = ease.in(clamp((t - 64.6) / 0.95, 0, 1)), pc = palms(WC(t)), tw = titanJoints(t), pt = mid(tw.hR, tw.hL);
+    X.electricBall(ctx, t, pc[0], pc[1], 40 + 130 * k, 1, 11); X.darkBall(ctx, t, pt[0], pt[1], 80 + 260 * k, 1); }
+  if (t >= 65.55 && t < 76.3) {
+    const pc = palms(WC(t)), tw = titanJoints(t), pt = mid(tw.hR, tw.hL);
+    const u = sampleValue([[65.6, 0.5], [67, 0.42], [70.5, 0.28], [71.5, 0.4], [73.5, 0.62], [75.9, 0.88]], t); // 0 = at titan, 1 = at CYAN
+    const cx = lerp(pt[0], pc[0], u), cy = lerp(pt[1], pc[1], u), head = clamp((t - 65.55) / 0.15, 0, 1);
+    const wT = sampleValue([[65.5, 200], [70.5, 190], [70.65, 380, 'snap'], [76, 420]], t), wC = sampleValue([[65.5, 160], [69, 220], [70.6, 170], [75.5, 110]], t);
+    if (t < 76.0) {
+      X.energyBeam(ctx, t, { from: pt, to: [lerp(pt[0], cx, head), lerp(pt[1], cy, head)], width: wT, style: 'shadow', seed: 1 });
+      X.energyBeam(ctx, t, { from: pc, to: [lerp(pc[0], cx, head), lerp(pc[1], cy, head)], width: wC, style: 'lightning', seed: 2 });
+      // PURPLE feeds the titan with a thin beam of his own
+      X.energyBeam(ctx, t, { from: palms(WP(t)), to: [pt[0] - 40, pt[1] + 80], width: 40, style: 'shadow', seed: 3, a: 0.8 });
+      if (t > 65.7) X.clash(ctx, t, { x: cx, y: cy, r: 120 + (wT + wC) * 0.25, t0: 65.7, t1: 76.0, seed: 3 });
+    } else X.energyBeam(ctx, t, { from: pt, to: [pc[0] + 80, pc[1]], width: 460, style: 'shadow', seed: 1, a: clamp((76.3 - t) / 0.3, 0, 1) });
+    S.shockwave(ctx, t, { t0: 65.7, dur: 0.6, x: cx, y: cy, r: 1200, color: '#FFFFFF', zoom: Z });
+    S.shockwave(ctx, t, { t0: 70.65, dur: 0.7, x: cx, y: cy, r: 1400, color: PC, zoom: Z });
+  }
+  if (t > 75.95 && t < 80) {
+    F.explosion(ctx, t, { t0: 76.0, x: 600, y: -350, r: 700, kind: 'ice', seed: 41, zoom: Z });
+    X.darkSmoke(ctx, t, { t0: 76.0, dur: 1.6, x: 560, y: -200, r: 260, seed: 41 });
+    S.shockwave(ctx, t, { t0: 76.02, dur: 1.0, x: 600, y: -10, r: 3600, color: PC, squash: 0.2, width: 100, zoom: Z });
+    S.shockwave(ctx, t, { t0: 76.05, dur: 1.0, x: 600, y: -400, r: 2600, color: CC, width: 70, zoom: Z });
+  }
+  F.dust(ctx, t, { t0: 76.7, x: 820, n: 14, w: 300 }); F.dust(ctx, t, { t0: 80.7, x: 830, n: 10, w: 240, seed: 4 });
+  // aftermath: falling ash + purple embers
+  S.emitter(ctx, t, { t0: 77, t1: 86, rate: 22, life: 3.0, seed: 71,
+    spawn: (r) => ({ x: 100 + (r() - 0.5) * 2400, y: 20 - r() * 300, vx: (r() - 0.3) * 80, vy: -60 - r() * 120, s: 2 + r() * 3 }),
+    draw: (c, p, age, u) => { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(190,110,255,${Math.sin(Math.PI * u)})`; c.beginPath(); c.arc(p.x + Math.sin(age * 2 + p.s) * 20, p.y, p.s, 0, TAU); c.fill(); c.restore(); } });
+  if (t > 82.4 && t < 84) { S.shockwave(ctx, t, { t0: 82.5, dur: 0.7, x: -620, y: -10, r: 800, color: PC, squash: 0.22, zoom: Z });
+    X.darkSmoke(ctx, t, { t0: 82.5, dur: 1.2, x: -620, y: -500, r: 160, seed: 81 }); }
+}
+function groundMarks(t, Z) {
+  F.scorch(ctx, t, { t0: 8.62, x: 420, r: 260, until: 86 });
+  F.groundCracks(ctx, t, { t0: 8.62, x: 420, n: 10, len: 360, color: CC, seed: 2, until: 86 });
+  F.scorch(ctx, t, { t0: 39.8, x: -440, r: 700, until: 86 });
+  F.groundCracks(ctx, t, { t0: 39.8, x: -440, n: 18, len: 900, color: CC, seed: 5, until: 86 });
+  F.scorch(ctx, t, { t0: 56.2, x: 463, r: 600, until: 86 });
+  F.groundCracks(ctx, t, { t0: 56.2, x: 463, n: 18, len: 900, color: PC, seed: 6, until: 86 });
+  F.groundCracks(ctx, t, { t0: 76.0, x: 600, n: 22, len: 1200, color: PC, seed: 7, until: 86 });
+}
+function otherEyes(t) {
+  const list = [['RED', 210, 640], ['BLUE', 870, 560], ['YELLOW', 160, 1060], ['GREEN', 920, 980], ['WHITE', 380, 380],
+    ['VOID', 700, 300], ['ORANGE', 330, 1300], ['MAGENTA', 760, 1250]];
+  list.forEach(([n, x, y], i) => {
+    const t0 = 86.3 + i * 0.22, a = clamp((t - t0) / 0.25, 0, 1); if (a <= 0) return;
+    const ch = S.CHARS[n], fl = 0.85 + 0.15 * Math.sin(t * 6 + i);
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(1.25, 1.25);
+    ctx.fillStyle = ch.eye || rgba(S.mixc(ch.color, [255, 255, 255], 0.6), 1); ctx.shadowColor = ch.color; ctx.shadowBlur = 30 * fl;
+    for (const sg of [-1, 1]) { const ex = sg * 21; ctx.beginPath();
+      ctx.moveTo(ex + sg * 14, -9); ctx.lineTo(ex - sg * 11, -1); ctx.lineTo(ex - sg * 10, 5); ctx.lineTo(ex + sg * 12, 4); ctx.closePath(); ctx.fill(); ctx.fill(); }
+    ctx.restore();
+  });
+}
+// fighter aura only (the 3D body is drawn by three.js), same look as StickRig.draw's aura
+function auraOnly(c, ch, trk, t, aura, zoom) {
+  if (aura <= 0) return;
+  const st = trk(t), W = R.joints(st), Wp = R.joints(trk(t - 1 / 30)), col = ch.color, g = st.gait || 0;
+  const dk = { arm: 1 - 0.6 * g, leg: 0.7 * (1 - g), k: 0.42 - 0.3 * g };
+  c.save(); c.globalCompositeOperation = 'lighter';
+  c.shadowColor = rgba(col, Math.min(1, 0.9 * aura)); c.shadowBlur = 55 * zoom * (0.6 + 0.4 * aura);
+  R.silhouette(c, W, Wp, st.pose, rgba(col, Math.min(1, 0.55 * aura)), 6, dk);
+  c.shadowBlur = 18 * zoom; R.silhouette(c, W, Wp, st.pose, rgba(col, Math.min(1, 0.8 * aura)), 3, dk);
+  c.restore();
+}
+</script>
+<script type="importmap">{ "imports": {
+  "three": "../../engine/node_modules/three/build/three.module.js",
+  "three/addons/": "../../engine/node_modules/three/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const V3 = THREE.Vector3, U = 0.01;               // 2D world unit (y down) -> 3D (y up): x*U, -y*U
+const FOV = 40, TAN = Math.tan(FOV / 2 * Math.PI / 180), E = 1.45; // effect cards cover E x the frame (for yawed shots)
+const ZT = -2.2;                                   // the titan stands a little behind the fight plane
+const out = document.getElementById('c'), octx = out.getContext('2d');
+const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const glc = mk(Wd, Hd);
+const renderer = new THREE.WebGLRenderer({ canvas: glc, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(Wd, Hd, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(FOV, Wd / Hd, 0.1, 1200);
+const P3 = (p, z = 0) => new V3(p[0] * U, -p[1] * U, z);
+const canvasTex = (c) => { const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; return tx; };
+
+// ------------------------------------------------------------------ sky
+const skyC = mk(4, 512), sk = skyC.getContext('2d'), sg = sk.createLinearGradient(0, 0, 0, 512);
+sg.addColorStop(0, '#03030a'); sg.addColorStop(0.5, '#0b0b1c'); sg.addColorStop(0.75, '#141428'); sg.addColorStop(1, '#07070e');
+sk.fillStyle = sg; sk.fillRect(0, 0, 4, 512);
+const skyTex = canvasTex(skyC);
+scene.background = skyTex;
+scene.fog = new THREE.FogExp2(0x0a0a18, 0.0042);
+function glowTex(stops) {
+  const c = mk(256, 256), g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+  stops.forEach(([o, col]) => r.addColorStop(o, col)); g.fillStyle = r; g.fillRect(0, 0, 256, 256); return canvasTex(c);
+}
+const sprite = (tex, add, s) => { const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false,
+  blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, toneMapped: false })); m.scale.set(s, s, 1); scene.add(m); return m; };
+// moon with craters and halo
+{
+  const c = mk(512, 512), g = c.getContext('2d');
+  const h = g.createRadialGradient(256, 256, 60, 256, 256, 256); h.addColorStop(0, 'rgba(210,200,255,0.35)'); h.addColorStop(1, 'rgba(130,120,200,0)');
+  g.fillStyle = h; g.fillRect(0, 0, 512, 512);
+  g.fillStyle = '#d4d0ea'; g.beginPath(); g.arc(256, 256, 74, 0, TAU); g.fill();
+  g.fillStyle = 'rgba(150,150,190,0.55)';
+  [[-20, -15, 15], [22, 10, 11], [-5, 30, 8], [30, -25, 6]].forEach(([dx, dy, r]) => { g.beginPath(); g.arc(256 + dx, 256 + dy, r, 0, TAU); g.fill(); });
+  const moon = sprite(canvasTex(c), false, 150); moon.position.set(70, 112, -520); moon.renderOrder = -5;
+}
+const glowP = sprite(glowTex([[0, 'rgba(160,32,240,0.9)'], [1, 'rgba(160,32,240,0)']]), true, 300); glowP.position.set(-90, 10, -230);
+const glowC = sprite(glowTex([[0, 'rgba(0,200,255,0.9)'], [1, 'rgba(0,200,255,0)']]), true, 300); glowC.position.set(90, 10, -230);
+
+// ------------------------------------------------------------------ ground (glossy dark street with a faint grid)
+{
+  const c = mk(512, 512), g = c.getContext('2d');
+  g.fillStyle = '#10101b'; g.fillRect(0, 0, 512, 512);
+  const r = S.rng(5);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '60,60,90'},${0.15 * r()})`; g.fillRect(r() * 512, r() * 512, 2 + r() * 10, 2 + r() * 10); }
+  g.strokeStyle = 'rgba(140,130,200,0.16)'; g.lineWidth = 3;
+  for (let k = 0; k <= 512; k += 128) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k, 512); g.stroke(); g.beginPath(); g.moveTo(0, k); g.lineTo(512, k); g.stroke(); }
+  const tx = canvasTex(c); tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(250, 250); tx.anisotropy = 8;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), new THREE.MeshStandardMaterial({ map: tx, color: 0x8888a0, roughness: 0.78, metalness: 0.08 }));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+}
+// the glowing fight line (purple -> cyan)
+const lineC = mk(512, 4), lineX = lineC.getContext('2d'), lineTex = canvasTex(lineC);
+const fightLine = new THREE.Mesh(new THREE.PlaneGeometry(120, 0.07), new THREE.MeshBasicMaterial({ map: lineTex, transparent: true, depthWrite: false,
+  blending: THREE.AdditiveBlending, toneMapped: false }));
+fightLine.rotation.x = -Math.PI / 2; fightLine.position.y = 0.006; fightLine.renderOrder = 1; scene.add(fightLine);
+// ground marks (scorch, cracks) drawn by the 2D library into a ground texture: x -3000..3000, z3D -15..15 (2D y * 0.055)
+const marksC = mk(2048, 1024), marksX = marksC.getContext('2d'), marksTex = canvasTex(marksC);
+const marks = new THREE.Mesh(new THREE.PlaneGeometry(60, 30), new THREE.MeshBasicMaterial({ map: marksTex, transparent: true, depthWrite: false, toneMapped: false }));
+marks.rotation.x = -Math.PI / 2; marks.position.y = 0.012; marks.renderOrder = 2; scene.add(marks);
+// the titan's shadow spreading over the ground
+const sfloorTex = glowTex([[0, 'rgba(0,0,0,0.96)'], [0.8, 'rgba(12,0,22,0.88)'], [0.93, 'rgba(120,40,200,0.6)'], [0.97, 'rgba(170,60,255,0.8)'], [1, 'rgba(12,0,22,0)']]);
+const sfloor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ map: sfloorTex, transparent: true, depthWrite: false, toneMapped: false }));
+sfloor.rotation.x = -Math.PI / 2; sfloor.position.set(-6.4, 0.018, 0); sfloor.renderOrder = 3; scene.add(sfloor);
+
+// ------------------------------------------------------------------ ruined city with lit windows
+{
+  const c = mk(256, 256), g = c.getContext('2d'), r = S.rng(11);
+  g.fillStyle = '#000'; g.fillRect(0, 0, 256, 256);
+  for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) if (r() < 0.24) {
+    g.fillStyle = `rgba(255,${180 + r() * 40 | 0},${90 + r() * 50 | 0},${0.6 + r() * 0.4})`; g.fillRect(x * 32 + 10, y * 32 + 8, 12, 16); }
+  const win = canvasTex(c); win.wrapS = win.wrapT = THREE.RepeatWrapping;
+  const r2 = S.rng(23);
+  window.CITY_MATS = [];
+  const mat = new THREE.MeshStandardMaterial({ color: 0x0c0c18, roughness: 0.9, metalness: 0.05, emissive: 0xffc070, emissiveMap: win, emissiveIntensity: 1 });
+  CITY_MATS.push(mat);
+  for (let row = 0; row < 9; row++) {
+    const z = -30 - row * 16 - r2() * 6;
+    for (let x = -190; x < 190;) {
+      const w = 6 + r2() * 9, h = (9 + r2() * 26) * (1 + row * 0.18), d = 6 + r2() * 8;
+      const geo = new THREE.BoxGeometry(w, h, d), uv = geo.attributes.uv, ox = Math.floor(r2() * 8), oy = Math.floor(r2() * 8);
+      for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * w / 8 + ox / 8, uv.getY(i) * h / 8 + oy / 8);
+      const b = new THREE.Mesh(geo, mat); b.position.set(x + w / 2, h / 2, z); b.rotation.y = (r2() - 0.5) * 0.12; scene.add(b);
+      if (r2() < 0.35) { // broken top: a tilted slab
+        const s = new THREE.Mesh(new THREE.BoxGeometry(w * 0.7, 2 + r2() * 3, d * 0.9), mat);
+        s.position.set(x + w / 2 + (r2() - 0.5) * 2, h + 0.8, z); s.rotation.z = (r2() - 0.5) * 0.9; scene.add(s);
+      }
+      x += w + 1 + r2() * 5;
+    }
+  }
+  // rubble near the fight
+  const rm = new THREE.MeshStandardMaterial({ color: 0x15151f, roughness: 0.95 });
+  for (let i = 0; i < 60; i++) {
+    const s = 0.2 + r2() * 1.2, m = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), rm);
+    let x = (r2() - 0.5) * 90, z = -6 - r2() * 20; m.position.set(x, s * 0.4, z); m.rotation.set(r2() * 3, r2() * 3, r2() * 3);
+    m.castShadow = true; m.receiveShadow = true; scene.add(m);
+  }
+}
+
+// ------------------------------------------------------------------ lights
+const hemi = new THREE.HemisphereLight(0x50509a, 0x06060a, 0.45); scene.add(hemi);
+const moonL = new THREE.DirectionalLight(0xb0b0ff, 1.1);          // from behind and above: rim light + shadows toward the camera
+moonL.castShadow = true; moonL.shadow.mapSize.set(2048, 2048);
+Object.assign(moonL.shadow.camera, { left: -26, right: 26, top: 30, bottom: -8, near: 1, far: 160 }); moonL.shadow.bias = -0.0008;
+scene.add(moonL, moonL.target);
+const fillL = new THREE.DirectionalLight(0x7070b0, 0.35); scene.add(fillL, fillL.target);
+const lightP = new THREE.PointLight(0xa020f0, 0, 26, 1.2), lightC = new THREE.PointLight(0x00e5ff, 0, 26, 1.2), lightT = new THREE.PointLight(0xa020f0, 0, 70, 1.0);
+scene.add(lightP, lightC, lightT);
+
+// ------------------------------------------------------------------ 3D stickmen (tube bodies, rebuilt every frame from the rig joints)
+const B = S.B || { HEAD_R: 60, LIMB_W: 24, TORSO_W: 30, FIST_R: 18 };
+const SPH = new THREE.SphereGeometry(1, 20, 14);
+const mkBodyMat = () => new THREE.MeshStandardMaterial({ color: 0x07070c, roughness: 0.3, metalness: 0.25, transparent: true });
+const eyeGeo = [-1, 1].map((sgn) => {
+  const sh = new THREE.Shape(), ex = sgn * 21, k = sgn, pts = [[ex + k * 14, -9], [ex - k * 11, -1], [ex - k * 10, 5], [ex + k * 12, 4]];
+  pts.forEach(([x, y], i) => (i ? sh.lineTo(x * U, -y * U) : sh.moveTo(x * U, -y * U))); return new THREE.ShapeGeometry(sh);
+});
+function makeFighter(color, order) {
+  const g = new THREE.Group(), mat = mkBodyMat(), eyeMat = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false, transparent: true });
+  scene.add(g);
+  const f = { g, mat, eyeMat, color: new THREE.Color(color), order, temp: [] };
+  f.head = new THREE.Mesh(SPH, mat); f.fists = [new THREE.Mesh(SPH, mat), new THREE.Mesh(SPH, mat)];
+  f.balls = Array.from({ length: 6 }, () => new THREE.Mesh(SPH, mat));
+  f.eyes = new THREE.Group(); f.eyeM = eyeGeo.map((ge) => new THREE.Mesh(ge, eyeMat)); f.eyes.add(...f.eyeM);
+  [f.head, ...f.fists, ...f.balls].forEach((m) => { m.castShadow = true; m.renderOrder = order; g.add(m); });
+  f.eyeM.forEach((m) => (m.renderOrder = order + 1)); g.add(f.eyes);
+  return f;
+}
+const ctrlPt = (a, m, b, k, drag) => [m[0] + k * (m[0] - (a[0] + b[0]) / 2) + drag[0], m[1] + k * (m[1] - (a[1] + b[1]) / 2) + drag[1]];
+function dragOf(W, Wp, key, amt) {
+  if (!Wp) return [0, 0];
+  const dx = W[key][0] - Wp[key][0], dy = W[key][1] - Wp[key][1], L = Math.hypot(dx, dy);
+  if (L < 4) return [0, 0];
+  const m = Math.min(1, L / 120) * amt; return [-dx / L * m * 38, -dy / L * m * 38];
+}
+/* pose the fighter: W = 2D world joints (already scaled for the titan), sc = body scale, z0 = depth, dy = sink (3D units) */
+function poseFighter(f, W, Wp, pose, gait, sc, z0, dy, eyeCol, eyeGlow, rot) {
+  for (const m of f.temp) { f.g.remove(m); m.geometry.dispose(); } f.temp.length = 0;
+  const g = gait || 0, dk = { arm: 1 - 0.6 * g, leg: 0.7 * (1 - g), k: 0.42 - 0.3 * g };
+  const p3 = (p, z) => new V3(p[0] * U, -p[1] * U - dy, z0 + z * sc);
+  const tube = (curve, r) => { const m = new THREE.Mesh(new THREE.TubeGeometry(curve, 14, r * sc, 8, false), f.mat);
+    m.castShadow = true; m.renderOrder = f.order; f.g.add(m); f.temp.push(m); };
+  const lr = (B.LIMB_W / 2) * U, zs = { L: -0.24, R: 0.24 }, zl = { L: -0.15, R: 0.15 };
+  for (const s of ['L', 'R']) {
+    const ca = ctrlPt(W.S, W['e' + s], W['h' + s], 0.42, dragOf(W, Wp, 'h' + s, dk.arm));
+    const cl = ctrlPt(W.P, W['k' + s], W['a' + s], dk.k, dragOf(W, Wp, 'a' + s, dk.leg));
+    tube(new THREE.QuadraticBezierCurve3(p3(W.S, zs[s] * 0.5), p3(ca, zs[s]), p3(W['h' + s], zs[s])), lr);
+    tube(new THREE.QuadraticBezierCurve3(p3(W.P, zl[s] * 0.6), p3(cl, zl[s]), p3(W['a' + s], zl[s])), lr);
+    tube(new THREE.LineCurve3(p3(W['a' + s], zl[s]), p3(W['t' + s], zl[s])), lr * 0.85);
+  }
+  const cx = 2 * W.C[0] - (W.P[0] + W.N[0]) / 2, cy = 2 * W.C[1] - (W.P[1] + W.N[1]) / 2;
+  tube(new THREE.QuadraticBezierCurve3(p3(W.P, 0), p3([(cx + W.C[0]) / 2, (cy + W.C[1]) / 2], 0), p3(W.N, 0)), (B.TORSO_W / 2) * U);
+  tube(new THREE.LineCurve3(p3(W.N, 0), p3(W.H, 0)), (B.TORSO_W / 2) * U * 0.8);
+  f.head.position.copy(p3(W.H, 0)); f.head.scale.setScalar(B.HEAD_R * U * sc);
+  ['L', 'R'].forEach((s, i) => {
+    const h = W['h' + s], e = W['e' + s], dx = h[0] - e[0], dy2 = h[1] - e[1], L = Math.hypot(dx, dy2) || 1;
+    f.fists[i].position.copy(p3([h[0] + dx / L * 5, h[1] + dy2 / L * 5], zs[s]));
+    f.fists[i].scale.setScalar(((pose.hands || {})[s] === 'open' ? 14 : B.FIST_R) * U * sc);
+  });
+  [[W.P, 0, 1.05], [W.S, 0, 0.95], [W.aL, zl.L, 0.9], [W.aR, zl.R, 0.9], [W.tL, zl.L, 0.85], [W.tR, zl.R, 0.85]].forEach(([p, z, k], i) => {
+    f.balls[i].position.copy(p3(p, z)); f.balls[i].scale.setScalar((i < 2 ? B.TORSO_W / 2 : B.LIMB_W / 2) * U * sc * k);
+  });
+  // eyes: on the front of the head, like the 2D look (slanted, glowing)
+  f.eyes.position.copy(p3(W.H, 0)).add(new V3(0, 0, B.HEAD_R * U * sc * 0.97));
+  f.eyes.rotation.set(0, 0, -(rot || 0) * Math.PI / 180 * W.sx);
+  f.eyeM.forEach((m) => m.position.set(12 * W.sx * U, -2 * U, 0)); f.eyes.scale.setScalar(sc);
+  f.eyeMat.color.copy(new THREE.Color(eyeCol)).multiplyScalar(1.0 + 2.2 * Math.min(2.5, eyeGlow));
+  f.eyes.visible = eyeGlow > 0.02;
+}
+const FP = makeFighter(PC, 30), FC = makeFighter(CC, 30), FT = makeFighter(PC, 20);
+FT.g.children.forEach((m) => (m.castShadow = true));
+const eyeColP = S.mixc(PC, [255, 255, 255], 0.6), eyeColC = S.mixc(CC, [255, 255, 255], 0.6);
+const css = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+// ------------------------------------------------------------------ effect cards in the fight plane (z = 0)
+function card(order) {
+  const c = mk(Wd, Hd), tx = canvasTex(c);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false }));
+  m.renderOrder = order; scene.add(m); return { c, x: c.getContext('2d'), tx, m };
+}
+const BACK = card(10), FRONT = card(40);
+
+// ------------------------------------------------------------------ camera: locked shots with real angles (yaw, low angle)
+const YAW = [0, 16, -13, 22, -19, 9, -24, 14, -8, 25, -16, 6, -21, 12];
+const PITCH = [6, 10, 4, 12, 8, 5, 11, 7, 3, 9];
+function shotIndex(t) { let i = 0; while (i < SHOTS.length - 1 && SHOTS[i + 1][0] <= t) i++; return i; }
+function setCamera(t, sh) {
+  const i = shotIndex(t), cv = camAt(t), z = cv.z, d = 9.6 / (z * TAN), T = new V3(cv.x * U, -cv.y * U, 0);
+  const o = SHOTS[i][4] || {};
+  const yaw = (o.yaw !== undefined ? o.yaw : (i === 0 ? 0 : YAW[i % YAW.length])) * Math.PI / 180;
+  const pit = (o.pitch !== undefined ? o.pitch : PITCH[i % PITCH.length]) * Math.PI / 180;
+  const pos = new V3(T.x + d * Math.sin(yaw) * Math.cos(pit), T.y - d * Math.sin(pit), T.z + d * Math.cos(yaw) * Math.cos(pit));
+  if (pos.y < 0.45) pos.y = 0.45;
+  camera.position.copy(pos); camera.up.set(0, 1, 0); camera.lookAt(T);
+  // impact shake: px offsets -> world offsets at the target distance, plus roll
+  const ppu = Hd / 2 / (d * TAN), right = new V3(1, 0, 0).applyQuaternion(camera.quaternion), up = new V3(0, 1, 0).applyQuaternion(camera.quaternion);
+  camera.position.addScaledVector(right, -sh[0] / ppu).addScaledVector(up, sh[1] / ppu);
+  camera.rotateZ(-sh[2]);
+  camera.updateMatrixWorld(); camera.updateProjectionMatrix();
+  return { cv, T, d };
+}
+// a 3D point (off the fight plane) -> the fight-plane point on the same camera ray, in 2D world units
+function toPlane2D(p3) {
+  const c = camera.position, s = c.z / (c.z - p3.z), x = c.x + (p3.x - c.x) * s, y = c.y + (p3.y - c.y) * s;
+  return [x / U, -y / U];
+}
+titanJoints = function (t) { const W = titanJoints2D(t), o = {}; for (const k in W) o[k] = toPlane2D(P3(W[k], ZT)); return o; };
+function project(p3) { const v = p3.clone().project(camera); return [(v.x + 1) / 2 * Wd, (1 - v.y) / 2 * Hd]; }
+
+// ------------------------------------------------------------------ post: bloom
+const composer = new EffectComposer(renderer);
+composer.setPixelRatio(1); composer.setSize(Wd, Hd);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(Wd / 2, Hd / 2), 0.75, 0.5, 1.0); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const BLACK = new THREE.MeshBasicMaterial({ color: 0x000000 });
+
+let marksKey = '';
+function drawMarks(t) {
+  const MK = [8.62, 39.8, 56.2, 76.0];
+  let key = MK.filter((t0) => t >= t0).join(',') + (t > 86 ? 'x' : '');
+  if (MK.some((t0) => t >= t0 && t < t0 + 6)) key += '@' + Math.round(t * 10);
+  if (key === marksKey) return; marksKey = key;
+  marksX.setTransform(1, 0, 0, 1, 0, 0); marksX.clearRect(0, 0, 2048, 1024);
+  marksX.setTransform(2048 / 6000, 0, 0, 1024 / 545, 1024, 512);
+  ctx = marksX; groundMarks(t, 1);
+  marksTex.needsUpdate = true;
+}
+// the titan's purple aura on the back card: titan joints at depth ZT, mapped onto the fight plane along the camera rays
+function titanAura(t, k) {
+  const al = sampleValue(ALPHA_T, t), rise = sampleValue(RISE_T, t); if (rise <= 0 || t >= 78) return;
+  const st = titanTrk(t), J = R.joints(st), hp = -J.P[1], yoff = hp * TK + (1 - rise) * (620 + hp) * TK;
+  const c = camera.position, s = c.z / (c.z - ZT), cx = c.x / U, cy = -c.y / U;
+  ctx.save(); ctx.translate(cx * (1 - s), cy * (1 - s)); ctx.scale(s, s);
+  ctx.beginPath(); ctx.rect(-1e5, -1e5, 2e5, 1e5); ctx.clip();          // only above the ground
+  ctx.translate(TX, yoff); ctx.scale(TK, TK); ctx.globalAlpha = al;
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.shadowColor = rgba(PC, 0.9); ctx.shadowBlur = 55 * k * TK * s;
+  R.silhouette(ctx, J, null, st.pose, rgba(PC, 0.7), 6); ctx.shadowBlur = 18 * k * TK * s; R.silhouette(ctx, J, null, st.pose, rgba(PC, 0.9), 3);
+  ctx.restore();
+}
+function drawCard(cd, cv, fn) {
+  const k = cv.z / E;
+  cd.x.setTransform(1, 0, 0, 1, 0, 0); cd.x.clearRect(0, 0, Wd, Hd); cd.x.globalAlpha = 1; cd.x.globalCompositeOperation = 'source-over';
+  cd.x.setTransform(k, 0, 0, k, Wd / 2 - cv.x * k, Hd / 2 - cv.y * k);
+  ctx = cd.x; fn(k);
+  cd.tx.needsUpdate = true;
+  cd.m.position.set(cv.x * U, -cv.y * U, 0); cd.m.scale.set(Wd / (k / U), Hd / (k / U), 1);
+}
+
+window.renderFrame = function (t) {
+  const sh = shakeAt(t), { cv } = setCamera(t, sh);
+  const sp = stP(t), sc = stC(t), wp = R.joints(sp), wc = R.joints(sc);
+  const purp = sampleValue(PURP_L, t), cyan = sampleValue(CYAN_L, t), city = sampleValue(CITY, t);
+  const auraP = sampleValue(AURA_P, t), auraC = sampleValue(AURA_C, t) * (t > 76 && t < 81.4 ? 0.6 + 0.4 * Math.sin(t * 23) : 1);
+  const sink = sampleValue(SINK_P, t), showP = sink < 690, showC = cyanVisible(t);
+
+  // ---- world state
+  CITY_MATS.forEach((m) => (m.emissiveIntensity = 1.1 * city));
+  glowP.material.opacity = 0.45 * purp; glowC.material.opacity = 0.45 * cyan;
+  const lg = lineX.createLinearGradient(0, 0, 512, 0);
+  lg.addColorStop(0, `rgba(160,32,240,${0.25 + 0.5 * purp})`); lg.addColorStop(0.5, 'rgba(160,160,255,0.25)'); lg.addColorStop(1, `rgba(0,200,255,${0.25 + 0.5 * cyan})`);
+  lineX.clearRect(0, 0, 512, 4); lineX.fillStyle = lg; lineX.fillRect(0, 0, 512, 4); lineTex.needsUpdate = true;
+  const sf = sampleValue(SHADOWFLOOR, t); sfloor.visible = sf > 0.001; sfloor.scale.setScalar(Math.max(0.001, 60 * sf));
+  drawMarks(t);
+  const fx = (cv.x) * U;
+  moonL.position.set(fx - 18, 34, -42); moonL.target.position.set(fx, 0, 0);
+  fillL.position.set(camera.position.x, camera.position.y + 6, camera.position.z); fillL.target.position.set(fx, 2, 0);
+  lightP.position.set(wp.C[0] * U - 1.2, -wp.C[1] * U + 1.5 - sink * U, 1.6); lightP.intensity = showP ? 1.2 + 1.6 * Math.min(3, auraP) * (0.4 + purp) : 0;
+  lightC.position.set(wc.C[0] * U + 1.2, -wc.C[1] * U + 1.5, 1.6); lightC.intensity = showC ? 1.2 + 1.6 * Math.min(3.4, auraC) * (0.4 + cyan) : 0;
+
+  // ---- fighters
+  FP.g.visible = showP; FC.g.visible = showC;
+  if (showP) poseFighter(FP, wp, R.joints(stP(t - 1 / 30)), sp.pose, sp.gait, 1, 0, Math.max(0, sink) * U, css(eyeColP), sampleValue(EYE_P, t), sp.rot);
+  if (showC) poseFighter(FC, wc, R.joints(stC(t - 1 / 30)), sc.pose, sc.gait, 1, 0, 0, css(eyeColC), sampleValue(EYE_C, t), sc.rot);
+  const rise = sampleValue(RISE_T, t), showT = rise > 0 && t < 78;
+  FT.g.visible = showT;
+  if (showT) {
+    const tst = titanTrk(t), Wt = titanJoints2D(t), al = sampleValue(ALPHA_T, t);
+    poseFighter(FT, Wt, null, tst.pose, 0, TK, ZT, 0, css(eyeColP), sampleValue(EYE_P, t) * 1.4, tst.rot || 0);
+    FT.mat.opacity = al; FT.eyeMat.opacity = al;
+    lightT.position.set(Wt.N[0] * U + 4, -Wt.N[1] * U, ZT + 6); lightT.intensity = 10 * al * rise;
+  } else lightT.intensity = 0;
+
+  // ---- impact frames: black silhouettes on a flat colour
+  for (const [t0, dur, mode] of IMPACTS) {
+    if (t < t0 || t >= t0 + dur) continue;
+    scene.background = null; scene.overrideMaterial = BLACK;
+    const hide = scene.children.filter((o) => o.visible && o !== FP.g && o !== FC.g && o !== FT.g && !o.isLight);
+    hide.forEach((o) => (o.visible = false)); [FP, FC, FT].forEach((f) => (f.eyes.visible = false));
+    renderer.setClearColor(0x000000, 0); renderer.render(scene, camera);
+    hide.forEach((o) => (o.visible = true)); scene.overrideMaterial = null; scene.background = skyTex;
+    octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1; octx.globalCompositeOperation = 'source-over';
+    octx.fillStyle = { white: '#ffffff', invert: '#ffffff', purple: PC, cyan: CC }[mode]; octx.fillRect(0, 0, Wd, Hd);
+    octx.drawImage(glc, 0, 0);
+    const c = project(P3([(sp.x + sc.x) / 2, -350]));
+    ctx = octx; F.speedLines(octx, t, { t0: t0 - 0.01, t1: t0 + dur + 0.2, x: c[0], y: c[1], n: 70, color: mode === 'invert' ? [0, 0, 0] : [255, 255, 255], seed: t0 * 100 | 0 }, Wd, Hd);
+    return;
+  }
+
+  // ---- effect cards (the 2D effect library, placed in the fight plane)
+  drawCard(BACK, cv, (k) => {
+    effectsBack(t, wp, wc, k);
+    titanAura(t, k);
+    if (showC) M.drawSmear(ctx, stC, t, { color: CC, alpha: 0.5, joints: R.joints });
+    if (sink <= 0) M.drawSmear(ctx, stP, t, { color: PC, alpha: 0.5, joints: R.joints });
+    if (showC) auraOnly(ctx, CYA, stC, t, Math.min(3, auraC), k);
+    if (showP) { ctx.save(); if (sink > 0) { ctx.beginPath(); ctx.rect(-1e5, -1e5, 2e5, 1e5); ctx.clip(); ctx.translate(0, sink); }
+      auraOnly(ctx, PUR, stP, t, Math.min(3, auraP), k); ctx.restore(); }
+  });
+  drawCard(FRONT, cv, (k) => effectsFront(t, wp, wc, k, sp, sc));
+
+  renderer.setClearColor(0x000000, 1);
+  composer.render();
+
+  // ---- screen overlay (same as the 2D clip)
+  ctx = octx;
+  octx.setTransform(1, 0, 0, 1, 0, 0); octx.globalAlpha = 1; octx.globalCompositeOperation = 'source-over';
+  octx.drawImage(glc, 0, 0);
+  for (const [t0, a, dur] of FLASHES) if (t >= t0 && t < t0 + dur) {
+    octx.fillStyle = `rgba(255,255,255,${a * Math.pow(1 - (t - t0) / dur, 2)})`; octx.fillRect(0, 0, Wd, Hd); }
+  F.speedLines(octx, t, { t0: 13.0, t1: 13.3, horizontal: true, n: 70, seed: 2, color: [160, 250, 255] }, Wd, Hd);
+  F.speedLines(octx, t, { t0: 55.9, t1: 56.2, horizontal: true, n: 60, seed: 5, color: [160, 250, 255] }, Wd, Hd);
+  F.speedLines(octx, t, { t0: 39.0, t1: 39.8, x: Wd / 2, y: Hd * 0.5, n: 60, seed: 3 }, Wd, Hd);
+  F.speedLines(octx, t, { t0: 70.6, t1: 71.4, x: Wd / 2, y: Hd * 0.45, n: 60, seed: 4, color: [210, 160, 255] }, Wd, Hd);
+  // darkness (hook + outro): only eyes shine through
+  const dkk = sampleValue(DARK, t);
+  if (dkk > 0) {
+    octx.fillStyle = `rgba(0,0,0,${dkk})`; octx.fillRect(0, 0, Wd, Hd);
+    const eyesAt = (W, col, fill, glow, rot, dy) => {
+      const h = P3(W.H), a = project(h.clone().setY(h.y - dy)), b = project(h.clone().setY(h.y - dy).add(new V3(1, 0, 0)));
+      const k = Math.hypot(b[0] - a[0], b[1] - a[1]) * U;
+      octx.save(); octx.setTransform(k, 0, 0, k, a[0] - W.H[0] * k, a[1] - W.H[1] * k); R.eyes(octx, W, col, fill, k, glow, rot); octx.restore();
+    };
+    const eP = sampleValue(EYE_P, t), eC = sampleValue(EYE_C, t);
+    if (t < 50) {
+      if (showP) eyesAt(wp, PC, rgba(eyeColP, eP > 0.1 ? dkk : 0), eP, sp.rot, Math.max(0, sink) * U);
+      if (showC) eyesAt(wc, CC, rgba(eyeColC, eC > 0.1 ? dkk : 0), eC, sc.rot, 0);
+    } else if (showP) eyesAt(wp, PC, rgba(eyeColP, dkk), eP, sp.rot, Math.max(0, sink) * U);
+    octx.setTransform(1, 0, 0, 1, 0, 0);
+    otherEyes(t);
+  }
+  const vg = octx.createRadialGradient(Wd / 2, Hd / 2, Hd * 0.3, Wd / 2, Hd / 2, Hd * 0.75);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.55)');
+  octx.fillStyle = vg; octx.fillRect(0, 0, Wd, Hd);
+  slam(t, 'SHADOW', 330, 330, 170, '#C266FF', 1.15, 3.85);
+  slam(t, 'VS', 540, 470, 110, '#FFFFFF', 1.3, 3.85);
+  slam(t, 'LIGHTNING', 600, 610, 150, CC, 1.45, 3.85);
+  nameCard(t, 'PURPLE', 'SHADOW MANIPULATION', '#C266FF', 5.0, 7.9, false);
+  nameCard(t, 'CYAN', 'LIGHTNING MANIPULATION', CC, 9.0, 11.9, true);
+  slam(t, 'FIGHT!', 540, 560, 230, '#FFFFFF', 12.0, 12.8);
+  slam(t, 'SHADOW SERPENTS', 540, 330, 104, '#C266FF', 28.3, 29.9);
+  slam(t, 'THUNDER DRAGON', 540, 330, 110, CC, 37.0, 38.9);
+  slam(t, 'SHADOW TITAN', 540, 330, 124, '#C266FF', 53.3, 55.4);
+  slam(t, 'RAIJIN MODE', 540, 330, 124, CC, 62.6, 64.3);
+  slam(t, 'ABYSS CANNON', 540, 330, 124, '#C266FF', 70.65, 72.4);
+  slam(t, 'PURPLE WINS!', 540, 380, 140, '#C266FF', 82.7, 85.9);
+  slam(t, 'ใครจะสู้คนต่อไป?', 540, 1560, 96, '#FFFFFF', 87.6, 90.2, 'bold 96px "Loma", sans-serif');
+  slam(t, 'คอมเมนต์มาเลย!', 540, 1690, 72, '#C266FF', 88.1, 90.2, 'bold 72px "Loma", sans-serif');
+};
+window.DURATION = 90;
+renderFrame(0);
+</script></body></html>
