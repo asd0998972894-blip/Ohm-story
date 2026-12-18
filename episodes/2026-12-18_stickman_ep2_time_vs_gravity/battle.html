@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Stickman Battle EP2 — TIME vs GRAVITY</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:540px;height:960px}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="../../formats/stickman_battle/lib/stickman.js"></script>
+<script src="../../formats/stickman_battle/lib/effects.js"></script>
+<script>
+/* Stickman Battle EP2: YELLOW (time) vs MAGENTA (gravity), 60 s, 1080x1920. YELLOW wins with TIME STOP.
+ * Beat times here are mirrored in audio/build_audio.py (B). Change both together.
+ * Render: node formats/stickman_battle/lib/render.mjs episodes/2026-12-18_stickman_ep2_time_vs_gravity/battle.html --out .../renders/edit.mp4
+ * Game feel (skill game-feel): hit-stop 0.10-0.15 s on large hits, decaying shake, max 3 big flashes per second.
+ */
+'use strict';
+const S = Stickman, F = FX, { rgba, ease, lerp, clamp, sampleTrack, sampleValue, worldJoints, palm } = S;
+window.DURATION = 60;
+const Wd = 1080, Hd = 1920, TAU = Math.PI * 2;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const YEL = Object.assign({ name: 'YELLOW' }, S.CHARS.YELLOW), MAGC = Object.assign({ name: 'MAGENTA' }, S.CHARS.MAGENTA);
+const GOLD = '#FFD700', MAG = '#FF00FF';
+const YX = -420, MX = 420;
+
+// ======================================================================== time: freeze (TIME STOP) + hit-stop
+const FZ0 = 39.1, FZ1 = 44.15;                         // world frozen between these; only YELLOW moves
+const tw = (t) => (t < FZ0 ? t : t < FZ1 ? FZ0 : t);
+const HITSTOP = [[9.58, 0.1], [15.15, 0.13], [25.05, 0.12], [29.0, 0.12], [33.05, 0.1], [FZ1, 0.15]];
+const hs = (t) => { for (const [t0, d] of HITSTOP) if (t >= t0 && t < t0 + d) return t0; return t; };
+
+// ======================================================================== fighter tracks
+const Y = [ // YELLOW (time), left, faces right
+  { t: 0, pose: 'powerup', x: YX, facing: 1 }, { t: 0.95, pose: 'roar', x: YX, ease: 'snap' }, { t: 2.6, pose: 'powerup', x: YX },
+  { t: 3.3, pose: 'powerup', x: YX }, { t: 3.65, pose: 'pointUp', x: YX, ease: 'snap' }, { t: 5.2, pose: 'pointUp', x: YX }, { t: 5.6, pose: 'powerup', x: YX },
+  { t: 8.0, pose: 'stance', x: YX }, { t: 9.0, pose: 'stance', x: YX }, { t: 9.15, pose: 'dash', x: YX + 40 },
+  { t: 9.5, pose: 'dash', x: -300, ease: 'in' }, { t: 9.58, pose: 'punchR', x: -292, ease: 'snap' },
+];
+const M = [ // MAGENTA (gravity), right, faces left
+  { t: 0, pose: 'powerup', x: MX, facing: -1 }, { t: 0.95, pose: 'roar', x: MX, ease: 'snap' }, { t: 2.6, pose: 'powerup', x: MX },
+  { t: 5.9, pose: 'powerup', x: MX }, { t: 6.1, pose: 'raise', x: MX, ease: 'snap' }, { t: 7.6, pose: 'raise', x: MX },
+  { t: 8.0, pose: 'stance', x: MX }, { t: 9.0, pose: 'stance', x: MX }, { t: 9.15, pose: 'dash', x: MX - 40 },
+  { t: 9.5, pose: 'dash', x: 300, ease: 'in' }, { t: 9.58, pose: 'punchR', x: 292, ease: 'snap' },
+];
+const FLURRY = [9.9, 10.1, 10.3, 10.5, 10.7, 10.9, 11.1];
+FLURRY.forEach((tc, i) => {
+  Y.push({ t: tc - 0.1, pose: 'guard', x: -305 }, { t: tc, pose: i % 2 ? 'punchR' : 'punchL', x: -292, ease: 'snap' });
+  M.push({ t: tc - 0.1, pose: 'guard', x: 305 }, { t: tc, pose: i % 2 ? 'punchL' : 'punchR', x: 292, ease: 'snap' });
+});
+const ROCKS = [12.45, 12.75, 13.05], CRUMBLE = 13.5;   // MAGENTA throws, YELLOW's time bubbles stop them
+const RUSH = [14.28, 14.45, 14.62];                    // YELLOW's sped-up hits
+const BLADES = [22.3, 22.6, 22.9];
+const TS_HITS = [41.15, 41.33, 41.51, 41.69, 41.87, 42.05, 42.24, 42.42]; // hits inside stopped time
+const TICKS = [30.6, 31.6, 32.4];
+Y.push(
+  { t: 11.2, pose: 'guard', x: -300 }, { t: 11.42, pose: 'kick', x: -285, ease: 'snap' }, { t: 11.8, pose: 'kick', x: -290 },
+  { t: 12.0, pose: 'guard', x: -300 }, { t: 12.35, pose: 'block', x: -300, ease: 'snap' }, { t: 13.3, pose: 'block', x: -300 },
+  { t: 13.45, pose: 'snapUp', x: -300, ease: 'snap' }, { t: 13.65, pose: 'stance', x: -300 }, { t: 13.75, pose: 'windUp', x: -310 },
+  { t: 13.85, pose: 'dash', x: -250, ease: 'snap' }, { t: 14.2, pose: 'dash', x: 300, ease: 'in' },
+  { t: 14.28, pose: 'punchL', x: 320, ease: 'snap' }, { t: 14.37, pose: 'guard', x: 318 }, { t: 14.45, pose: 'punchR', x: 322, ease: 'snap' },
+  { t: 14.54, pose: 'guard', x: 320 }, { t: 14.62, pose: 'kick', x: 322, ease: 'snap' }, { t: 14.9, pose: 'windUp', x: 290 },
+  { t: 15.15, pose: 'punchR', x: 335, ease: 'snap' }, { t: 15.6, pose: 'stance', x: 330 },
+  { t: 16.9, pose: 'stance', x: 330 }, { t: 17.05, pose: 'kneelHurt', x: 330, ease: 'snap' }, { t: 17.9, pose: 'kneelHurt', x: 330 },
+  { t: 18.3, pose: 'float', x: 250, air: 380, ease: 'out' }, { t: 18.62, pose: 'hurt', x: -380, air: 0, ease: 'in' },
+  { t: 18.72, pose: 'lyingBack', x: -400, ease: 'snap' }, { t: 20.0, pose: 'lyingBack', x: -400 },
+  { t: 20.6, pose: 'kneelUp', x: -400 }, { t: 21.0, pose: 'powerup', x: -420 }, { t: 21.2, pose: 'roar', x: -420, ease: 'snap' }, { t: 22.0, pose: 'roar', x: -420 },
+  { t: 22.15, pose: 'stance', x: -420 },
+  { t: 22.3, pose: 'throwR', x: -420, ease: 'snap' }, { t: 22.45, pose: 'stance', x: -420 }, { t: 22.6, pose: 'throwR', x: -420, ease: 'snap' },
+  { t: 22.75, pose: 'stance', x: -420 }, { t: 22.9, pose: 'throwR', x: -420, ease: 'snap' }, { t: 23.1, pose: 'stance', x: -420 },
+  { t: 24.45, pose: 'stance', x: -420 }, { t: 24.6, pose: 'dash', x: -360 }, { t: 25.05, pose: 'punchR', x: -300, air: 360, ease: 'out' },
+  { t: 25.18, pose: 'airGuard', x: -340, air: 390, ease: 'snap' }, { t: 25.8, pose: 'stance', x: -420, air: 0, ease: 'in' },
+  { t: 26.1, pose: 'stance', x: -420 }, { t: 26.8, pose: 'guard', x: -420 }, { t: 27.3, pose: 'float', x: -400, air: 60 },
+  { t: 28.3, pose: 'float', x: -320, air: 430, ease: 'out' }, { t: 28.4, pose: 'hurt', x: -315, air: 440 },
+  { t: 29.0, pose: 'lyingBack', x: -300, air: 0, ease: 'in' }, { t: 33.0, pose: 'lyingBack', x: -300 },
+  { t: 33.05, pose: 'roar', x: -300, ease: 'snap' }, { t: 33.7, pose: 'roar', x: -300 }, { t: 34.1, pose: 'charge', x: -420 },
+  { t: 35.0, pose: 'charge', x: -420 }, { t: 35.05, pose: 'beam', x: -420, ease: 'snap' }, { t: 37.4, pose: 'beam', x: -420 },
+  { t: 37.9, pose: 'beamStrain', x: -445 }, { t: 38.9, pose: 'beamStrain', x: -470 },
+  { t: 39.1, pose: 'pointUp', x: -470, ease: 'snap' }, { t: 39.65, pose: 'pointUp', x: -470 },
+  { t: 39.8, pose: 'walkA', x: -410 }, { t: 40.0, pose: 'walkB', x: -330, ease: 'linear' }, { t: 40.2, pose: 'walkA', x: -240, ease: 'linear' },
+  { t: 40.4, pose: 'walkB', x: -140, ease: 'linear' }, { t: 40.6, pose: 'walkA', x: -30, ease: 'linear' }, { t: 40.8, pose: 'walkB', x: 80, ease: 'linear' },
+  { t: 41.0, pose: 'guard', x: 160, ease: 'out' },
+);
+TS_HITS.forEach((tc, i) => {
+  const last = i >= TS_HITS.length - 2;
+  Y.push({ t: tc - 0.08, pose: 'guard', x: 160 }, { t: tc, pose: i === 6 ? 'kick' : i === 7 ? 'uppercut' : i % 2 ? 'punchR' : 'punchL', x: last ? 170 : 165, ease: 'snap' });
+});
+Y.push(
+  { t: 42.7, pose: 'jumpTuck', x: -60, air: 320, ease: 'out', spin: 0 }, { t: 43.05, pose: 'jumpTuck', x: -330, air: 120, spin: 1 },
+  { t: 43.2, pose: 'stance', x: -380, air: 0, ease: 'in', spin: 1 }, { t: 43.55, pose: 'stance', x: -380, spin: 1 },
+  { t: 43.75, pose: 'pointUp', x: -380, spin: 1 }, { t: 43.88, pose: 'snapUp', x: -380, ease: 'snap', spin: 1 }, { t: 44.6, pose: 'snapUp', x: -380, spin: 1 },
+  { t: 45.2, pose: 'powerup', x: -380, spin: 1 }, { t: 49.9, pose: 'powerup', x: -380, spin: 1 },
+  { t: 50.05, pose: 'victory', x: -380, ease: 'snap', spin: 1 }, { t: 60, pose: 'victory', x: -380, spin: 1 },
+);
+M.push(
+  { t: 11.2, pose: 'guard', x: 300 }, { t: 11.42, pose: 'hurt', x: 330, ease: 'snap' }, { t: 11.85, pose: 'hurt', x: 560, ease: 'out' },
+  { t: 12.0, pose: 'stance', x: 560 }, { t: 12.2, pose: 'raise', x: 560, ease: 'out' },
+  { t: 12.45, pose: 'throwR', x: 560, ease: 'snap' }, { t: 12.6, pose: 'raise', x: 560 }, { t: 12.75, pose: 'throwR', x: 560, ease: 'snap' },
+  { t: 12.9, pose: 'raise', x: 560 }, { t: 13.05, pose: 'throwR', x: 560, ease: 'snap' }, { t: 13.3, pose: 'stance', x: 560 },
+  { t: 14.1, pose: 'stance', x: 560 }, { t: 14.28, pose: 'hurt', x: 585, ease: 'snap' }, { t: 14.4, pose: 'guard', x: 575 },
+  { t: 14.45, pose: 'hurt', x: 590, ease: 'snap' }, { t: 14.57, pose: 'guard', x: 580 }, { t: 14.62, pose: 'hurt', x: 600, ease: 'snap' },
+  { t: 14.9, pose: 'guard', x: 590 }, { t: 15.15, pose: 'hurt', x: 620, ease: 'snap' }, { t: 15.6, pose: 'hurt', x: 820, air: 220, ease: 'out' },
+  { t: 16.0, pose: 'kneelUp', x: 840, air: 0, ease: 'in' }, { t: 16.5, pose: 'stance', x: 820 },
+  { t: 16.85, pose: 'palmSlam', x: 800, ease: 'snap' }, { t: 17.85, pose: 'palmSlam', x: 800 }, { t: 17.95, pose: 'raise', x: 800, ease: 'snap' },
+  { t: 18.3, pose: 'raise', x: 800 }, { t: 18.4, pose: 'throwR', x: 800, ease: 'snap' }, { t: 18.8, pose: 'stance', x: 800, air: 0 },
+  { t: 19.3, pose: 'stance', x: 610, air: 45 }, { t: 19.8, pose: 'stance', x: 420, air: 0 },
+  { t: 22.3, pose: 'stance', x: 420 }, { t: 22.45, pose: 'block', x: 420, ease: 'snap' }, { t: 23.8, pose: 'block', x: 420 },
+  { t: 24.3, pose: 'stance', x: 420 }, { t: 24.6, pose: 'dash', x: 360 }, { t: 25.05, pose: 'punchR', x: 300, air: 360, ease: 'out' },
+  { t: 25.18, pose: 'airGuard', x: 340, air: 390, ease: 'snap' }, { t: 25.8, pose: 'stance', x: 420, air: 0, ease: 'in' },
+  { t: 26.1, pose: 'stance', x: 420 }, { t: 26.45, pose: 'raise', x: 420, ease: 'out' }, { t: 28.2, pose: 'raise', x: 420 },
+  { t: 28.35, pose: 'palmSlam', x: 420, ease: 'snap' }, { t: 29.4, pose: 'palmSlam', x: 420 }, { t: 30.2, pose: 'stance', x: 420 },
+  { t: 33.6, pose: 'stance', x: 420 }, { t: 34.0, pose: 'charge', x: 420 }, { t: 35.0, pose: 'charge', x: 420 },
+  { t: 35.05, pose: 'beam', x: 420, ease: 'snap' }, { t: 37.3, pose: 'beamPush', x: 420 }, { t: 39.0, pose: 'beamPush', x: 415 },
+  { t: 44.15, pose: 'hurt', x: 450, air: 60, ease: 'snap' }, { t: 44.7, pose: 'hurt', x: 630, air: 240, ease: 'out' },
+  { t: 45.1, pose: 'kneelHurt', x: 660, air: 0, ease: 'in' }, { t: 47.0, pose: 'kneelHurt', x: 660 },
+  { t: 47.45, pose: 'lyingFace', x: 670, ease: 'in' }, { t: 60, pose: 'lyingFace', x: 670 },
+);
+Y.sort((a, b) => a.t - b.t); M.sort((a, b) => a.t - b.t);
+
+// ======================================================================== value tracks (MAGENTA's are read at tw(t))
+const AURA_Y = [[0, 0], [0.85, 0], [0.95, 2.2, 'snap'], [2.8, 1.2], [3.55, 1.0], [3.7, 2.4, 'snap'], [5.4, 1.3], [8, 1.1], [14.0, 1.1],
+  [14.2, 2.0, 'snap'], [15.5, 1.2], [17.0, 1.1], [17.1, 0.4], [21.15, 0.4], [21.3, 2.6, 'snap'], [23, 1.5], [28.4, 1.2], [29.0, 0.1],
+  [33.0, 0.1], [33.08, 3.0, 'snap'], [34.2, 2.0], [39.0, 1.6], [39.12, 2.8, 'snap'], [40, 1.8], [44.3, 2.4], [46, 1.0], [50, 1.0], [50.12, 2.4, 'snap'], [52, 1.6]];
+const AURA_M = [[0, 0], [0.85, 0], [0.95, 2.2, 'snap'], [2.8, 1.2], [6.0, 1.0], [6.15, 2.4, 'snap'], [7.5, 1.3], [8, 1.1], [16.8, 1.1],
+  [16.9, 2.2, 'snap'], [18.5, 1.2], [26.3, 1.2], [26.6, 2.6], [29.6, 1.5], [35, 1.6], [39, 1.8], [44.1, 1.8], [44.3, 0.4], [47, 0.3], [48.5, 0]];
+const EYE_Y = [[0, 1.3], [1, 1.2], [29.3, 1], [29.6, 0.2], [30.55, 0.2], [30.6, 1.5, 'snap'], [30.9, 0.2], [31.55, 0.2], [31.6, 1.8, 'snap'],
+  [31.9, 0.25], [32.35, 0.25], [32.4, 2.2, 'snap'], [33.2, 1.6], [35, 1.2]];
+const EYE_M = [[0, 1.3], [1, 1.2], [47.5, 1], [48.6, 0]];
+const WARM = [[0, 0], [0.9, 0.6], [3, 0.9], [5.5, 0.4], [8, 0.5], [26, 0.5], [28.5, 0.08], [33, 0.08], [33.05, 1.0, 'snap'], [35, 0.6],
+  [38.5, 0.35], [40, 0.8], [44.5, 1.0], [48, 0.5], [55, 0.6], [55.6, 0]];
+const COOL = [[0, 0], [0.9, 0.6], [3, 0.4], [5.6, 0.9], [8, 0.5], [26, 0.5], [28.5, 1.0], [33, 0.9], [33.05, 0.4, 'snap'], [38, 0.75],
+  [40, 0.5], [44.2, 0.2], [45, 0.1], [55.6, 0]];
+const DARK = [[0, 1], [0.88, 1], [0.95, 0, 'snap'], [55, 0], [55.6, 0.94]];
+const GREY = [[0, 0], [FZ0, 0], [FZ0 + 0.3, 1, 'out'], [FZ1 - 0.01, 1], [FZ1, 0, 'hold']];
+const BEAM_SHAKE = [[0, 0], [16.85, 0], [16.9, 6], [17.85, 6], [17.9, 0], [26.2, 0], [26.6, 5], [28.3, 7], [28.6, 0], [33.9, 0], [34.9, 5], [35.2, 9],
+  [38.9, 13], [39.1, 0, 'hold']];
+
+// camera [t, x, y, zoom, ease]; 'hold' = hard cut at t
+const CAM = [
+  [0, 0, -330, 1.1], [0.9, 0, -330, 1.0, 'snap'], [2.95, 0, -330, 0.98, 'linear'],
+  [3.0, -400, -420, 1.7, 'hold'], [5.45, -385, -430, 1.85, 'linear'], [5.75, 400, -440, 1.5, 'snap'], [8.0, 420, -450, 1.65, 'linear'],
+  [8.35, 0, -330, 0.95], [9.0, 0, -330, 0.95], [9.55, 0, -400, 1.35, 'snap'], [11.2, 0, -420, 1.45, 'linear'],
+  [11.55, 150, -380, 1.0, 'out'], [12.1, 120, -430, 0.84], [13.5, 60, -400, 0.88], [13.9, 0, -380, 0.9],
+  [14.3, 330, -400, 1.15, 'out'], [14.95, 400, -400, 1.25, 'linear'], [15.2, 500, -380, 1.0, 'snap'], [16.3, 600, -360, 0.95],
+  [16.9, 560, -360, 0.95], [17.1, 400, -330, 1.3, 'snap'], [17.9, 380, -330, 1.35, 'linear'], [18.3, 200, -420, 0.85], [18.8, -100, -340, 0.85],
+  [19.95, -250, -320, 1.0], [20.0, -400, -260, 1.6, 'hold'], [21.2, -410, -320, 1.75, 'linear'], [21.28, -410, -400, 1.45, 'snap'],
+  [22.2, -80, -380, 0.85], [23.8, 60, -380, 0.9], [24.2, 0, -400, 0.85], [24.6, 0, -500, 0.9], [25.05, 0, -640, 1.25, 'out'],
+  [25.9, 0, -360, 0.92], [26.4, 0, -560, 0.75], [27.2, 0, -640, 0.7], [28.3, -150, -580, 0.78, 'linear'], [28.6, -250, -420, 0.95, 'in'],
+  [29.05, -300, -300, 1.2, 'snap'], [29.35, -300, -300, 1.3], [33.0, -300, -260, 1.8, 'linear'], [33.07, -300, -400, 1.2, 'snap'],
+  [33.8, 0, -360, 0.85, 'out'], [35.0, 0, -360, 0.82], [35.25, 0, -380, 0.92, 'snap'], [36.45, 0, -400, 0.97, 'linear'],
+  [36.5, -80, -440, 1.6, 'hold'], [37.55, -170, -440, 1.7, 'linear'], [37.6, 415, -560, 2.3, 'hold'], [38.55, 415, -570, 2.45, 'linear'],
+  [38.6, -470, -540, 2.3, 'hold'], [39.1, -470, -560, 2.2, 'linear'], [39.7, -300, -420, 1.0, 'out'], [40.9, 0, -400, 0.95, 'linear'],
+  [41.0, 260, -430, 1.45, 'hold'], [42.5, 300, -440, 1.6, 'linear'], [42.55, -50, -380, 0.9, 'hold'], [43.4, -150, -380, 0.95, 'linear'],
+  [43.45, -380, -560, 2.0, 'hold'], [44.1, -380, -560, 2.15, 'linear'], [44.15, 150, -380, 0.85, 'hold'], [44.4, 250, -400, 0.95, 'out'],
+  [45.2, 600, -330, 1.3, 'out'], [47.6, 630, -300, 1.4, 'linear'], [48.4, -380, -380, 1.45], [50.0, -380, -380, 1.5, 'linear'],
+  [50.15, -380, -450, 1.3, 'snap'], [54.9, -380, -450, 1.45, 'linear'], [55.7, 0, -400, 0.9], [60, 0, -400, 0.85, 'linear'],
+];
+const SHAKES = [[0.95, 30], [1.15, 25], [3.7, 18], [6.15, 18], [8.45, 22], [9.58, 45], ...FLURRY.map((t) => [t, 11]), [11.42, 30],
+  ...ROCKS.map((t) => [t + 0.3, 8]), [CRUMBLE, 14], ...RUSH.map((t) => [t, 16]), [15.15, 55], [16.85, 30], [17.05, 25], [18.65, 22],
+  [21.28, 40], [23.9, 45], [25.05, 45], [25.8, 14], [26.45, 15], [28.35, 25], [29.0, 60], ...TICKS.map((t, i) => [t, 5 + 3 * i]),
+  [33.05, 60], [35.2, 35], [FZ0, 20], [43.88, 8], [FZ1, 90], [47.45, 12], [50.1, 25]];
+const IMPACTS = [[9.58, 0.07, 'white'], [15.15, 0.07, 'gold'], [21.28, 0.07, 'white'], [23.9, 0.07, 'magenta'], [25.05, 0.07, 'invert'],
+  [29.0, 0.067, 'magenta'], [33.05, 0.067, 'white'], [33.117, 0.067, 'gold'], [FZ0, 0.05, 'invert'],
+  [FZ1, 0.067, 'white'], [FZ1 + 0.067, 0.067, 'invert'], [FZ1 + 0.134, 0.067, 'gold']];
+const FLASHES = [[0.95, 0.6, 0.5], [8.45, 0.3, 0.4], [9.58, 0.45, 0.4], [15.15, 0.4, 0.5], [23.9, 0.7, 0.9], [29.0, 0.5, 0.5], [33.05, 0.7, 0.8], [35.2, 0.5, 0.5], [FZ1, 1.0, 1.6]];
+
+// ======================================================================== helpers
+const stY = (t) => sampleTrack(Y, t), stM = (t) => sampleTrack(M, t);
+const WY = (t) => worldJoints(stY(t)), WM = (t) => worldJoints(stM(t));
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+const palms = (W) => mid(palm(W, 'R', 22), palm(W, 'L', 22));
+const hitHand = (st) => (st.pose.armR[0] > 60 ? 'R' : 'L');
+function breathe(st, t, amp, ph) {
+  const p = st.pose, s = Math.sin(t * 2.6 + ph) * amp;
+  st.pose = Object.assign({}, p, { lean: p.lean + s, armR: [p.armR[0] + s * 1.2, p.armR[1]], armL: [p.armL[0] - s * 1.2, p.armL[1]] });
+  return st;
+}
+function camAt(t) {
+  let i = 0; while (i < CAM.length - 1 && CAM[i + 1][0] <= t) i++;
+  const a = CAM[i], b = CAM[Math.min(i + 1, CAM.length - 1)];
+  if (a === b || t <= a[0]) return { x: a[1], y: a[2], z: a[3] };
+  const e = b[4] || 'inOut', u = e === 'hold' ? 0 : ease[e](clamp((t - a[0]) / (b[0] - a[0]), 0, 1));
+  return { x: lerp(a[1], b[1], u), y: lerp(a[2], b[2], u), z: lerp(a[3], b[3], u) };
+}
+function shakeAt(t) {
+  let amp = sampleValue(BEAM_SHAKE, t);
+  for (const [t0, a] of SHAKES) if (t >= t0 && t < t0 + 1.5) amp += a * Math.exp(-(t - t0) * 5);
+  return [S.noise1(t * 38, 1) * amp, S.noise1(t * 38, 7) * amp, S.noise1(t * 20, 3) * amp * 0.0012];
+}
+let CAMV;
+function toScreen(p) { return [(p[0] - CAMV.x) * CAMV.z + Wd / 2, (p[1] - CAMV.y) * CAMV.z + Hd / 2]; }
+function worldXform(sh) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.translate(Wd / 2 + sh[0], Hd / 2 + sh[1]); ctx.rotate(sh[2]); ctx.scale(CAMV.z, CAMV.z); ctx.translate(-CAMV.x, -CAMV.y);
+}
+function screenXform() { ctx.setTransform(1, 0, 0, 1, 0, 0); }
+
+// ======================================================================== background (same arena as EP1, gold / magenta side lights)
+function drawSky(t, warm, cool) {
+  const g = ctx.createLinearGradient(0, 0, 0, Hd);
+  g.addColorStop(0, '#06040b'); g.addColorStop(0.55, '#100b1c'); g.addColorStop(1, '#07050c');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, Wd, Hd);
+  const hy = toScreen([0, 0])[1];
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const lw = ctx.createRadialGradient(toScreen([-700, 0])[0], hy - 200, 50, toScreen([-700, 0])[0], hy - 200, 1300);
+  lw.addColorStop(0, `rgba(255,190,20,${0.38 * warm})`); lw.addColorStop(1, 'rgba(255,150,0,0)');
+  ctx.fillStyle = lw; ctx.fillRect(0, 0, Wd, Hd);
+  const lc = ctx.createRadialGradient(toScreen([700, 0])[0], hy - 200, 50, toScreen([700, 0])[0], hy - 200, 1300);
+  lc.addColorStop(0, `rgba(230,20,255,${0.4 * cool})`); lc.addColorStop(1, 'rgba(140,0,255,0)');
+  ctx.fillStyle = lc; ctx.fillRect(0, 0, Wd, Hd);
+  ctx.restore();
+  const mx = Wd / 2 - CAMV.x * 0.04, my = hy - 900 * Math.min(1.2, CAMV.z) - 120;
+  const mg = ctx.createRadialGradient(mx, my, 60, mx, my, 520);
+  mg.addColorStop(0, 'rgba(220,200,255,0.25)'); mg.addColorStop(1, 'rgba(140,120,200,0)');
+  ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, 520, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#d2cbe6'; ctx.beginPath(); ctx.arc(mx, my, 150, 0, TAU); ctx.fill();
+  ctx.fillStyle = 'rgba(160,150,190,0.5)';
+  [[-40, -30, 30], [45, 20, 22], [-10, 60, 16], [60, -50, 12]].forEach(([dx, dy, r]) => { ctx.beginPath(); ctx.arc(mx + dx, my + dy, r, 0, TAU); ctx.fill(); });
+  const layer = (par, col, pts, scaleY) => {
+    ctx.fillStyle = col; ctx.beginPath();
+    const ox = Wd / 2 - CAMV.x * CAMV.z * par, z = 0.55 + CAMV.z * 0.45 * par;
+    ctx.moveTo(-50, hy + 4);
+    pts.forEach(([x, h]) => ctx.lineTo(ox + x * z, hy - h * scaleY * z));
+    ctx.lineTo(Wd + 50, hy + 4); ctx.closePath(); ctx.fill();
+  };
+  const Mt = []; for (let i = -14; i <= 14; i++) Mt.push([i * 140, 120 + 140 * Math.abs(Math.sin(i * 1.3)) + 60 * Math.sin(i * 0.7)]);
+  layer(0.15, '#0d0a18', Mt, 1.4);
+  const P2 = []; for (let i = -10; i <= 10; i++) { const x = i * 260; P2.push([x - 60, 0], [x - 50, 260 + 140 * Math.abs(Math.sin(i * 1.9))], [x + 40, 230 + 160 * Math.abs(Math.cos(i * 1.1))], [x + 50, 0]); }
+  layer(0.45, '#09070f', P2, 1.2);
+}
+function drawGround(t, warm, cool) {
+  ctx.fillStyle = '#08060d'; ctx.fillRect(-6000, 0, 12000, 4000);
+  const g = ctx.createLinearGradient(0, 0, 0, 900);
+  g.addColorStop(0, 'rgba(55,40,72,0.55)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(-6000, 0, 12000, 900);
+  ctx.strokeStyle = 'rgba(150,120,190,0.08)'; ctx.lineWidth = 2;
+  for (let k = 1; k < 14; k++) { const y = Math.pow(k, 1.7) * 9; ctx.beginPath(); ctx.moveTo(-6000, y); ctx.lineTo(6000, y); ctx.stroke(); }
+  for (let i = -30; i <= 30; i++) { ctx.beginPath(); ctx.moveTo(i * 160, 0); ctx.lineTo(i * 160 * 4, 900); ctx.stroke(); }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const hl = ctx.createLinearGradient(-1500, 0, 1500, 0);
+  hl.addColorStop(0, `rgba(255,200,40,${0.25 + 0.5 * warm})`); hl.addColorStop(0.5, 'rgba(190,160,255,0.2)'); hl.addColorStop(1, `rgba(240,40,255,${0.25 + 0.5 * cool})`);
+  ctx.fillStyle = hl; ctx.fillRect(-6000, -2, 12000, 4);
+  ctx.restore();
+}
+
+// ======================================================================== text
+function slam(t, str, x, y, size, color, t0, t1, font) {
+  if (t < t0 || t > t1) return;
+  const u = clamp((t - t0) / 0.16, 0, 1), sc = 1 + 1.6 * (1 - ease.out(u)), a = Math.min(u * 1.5, 1, (t1 - t) / 0.25);
+  ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = clamp(a, 0, 1);
+  ctx.font = font || `italic 900 ${size}px "Inter Display", "Inter", sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineJoin = 'round'; ctx.strokeStyle = '#000'; ctx.lineWidth = size * 0.16; ctx.strokeText(str, 0, 0);
+  ctx.shadowColor = color; ctx.shadowBlur = 40; ctx.fillStyle = color; ctx.fillText(str, 0, 0);
+  ctx.shadowBlur = 0; ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillText(str, 0, -size * 0.03);
+  ctx.restore();
+}
+function nameCard(t, name, power, color, t0, t1, right) {
+  if (t < t0 || t > t1) return;
+  const u = clamp((t - t0) / 0.3, 0, 1), a = Math.min(1, (t1 - t) / 0.3), slide = (1 - ease.out(u)) * 400 * (right ? 1 : -1);
+  const x = right ? Wd - 70 : 70;
+  ctx.save(); ctx.globalAlpha = a; ctx.translate(slide, 0); ctx.textAlign = right ? 'right' : 'left';
+  ctx.fillStyle = rgba(color, 0.9); ctx.fillRect(right ? x - 520 : x, 1508, 520, 8);
+  ctx.font = 'italic 900 150px "Inter Display", sans-serif'; ctx.lineWidth = 22; ctx.strokeStyle = '#000'; ctx.lineJoin = 'round';
+  ctx.strokeText(name, x, 1470); ctx.shadowColor = color; ctx.shadowBlur = 40; ctx.fillStyle = color; ctx.fillText(name, x, 1470);
+  ctx.shadowBlur = 0; ctx.font = '800 44px "Inter Display", sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(power, x, 1580);
+  ctx.restore();
+}
+
+// ======================================================================== effects. `t` here is WORLD time (tw): frozen during TIME STOP
+function drawEffectsBack(t, wy, wm, Z, auraY, auraM) {
+  F.clockCircle(ctx, t, { x: YX, y: -440, r: 320, t0: 3.65, t1: 5.6, spin: 0.25, zoom: Z });
+  F.clockCircle(ctx, t, { x: -420, y: -420, r: 380, t0: 21.2, t1: 23.2, spin: -0.3, handSpeed: 2, zoom: Z });
+  F.blackHole(ctx, t, { x: 0, y: -1080, r: 170, t0: 26.45, t1: 28.6, seed: 4, zoom: Z });
+  F.floatingDebris(ctx, t, { x0: MX - 480, x1: MX + 480, t0: 6.1, t1: 8.7, n: 12, hMin: 120, hMax: 620, seed: 2, size: 24 });
+  F.floatingDebris(ctx, t, { x0: -900, x1: 900, t0: 26.5, t1: 28.6, n: 22, hMin: 80, hMax: 700, seed: 5, size: 26, sink: [0, -1080], sinkAt: 27.2 });
+  S.timeAura(ctx, wy, t, Math.min(2.4, auraY) * 0.8, Z, 3);
+  S.gravityAura(ctx, wm, t, auraM, Z, false, 4);
+}
+function drawEffectsFront(t, wy, wm, Z, auraM) {
+  S.gravityAura(ctx, wm, t, auraM, Z, true, 4);
+  // hook / intro
+  F.colorBlast(ctx, t, { t0: 0.95, x: YX, y: -300, r: 160, color: GOLD, seed: 1, zoom: Z });
+  F.colorBlast(ctx, t, { t0: 0.95, x: MX, y: -300, r: 160, color: MAG, rocks: 14, seed: 2, zoom: Z });
+  S.shockwave(ctx, t, { t0: 3.7, dur: 0.6, x: YX, y: -40, r: 520, color: GOLD, squash: 0.25, zoom: Z });
+  F.sparks(ctx, t, { t0: 3.7, x: YX + 40, y: -760, n: 50, speed: 1100, color: [255, 220, 90], seed: 4 });
+  S.shockwave(ctx, t, { t0: 6.15, dur: 0.7, x: MX, y: -10, r: 700, color: MAG, squash: 0.22, zoom: Z });
+  F.dust(ctx, t, { t0: 6.15, x: MX, n: 18, w: 400, color: [130, 90, 140] });
+  S.shockwave(ctx, t, { t0: 8.45, dur: 0.6, x: 0, y: -10, r: 900, color: '#FFFFFF', squash: 0.2, zoom: Z });
+  // ground clash + flurry
+  const clashAt = (tt) => mid(palm(WY(tt), hitHand(stY(tt)), 14), palm(WM(tt), hitHand(stM(tt)), 14));
+  if (t > 9.5 && t < 11.5) {
+    const c = clashAt(9.58);
+    F.colorBlast(ctx, t, { t0: 9.58, x: c[0], y: c[1], r: 150, color: GOLD, seed: 6, zoom: Z });
+    F.colorBlast(ctx, t, { t0: 9.6, x: c[0], y: c[1], r: 120, color: MAG, seed: 7, zoom: Z });
+    FLURRY.forEach((tc, i) => { const p = clashAt(tc);
+      F.sparks(ctx, t, { t0: tc, x: p[0], y: p[1], n: 22, speed: 900, color: i % 2 ? [255, 215, 70] : [255, 90, 255], seed: 20 + i, life: 0.45 });
+      F.flashOrb(ctx, t, { t0: tc, dur: 0.18, x: p[0], y: p[1], r: 120, color: i % 2 ? GOLD : MAG }); });
+  }
+  // kick
+  F.flashOrb(ctx, t, { t0: 11.42, dur: 0.3, x: 200, y: -330, r: 200, color: GOLD });
+  F.dust(ctx, t, { t0: 11.5, x: 470, n: 10, w: 200 });
+  // rocks vs time bubbles
+  ROCKS.forEach((t0, i) => {
+    const from = [palm(WM(t0), 'R', 30)[0], -760 + i * 60], to = [-300, -380 - i * 40], stop = t0 + 0.3;
+    const o = { t0, dur: 0.5, from, to, s: 38 + i * 6, seed: 30 + i, stop, crumble: CRUMBLE, arc: 60 };
+    F.rockThrow(ctx, t, o);
+    const p = F.rockPos(o, stop);
+    F.timeBubble(ctx, t, { x: p[0], y: p[1], r: 85 + i * 8, t0: stop, t1: CRUMBLE, zoom: Z });
+  });
+  // sped-up rush
+  RUSH.forEach((tc, i) => { const p = palm(WY(tc), hitHand(stY(tc)), 16);
+    F.flashOrb(ctx, t, { t0: tc, dur: 0.2, x: p[0], y: p[1], r: 150, color: GOLD });
+    F.sparks(ctx, t, { t0: tc, x: p[0], y: p[1], n: 20, speed: 1000, color: [255, 220, 90], seed: 60 + i, life: 0.45 }); });
+  F.colorBlast(ctx, t, { t0: 15.15, x: 560, y: -380, r: 240, color: GOLD, seed: 12, zoom: Z });
+  S.shockwave(ctx, t, { t0: 15.15, dur: 0.6, x: 560, y: -380, r: 700, color: '#FFFFFF', zoom: Z });
+  F.dust(ctx, t, { t0: 16.0, x: 840, n: 12, w: 220 });
+  // gravity press on YELLOW, lift and throw
+  F.gravityPress(ctx, t, { x: 330, w: 380, t0: 16.9, t1: 17.9, h: 1500, seed: 2 });
+  F.dust(ctx, t, { t0: 17.05, x: 330, n: 18, w: 360, color: [130, 90, 140] });
+  F.rockBurst(ctx, t, { t0: 17.05, x: 330, y: -20, n: 16, speed: 700, seed: 8 });
+  F.dust(ctx, t, { t0: 18.65, x: -390, n: 16, w: 260 });
+  // roar + clock blades vs small black hole
+  S.shockwave(ctx, t, { t0: 21.28, dur: 0.7, x: -420, y: -380, r: 700, color: GOLD, zoom: Z });
+  F.sparks(ctx, t, { t0: 21.28, x: -420, y: -380, n: 80, speed: 1600, color: [255, 220, 90], seed: 15 });
+  F.blackHole(ctx, t, { x: 180, y: -430, r: 70, t0: 22.45, t1: 23.92, seed: 6, zoom: Z });
+  BLADES.forEach((t0, i) => F.clockBlade(ctx, t, { t0, dur: 0.6, from: palm(WY(t0), 'R', 30), to: [180, -430], swallow: true, arc: -80 + i * 60, seed: i }));
+  F.colorBlast(ctx, t, { t0: 23.9, x: 180, y: -430, r: 300, color: MAG, rocks: 20, seed: 16, zoom: Z });
+  F.colorBlast(ctx, t, { t0: 23.95, x: 180, y: -430, r: 220, color: GOLD, seed: 17, zoom: Z });
+  // mid-air clash
+  if (t > 25.0 && t < 26.5) {
+    const c = mid(palm(WY(25.05), 'R', 14), palm(WM(25.05), 'R', 14));
+    F.colorBlast(ctx, t, { t0: 25.05, x: c[0], y: c[1], r: 200, color: GOLD, seed: 19, zoom: Z });
+    F.colorBlast(ctx, t, { t0: 25.07, x: c[0], y: c[1], r: 170, color: MAG, seed: 20, zoom: Z });
+    S.shockwave(ctx, t, { t0: 25.08, dur: 0.6, x: c[0], y: c[1], r: 700, color: '#FFFFFF', zoom: Z });
+  }
+  F.dust(ctx, t, { t0: 25.8, x: -420, n: 10, w: 160 }); F.dust(ctx, t, { t0: 25.8, x: 420, n: 10, w: 160, seed: 3 });
+  // GRAVITY CRUSH
+  for (const tp of [26.5, 27.1, 27.7]) S.shockwave(ctx, t, { t0: tp, dur: 0.8, x: MX, y: -10, r: 600, color: MAG, squash: 0.22, zoom: Z });
+  F.gravityPress(ctx, t, { x: -310, w: 400, t0: 28.4, t1: 33.0, h: 1600, seed: 5 });
+  F.colorBlast(ctx, t, { t0: 29.0, x: -300, y: -40, r: 260, color: MAG, rocks: 24, seed: 21, zoom: Z });
+  S.shockwave(ctx, t, { t0: 29.0, dur: 0.7, x: -300, y: 0, r: 1000, color: MAG, squash: 0.22, width: 40, zoom: Z });
+  F.dust(ctx, t, { t0: 29.05, x: -300, n: 20, w: 420, color: [130, 90, 140] });
+  TICKS.forEach((tk, i) => { const h = WY(tk).H;
+    F.clockCircle(ctx, t, { x: h[0], y: h[1], r: 110 + 40 * i, t0: tk, t1: tk + 0.55, handSpeed: 6, zoom: Z }); });
+  // comeback
+  F.colorBlast(ctx, t, { t0: 33.05, x: -300, y: -320, r: 330, color: GOLD, rocks: 26, seed: 23, zoom: Z });
+  F.clockCircle(ctx, t, { x: -300, y: -420, r: 520, t0: 33.05, t1: 34.6, spin: 0.6, handSpeed: 3, zoom: Z });
+  if (t > 33.9 && t < 35.1) {
+    const k = ease.in(clamp((t - 33.9) / 1.15, 0, 1)), py = palms(WY(t)), pm = palms(WM(t));
+    S.glowOrb(ctx, py[0], py[1], 40 + 130 * k + 10 * Math.sin(t * 40), GOLD, 1);
+    S.glowOrb(ctx, pm[0], pm[1], 40 + 130 * k + 10 * Math.sin(t * 43), MAG, 1);
+  }
+  // BEAM CLASH (frozen with the world during TIME STOP)
+  if (t >= 35.05 && t < FZ1) {
+    const py = palms(WY(t)), pm = palms(WM(t)), cy = (py[1] + pm[1]) / 2;
+    const cx = sampleValue([[35.2, 0], [36.5, -60], [38.0, -200], [39.0, -265]], t);
+    const head = clamp((t - 35.05) / 0.15, 0, 1);
+    const wYl = sampleValue([[35, 62], [38.9, 46]], t), wM = sampleValue([[35, 62], [38, 84], [39, 92]], t);
+    F.powerBeam(ctx, t, { from: py, to: [lerp(py[0], cx, head), lerp(py[1], cy, head)], width: wYl, color: GOLD, inner: '#FFF2A0', kind: 'time', seed: 1 });
+    F.powerBeam(ctx, t, { from: pm, to: [lerp(pm[0], cx, head), lerp(pm[1], cy, head)], width: wM, color: MAG, inner: '#FFB0FF', kind: 'gravity', seed: 2 });
+    if (t > 35.2) F.clashPoint2(ctx, t, { x: cx, y: cy, r: 80 + (wYl + wM) * 0.35, colors: [GOLD, MAG], t0: 35.2, t1: FZ1, seed: 3 });
+    S.shockwave(ctx, t, { t0: 35.2, dur: 0.6, x: 0, y: cy, r: 800, color: '#FFFFFF', zoom: Z });
+  }
+  // time resumes: every stopped hit lands at once
+  F.colorBlast(ctx, t, { t0: FZ1, x: 460, y: -360, r: 440, color: GOLD, rocks: 30, seed: 24, zoom: Z });
+  S.shockwave(ctx, t, { t0: FZ1 + 0.02, dur: 0.9, x: 460, y: -10, r: 1800, color: GOLD, squash: 0.22, width: 60, zoom: Z });
+  F.clockCircle(ctx, t, { x: 460, y: -400, r: 700, t0: FZ1, t1: FZ1 + 1.4, spin: 1.5, handSpeed: 8, zoom: Z });
+  S.emitter(ctx, t, { t0: FZ1 + 0.15, t1: 55, rate: 22, life: 3.0, seed: 51,
+    spawn: (r) => ({ x: (r() - 0.5) * 1800, y: 20 - r() * 200, vx: (r() - 0.3) * 80, vy: -60 - r() * 120, s: 2 + r() * 3 }),
+    draw: (c, p, age, u) => { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(255,${200 + 40 * Math.sin(age * 5) | 0},60,${Math.sin(Math.PI * u)})`; c.beginPath(); c.arc(p.x + Math.sin(age * 2 + p.s) * 20, p.y, p.s, 0, TAU); c.fill(); c.restore(); } });
+  F.dust(ctx, t, { t0: 45.1, x: 660, n: 12, w: 240 }); F.dust(ctx, t, { t0: 47.45, x: 690, n: 14, w: 300 });
+  F.sparks(ctx, t, { t0: 50.1, x: -380, y: -760, n: 70, speed: 1400, color: [255, 220, 90], seed: 26, up: true, spread: 1.6 });
+  S.shockwave(ctx, t, { t0: 50.1, dur: 0.7, x: -380, y: -10, r: 700, color: GOLD, squash: 0.22, zoom: Z });
+}
+// drawn on top in real time `rt` (stays in colour during TIME STOP)
+function drawTimeLayer(rt, Z) {
+  if (rt >= FZ0 && rt < FZ1 + 0.6) {
+    F.clockCircle(ctx, rt, { x: -470, y: -460, r: 900, t0: FZ0, t1: FZ1, spin: 0.08, handSpeed: 0, zoom: Z }); // the world clock, hands stopped
+    S.shockwave(ctx, rt, { t0: FZ0, dur: 0.6, x: -470, y: -460, r: 1400, color: GOLD, zoom: Z });
+  }
+  TS_HITS.forEach((tc, i) => { const p = palm(WY(tc), hitHand(stY(tc)), 18);
+    F.timeMark(ctx, rt, { t0: tc, release: FZ1, x: p[0], y: p[1], size: 80 + 10 * (i % 3), seed: 70 + i }); });
+}
+function drawGroundMarks(t, Z) {
+  F.clockCircle(ctx, t, { x: YX, y: 0, r: 360, t0: 3.65, t1: 5.6, flat: true, spin: 0.5, zoom: Z });
+  F.crater(ctx, t, { t0: 6.15, x: MX, r: 300, until: 9.0 });
+  F.groundCracks(ctx, t, { t0: 6.15, x: MX, n: 10, len: 360, color: MAG, seed: 2, until: 9.0 });
+  F.crater(ctx, t, { t0: 17.05, x: 330, r: 300, until: 55.6 });
+  F.groundCracks(ctx, t, { t0: 17.05, x: 330, n: 10, len: 380, color: MAG, seed: 3, until: 55.6 });
+  F.clockCircle(ctx, t, { x: -420, y: 0, r: 420, t0: 21.2, t1: 23.2, flat: true, spin: 0.7, zoom: Z });
+  F.crater(ctx, t, { t0: 29.0, x: -300, r: 380, until: 55.6 });
+  F.groundCracks(ctx, t, { t0: 29.0, x: -300, n: 14, len: 520, color: MAG, seed: 5, until: 55.6 });
+  F.groundCracks(ctx, t, { t0: 33.05, x: -300, n: 10, len: 420, color: GOLD, seed: 6, until: 55.6 });
+  F.crater(ctx, t, { t0: FZ1, x: 460, r: 520, until: 55.6, color: GOLD });
+  F.groundCracks(ctx, t, { t0: FZ1, x: 460, n: 16, len: 700, color: GOLD, seed: 7, until: 55.6 });
+}
+function impactFrame(t, sy, sm) {
+  for (const [t0, dur, mode] of IMPACTS) {
+    if (t < t0 || t >= t0 + dur) continue;
+    const bg = { white: '#ffffff', invert: '#ffffff', gold: '#ffd700', magenta: '#ff00ff' }[mode];
+    screenXform(); ctx.fillStyle = bg; ctx.fillRect(0, 0, Wd, Hd);
+    worldXform([0, 0, 0]);
+    S.drawSilhouette(ctx, worldJoints(sy), sy.pose, '#000'); S.drawSilhouette(ctx, worldJoints(sm), sm.pose, '#000');
+    screenXform();
+    const c = toScreen([(sy.x + sm.x) / 2, -350]);
+    F.speedLines(ctx, t, { t0: t0 - 0.01, t1: t0 + dur + 0.2, x: c[0], y: c[1], n: 70, color: mode === 'invert' ? [0, 0, 0] : [255, 255, 255], seed: t0 * 100 | 0 }, Wd, Hd);
+    return true;
+  }
+  return false;
+}
+function otherEyes(t) {
+  const list = [['RED', 210, 640], ['BLUE', 870, 560], ['PURPLE', 160, 1060], ['CYAN', 920, 980], ['GREEN', 380, 380],
+    ['WHITE', 700, 300], ['VOID', 330, 1300], ['ORANGE', 760, 1250]];
+  list.forEach(([n, x, y], i) => {
+    const t0 = 55.8 + i * 0.22, a = clamp((t - t0) / 0.25, 0, 1); if (a <= 0) return;
+    const ch = S.CHARS[n], fl = 0.85 + 0.15 * Math.sin(t * 6 + i);
+    ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(1.25, 1.25);
+    ctx.fillStyle = ch.eye || rgba(S.mixc(ch.color, [255, 255, 255], 0.6), 1); ctx.shadowColor = ch.color; ctx.shadowBlur = 30 * fl;
+    for (const sg of [-1, 1]) { const ex = sg * 21; ctx.beginPath();
+      ctx.moveTo(ex + sg * 14, -9); ctx.lineTo(ex - sg * 11, -1); ctx.lineTo(ex - sg * 10, 5); ctx.lineTo(ex + sg * 12, 4); ctx.closePath(); ctx.fill(); ctx.fill(); }
+    ctx.restore();
+  });
+}
+
+window.renderFrame = function (t) {
+  CAMV = camAt(t);
+  const T = tw(t), sh = shakeAt(t < FZ0 || t >= FZ1 ? t : FZ0 + (t - FZ0) * 0.15), Z = CAMV.z;
+  const frozen = t >= FZ0 && t < FZ1;
+  const ty = hs(t), tm = hs(T);
+  const sy = breathe(stY(ty), t, t > 29 && t < 33 ? 0.5 : 1.2, 0);
+  const sm = breathe(stM(tm), T, T > 44.3 ? 2.5 : 1.2, 1.7);
+  const wy = worldJoints(sy), wm = worldJoints(sm);
+  const warm = sampleValue(WARM, t), cool = sampleValue(COOL, T);
+  const auraY = sampleValue(AURA_Y, t), auraM = sampleValue(AURA_M, T) * (T > 44.3 && T < 48.5 ? 0.6 + 0.4 * Math.sin(T * 23) : 1);
+  const crushed = t > 29.0 && t < 33.05;
+
+  screenXform(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  drawSky(t, warm, cool);
+  worldXform(sh);
+  drawGround(t, warm, cool);
+  drawGroundMarks(T, Z);
+  ctx.save(); ctx.scale(1, -1); ctx.globalAlpha = 0.07; // glossy floor reflection
+  S.drawFighter(ctx, MAGC, sm, { zoom: Z, aura: auraM * 0.7, noEyes: true });
+  if (!frozen) S.drawFighter(ctx, YEL, sy, { zoom: Z, aura: auraY * 0.7, noEyes: true });
+  ctx.restore();
+  drawEffectsBack(T, frozen ? worldJoints(stY(FZ0)) : wy, wm, Z, frozen ? 0 : auraY, auraM);
+  S.drawFighter(ctx, MAGC, sm, { zoom: Z, aura: auraM, eyeGlow: sampleValue(EYE_M, T) });
+  const drawYellow = () => {
+    if (t > 13.8 && t < 15.2) S.afterimages(ctx, stY, t, { n: 6, dt: 0.035, color: GOLD, alpha: 0.6 });
+    if (t > 39.75 && t < 43.2) S.afterimages(ctx, stY, t, { n: 3, dt: 0.05, color: GOLD, alpha: 0.35 });
+    if (frozen) S.timeAura(ctx, wy, t, 1.6, Z, 3);
+    S.drawFighter(ctx, YEL, sy, { zoom: Z, aura: crushed ? 0.15 : auraY, eyeGlow: sampleValue(EYE_Y, t) });
+  };
+  if (!frozen) drawYellow();
+  drawEffectsFront(T, wy, wm, Z, auraM);
+  if (frozen) {
+    F.desaturate(ctx, sampleValue(GREY, t), Wd, Hd);
+    worldXform(sh);
+    ctx.save(); ctx.scale(1, -1); ctx.globalAlpha = 0.09; S.drawFighter(ctx, YEL, sy, { zoom: Z, aura: auraY * 0.7, noEyes: true }); ctx.restore();
+    drawYellow();
+  }
+  drawTimeLayer(t, Z);
+
+  screenXform();
+  if (impactFrame(t, sy, sm)) return;
+  for (const [t0, a, dur] of FLASHES) if (t >= t0 && t < t0 + dur) {
+    ctx.fillStyle = `rgba(255,255,255,${a * Math.pow(1 - (t - t0) / dur, 2)})`; ctx.fillRect(0, 0, Wd, Hd); }
+  F.speedLines(ctx, t, { t0: 5.45, t1: 5.8, horizontal: true, n: 70, seed: 2 }, Wd, Hd);
+  F.speedLines(ctx, t, { t0: 9.15, t1: 9.55, x: Wd / 2, y: Hd * 0.45, n: 50, seed: 3 }, Wd, Hd);
+  F.speedLines(ctx, t, { t0: 13.85, t1: 14.25, horizontal: true, n: 60, color: [255, 230, 120], seed: 5 }, Wd, Hd);
+  F.speedLines(ctx, t, { t0: 24.6, t1: 25.05, x: Wd / 2, y: Hd * 0.45, n: 50, seed: 4 }, Wd, Hd);
+  const dk = sampleValue(DARK, t);
+  if (dk > 0) { // darkness (hook + outro): only eyes shine through
+    ctx.fillStyle = `rgba(0,0,0,${dk})`; ctx.fillRect(0, 0, Wd, Hd);
+    worldXform(sh);
+    S.eyes(ctx, wy, YEL.color, rgba(S.mixc(YEL.color, [255, 255, 255], 0.6), sampleValue(EYE_Y, t) > 0.1 ? dk : 0), Z, sampleValue(EYE_Y, t));
+    S.eyes(ctx, wm, MAGC.color, rgba(S.mixc(MAGC.color, [255, 255, 255], 0.6), sampleValue(EYE_M, T) > 0.1 ? dk : 0), Z, sampleValue(EYE_M, T));
+    screenXform();
+    otherEyes(t);
+  }
+  const vg = ctx.createRadialGradient(Wd / 2, Hd / 2, Hd * 0.3, Wd / 2, Hd / 2, Hd * 0.75);
+  vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.6)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, Wd, Hd);
+  // titles (hook legible by 3 s, sound off)
+  slam(t, 'TIME', 300, 330, 190, GOLD, 1.15, 2.85);
+  slam(t, 'VS', 540, 470, 110, '#FFFFFF', 1.3, 2.85);
+  slam(t, 'GRAVITY', 600, 610, 160, MAG, 1.45, 2.85);
+  nameCard(t, 'YELLOW', 'TIME MANIPULATION', GOLD, 3.5, 5.45, false);
+  nameCard(t, 'MAGENTA', 'GRAVITY MANIPULATION', MAG, 6.1, 8.05, true);
+  slam(t, 'FIGHT!', 540, 560, 230, '#FFFFFF', 8.45, 9.15);
+  slam(t, 'GRAVITY CRUSH', 540, 330, 112, '#FF6BFF', 26.75, 28.35);
+  slam(t, 'TIME STOP', 540, 330, 140, GOLD, 39.15, 40.7);
+  slam(t, 'YELLOW WINS!', 540, 380, 140, GOLD, 50.25, 54.9);
+  slam(t, 'ใครจะสู้คนต่อไป?', 540, 1560, 96, '#FFFFFF', 57.6, 60.2, 'bold 96px "Loma", sans-serif');
+  slam(t, 'คอมเมนต์มาเลย!', 540, 1690, 72, GOLD, 58.1, 60.2, 'bold 72px "Loma", sans-serif');
+};
+renderFrame(0);
+</script></body></html>

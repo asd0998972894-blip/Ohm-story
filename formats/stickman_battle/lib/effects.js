@@ -360,3 +360,240 @@
   G.FX = { sparks, shardBurst, dust, flashOrb, explosion, fireBall, steam, fireballShot, firePillar, tornado, scorch, groundCracks,
     crystalCluster, iceWall, iceSpikes, shardVolley, iceDome, frostGround, iceBlock, magicCircle, beam, clashPoint, speedLines };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* ---- added for EP2 (time + gravity). Appended only: nothing above is changed, so EP1 renders the same. ---- */
+(function (G) {
+  'use strict';
+  const S = G.Stickman, FX = G.FX, { rgba, rng, lerp, clamp, ease, noise1 } = S;
+  const TAU = Math.PI * 2, GOLD = '#FFD700', MAG = '#FF00FF';
+  const win = (t, a, b) => t >= a && t <= b;
+  const ROMAN = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
+
+  /* clock magic circle {x, y, r, t0, t1, color, flat, spin, handSpeed, zoom} */
+  function clockCircle(ctx, t, o) {
+    if (!win(t, o.t0, o.t1)) return;
+    const a = Math.min(1, (t - o.t0) / 0.4) * Math.min(1, (o.t1 - t) / 0.4), R = o.r * ease.out(Math.min(1, (t - o.t0) / 0.5));
+    const col = o.color || GOLD, age = t - o.t0;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(o.x, o.y || 0); if (o.flat) ctx.scale(1, 0.24);
+    ctx.shadowColor = rgba(col, 1); ctx.shadowBlur = 22 * (o.zoom || 1);
+    ctx.strokeStyle = rgba(col, 0.9 * a); ctx.lineWidth = 7; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+    ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(0, 0, R * 0.9, 0, TAU); ctx.stroke(); ctx.beginPath(); ctx.arc(0, 0, R * 0.62, 0, TAU); ctx.stroke();
+    ctx.rotate((o.spin || 0.3) * age);
+    for (let i = 0; i < 60; i++) { const an = i / 60 * TAU, L = i % 5 === 0 ? R * 0.1 : R * 0.04;
+      ctx.lineWidth = i % 5 === 0 ? 5 : 2; ctx.beginPath(); ctx.moveTo(Math.cos(an) * R * 0.9, Math.sin(an) * R * 0.9);
+      ctx.lineTo(Math.cos(an) * (R * 0.9 - L), Math.sin(an) * (R * 0.9 - L)); ctx.stroke(); }
+    ctx.fillStyle = rgba(col, 0.95 * a); ctx.font = `bold ${Math.max(10, R * 0.11) | 0}px "Inter Display", serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    for (let i = 0; i < 12; i++) { const an = i / 12 * TAU - Math.PI / 2; ctx.save(); ctx.translate(Math.cos(an) * R * 0.74, Math.sin(an) * R * 0.74); ctx.rotate(an + Math.PI / 2); ctx.fillText(ROMAN[i], 0, 0); ctx.restore(); }
+    const hs = o.handSpeed === undefined ? 1 : o.handSpeed;
+    ctx.lineCap = 'round';
+    for (const [len, w, sp] of [[0.42, 10, 0.4], [0.58, 6, 4.8]]) {
+      const an = -Math.PI / 2 + age * sp * hs; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(an) * R * len, Math.sin(an) * R * len); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(0, 0, 12, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  /* rocks lifting off the ground and hovering. {x0, x1, t0, t1, n, hMin, hMax, seed, sink:[x,y], sinkAt, size} */
+  function floatingDebris(ctx, t, o) {
+    if (t < o.t0 || t > o.t1) return;
+    const r = rng(o.seed || 3), fade = Math.min(1, (o.t1 - t) / 0.3);
+    for (let i = 0; i < (o.n || 10); i++) {
+      const x0 = lerp(o.x0, o.x1, r()), h = lerp(o.hMin || 120, o.hMax || 500, r()), delay = r() * 0.5, s = (o.size || 22) * (0.6 + r() * 0.8), spin = (r() - 0.5) * 2;
+      const u = ease.out(clamp((t - o.t0 - delay) / 0.8, 0, 1)); if (u <= 0) continue;
+      let x = x0 + Math.sin(t * 1.3 + i) * 12, y = -s - h * u + Math.sin(t * 2 + i * 1.7) * 14;
+      if (o.sink && t > o.sinkAt + r() * 0.4) { const k = ease.in(clamp((t - o.sinkAt) / 1.1, 0, 1));
+        const an = k * 3 + i; x = lerp(x, o.sink[0] + Math.cos(an) * 80 * (1 - k), k); y = lerp(y, o.sink[1] + Math.sin(an) * 40 * (1 - k), k); if (k >= 1) continue; }
+      S.rockShape(ctx, x, y, s, t * spin + i, fade, (o.seed || 3) * 50 + i);
+    }
+  }
+  /* rock fragments burst {t0, x, y, n, speed, seed, life} */
+  function rockBurst(ctx, t, o) {
+    S.burst(ctx, t, { t0: o.t0, n: o.n || 18, life: o.life || 1.1, seed: o.seed || 5,
+      spawn: (r) => { const a = r() * TAU, v = (o.speed || 900) * (0.3 + r() * 0.8);
+        return { x: o.x, y: o.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 250, g: 1800, drag: 1.2, s: 6 + r() * 12, rot: r() * 6, sp: (r() - 0.5) * 16 }; },
+      draw: (c, p, age, u) => S.rockShape(c, p.x, p.y, p.s, p.rot + p.sp * age, 1 - u * u, 77 + (p.s | 0)) });
+  }
+  /* thrown rock {t0, dur, from, to, s, seed, stop, crumble} stop = time it freezes (time bubble), crumble = breaks apart */
+  function rockThrow(ctx, t, o) {
+    if (t < o.t0) return;
+    if (o.crumble && t >= o.crumble) { const p = rockPos(o, o.crumble); rockBurst(ctx, t, { t0: o.crumble, x: p[0], y: p[1], n: 14, speed: 500, seed: o.seed }); return; }
+    const u = (Math.min(t, o.stop || 1e9) - o.t0) / o.dur; if (u > 1) return;
+    const p = rockPos(o, t), moving = !(o.stop && t >= o.stop);
+    if (moving) { ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (let k = 1; k <= 8; k++) { const q = rockPos(o, t - k * 0.02); S.glowOrb(ctx, q[0], q[1], (o.s || 40) * (1.2 - k / 9), MAG, 0.25 * (1 - k / 9)); }
+      ctx.restore(); }
+    S.rockShape(ctx, p[0], p[1], o.s || 40, (moving ? t : o.stop) * 7, 1, o.seed || 1);
+  }
+  function rockPos(o, t) { const u = clamp((Math.min(t, o.stop || 1e9) - o.t0) / o.dur, 0, 1);
+    return [lerp(o.from[0], o.to[0], u), lerp(o.from[1], o.to[1], u) - Math.sin(Math.PI * u) * (o.arc || 80)]; }
+
+  /* golden time bubble that holds something still {x, y, r, t0, t1, zoom} */
+  function timeBubble(ctx, t, o) {
+    if (!win(t, o.t0, o.t1 + 0.3)) return;
+    if (t > o.t1) { FX.flashOrb(ctx, t, { t0: o.t1, dur: 0.3, x: o.x, y: o.y, r: o.r * 1.6, color: GOLD }); return; }
+    const k = ease.snap(clamp((t - o.t0) / 0.15, 0, 1)), R = o.r * k;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(o.x, o.y, R * 0.3, o.x, o.y, R);
+    g.addColorStop(0, 'rgba(255,215,0,0.05)'); g.addColorStop(0.85, 'rgba(255,200,40,0.22)'); g.addColorStop(1, 'rgba(255,240,150,0.5)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.x, o.y, R, 0, TAU); ctx.fill();
+    ctx.restore();
+    clockCircle(ctx, t, { x: o.x, y: o.y, r: R * 0.95, t0: o.t0, t1: o.t1 + 0.4, handSpeed: 0.3, spin: 0.2, zoom: o.zoom });
+  }
+
+  /* spinning golden clock-hand blade {t0, dur, from, to, seed, swallow} swallow: shrinks into the end point */
+  function clockBlade(ctx, t, o) {
+    const u = (t - o.t0) / o.dur; if (u < 0 || u > 1) return;
+    const e = o.swallow ? ease.in(u) : u;
+    const x = lerp(o.from[0], o.to[0], e), y = lerp(o.from[1], o.to[1], e) + Math.sin(u * Math.PI) * (o.arc || -60), sc = o.swallow ? 1 - Math.max(0, (u - 0.75) / 0.25) : 1;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(x, y); ctx.rotate(t * 22); ctx.scale(sc, sc);
+    ctx.shadowColor = GOLD; ctx.shadowBlur = 25;
+    ctx.fillStyle = 'rgba(255,225,90,0.95)';
+    ctx.beginPath(); ctx.moveTo(-70, 0); ctx.lineTo(0, -10); ctx.lineTo(80, 0); ctx.lineTo(0, 10); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-8, -45); ctx.lineTo(6, 0); ctx.lineTo(-8, 45); ctx.lineTo(-14, 0); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, 9, 0, TAU); ctx.fill();
+    ctx.restore();
+    S.glowOrb(ctx, x, y, 70 * sc, GOLD, 0.5);
+  }
+
+  /* black hole {x, y, r, t0, t1, zoom} grows in 0.6 s, collapses in the last 0.25 s */
+  function blackHole(ctx, t, o) {
+    if (!win(t, o.t0, o.t1)) return;
+    const k = ease.out(clamp((t - o.t0) / 0.6, 0, 1)) * (t > o.t1 - 0.25 ? (o.t1 - t) / 0.25 : 1), R = o.r * k;
+    if (R <= 1) return;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createRadialGradient(o.x, o.y, R * 0.8, o.x, o.y, R * 3.2);
+    g.addColorStop(0, 'rgba(255,60,255,0.55)'); g.addColorStop(0.4, 'rgba(160,0,220,0.25)'); g.addColorStop(1, 'rgba(60,0,120,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.x, o.y, R * 3.2, 0, TAU); ctx.fill();
+    for (const [half, al] of [[0, 0.35], [1, 0.95]]) { // accretion disk: back half dim, front half bright
+      ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(-0.25); ctx.scale(1, 0.28);
+      for (let j = 0; j < 4; j++) { ctx.strokeStyle = `rgba(255,${120 + 40 * j},255,${al * (1 - j * 0.2)})`; ctx.lineWidth = R * (0.22 - j * 0.04);
+        const off = t * (3 + j) % TAU; ctx.beginPath(); ctx.arc(0, 0, R * (1.5 + j * 0.25), half * Math.PI + off * 0, half * Math.PI + Math.PI); ctx.stroke(); }
+      ctx.restore();
+      if (!half) { ctx.restore(); ctx.save(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(o.x, o.y, R, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,200,255,0.9)'; ctx.lineWidth = 3; ctx.shadowColor = MAG; ctx.shadowBlur = 30 * (o.zoom || 1); ctx.stroke();
+        ctx.restore(); ctx.save(); ctx.globalCompositeOperation = 'lighter'; }
+    }
+    ctx.restore();
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    S.emitter(ctx, t, { t0: o.t0, t1: o.t1, rate: 70, life: 0.8, seed: o.seed || 9,
+      spawn: (r) => ({ a: r() * TAU, d: o.r * (2.5 + r() * 2.5), s: 2 + r() * 3 }),
+      draw: (c, p, age, u) => { const d = Math.max(R, p.d * k * (1 - u)), an = p.a + u * 2.5;
+        const x = o.x + Math.cos(an) * d, y = o.y + Math.sin(an) * d * 0.6;
+        c.strokeStyle = `rgba(255,${120 + 100 * u | 0},255,${u})`; c.lineWidth = p.s;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(an) * 30, y + Math.sin(an) * 18); c.stroke(); } });
+    ctx.restore();
+  }
+
+  /* gravity press: a column pushing straight down {x, w, t0, t1, h, zoom} */
+  function gravityPress(ctx, t, o) {
+    if (!win(t, o.t0, o.t1)) return;
+    const a = Math.min(1, (t - o.t0) / 0.12) * Math.min(1, (o.t1 - t) / 0.2), w = o.w || 300, h = o.h || 1400;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    const g = ctx.createLinearGradient(o.x - w / 2, 0, o.x + w / 2, 0);
+    g.addColorStop(0, 'rgba(255,0,255,0)'); g.addColorStop(0.5, `rgba(255,60,255,${0.28 * a})`); g.addColorStop(1, 'rgba(255,0,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(o.x - w / 2, -h, w, h);
+    ctx.strokeStyle = `rgba(255,150,255,${0.7 * a})`; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) { const y = -h + ((t * 1600 + i * h / 6) % h); // chevrons moving down
+      ctx.beginPath(); ctx.moveTo(o.x - w * 0.32, y - 40); ctx.lineTo(o.x, y); ctx.lineTo(o.x + w * 0.32, y - 40); ctx.stroke(); }
+    const r = rng(Math.floor(t * 30) + (o.seed || 1));
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 14; i++) { const x = o.x + (r() - 0.5) * w, y = -r() * h; ctx.strokeStyle = `rgba(255,200,255,${0.5 * a})`; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 120 + r() * 160); ctx.stroke(); }
+    for (let k = 0; k < 3; k++) { const ph = (t * 2 + k / 3) % 1; // ground rings pushed outward
+      ctx.save(); ctx.translate(o.x, 0); ctx.scale(1, 0.2); ctx.strokeStyle = `rgba(255,100,255,${(1 - ph) * a})`; ctx.lineWidth = 8;
+      ctx.beginPath(); ctx.arc(0, 0, w * 0.4 + ph * w, 0, TAU); ctx.stroke(); ctx.restore(); }
+    ctx.restore();
+  }
+
+  /* crater: dark pit with a coloured rim {t0, x, r, until, color} */
+  function crater(ctx, t, o) {
+    if (t < o.t0 || (o.until && t > o.until)) return;
+    const k = ease.snap(clamp((t - o.t0) / 0.15, 0, 1)), R = o.r * k;
+    ctx.save(); ctx.translate(o.x, 0); ctx.scale(1, 0.2);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, R);
+    g.addColorStop(0, 'rgba(0,0,0,0.95)'); g.addColorStop(0.75, 'rgba(8,4,12,0.7)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
+    ctx.globalCompositeOperation = 'lighter'; ctx.strokeStyle = rgba(o.color || MAG, 0.25 + 0.5 * Math.exp(-(t - o.t0) * 0.6)); ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.8, 0, TAU); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* hit mark frozen in stopped time: gold starburst that hangs, then bursts at `release` {t0, release, x, y, size, seed} */
+  function timeMark(ctx, t, o) {
+    if (t < o.t0) return;
+    const s = o.size || 90;
+    if (t >= o.release) {
+      FX.flashOrb(ctx, t, { t0: o.release, dur: 0.5, x: o.x, y: o.y, r: s * 3, color: GOLD });
+      FX.sparks(ctx, t, { t0: o.release, x: o.x, y: o.y, n: 26, speed: 1400, color: [255, 220, 90], seed: o.seed || 1 });
+      return;
+    }
+    const k = ease.snap(clamp((t - o.t0) / 0.08, 0, 1)), r = rng(o.seed || 1);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(o.x, o.y);
+    ctx.shadowColor = GOLD; ctx.shadowBlur = 25;
+    ctx.fillStyle = 'rgba(255,225,100,0.9)';
+    for (let i = 0; i < 9; i++) { const an = i / 9 * TAU + r() * 0.4, L = s * k * (0.6 + r() * 0.8);
+      ctx.beginPath(); ctx.moveTo(Math.cos(an - 0.12) * s * 0.15, Math.sin(an - 0.12) * s * 0.15); ctx.lineTo(Math.cos(an) * L, Math.sin(an) * L);
+      ctx.lineTo(Math.cos(an + 0.12) * s * 0.15, Math.sin(an + 0.12) * s * 0.15); ctx.closePath(); ctx.fill(); }
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(0, 0, s * 0.18 * k, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  /* energy beam in any colour {from, to, width, color, inner, kind:'time'|'gravity', seed, a} */
+  function powerBeam(ctx, t, o) {
+    const [x0, y0] = o.from, [x1, y1] = o.to, w = o.width || 70, a = o.a === undefined ? 1 : o.a;
+    const ang = Math.atan2(y1 - y0, x1 - x0), L = Math.hypot(x1 - x0, y1 - y0), col = o.color || GOLD;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.translate(x0, y0); ctx.rotate(ang);
+    const wob = (k) => w * (1 + 0.12 * Math.sin(t * 40 + k) + 0.08 * noise1(t * 20 + k, o.seed || 1));
+    for (const [mul, al, c] of [[2.4, 0.18, col], [1.5, 0.35, col], [1, 0.7, o.inner || '#FFF2A0'], [0.45, 1, '#FFFFFF']]) {
+      const ww = wob(mul) * mul, g = ctx.createLinearGradient(0, -ww / 2, 0, ww / 2);
+      g.addColorStop(0, rgba(c, 0)); g.addColorStop(0.5, rgba(c, al * a)); g.addColorStop(1, rgba(c, 0));
+      ctx.fillStyle = g; ctx.fillRect(0, -ww / 2, L, ww);
+    }
+    ctx.strokeStyle = rgba(col, 0.85 * a); ctx.lineWidth = 4;
+    if (o.kind === 'time') { // clock rings sliding along the beam
+      for (let i = 0; i < 6; i++) { const xx = ((t * 900 + i * L / 6) % Math.max(1, L));
+        ctx.save(); ctx.translate(xx, 0); ctx.scale(0.3, 1); ctx.beginPath(); ctx.arc(0, 0, w * 0.95, 0, TAU); ctx.stroke(); ctx.restore(); }
+    } else { // gravity: spiral twisting along the beam
+      ctx.beginPath();
+      for (let xx = 0; xx <= L; xx += 12) { const yy = Math.sin(xx * 0.03 - t * 25) * w * 0.7; xx ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+      ctx.stroke(); ctx.beginPath();
+      for (let xx = 0; xx <= L; xx += 12) { const yy = -Math.sin(xx * 0.03 - t * 25) * w * 0.7; xx ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+      ctx.stroke();
+    }
+    ctx.restore();
+    S.glowOrb(ctx, x0, y0, w * 1.4, col, a);
+  }
+  /* where two coloured beams meet {x, y, r, colors:[c1,c2], seed, t0, t1} */
+  function clashPoint2(ctx, t, o) {
+    const r = o.r || 120, p = 1 + 0.15 * Math.sin(t * 50) + 0.1 * noise1(t * 25, 3), [c1, c2] = o.colors;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    S.glowOrb(ctx, o.x, o.y, r * 2.6 * p, c1, 0.55); S.glowOrb(ctx, o.x, o.y, r * 2.2 * p, c2, 0.45); S.glowOrb(ctx, o.x, o.y, r * 1.1 * p, '#FFFFFF', 1);
+    const rr = rng(Math.floor(t * 30) * 13 + (o.seed || 1));
+    for (let i = 0; i < 9; i++) { const an = rr() * TAU, L = r * (1.2 + rr() * 2.4);
+      ctx.strokeStyle = rgba(rr() < 0.5 ? c1 : c2, 0.9); ctx.lineWidth = 2.5;
+      S.polyline(ctx, S.jagged(rr, [o.x, o.y], [o.x + Math.cos(an) * L, o.y + Math.sin(an) * L], L * 0.25, 4)); ctx.stroke(); }
+    ctx.restore();
+    S.emitter(ctx, t, { t0: o.t0, t1: o.t1, rate: 90, life: 0.7, seed: o.seed || 5,
+      spawn: (q) => { const an = q() * TAU, v = 500 + q() * 1100; return { x: o.x, y: o.y, vx: Math.cos(an) * v, vy: Math.sin(an) * v * 0.7, g: 600, c: q() < 0.5 ? c1 : c2, s: 3 + q() * 4 }; },
+      draw: (c, pp, age, u) => { c.save(); c.globalCompositeOperation = 'lighter'; c.fillStyle = rgba(pp.c, 1 - u); c.beginPath(); c.arc(pp.x, pp.y, pp.s, 0, TAU); c.fill(); c.restore(); } });
+  }
+  /* coloured explosion {t0, x, y, r, color, spark:[r,g,b], rocks, seed, zoom} */
+  function colorBlast(ctx, t, o) {
+    if (t < o.t0 || t > o.t0 + 2.5) return;
+    const r = o.r || 200;
+    FX.flashOrb(ctx, t, { t0: o.t0, dur: 0.55, x: o.x, y: o.y, r: r * 1.6, color: o.color });
+    S.shockwave(ctx, t, { t0: o.t0, dur: 0.5, x: o.x, y: o.y, r: r * 2.2, color: o.color, width: 30, zoom: o.zoom });
+    FX.sparks(ctx, t, { t0: o.t0, x: o.x, y: o.y, n: 50, speed: r * 6, color: o.spark || S.hexRgb(o.color), seed: o.seed });
+    if (o.rocks) rockBurst(ctx, t, { t0: o.t0, x: o.x, y: o.y, n: o.rocks, speed: r * 5, seed: (o.seed || 1) + 3 });
+  }
+
+  /* screen-space: remove colour from what is already drawn (time stop). a 0..1 */
+  function desaturate(ctx, a, Wd, Hd) {
+    if (a <= 0) return;
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalCompositeOperation = 'saturation'; ctx.fillStyle = `rgba(128,128,128,${a})`; ctx.fillRect(0, 0, Wd, Hd);
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = `rgba(${255 - 60 * a | 0},${255 - 55 * a | 0},${255 - 40 * a | 0},1)`; ctx.fillRect(0, 0, Wd, Hd);
+    ctx.restore();
+  }
+
+  Object.assign(FX, { clockCircle, floatingDebris, rockBurst, rockThrow, rockPos, timeBubble, clockBlade, blackHole, gravityPress, crater,
+    timeMark, powerBeam, clashPoint2, colorBlast, desaturate });
+})(typeof window !== 'undefined' ? window : globalThis);

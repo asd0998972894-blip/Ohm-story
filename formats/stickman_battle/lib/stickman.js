@@ -352,3 +352,98 @@
     skeleton, worldJoints, dirOf, palm, drawSilhouette, drawFighter, eyes, emitter, burst, fireAura, iceAura, fireTongue, flameShape,
     iceShard, diamond, jagged, polyline, shockwave, glowOrb, samplePath };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+/* ---- added for EP2 (time + gravity). Appended only: nothing above is changed, so EP1 renders the same. ---- */
+(function (G) {
+  'use strict';
+  const S = G.Stickman, { rgba, rng, lerp, noise1, vec } = S;
+  const TAU = Math.PI * 2;
+  const P = (lean, armR, armL, legR, legL, hands) => ({ lean, armR, armL, legR, legL, hands: hands || { R: 'fist', L: 'fist' } });
+  Object.assign(S.POSES, {
+    walkA: P(6, [24, 10], [-24, -40], [30, 8], [-26, -48]),
+    walkB: P(6, [-24, -40], [24, 10], [-26, -48], [30, 8]),
+    pointUp: P(-4, [168, 178], [-18, 20], [24, 8], [-26, -8], { R: 'open', L: 'fist' }),
+    snapUp: P(-2, [150, 200], [-18, 20], [24, 8], [-26, -8], { R: 'open', L: 'fist' }),
+    float: P(-20, [120, 150], [-110, -140], [30, 50], [-10, 20], { R: 'open', L: 'open' }),
+    windUp: P(-6, [-40, 40], [40, 120], [30, 10], [-34, -16]),
+  });
+
+  /* irregular rock: dark stone with a coloured rim light */
+  function rockShape(ctx, x, y, s, rot, a, seed, rim = '#FF00FF') {
+    const r = rng(seed * 991 + 7), n = 7;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.beginPath();
+    for (let i = 0; i < n; i++) { const an = i / n * TAU, rr = s * (0.65 + r() * 0.45); ctx[i ? 'lineTo' : 'moveTo'](Math.cos(an) * rr, Math.sin(an) * rr); }
+    ctx.closePath();
+    ctx.fillStyle = `rgba(28,24,36,${a})`; ctx.fill();
+    ctx.strokeStyle = rgba(rim, 0.75 * a); ctx.lineWidth = Math.max(2, s * 0.09); ctx.stroke();
+    ctx.fillStyle = `rgba(90,80,110,${0.5 * a})`; ctx.beginPath(); ctx.arc(-s * 0.25, -s * 0.25, s * 0.25, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  function ring(ctx, cx, cy, R, tilt, rot, color, a, ticks) { // tilted clock ring with tick marks
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt); ctx.scale(1, 0.32);
+    ctx.strokeStyle = rgba(color, 0.8 * a); ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+    ctx.lineWidth = 4;
+    for (let i = 0; i < ticks; i++) { const an = rot + i / ticks * TAU, L = i % 3 === 0 ? 26 : 12;
+      ctx.beginPath(); ctx.moveTo(Math.cos(an) * R, Math.sin(an) * R); ctx.lineTo(Math.cos(an) * (R - L), Math.sin(an) * (R - L)); ctx.stroke(); }
+    ctx.restore();
+  }
+
+  /* time aura: two golden clock rings turning around the body + rising gold motes. level 0..3 */
+  function timeAura(ctx, W, t, level, zoom, seed = 3) {
+    if (level <= 0) return;
+    const cx = (W.S[0] + W.P[0]) / 2, cy = (W.S[1] + W.P[1]) / 2, a = Math.min(1, level);
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.shadowColor = '#FFD700'; ctx.shadowBlur = 20 * zoom;
+    ring(ctx, cx, cy - 40, 170 + 25 * level, 0.35, t * 1.4, '#FFD700', a, 12);
+    ring(ctx, cx, cy + 60, 140 + 20 * level, -0.45, -t * 2.1, '#FFE680', a * 0.8, 12);
+    ctx.shadowBlur = 0;
+    S.emitter(ctx, t, { t0: -10, t1: 1e9, rate: 16 * level, life: 1.6, seed: seed + 9,
+      spawn: (r) => ({ x: cx + (r() - 0.5) * 300, y: cy + 200 - r() * 300, vx: (r() - 0.5) * 30, vy: -90 - r() * 90, s: 4 + r() * 6, rot: r() * 6 }),
+      draw: (c, p, age, u) => { S.diamond(c, p.x, p.y, p.s * 2, p.s, p.rot + age * 3); c.fillStyle = `rgba(255,${215 + 30 * u | 0},${60 + 120 * u | 0},${Math.sin(Math.PI * u)})`; c.fill(); } });
+    ctx.restore();
+  }
+
+  /* gravity aura: rocks orbiting (front/back split like iceAura) + motes pulled inward + a dark ground ring */
+  function gravityAura(ctx, W, t, level, zoom, front, seed = 4) {
+    if (level <= 0) return;
+    const cx = (W.S[0] + W.P[0]) / 2, cy = (W.S[1] + W.P[1]) / 2;
+    const n = Math.round(7 * level);
+    for (let i = 0; i < n; i++) {
+      const r = rng(seed * 100 + i), a0 = r() * TAU, sp = 0.5 + r() * 0.6, R = 170 + r() * 130, hy = (r() - 0.5) * 380;
+      const ang = a0 + t * sp, inFront = Math.sin(ang) > 0;
+      if (inFront !== front) continue;
+      const x = cx + Math.cos(ang) * R, y = cy + hy + Math.sin(ang) * 34 + Math.sin(t * 2 + i) * 10;
+      rockShape(ctx, x, y, (12 + r() * 18) * (inFront ? 1 : 0.8), t * sp + i, inFront ? 1 : 0.6, seed * 10 + i);
+    }
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    if (front) {
+      S.emitter(ctx, t, { t0: -10, t1: 1e9, rate: 22 * level, life: 1.0, seed: seed + 3,
+        spawn: (r) => ({ a: r() * TAU, d: 260 + r() * 200, s: 2 + r() * 3 }),
+        draw: (c, p, age, u) => { const d = p.d * (1 - u * u), an = p.a + u * 2.2; c.fillStyle = `rgba(255,${80 + 120 * u | 0},255,${u})`;
+          c.beginPath(); c.arc(cx + Math.cos(an) * d, cy + Math.sin(an) * d * 0.8, p.s, 0, TAU); c.fill(); } });
+    } else {
+      const g = ctx.createRadialGradient(cx, 0, 10, cx, 0, 280);
+      g.addColorStop(0, `rgba(255,0,255,${0.22 * level})`); g.addColorStop(1, 'rgba(120,0,160,0)');
+      ctx.fillStyle = g; ctx.save(); ctx.translate(cx, 0); ctx.scale(1, 0.22); ctx.translate(-cx, 0);
+      ctx.beginPath(); ctx.arc(cx, 0, 280, 0, TAU); ctx.fill(); ctx.restore();
+      ctx.strokeStyle = `rgba(255,80,255,${0.35 * Math.min(1, level)})`; ctx.lineWidth = 3;
+      for (let k = 0; k < 3; k++) { const ph = (t * 0.8 + k / 3) % 1, R = 300 * (1 - ph);
+        ctx.save(); ctx.translate(cx, 0); ctx.scale(1, 0.2); ctx.globalAlpha = ph; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke(); ctx.restore(); }
+    }
+    ctx.restore();
+  }
+
+  /* afterimages: earlier poses drawn as fading coloured silhouettes (speed / time skip). stAt(t) → fighter state */
+  function afterimages(ctx, stAt, t, o) { // {n, dt, color, alpha}
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    for (let k = o.n || 5; k >= 1; k--) {
+      const st = stAt(t - k * (o.dt || 0.04)), W = S.worldJoints(st);
+      S.drawSilhouette(ctx, W, st.pose, rgba(o.color, (o.alpha || 0.5) * (1 - k / ((o.n || 5) + 1))), 0);
+    }
+    ctx.restore();
+  }
+
+  Object.assign(S, { rockShape, timeAura, gravityAura, afterimages, clockRing: ring });
+})(typeof window !== 'undefined' ? window : globalThis);
