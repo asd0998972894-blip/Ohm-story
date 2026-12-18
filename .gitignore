@@ -12,3 +12,5 @@ node_modules/
 episodes/**/audio/vo_proc/
 episodes/**/audio/*.wav
 episodes/**/thumbnail/*.png
+# EP2 final.mp4 is 121 MB, over the GitHub 100 MB file limit
+episodes/2026-12-18_stickman_ep2_light_vs_void/final.mp4
