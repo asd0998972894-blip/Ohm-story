@@ -51,7 +51,7 @@ export function skyline(ctx, cam, t) {
 // Foreground building: {x, w, top, seed, col}. dmg: [{t, x, y, r}] shatter windows within r after t; holes: [{t,x,y,r}]
 export function building(ctx, b, t, dmg = [], holes = []) {
   const r = rng(b.seed);
-  ctx.fillStyle = b.col || '#1d1b33'; ctx.fillRect(b.x, b.top, b.w, GROUND - b.top + 400);
+  ctx.fillStyle = b.col || '#1d1b33'; ctx.fillRect(b.x, b.top, b.w, GROUND - b.top);
   // edge highlight (moonlight)
   ctx.fillStyle = 'rgba(150,170,255,0.10)'; ctx.fillRect(b.x, b.top, 6, GROUND - b.top);
   // roof ledge + water tank / rail
@@ -88,10 +88,23 @@ export function wallHole(ctx, x, y, r, seed) {
 }
 
 export function street(ctx, t) {
-  ctx.fillStyle = '#17162a'; ctx.fillRect(-3000, GROUND, 7000, 3000);
-  ctx.fillStyle = '#2a2843'; ctx.fillRect(-3000, GROUND, 7000, 14);
+  // solid ground in cross-section: sidewalk curb, asphalt road, then concrete/earth below
+  const g = ctx.createLinearGradient(0, GROUND, 0, GROUND + 1400);
+  g.addColorStop(0, '#2a2638'); g.addColorStop(0.12, '#221e2e'); g.addColorStop(1, '#120f18');
+  ctx.fillStyle = g; ctx.fillRect(-3000, GROUND, 7000, 4000);
+  ctx.fillStyle = '#4a4560'; ctx.fillRect(-3000, GROUND, 7000, 16);          // curb top edge
+  ctx.fillStyle = '#34304a'; ctx.fillRect(-3000, GROUND + 16, 7000, 90);     // asphalt
+  ctx.fillStyle = '#1b1826'; ctx.fillRect(-3000, GROUND + 106, 7000, 10);    // road base line
+  // concrete / soil texture: stones and strata
+  const R = rng(321);
+  for (let i = 0; i < 700; i++) {
+    const x = -3000 + R() * 7000, y = GROUND + 125 + R() * 1300, w = 8 + R() * 34, h = 4 + R() * 12;
+    ctx.fillStyle = R() < 0.5 ? 'rgba(80,72,100,0.45)' : 'rgba(10,8,14,0.5)'; ctx.fillRect(x, y, w, h);
+  }
+  ctx.strokeStyle = 'rgba(70,62,90,0.5)'; ctx.lineWidth = 4;
+  for (const dy of [260, 520, 860]) { ctx.beginPath(); for (let x = -3000; x <= 4000; x += 120) ctx.lineTo(x, GROUND + dy + Math.sin(x * 0.01 + dy) * 14); ctx.stroke(); }
   ctx.fillStyle = '#d9c46a';
-  for (let x = -3000; x < 4000; x += 160) ctx.fillRect(x, GROUND + 70, 80, 8);
+  for (let x = -3000; x < 4000; x += 160) ctx.fillRect(x, GROUND + 56, 80, 8);
   // street lamps
   for (let x = -1200; x < 2400; x += 520) {
     ctx.fillStyle = '#2d2b45'; ctx.fillRect(x, GROUND - 220, 8, 220); ctx.fillRect(x, GROUND - 220, 50, 7);
@@ -143,13 +156,15 @@ export function crater(ctx, x, y, r, seed, t, t0) {
 }
 
 // screen-space snow
-export function snow(ctx, W, H, t, amt = 1) {
+export function snow(ctx, W, H, t, amt = 1, maxY = H) {
   const R = rng(99);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, Math.max(0, maxY)); ctx.clip();
   for (let i = 0; i < 160 * amt; i++) {
     const sx = R() * W, sy = R() * H, sp = 40 + R() * 90, sz = 1.5 + R() * 3.5, ph = R() * 6;
     const x = ((sx + Math.sin(t * 0.8 + ph) * 30 + t * 18) % W + W) % W, y = (sy + t * sp) % H;
     ctx.fillStyle = `rgba(235,240,255,${0.35 + sz / 10})`; ctx.beginPath(); ctx.arc(x, y, sz, 0, Math.PI * 2); ctx.fill();
   }
+  ctx.restore();
 }
 
 export function vignette(ctx, W, H, k = 0.6) {

@@ -159,7 +159,10 @@ export function render(ctx, t, W, H) {
   flash(ctx, W, H, t, 3.6, 0.25, '120,220,255');
   flash(ctx, W, H, t, HIT, 0.25);
   flash(ctx, W, H, t, LAND, 0.2, '255,230,230');
-  snow(ctx, W, H, t, 1);
+  // snow falls only above the ground line (ground is solid)
+  let gy = H;
+  if (!(t >= 8.4 && t < 10.2)) { const c = camT(t), sh = shakeAt(t, shakes); gy = (GROUND - (c.y + sh.y / c.z)) * c.z + H / 2; }
+  snow(ctx, W, H, t, 1, gy);
   vignette(ctx, W, H, 0.55);
   impactFrame(ctx, W, H, t, HIT + 0.01, 0.07);
   impactFrame(ctx, W, H, t, LAND + 0.01, 0.05);
