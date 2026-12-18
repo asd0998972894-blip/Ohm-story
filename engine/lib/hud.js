@@ -93,3 +93,81 @@ export function createSubs(hud, cues, { y = 210, size = 50, maxW = 960, z = 9 } 
     }
   };
 }
+
+// Karaoke subtitles (format 1 OHM STORY): short lines of ~5 words, low on the screen.
+// Each word pops in as Ohm says it, the word being spoken is coloured (highlight), spoken words turn white.
+// cues = [{ t, d, text, noSub?, words? }]. Thai words are split with Intl.Segmenter; each word's timing is
+// estimated from its length inside the cue (a "..." counts as a short pause). For exact timing a cue may carry
+// words: [{ w, t, d }] (t = seconds from the start of the shot), which is used as is.
+export function createKaraokeSubs(hud, cues, { y = 210, size = 54, maxWords = 5, maxW = 980, z = 9,
+  color = '#ffffff', highlight = '#ffd23a', stroke = '#000000', pill = 'rgba(8,6,16,0.55)', pauseWeight = 4 } = {}) {
+  const seg = new Intl.Segmenter('th', { granularity: 'word' });
+  const font = `bold ${size}px ${THAI_FONT}`;
+  const mctx = document.createElement('canvas').getContext('2d'); mctx.font = font;
+  const wordCanvas = (w, col) => textCanvas(w, { size, color: col, stroke, strokeWidth: 8, pad: 4, shadow: true });
+  const lines = [];
+  for (const c of cues) {
+    if (c.noSub) continue;
+    let words;
+    if (c.words) words = c.words.map((x) => ({ w: x.w, t: x.t, d: x.d, space: x.space ?? true }));
+    else {
+      // tokens: word-like segments, with punctuation / "..." glued to the word before; spaces dropped
+      const toks = [];
+      for (const s of seg.segment(c.text)) {
+        if (/^\s+$/.test(s.segment)) { if (toks.length) toks[toks.length - 1].space = true; continue; }
+        if (!s.isWordLike && toks.length && !toks[toks.length - 1].space) { toks[toks.length - 1].w += s.segment; continue; }
+        toks.push({ w: s.segment, space: false });
+      }
+      const weight = (w) => [...w.replace(/[.…,!?"'()\-–]/g, '')].length + (/\.\.\.|…/.test(w) ? pauseWeight : 0) + 0.5;
+      const total = toks.reduce((a, k) => a + weight(k.w), 0) || 1;
+      let acc = 0;
+      words = toks.map((k) => { const d = c.d * weight(k.w) / total; const o = { w: k.w, t: c.t + c.d * acc / total, d, space: k.space }; acc += weight(k.w); return o; });
+    }
+    // lines of up to maxWords words, broken where the text has a space when possible (Thai phrase breaks)
+    let line = [];
+    for (let i = 0; i < words.length; i++) {
+      line.push(words[i]);
+      const left = words.length - 1 - i;
+      let j = i + 1; while (j < words.length - 1 && !words[j].space) j++;          // last word of the next phrase
+      const nextPhrase = words[i].space ? j - i : 0;
+      if (line.length >= maxWords || (words[i].space && line.length >= 2 && line.length + Math.min(nextPhrase, left) > maxWords)) { lines.push(line); line = []; }
+    }
+    if (line.length) lines.push(line);
+  }
+  const spaceGap = size * 0.32;   // Thai: no gap between words, a gap only where the text has a space
+  const items = lines.map((ws, li) => {
+    const widths = ws.map((x) => mctx.measureText(x.w).width);
+    const gaps = ws.map((x, k) => (k < ws.length - 1 && x.space ? spaceGap : 0));
+    const lineW = widths.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0);
+    const fit = Math.min(1, maxW / (lineW + size));
+    const pc = document.createElement('canvas'); pc.width = Math.ceil(lineW + size * 1.1); pc.height = Math.ceil(size * 1.7);
+    const pg = pc.getContext('2d'); pg.fillStyle = pill; roundRect(pg, 0, 0, pc.width, pc.height, size * 0.42); pg.fill();
+    const bg = hud.add(pc, { x: 540, y, z, opacity: 0 });
+    let x = -lineW / 2;
+    const wi = ws.map((wd, k) => {
+      const cx = x + widths[k] / 2; x += widths[k] + gaps[k];
+      return { wd, cx, white: hud.add(wordCanvas(wd.w, color), { x: 540, y, z: z + 0.1, opacity: 0 }),
+        hi: hud.add(wordCanvas(wd.w, highlight), { x: 540, y, z: z + 0.2, opacity: 0 }) };
+    });
+    const t0 = ws[0].t - 0.05;
+    const last = ws[ws.length - 1];
+    let t1 = last.t + last.d + 0.3;
+    const next = lines[li + 1];
+    if (next && next[0].t - 0.05 < t1) t1 = next[0].t - 0.05;
+    return { bg, wi, t0, t1, fit };
+  });
+  return function update(t, { y: yNow = y, hide = false } = {}) {
+    for (const L of items) {
+      const on = !hide && t >= L.t0 && t < L.t1;
+      const fade = on ? Math.min(1, (t - L.t0) / 0.08, (L.t1 - t) / 0.1) : 0;
+      L.bg.set({ x: 540, y: yNow, scale: L.fit, opacity: fade });
+      for (const { wd, cx, white, hi } of L.wi) {
+        const p = on ? popScale(t, wd.t - 0.04, { dur: 0.22 }) : 0;   // word pops in when it is said
+        const speaking = t >= wd.t - 0.04 && t < wd.t + wd.d;
+        const s = L.fit * p, px = 540 + cx * L.fit;
+        white.set({ x: px, y: yNow, scale: s, opacity: speaking ? 0 : fade });
+        hi.set({ x: px, y: yNow, scale: s * (speaking ? 1.08 : 1), opacity: speaking ? fade : 0 });
+      }
+    }
+  };
+}
