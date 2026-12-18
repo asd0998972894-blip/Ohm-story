@@ -132,3 +132,18 @@ export function slamText(ctx, text, x, y, t, t0, opt = {}) {
   ctx.shadowColor = opt.glow || opt.col || '#fff'; ctx.shadowBlur = 30; ctx.fillStyle = opt.col || '#fff'; ctx.fillText(text, 0, 0);
   ctx.restore();
 }
+
+// Gojo's Infinity: the hit stops in mid-air with blue ripples
+export function infinityRipple(ctx, x, y, t, t0, opt = {}) {
+  const u = (t - t0) / (opt.dur || 0.45); if (u < 0 || u > 1) return;
+  ctx.save(); ctx.strokeStyle = '#8fe6ff'; ctx.shadowColor = '#43c6ff'; ctx.shadowBlur = 25;
+  for (let i = 0; i < 3; i++) {
+    const v = clamp(u * 1.4 - i * 0.18); if (v <= 0) continue;
+    ctx.globalAlpha = (1 - v) * 0.9; ctx.lineWidth = 6 * (1 - v) + 1;
+    const r = (opt.r || 60) * (0.3 + v);
+    ctx.beginPath(); ctx.ellipse(x, y, r * 0.45, r, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+  ctx.globalAlpha = 1 - u; ctx.fillStyle = 'rgba(200,245,255,0.9)';
+  ctx.beginPath(); ctx.arc(x, y, 10 * (1 - u) + 2, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}

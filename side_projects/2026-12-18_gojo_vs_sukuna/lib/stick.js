@@ -151,3 +151,13 @@ export function drawActor(ctx, poseAt, style, stateAt, t, opts = {}) {
 
 export const GOJO = { body: '#0b0d18', back: '#1b2036', aura: '#43c6ff', hair: 'gojo' };
 export const SUKUNA = { body: '#120809', back: '#2a1416', aura: '#ff2a48', hair: 'sukuna' };
+
+// running cycle overlay (legs + arms), phase in radians
+export function runCycle(ph, k = 1) {
+  const s = Math.sin(ph), c = Math.cos(ph);
+  return {
+    lF: 0.95 * s * k, kF: -0.3 - 1.1 * (1 + c) / 2 * k, lB: -0.95 * s * k, kB: -0.3 - 1.1 * (1 - c) / 2 * k,
+    aF: -0.9 * s * k, eF: 1.5, aB: 0.9 * s * k, eB: 1.5, lean: 0.35,
+  };
+}
+export const POCKET = { lean: -0.05, hd: 0.05, aF: -0.12, eF: 0.25, aB: -0.3, eB: 0.2, lF: 0.12, kF: -0.05, lB: -0.12, kB: -0.05 };

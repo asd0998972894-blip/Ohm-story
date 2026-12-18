@@ -33,7 +33,7 @@ export function track(keys) {
     for (const k in a) {
       if (k === 't' || k === 'ease' || k === 'arc') continue;
       const va = a[k], vb = b[k] !== undefined ? b[k] : va;
-      o[k] = typeof va === 'number' ? lerp(va, vb, u) : (u < 0.5 ? va : vb);
+      o[k] = k === 'f' ? (raw < 0.5 ? va : vb) : typeof va === 'number' ? lerp(va, vb, u) : (u < 0.5 ? va : vb);
     }
     for (const k in b) if (!(k in o) && k !== 't' && k !== 'ease' && k !== 'arc') o[k] = b[k];
     if (b.arc && o.y !== undefined) o.y -= b.arc * 4 * raw * (1 - raw);
@@ -69,3 +69,6 @@ export function applyCam(ctx, cam, W, H) {
   ctx.scale(cam.z, cam.z);
   ctx.translate(-cam.x, -cam.y);
 }
+
+// hit-stop: animation time pauses for d seconds at each stop (real time keeps running for camera shake/snow)
+export const hitstop = (stops) => (t) => { let o = t; for (const h of stops) if (t > h.t) o -= Math.min(t - h.t, h.d); return o; };
