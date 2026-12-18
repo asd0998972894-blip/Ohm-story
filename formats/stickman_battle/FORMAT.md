@@ -77,7 +77,8 @@
 5. เสียง `python3 <ตอน>/audio/build_audio.py` (เวลาจังหวะต้องตรงกับ `battle.html`) → `audio/mix.wav` ⏸
 6. Export + QC สกิล `ohm-qc-export` → `final.mp4`, `qc_report.txt`, `qc_sheet.jpg` + จดที่มาเสียงใน `assets.md`
 
-## ตอนที่ทำแล้ว
+## ตอนที่ทำแล้ว (รวม 2 ตอน)
 | ตอน | คู่ | ผล | โฟลเดอร์ |
 |---|---|---|---|
 | EP1 | ORANGE (ไฟ) vs BLUE (น้ำแข็ง) | ORANGE ชนะ | `episodes/2026-12-18_stickman_ep1_fire_vs_ice/` |
+| EP2 | WHITE (แสง) vs VOID (ความว่างเปล่า) | ไม่เปิดเผย (ผู้ใช้สั่งไม่ให้บอก ดูในคลิป) | `episodes/2026-12-18_stickman_ep2_light_vs_void/` |
