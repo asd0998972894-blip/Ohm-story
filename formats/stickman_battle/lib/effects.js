@@ -216,23 +216,23 @@
     }
     ctx.restore();
   }
-  function iceDome(ctx, t, o) { // {x, t0, t1, r}
+  function iceDome(ctx, t, o) { // shield over a fighter {x, t0, t1, r | rx+ry, crack}. Use ry > body height to cover the whole body
     if (!win(t, o.t0, o.t1)) return;
-    const k = ease.snap(clamp((t - o.t0) / 0.3, 0, 1)), R = o.r * k;
+    const k = ease.snap(clamp((t - o.t0) / 0.3, 0, 1)), RX = (o.rx || o.r) * k, RY = (o.ry || o.r) * k;
     ctx.save();
-    const g = ctx.createRadialGradient(o.x, -R * 0.3, R * 0.2, o.x, 0, R);
-    g.addColorStop(0, 'rgba(180,235,255,0.12)'); g.addColorStop(1, 'rgba(80,190,255,0.45)');
-    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.x, 0, R, Math.PI, TAU); ctx.closePath(); ctx.fill();
+    const g = ctx.createRadialGradient(o.x, -RY * 0.4, RX * 0.2, o.x, -RY * 0.3, Math.max(RX, RY));
+    g.addColorStop(0, 'rgba(180,235,255,0.14)'); g.addColorStop(1, 'rgba(80,190,255,0.45)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(o.x, 0, RX, RY, 0, Math.PI, TAU); ctx.closePath(); ctx.fill();
     ctx.shadowColor = ICE_C; ctx.shadowBlur = 25 * (o.zoom || 1);
-    ctx.strokeStyle = 'rgba(220,250,255,0.9)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(o.x, 0, R, Math.PI, TAU); ctx.stroke();
+    ctx.strokeStyle = 'rgba(220,250,255,0.9)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(o.x, 0, RX, RY, 0, Math.PI, TAU); ctx.stroke();
     ctx.lineWidth = 1.6; ctx.strokeStyle = 'rgba(200,240,255,0.55)';
-    for (let i = 1; i < 6; i++) { ctx.beginPath(); ctx.ellipse(o.x, 0, R, R * i / 6, 0, Math.PI, TAU); ctx.stroke(); }
-    for (let i = 1; i < 8; i++) { const a = Math.PI + i * Math.PI / 8; ctx.beginPath(); ctx.moveTo(o.x, -R); ctx.quadraticCurveTo(o.x + Math.cos(a) * R * 0.7, Math.sin(a) * R * 0.95, o.x + Math.cos(a) * R, 0); ctx.stroke(); }
+    for (let i = 1; i < 7; i++) { ctx.beginPath(); ctx.ellipse(o.x, 0, RX * i / 7, RY, 0, Math.PI, TAU); ctx.stroke(); }
+    for (let i = 1; i < 6; i++) { const yy = -RY * i / 6, w = RX * Math.sqrt(1 - (i / 6) ** 2); ctx.beginPath(); ctx.ellipse(o.x, yy, w, w * 0.12, 0, 0, TAU); ctx.stroke(); }
     if (o.crack && t > o.crack) { // cracks before it shatters
       const r = rng(17), c = clamp((t - o.crack) / 0.2, 0, 1);
       ctx.strokeStyle = 'rgba(255,255,255,0.95)'; ctx.lineWidth = 3;
-      for (let i = 0; i < 6; i++) { const a = Math.PI + r() * Math.PI, p0 = [o.x + Math.cos(a) * R, Math.sin(a) * R];
-        S.polyline(ctx, S.jagged(r, p0, [lerp(p0[0], o.x, 0.6 * c), lerp(p0[1], -R * 0.4, 0.6 * c)], 30, 4)); ctx.stroke(); }
+      for (let i = 0; i < 8; i++) { const a = Math.PI + r() * Math.PI, p0 = [o.x + Math.cos(a) * RX, Math.sin(a) * RY];
+        S.polyline(ctx, S.jagged(r, p0, [lerp(p0[0], o.x, 0.6 * c), lerp(p0[1], -RY * 0.45, 0.6 * c)], 40, 4)); ctx.stroke(); }
     }
     ctx.restore();
   }
