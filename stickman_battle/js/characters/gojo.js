@@ -210,7 +210,7 @@
   // =====================================================================
   def.specials = [
     // --- Infinity: ปล่อยให้ศัตรูตีจนหยุดค้าง แล้วดีดหน้าผากให้กระเด็น ---
-    { id: 'infinity', tier: 1, est: 4.5, *run(B, me, foe) {
+    { id: 'infinity', tier: 1, est: 4.7, *run(B, me, foe) {
       B.cam.setShot({ track: [me, foe], zoom: 1.55, rate: 3.5 });
       me.play('idle');
       yield* B.closeIn(foe, me, 160);
@@ -227,7 +227,7 @@
     } },
 
     // --- Teleport combo: โผล่หลัง/บนหัว ---
-    { id: 'blinkCombo', tier: 1, est: 4.5, *run(B, me, foe) {
+    { id: 'blinkCombo', tier: 1, est: 4.0, *run(B, me, foe) {
       yield* B.closeIn(me, foe, 320, 'walk');
       B.blink(me, foe.pos.x - foe.facing * 135, 0);
       me.faceTo(foe);
@@ -248,7 +248,7 @@
     } },
 
     // --- Blue: ดูดศัตรู + เศษหิน แล้วทุบ ---
-    { id: 'blue', tier: 2, est: 5, *run(B, me, foe) {
+    { id: 'blue', tier: 2, est: 4.4, *run(B, me, foe) {
       if (B.dist(me, foe) < 380) yield* B.dashTo(me, foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 450);
       me.faceTo(foe);
       B.cam.setShot({ track: [me, foe], rate: 3 });
@@ -295,7 +295,7 @@
     } },
 
     // --- Red: ลูกพลังแดงพุ่งระเบิด ---
-    { id: 'red', tier: 2, est: 4.5, *run(B, me, foe) {
+    { id: 'red', tier: 2, est: 3.2, *run(B, me, foe) {
       if (B.dist(me, foe) < 420) { B.blink(me, SB.clamp(me.pos.x - SB.sign(foe.pos.x - me.pos.x) * 320, -B.stage.half + 80, B.stage.half - 80), 0); yield 0.1; }
       me.faceTo(foe); me.lockFacing = true;
       B.fx.barsTarget = 1;
@@ -334,7 +334,7 @@
     } },
 
     // --- Domain Expansion: Unlimited Void ---
-    { id: 'domain', tier: 3, est: 7.5, *run(B, me, foe) {
+    { id: 'domain', tier: 3, est: 6.6, *run(B, me, foe) {
       if (B.dist(me, foe) < 300) yield* B.dashTo(me, foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 360, 1800);
       me.faceTo(foe);
       B.fx.barsTarget = 1;

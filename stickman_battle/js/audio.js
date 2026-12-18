@@ -213,42 +213,58 @@
   S.step = (ac, out, t, o) => { nz(ac, out, t, 0.05, 0.12 * (o.power || 1), 'lowpass', 500, 200, 0.8); };
   S.flick = (ac, out, t, o) => { osc(ac, out, t, 'sine', 900, 300, 0.06, 0.5); nz(ac, out, t, 0.03, 0.5, 'highpass', 3000, 3000, 1); S.heavy(ac, out, t + 0.02, { power: 0.8 }); void o; };
 
-  // ---------- เพลงต่อสู้ (สังเคราะห์) ----------
-  // จังหวะ 150 BPM: กลอง + เบส + แพดมืด ๆ (เปิด/ปิดได้)
-  SB.scheduleMusic = function (ac, out, t0, t1, intensityAt) {
-    const bpm = 150, beat = 60 / bpm, bar = beat * 4;
-    const bassNotes = [41.2, 41.2, 49, 36.7]; // E1 E1 G1 D1
+  // ---------- เพลงต่อสู้ (สังเคราะห์เอง ใช้เชิงพาณิชย์ได้) ----------
+  // 160 BPM คีย์ E minor คอร์ด i–VI–VII–V (Em C D B)
+  // intensityAt(t) = 0..1 : เบา (ช่วงพัก) -> เต็มวง (ช่วงบู๊/ท่าไม้ตาย)
+  SB.scheduleMusic = function (ac, out, t0, t1, intensityAt, startStep) {
+    const bpm = 160, beat = 60 / bpm, s16 = beat / 4;
+    const roots = [41.2, 32.7, 36.7, 30.87];            // E1 C1 D1 B0
+    const chords = [[0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 4, 7]]; // m, M, M, M
+    const riff = [0, 0, 12, 0, 0, 10, 0, 7, 0, 0, 12, 0, 15, 12, 10, 7]; // เบส 16 จังหวะย่อย
+    const arp = [0, 7, 12, 15, 12, 7, 19, 12];
+    const semi = (f, n) => f * Math.pow(2, n / 12);
+    let step = startStep || 0;
     let t = t0;
-    let step = 0;
     while (t < t1) {
-      const barIdx = Math.floor(step / 16);
-      const s16 = step % 16;
-      const inten = intensityAt ? intensityAt(t - t0) : 1;
-      // kick
-      if (s16 % 4 === 0 || (inten > 0.7 && s16 === 10)) osc(ac, out, t, 'sine', 140, 40, 0.18, 0.55);
-      // snare
-      if (s16 === 4 || s16 === 12) { nz(ac, out, t, 0.14, 0.32, 'bandpass', 1800, 1200, 0.8); osc(ac, out, t, 'triangle', 220, 160, 0.08, 0.15); }
-      // hats
-      if (inten > 0.3 && s16 % 2 === 0) nz(ac, out, t, 0.03, s16 % 4 === 2 ? 0.1 : 0.05, 'highpass', 8000, 8000, 0.7);
-      // bass
-      if (s16 % 2 === 0) {
-        const n = bassNotes[barIdx % 4] * (s16 % 8 === 6 ? 2 : 1);
-        const x = ac.createOscillator(); x.type = 'sawtooth'; x.frequency.value = n;
-        const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 300 + inten * 400; f.Q.value = 5;
-        const g = env(ac, t, 0.005, 0.16, beat * 0.45);
-        x.connect(f); f.connect(g); g.connect(out); x.start(t); x.stop(t + beat * 0.5);
+      const bar = Math.floor(step / 16), i = step % 16;
+      const ci = Math.floor(bar / 2) % 4;                   // เปลี่ยนคอร์ดทุก 2 ห้อง
+      const root = roots[ci], ch = chords[ci];
+      const k = SB.clamp(intensityAt ? intensityAt(t) : 0.7, 0, 1);
+      // ---- กลอง ----
+      const kickHit = i % 4 === 0 || (k > 0.55 && (i === 7 || i === 10)) || (k > 0.85 && i === 14);
+      if (kickHit) { osc(ac, out, t, 'sine', 150, 42, 0.2, 0.55 + 0.2 * k); nz(ac, out, t, 0.012, 0.18, 'highpass', 3000, 3000, 0.7); }
+      if (k > 0.25 && (i === 4 || i === 12)) { nz(ac, out, t, 0.16, 0.3, 'bandpass', 1900, 1100, 0.7); osc(ac, out, t, 'triangle', 230, 150, 0.09, 0.16); }
+      if (k > 0.75 && i === 15 && bar % 2 === 1) nz(ac, out, t, 0.08, 0.18, 'bandpass', 2000, 1500, 0.8);
+      if (k > 0.35) nz(ac, out, t, 0.025, (i % 2 ? 0.035 : 0.07) * (0.6 + k), 'highpass', 8500, 8500, 0.7);
+      if (k > 0.6 && bar % 8 === 0 && i === 0) nz(ac, out, t, 1.4, 0.16, 'highpass', 5000, 3000, 0.5);   // crash
+      if (k > 0.8 && bar % 4 === 3 && i >= 12) osc(ac, out, t, 'sine', 180 - (i - 12) * 25, 70, 0.14, 0.32); // tom fill
+      // ---- เบส ----
+      if (k > 0.15 && (k > 0.5 || i % 2 === 0)) {
+        const x = ac.createOscillator(); x.type = 'sawtooth'; x.frequency.value = semi(root, riff[i]) * 2;
+        const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(250 + k * 900, t); f.frequency.exponentialRampToValueAtTime(180, t + s16 * 1.6); f.Q.value = 6;
+        const g = env(ac, t, 0.004, 0.13, s16 * 1.7);
+        x.connect(f); f.connect(g); g.connect(out); x.start(t); x.stop(t + s16 * 2);
       }
-      // pad ทุกห้อง
-      if (s16 === 0) {
-        for (const m of [2, 3, 4.76]) {
-          const x = ac.createOscillator(); x.type = 'sawtooth'; x.frequency.value = bassNotes[barIdx % 4] * m * 2;
-          const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 900;
-          const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.025 * inten, t + 0.3); g.gain.linearRampToValueAtTime(0.0001, t + bar);
-          x.connect(f); f.connect(g); g.connect(out); x.start(t); x.stop(t + bar + 0.05);
+      // ---- อาร์เปจจิโอลีด (ช่วงดุเดือด) ----
+      if (k > 0.6 && i % 2 === 0) {
+        const n = arp[(i / 2) % 8] + (ch[1] === 3 ? 0 : arp[(i / 2) % 8] === 15 ? 1 : 0);
+        const x = ac.createOscillator(); x.type = 'square'; x.frequency.value = semi(root, n) * 16;
+        const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 1600 + k * 1800;
+        const g = env(ac, t, 0.003, 0.035 * k, s16 * 1.8);
+        x.connect(f); f.connect(g); g.connect(out); x.start(t); x.stop(t + s16 * 2);
+      }
+      // ---- แพดคอร์ด (ทุกห้อง) ----
+      if (i === 0) {
+        for (const n of ch) for (const d of [1, 1.006]) {
+          const x = ac.createOscillator(); x.type = 'sawtooth'; x.frequency.value = semi(root, n) * 8 * d;
+          const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700 + k * 500;
+          const g = ac.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.018 + 0.012 * (1 - k), t + 0.25); g.gain.linearRampToValueAtTime(0.0001, t + beat * 4);
+          x.connect(f); f.connect(g); g.connect(out); x.start(t); x.stop(t + beat * 4 + 0.05);
         }
       }
-      t += beat / 4; step++;
+      t += s16; step++;
     }
+    return step;
   };
 
   // ---------- เส้นทางสัญญาณ (master) ----------
@@ -263,7 +279,7 @@
     conv.buffer = ir;
     const wet = ac.createGain(); wet.gain.value = 0.16;
     bus.connect(comp); bus.connect(conv); conv.connect(wet); wet.connect(comp);
-    const musicBus = ac.createGain(); musicBus.gain.value = 0.55; musicBus.connect(comp);
+    const musicBus = ac.createGain(); musicBus.gain.value = 0.38; musicBus.connect(comp);
     comp.connect(ac.destination);
     return { bus, musicBus, comp };
   }
@@ -299,10 +315,11 @@
     tickMusic() {
       if (!this.ac || !this.music || !this.enabled || this.B.paused) { this._musicUntil = null; return; }
       const now = this.ac.currentTime;
-      if (this._musicUntil == null || this._musicUntil < now) this._musicUntil = now + 0.05;
+      if (this._musicUntil == null || this._musicUntil < now) { this._musicUntil = now + 0.05; this._step = 0; }
       if (this._musicUntil - now < 1) {
-        SB.scheduleMusic(this.ac, this.musicBus, this._musicUntil, this._musicUntil + 2, () => this.B.intensity());
-        this._musicUntil += 2;
+        const k = this.B.intensity();
+        this._step = SB.scheduleMusic(this.ac, this.musicBus, this._musicUntil, this._musicUntil + 1.5, () => k, this._step);
+        this._musicUntil += 1.5;
       }
     }
     setMusic(on) { this.music = on; if (!on && this.musicBus) { /* เพลงที่จองไว้จะจบเองใน 2 วินาที */ } }
@@ -313,7 +330,11 @@
       const ac = new OfflineAudioContext(2, Math.ceil(sr * (duration + 0.5)), sr);
       const m = buildMaster(ac);
       for (const e of events) if (SB.SFX[e.name] && e.t < duration) SB.SFX[e.name](ac, m.bus, Math.max(0, e.t) + 0.001, e.o || {});
-      if (withMusic) SB.scheduleMusic(ac, m.musicBus, 0, duration, intensityAt);
+      if (withMusic) {
+        SB.scheduleMusic(ac, m.musicBus, 0, duration, intensityAt);
+        m.musicBus.gain.setValueAtTime(0.38, Math.max(0, duration - 2.5));
+        m.musicBus.gain.linearRampToValueAtTime(0.0001, duration);   // เพลงค่อย ๆ จางตอนจบ
+      }
       const buf = await ac.startRendering();
       return wavBase64(buf);
     }

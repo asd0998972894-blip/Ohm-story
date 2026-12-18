@@ -191,7 +191,7 @@
   // =====================================================================
   def.specials = [
     // --- Dagger Rush: หายตัวฟันไขว้หลายแผล แล้วแผลค่อยระเบิดทีหลัง ---
-    { id: 'daggerRush', tier: 1, est: 4, *run(B, me, foe) {
+    { id: 'daggerRush', tier: 1, est: 3.6, *run(B, me, foe) {
       if (B.dist(me, foe) < 350) yield* B.dashTo(me, foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 420, 1600);
       me.faceTo(foe);
       B.cam.setShot({ track: [me, foe], zoom: 1.5, rate: 4 });
@@ -237,7 +237,7 @@
     } },
 
     // --- Shadow Step: จมลงเงา โผล่ข้างหลัง อัปเปอร์คัต + คอมโบกลางอากาศ ---
-    { id: 'shadowStep', tier: 1, est: 5, *run(B, me, foe) {
+    { id: 'shadowStep', tier: 1, est: 4.6, *run(B, me, foe) {
       me.faceTo(foe);
       const pool = SB.shadowPool(B, me.pos.x, 110, PUR, 2.2);
       B.sfx.play('shadow', { dur: 0.6 });
@@ -279,7 +279,7 @@
     } },
 
     // --- ARISE: ปลุกกองทัพเงา ---
-    { id: 'arise', tier: 2, est: 7, *run(B, me, foe) {
+    { id: 'arise', tier: 2, est: 4.8, *run(B, me, foe) {
       if (B.dist(me, foe) < 500) yield* B.dashTo(me, SB.clamp(foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 600, -B.stage.half + 60, B.stage.half - 60), 1800);
       me.faceTo(foe);
       const dir = me.facing;
@@ -319,7 +319,7 @@
     } },
 
     // --- Ruler's Authority: พลังจิตยก-ทุ่ม-ขว้างหิน ---
-    { id: 'rulers', tier: 2, est: 5.5, *run(B, me, foe) {
+    { id: 'rulers', tier: 2, est: 4.5, *run(B, me, foe) {
       if (B.dist(me, foe) < 380) yield* B.dashTo(me, SB.clamp(foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 460, -B.stage.half + 60, B.stage.half - 60), 1700);
       me.faceTo(foe); me.lockFacing = true;
       me.play('grip', { blend: 0.12 });
@@ -405,7 +405,7 @@
     } },
 
     // --- Dragon's Fear: คำรามคลื่นความกลัว แล้วบุกด้วยกริช ---
-    { id: 'fear', tier: 3, est: 5.5, *run(B, me, foe) {
+    { id: 'fear', tier: 3, est: 4.1, *run(B, me, foe) {
       if (B.dist(me, foe) < 350) yield* B.dashTo(me, SB.clamp(foe.pos.x - SB.sign(foe.pos.x - me.pos.x) * 420, -B.stage.half + 60, B.stage.half - 60), 1700);
       me.faceTo(foe);
       B.fx.barsTarget = 1;

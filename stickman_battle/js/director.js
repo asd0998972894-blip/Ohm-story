@@ -15,8 +15,86 @@
 
   // ---------------- ฉากต่อสู้ทั่วไป (ใช้ได้กับทุกตัวละคร) ----------------
   const Beats = SB.Beats = {
+    // รัวหมัดใส่กัน: ต่อย-บล็อกสลับกันเร็วมาก หมัดชนหมัด แล้วฝ่ายหนึ่งทะลวงอัปเปอร์คัต
+    flurry: { est: 6.2, *run(B, A, D) {
+      yield* B.closeIn(A, D, 140);
+      B.cam.setShot({ track: [A, D], zoom: 1.65, rate: 6 });
+      const seq = ['jab', 'cross', 'hook', 'jab', 'cross', 'jab', 'hook', 'cross', 'jab'];
+      for (let i = 0; i < seq.length; i++) {
+        const [a, d] = i % 2 ? [D, A] : [A, D];
+        if (B.dist(a, d) > 190) yield* B.closeIn(a, d, 145);
+        if (i % 3 === 2) { yield* Beats.miniClash(B, a, d); continue; }
+        yield* B.attack(a, d, seq[i], SB.rng.chance(0.75) ? 'block' : 'dodge', { speed: 1.9, cancel: 0.16, stop: 0.025 });
+      }
+      B.speedLines(0.5, A.J.chest, A.def.color);
+      yield* B.attack(A, D, 'upper', 'launch', { lift: 1450, push: 130, impact: 2 });
+      B.cam.release(4);
+      yield* Beats.airFollow(B, A, D);
+    } },
+    // (ตัวช่วย) หมัดชนหมัดเล็ก ๆ ระหว่างรัว
+    *miniClash(B, a, d) {
+      a.faceTo(d); d.faceTo(a);
+      a.play('cross', { speed: 1.8 }); d.play('cross', { speed: 1.8 });
+      yield 0.08;
+      const pa = a.J.handB, pd = d.J.handB, x = (pa[0] + pd[0]) / 2, y = (pa[1] + pd[1]) / 2;
+      B.fx.hitSpark(x, y, 1, a.def.color, 'medium'); B.fx.hitSpark(x, y, -1, d.def.color, 'medium');
+      B.fx.ring(x, y, 160, '#ffffff', 0.2, 10);
+      B.sfx.play('punch', { power: 1.2 }); B.sfx.play('block', { power: 0.8 });
+      B.cam.shake(0.3); B.cam.punch(0.04); B.hitStop(0.05);
+      a.vel.x = -a.facing * 260; d.vel.x = -d.facing * 260;
+      yield 0.12;
+    },
+
+    // สวนกันไปมา: ต่างฝ่ายบุก-หลบ-สวน หลายรอบ
+    trade: { est: 4.1, *run(B, A, D) {
+      let a = A, d = D;
+      for (let r = 0; r < 4; r++) {
+        if (B.dist(a, d) > 175) yield* B.closeIn(a, d, 150);
+        const c = SB.rng.pick(a.def.combos || SB.DEFAULT_COMBOS);
+        yield* B.combo(a, d, [c[0], c[1]], [SB.rng.pick(['block', 'dodge']), r === 3 ? 'hit' : SB.rng.pick(['block', 'dodge', 'hit'])], { speed: 1.35 });
+        [a, d] = [d, a];
+      }
+      const c = SB.rng.pick(a.def.combos || SB.DEFAULT_COMBOS);
+      yield* B.attack(a, d, c[2], 'knockback', { push: 1500, lift: 450, impact: 1 });
+    } },
+
+    // ไล่ตามกลางอากาศ: เตะกระเด็นแล้วพุ่งไปดักหน้า เตะกลับไปมา
+    chase: { est: 4.8, *run(B, A, D) {
+      yield* B.closeIn(A, D, 150);
+      yield* B.combo(A, D, ['jab', 'cross'], ['hit', 'hit'], { speed: 1.4 });
+      yield* B.attack(A, D, SB.rng.pick(['roundhouse', 'highKick']), 'knockback', { push: 1500, lift: 750, impact: 1 });
+      A.ghost = true; A.float = true;
+      for (let k = 0; k < 2; k++) {
+        yield 0.16;
+        const dir = SB.sign(D.vel.x || 1);
+        const tx = SB.clamp(D.pos.x + dir * 190, -B.stage.half + 40, B.stage.half - 40);
+        yield* Beats.zip(B, A, tx, Math.max(60, D.pos.y + 20), 0.1);
+        A.faceTo(D);
+        D.gScale = 0.35;
+        yield* B.attack(A, D, k ? 'airSpin' : 'airKick', 'knockback', { push: 1400, lift: 500, stop: 0.08 });
+        D.state = 'fly';
+      }
+      yield 0.12;
+      yield* Beats.zip(B, A, D.pos.x - SB.sign(D.vel.x || 1) * 110, D.pos.y + 90, 0.1);
+      A.faceTo(D);
+      D.gScale = 1;
+      yield* B.attack(A, D, 'airSmash', 'slam', { impact: 2, lift: 2600, stop: 0.12 });
+      A.float = false;
+      yield () => A.grounded;
+      A.ghost = false;
+    } },
+    // (ตัวช่วย) พุ่งไปจุดหมายเร็วมาก (เหลือภาพติดตา)
+    *zip(B, A, x, y, dur) {
+      const x0 = A.pos.x, y0 = A.pos.y;
+      A.afterT = 0.4; A.play('airIdle', { blend: 0.04 });
+      A.faceTo({ pos: { x } });
+      B.sfx.play('whoosh', { power: 1.3 });
+      let t = 0;
+      while (t < dur) { t += B.dt; const k = SB.ease.outCubic(Math.min(1, t / dur)); A.pos.x = SB.lerp(x0, x, k); A.pos.y = SB.lerp(y0, y, k); A.vel.x = 0; A.vel.y = 0; A.grounded = A.pos.y <= 0.5; yield; }
+    },
+
     // แลกหมัด: A บุก D ตั้งรับ แล้ว D สวนกลับ
-    exchange: { est: 4.6, *run(B, A, D) {
+    exchange: { est: 3.3, *run(B, A, D) {
       yield* B.closeIn(A, D, 150);
       const combo = SB.rng.pick(A.def.combos || SB.DEFAULT_COMBOS);
       const rx = [SB.rng.pick(['block', 'dodge']), SB.rng.pick(['block', 'hit']), 'hit'];
@@ -64,7 +142,7 @@
     },
 
     // สู้กลางอากาศ: กระโดดปะทะหมัดกลางฟ้า
-    air: { est: 6, *run(B, A, D) {
+    air: { est: 5.1, *run(B, A, D) {
       if (B.dist(A, D) < 500) {
         const mid = (A.pos.x + D.pos.x) / 2, s = SB.sign(A.pos.x - D.pos.x);
         B.run(B.dashTo(A, mid + s * 320, 1800));
@@ -202,7 +280,7 @@
       let guard = 0, last = '';
       while (guard++ < 20) {
         const left = B.opts.duration - FINALE_LEN - B.realTime;
-        const opts = ['exchange', 'counter', 'air', 'wall', 'standoff'].filter((n) => n !== last && Beats[n].est + 0.6 < left);
+        const opts = ['flurry', 'trade', 'chase', 'exchange', 'counter', 'air', 'wall'].filter((n) => n !== last && Beats[n].est + 0.6 < left);
         if (!opts.length) break;
         last = SB.rng.pick(opts);
         const A = SB.rng.pick([B.L, B.R]);
@@ -225,28 +303,37 @@
       const sp = (f, tier) => (f.def.specials || []).filter((s) => s.tier === tier);
       const S = (f, tier, idx) => { const l = sp(f, tier); return l[idx] ? { kind: 'special', f, s: l[idx], est: l[idx].est, label: `${f.def.short}:${l[idx].id}`, prio: tier + 1 } : null; };
       const G = (name, A) => ({ kind: 'beat', name, A, est: Beats[name].est, label: `${name}(${A.def.short})`, prio: 0 });
-      let plan = [
-        G('exchange', B.L), G('exchange', B.R),
-        S(Lo, 1, 0), G('counter', W), S(W, 1, 0),
-        G('air', SB.rng.pick([B.L, B.R])),
-        S(Lo, 1, 1), S(W, 1, 1),
-        G('standoff', B.L),
-        S(Lo, 2, 0), S(W, 2, 0),
-        G('wall', SB.rng.pick([B.L, B.R])),
-        S(Lo, 2, 1), S(W, 2, 1),
-        G('exchange', Lo),
-        S(Lo, 3, 0), S(W, 3, 0),
-      ].filter(Boolean);
-      const budget = B.opts.duration - FINALE_LEN - INTRO_LEN - 0.5;
-      const total = () => plan.reduce((a, p) => a + p.est + 0.5, 0);
-      // ตัดฉากทั่วไปก่อน แล้วค่อยตัดท่าพิเศษระดับต่ำ (ท่าใหญ่เก็บไว้ท้าย ๆ)
-      for (const prio of [0, 1, 2, 3]) {
-        while (total() > budget) {
-          const idx = plan.findIndex((p, i) => p.prio === prio && !(prio === 0 && i === 0));
-          if (idx < 0) break;
-          plan.splice(idx, 1);
-        }
+      const budget = B.opts.duration - FINALE_LEN - INTRO_LEN - 1.8;
+      const cost = (p) => p.est + 0.4;
+      // 1) ท่าพลังทั้งหมด เรียงจากเบาไปแรง สลับฝ่าย
+      let specials = [S(Lo, 1, 0), S(W, 1, 0), S(Lo, 1, 1), S(W, 1, 1), S(Lo, 2, 0), S(W, 2, 0), S(Lo, 2, 1), S(W, 2, 1), S(Lo, 3, 0), S(W, 3, 0)].filter(Boolean);
+      const sum = (l) => l.reduce((x, p) => x + cost(p), 0);
+      // คลิปสั้น: ตัดท่าระดับต่ำออกจนพอดี (เหลือเวลาให้บู๊มือเปล่าอย่างน้อยสัก 2 ฉาก)
+      const minFight = Math.min(10, budget * 0.3);
+      for (const tier of [2, 3]) {
+        while (sum(specials) > budget - minFight) { const i = specials.findIndex((p) => p.prio === tier); if (i < 0) break; specials.splice(i, 1); }
       }
+      // 2) เวลาที่เหลือ = ฉากบู๊มือเปล่า กระจายแทรกระหว่างท่าพลังเท่า ๆ กัน
+      const pool = ['flurry', 'trade', 'chase', 'counter', 'air', 'exchange', 'wall', 'flurry', 'trade', 'chase'];
+      let left = budget - sum(specials);
+      const fights = [];
+      let pi = 0;
+      while (true) {
+        const name = pool[pi % pool.length];
+        const g = G(name, pi % 2 ? Lo : W);
+        if (cost(g) > left) { if (pi > pool.length) break; pi++; continue; }
+        fights.push(g); left -= cost(g); pi++;
+      }
+      const plan = [];
+      let fi = 0;
+      if (fights.length) plan.push(fights[fi++]);          // เปิดด้วยบู๊มือเปล่าเสมอ
+      const rest = fights.length - fi, gaps = specials.length;
+      for (let k = 0; k < gaps; k++) {
+        if (k < specials.length) plan.push(specials[k]);
+        const want = Math.round(((k + 1) * rest) / gaps) - Math.round((k * rest) / gaps);
+        for (let j = 0; j < want && fi < fights.length; j++) plan.push(fights[fi++]);
+      }
+      const total = () => sum(plan);
       if (B.opts.debug) console.log('[plan]', plan.map((p) => p.label).join(' > '), 'total', total().toFixed(1), 'budget', budget.toFixed(1));
       return plan;
     },
@@ -272,7 +359,7 @@
       B.fx.barsTarget = 0;
       B.cam.release();
       for (const s of B.extras) SB.JinWoo ? SB.JinWoo.dissolve(B, s) : (s.dead = true);
-      yield 0.3;
+      yield 0.12;
     },
 
     // ---------------- เปิดเรื่อง ----------------
@@ -281,18 +368,20 @@
       L.pos.x = -430; R.pos.x = 430; L.facing = 1; R.facing = -1;
       B.cam.setShot({ track: [L, R], zoom: 0.85, rate: 1.5 });
       B.cam.snap();
-      SB.vsCard(B, 1.5);
+      B.phase = 'intro';
+      if (B.opts.titles) SB.vsCard(B, 1.5);
       B.sfx.play('power', { power: 0.8 });
       B.flash('#ffffff', 0.5);
       L.aura = 0.8; R.aura = 0.8;
       L.play('charge'); R.play('charge');
       B.fx.dust(L.pos.x, 0, 8, 300, 0); B.fx.dust(R.pos.x, 0, 8, 300, 0);
       B.cam.shake(0.3);
-      yield 1.25;
+      yield 0.9;
       B.cam.release(3);
       L.aura = 0.3; R.aura = 0.3;
       yield* Beats.fistClash(B, L, R);
       L.aura = 0; R.aura = 0;
+      B.phase = 'fight';
       // ปรับ Infinity ให้สมดุลตามผลแพ้ชนะ
       for (const f of B.fighters) if (f.def.id === 'gojo') f.mods.infChance = f === B.winner ? 0.4 : 0.22;
     },
@@ -300,6 +389,7 @@
     // ---------------- ท่าไม้ตายปะทะ ----------------
     *finale(B) {
       const W = B.winner, Lo = B.loser, L = B.L, R = B.R;
+      B.phase = 'finale';
       B.cam.release(2);
       // แยกไปคนละฝั่ง
       const xs = { L: -560, R: 560 };
@@ -393,6 +483,7 @@
     // ---------------- ฉากจบ ----------------
     *outro(B) {
       const W = B.winner, Lo = B.loser;
+      B.phase = 'outro';
       W.lockFacing = false; W.aura = 0.4; W.glow = 0; W.forceAfter = false;
       W.faceTo(Lo);
       W.play('victory', { blend: 0.4 });
@@ -403,7 +494,7 @@
       let bannered = false;
       while (true) {
         const left = B.opts.duration - B.realTime;
-        if (!bannered && B.realTime > 0 && left < 3.2) { bannered = true; B.hud.showBanner(W.def.short, W.def.color, 'WINS'); B.sfx.play('boom', { power: 0.7 }); }
+        if (B.opts.titles && !bannered && left < 3.2) { bannered = true; B.hud.showBanner(W.def.short, W.def.color, 'WINS'); B.sfx.play('boom', { power: 0.7 }); }
         if (SB.rng.chance(0.08)) B.fx.smoke(SB.rng.range(-700, 700), 0, 1, '#2a2228', 0.5);
         W.aura = Math.max(0, W.aura - B.dt * 0.1);
         yield;

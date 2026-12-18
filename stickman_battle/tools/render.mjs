@@ -28,7 +28,7 @@ const flag = (k) => args.includes('--' + k);
 const cfg = {
   left: opt('left', 'gojo'), right: opt('right', 'jinwoo'), stage: opt('stage', 'ruins'),
   duration: parseFloat(opt('duration', '90')), seed: parseInt(opt('seed', '7'), 10), winner: opt('winner', 'random'),
-  fps: parseInt(opt('fps', '60'), 10), hud: !flag('no-hud'), music: flag('music'), debug: flag('debug'),
+  fps: parseInt(opt('fps', '60'), 10), hud: flag('hud'), titles: flag('titles'), music: !flag('no-music'), debug: flag('debug'),
 };
 const workers = parseInt(opt('workers', '4'), 10);
 const out = path.resolve(ROOT, opt('out', `renders/${cfg.left}_vs_${cfg.right}_${cfg.stage}_s${cfg.seed}.mp4`));

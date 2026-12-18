@@ -21,7 +21,7 @@
 
   class Battle {
     constructor(opts) {
-      this.opts = Object.assign({ left: 'gojo', right: 'jinwoo', stage: 'ruins', duration: 90, seed: 7, winner: 'random', hud: true, offline: false, music: false, shake: 1 }, opts);
+      this.opts = Object.assign({ left: 'gojo', right: 'jinwoo', stage: 'ruins', duration: 90, seed: 7, winner: 'random', hud: false, titles: false, offline: false, music: true, shake: 1, pace: 1.18, waitScale: 0.85 }, opts);
       this.offline = !!this.opts.offline;
       SB.rng.seed(this.opts.seed);
       this.time = 0; this.realTime = 0; this.dt = 1 / 60; this.realDt = 1 / 60;
@@ -64,7 +64,7 @@
         try { r = c.gen.next(); } catch (e) { console.error(e); c.done = true; return; }
         if (r.done) { c.done = true; return; }
         const v = r.value;
-        if (typeof v === 'number') { if (v > 0) { c.wait = v; return; } continue; }
+        if (typeof v === 'number') { if (v > 0) { c.wait = v * this.opts.waitScale; return; } continue; }
         if (typeof v === 'function') { if (!v()) { c.cond = v; return; } continue; }
         if (v && Array.isArray(v)) { const all = () => v.every((h) => h.done); if (!all()) { c.cond = all; return; } continue; }
         if (v && typeof v === 'object' && 'done' in v) { if (!v.done) { c.cond = () => v.done; return; } continue; }
@@ -105,6 +105,8 @@
         for (const f of this.allFighters()) f.computeJoints();
       }
       this.fx.endFrame();
+      if (!this.intensityLog) this.intensityLog = [];
+      while (this.intensityLog.length * 0.25 <= this.realTime) this.intensityLog.push(this.intensity());
       this.cam.update(gdt);
       this.hud.update(dt);
       if (this.realTime >= this.opts.duration) this.finished = true;
@@ -133,7 +135,24 @@
     flash(color, a) { this.fx.flashColor = color || '#ffffff'; this.fx.flashA = Math.max(this.fx.flashA, a || 0.6); }
     impactFrame(n, style) { this.fx.impact = Math.max(this.fx.impact, n || 2); this.fx.impactStyle = style || 'invert'; }
     speedLines(t, focus, color) { this.fx.speedLines = Math.max(this.fx.speedLines, t); this.fx.speedFocus = focus || null; this.fx.speedColor = color || '#ffffff'; }
-    intensity() { return SB.clamp(0.4 + (1 - (this.L.hp + this.R.hp) / 200) * 0.8, 0, 1); }
+    // ความดุเดือดตอนนี้ (0..1) ใช้คุมความหนักของเพลง: นับเสียงปะทะช่วง 1.5 วินาทีล่าสุด
+    intensity() {
+      if (this.phase === 'intro') return 0.3;
+      if (this.phase === 'finale') return 1;
+      if (this.phase === 'outro') return 0.2;
+      const ev = this.sfx.events;
+      let n = 0;
+      for (let i = ev.length - 1; i >= 0 && ev[i].t > this.realTime - 1.5; i--) n++;
+      return SB.clamp(0.45 + n * 0.05, 0.45, 0.95);
+    }
+    // ค่าความดุเดือดย้อนหลัง (ใช้ตอนเรนเดอร์เพลงทั้งคลิป) ปรับให้นุ่ม ไม่กระโดด
+    intensityAt(t) {
+      const log = this.intensityLog, i = Math.min(log.length - 1, Math.max(0, Math.floor(t / 0.25)));
+      if (!log.length) return 0.7;
+      let a = 0, c = 0;
+      for (let k = Math.max(0, i - 6); k <= Math.min(log.length - 1, i + 2); k++) { a += log[k]; c++; }
+      return a / c;
+    }
 
     // ---------------- การต่อสู้ ----------------
     dist(a, b) { return Math.abs(a.pos.x - b.pos.x); }
@@ -201,7 +220,7 @@
       opts = opts || {};
       const mv = A.getMove(move);
       A.faceTo(D);
-      A.play(move, { speed: opts.speed });
+      A.play(move, { speed: opts.speed || this.opts.pace });
       const act = A.action;
       if (mv.power !== 'light') this.sfx.play('whoosh', { power: mv.power === 'heavy' ? 1.3 : 1 });
       const hitT = mv.hit || mv.dur * 0.5;

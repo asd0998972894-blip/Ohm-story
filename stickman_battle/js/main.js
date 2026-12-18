@@ -10,7 +10,7 @@
 
   const App = SB.App = {
     canvas: null, ctx: null, buffer: null, B: null,
-    running: false, acc: 0, last: 0, soundOn: true, musicOn: false, hudOn: true, recorder: null,
+    running: false, acc: 0, last: 0, soundOn: true, musicOn: true, hudOn: false, recorder: null,
 
     init() {
       this.canvas = document.getElementById('stage');
@@ -168,7 +168,7 @@
     events() { return App.B.sfx.events; },
     async audio(withMusic) {
       const B = App.B;
-      return SB.Audio.renderOffline(B.sfx.events, B.opts.duration, withMusic, () => 0.8);
+      return SB.Audio.renderOffline(B.sfx.events, B.opts.duration, withMusic, (t) => B.intensityAt(t));
     },
   };
 
