@@ -111,6 +111,9 @@ M.push(
   { t: 47.45, pose: 'lyingFace', x: 670, ease: 'in' }, { t: 60, pose: 'lyingFace', x: 670 },
 );
 Y.sort((a, b) => a.t - b.t); M.sort((a, b) => a.t - b.t);
+// every key faces the opponent (sampleTrack falls back to facing 1 on keys without it)
+Y.forEach((k) => { if (k.facing === undefined) k.facing = 1; });
+M.forEach((k) => { if (k.facing === undefined) k.facing = -1; });
 
 // ======================================================================== value tracks (MAGENTA's are read at tw(t))
 const AURA_Y = [[0, 0], [0.85, 0], [0.95, 2.2, 'snap'], [2.8, 1.2], [3.55, 1.0], [3.7, 2.4, 'snap'], [5.4, 1.3], [8, 1.1], [14.0, 1.1],
