@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Inter Display','Inter',sans-serif}
+.half{position:absolute;left:0;width:1080px;height:1920px;overflow:hidden}
+.top{clip-path:polygon(0 0,100% 0,100% 44%,0 56%)}
+.bot{clip-path:polygon(0 56%,100% 44%,100% 100%,0 100%)}
+.half img{position:absolute;transform-origin:0 0}
+.top img{left:-440px;top:-1000px;width:1890px}
+.bot img{left:-470px;top:-250px;width:1940px;filter:brightness(1.4) saturate(1.25)}
+.top::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,20,40,.55),rgba(0,0,0,0) 30%)}
+.bot::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,0,40,.65),rgba(0,0,0,0) 30%)}
+.slash{position:absolute;left:-50px;width:1180px;height:14px;top:953px;transform:rotate(-6.3deg);background:#fff;box-shadow:0 0 30px #fff,0 0 70px #b98cff,0 0 120px #59d2ff}
+.name{position:absolute;font-weight:900;letter-spacing:-2px;line-height:.9;text-transform:uppercase;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+.gojo{top:110px;left:60px;font-size:190px;color:#fff;text-shadow:0 0 30px #59d2ff,0 0 70px #59d2ff,0 10px 0 #0a3a55}
+.gojo small{display:block;font-size:62px;letter-spacing:6px;color:#9fe6ff;-webkit-text-stroke:3px #000}
+.jin{bottom:130px;right:60px;text-align:right;font-size:170px;color:#fff;text-shadow:0 0 30px #8b5cff,0 0 70px #8b5cff,0 10px 0 #2a1460}
+.jin small{display:block;font-size:62px;letter-spacing:6px;color:#cdb6ff;-webkit-text-stroke:3px #000}
+.vs{position:absolute;left:50%;top:960px;transform:translate(-50%,-50%) rotate(-6deg);font-size:230px;font-weight:900;font-style:italic;color:#ffd23f;-webkit-text-stroke:10px #000;paint-order:stroke fill;text-shadow:0 0 40px #ff7a00,0 0 90px #ff3d00}
+.q{position:absolute;left:50%;top:1150px;transform:translateX(-50%) rotate(-6deg);font-family:'Loma',sans-serif;font-weight:700;font-size:92px;color:#fff;background:#e0002a;padding:4px 36px 14px;border:6px solid #000;box-shadow:0 0 40px rgba(255,0,40,.7);white-space:nowrap}
+</style></head><body>
+<div class="half top"><img src="f_78.jpg"></div>
+<div class="half bot"><img src="f_76.jpg"></div>
+<div class="slash"></div>
+<div class="name gojo"><small>Hollow Purple</small>GOJO</div>
+<div class="name jin">JIN-WOO<small>Shadow Monarch</small></div>
+<div class="vs">VS</div>
+<div class="q">ใครจะชนะ?</div>
+</body></html>
