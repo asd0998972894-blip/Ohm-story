@@ -187,7 +187,7 @@ export default {
     r.pet.set(prog(STOP_RED[3] - 0.1, STOP_RED[3] + 0.8, A.ease.linear), t);
     s.aura.update(t, { lightning: appear(STOP_SPY[1], 0.3) * (1 + 0.5 * prog(STOP_SPY[4], STOP_SPY[4] + 0.3)) });
     r.aura.update(t, { water: appear(STOP_RED[1], 0.3) });
-    if (spy.tag) spy.tag.position.y = A.lerp(7.1, 8.0, appear(STOP_SPY[0], 0.3));
+    if (spy.tag) { spy.tag.position.y = A.lerp(7.1, 8.0, appear(STOP_SPY[0], 0.3)); spy.tag.visible = t > CUT_RED; }      // close-up: the big name title is enough
     // bolts: one strikes สปาย when he gets lightning; three when he gets the bomb
     const hit = (t0, dur) => (t > t0 && t < t0 + dur ? 1 - (t - t0) / dur * 0.6 : 0);
     const top = S0.clone().setY(5.5);
