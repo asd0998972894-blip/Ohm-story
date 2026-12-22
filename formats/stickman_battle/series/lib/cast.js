@@ -9,7 +9,7 @@
   const J4 = ['hR', 'hL', 'eR', 'eL', 'kR', 'kL', 'aR', 'aL', 'S', 'C', 'P', 'H'];
 
   const heroGlow = (D, A, st, W, au) => { const c = D.c, ch = A.ch; R.silhouette(c, W, null, st.pose, rgba(ch.halo, Math.min(1, 0.42 * au)), 30 + 16 * au); R.silhouette(c, W, null, st.pose, rgba(ch.halo, Math.min(1, 0.85 * au)), 14); if (ch.glowX) ch.glowX(D, A, st, W, au); };
-  const eyes = (c, W, ch, rot, glow) => { const f = W.sx; c.save(); c.translate(W.H[0], W.H[1]); c.rotate((rot || 0) * Math.PI / 180 * f); c.translate(12 * f, 2); if (glow <= 0.02) { c.restore(); return; } c.globalAlpha *= Math.min(1, glow);
+  const eyes = (c, W, ch, rot, glow) => { const f = W.sx; c.save(); c.translate(W.H[0], W.H[1]); c.rotate((rot || 0) * Math.PI / 180 * f); c.translate(12 * (W.fx === undefined ? f : W.fx), 2); if (W.back) glow *= 1 - W.back; if (glow <= 0.02) { c.restore(); return; } c.globalAlpha *= Math.min(1, glow);
     for (const [q, cl] of [[1.55, rgba(ch.halo, 0.55)], [1.18, rgba(ch.color, 1)], [0.82, ch.eye]]) { c.fillStyle = cl; for (const sg of [-1, 1]) { const ex = sg * 21; c.beginPath(); c.moveTo(ex + sg * 15 * q, -10 * q); c.lineTo(ex - sg * 12 * q, -1 * q); c.lineTo(ex - sg * 10 * q, 6 * q); c.lineTo(ex + sg * 12 * q, 5 * q); c.closePath(); c.fill(); } } c.restore(); };
   const heroBody = (D, A, st, W, au, lt, hist) => { const c = D.c, ch = A.ch, g = st.gait || 0, dk = { arm: 1 - 0.6 * g, leg: 0.7 * (1 - g), k: 0.42 - 0.3 * g }, Wp = hist(1 / 30);
     R.silhouette(c, W, Wp, st.pose, rgba(ch.color === '#FFFFFF' ? ch.edge : ch.color, 0.35 + 0.65 * Math.min(1, au)), 4.5, dk); if (ch.color === '#FFFFFF') R.silhouette(c, W, Wp, st.pose, '#ffffff', 3, dk);

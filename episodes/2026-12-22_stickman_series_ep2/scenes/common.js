@@ -1,0 +1,103 @@
+/* EP.2 THE AWAKENING — helpers shared by all scenes: poses, black motes, the awakened aura, helping each other up, light set-ups. */
+(function (G) {
+  'use strict';
+  const X = G.Series, F = X.fx, P = X.pw, U = X.wu, R = G.StickRig, S = G.Stickman, { W, H, TAU, clamp, lerp, noise1, rgba, mixc, h, hs, pr, E, env, key } = X, EP = (G.EP = {});
+  EP.TEN = X.HEROES; EP.colOf = (id) => (id === 'WHITE' ? '#FFD75E' : id === 'VOID' ? '#8a3ff0' : X.CAST[id].color);
+
+  // ---------------------------------------------------------------- where the ten lie at the end of EP.1 (x, pose, facing) and what is left of the ground
+  EP.LIE = { YELLOW: [-2050, 'deadBack', 1], RED: [-1520, 'deadFace', 1], BLUE: [-1010, 'deadBack', 1], GREEN: [-560, 'deadSide', 1], MAGENTA: [-130, 'deadBack', -1], WHITE: [640, 'deadFace', -1], ORANGE: [1060, 'deadBack', -1], PURPLE: [1500, 'deadSide', -1], CYAN: [1960, 'deadBack', -1], VOID: [2450, 'deadFace', -1] };
+  EP.ORD = Object.keys(EP.LIE); EP.VX = 240;
+  EP.lying = (ids, o = {}) => Object.fromEntries(ids.map((id) => { const d = EP.LIE[id], i = EP.ORD.indexOf(id); return [id, Object.assign({ f: d[2], aura: 0.13, eye: 0, idle: 0, lane: i % 2 ? 30 : -18, keys: [[0, d[1], d[0]], [60, d[1], d[0]]] }, o)]; }));
+  EP.wreck = (o = {}) => Object.assign({ dmg: 1, burn: 1, motes: 0, wind: 0.6, craters: [[EP.VX, 620, 1, 1]] }, o);
+  // light set-ups of the old training ground
+  EP.LIGHT = {
+    red: { mul: [[0, '#ffffff'], [0.6, '#ffffff'], [1, '#ffffff']] }, grey: { mul: [[0, '#76839b'], [0.42, '#b9c3d2'], [0.62, '#cdd4df'], [1, '#7c869a']], smoke: ['#aab3c2', 0.7] },
+    gold: { mul: [[0, '#d69a55'], [0.42, '#ffdc98'], [0.66, '#fff0c9'], [1, '#bf8c5e']], smoke: ['#f5ddb6', 0.8] }, dusk: { mul: [[0, '#171d49'], [0.4, '#41428c'], [0.6, '#a674ad'], [0.7, '#54549a'], [1, '#1a1f48']], smoke: ['#4a5096', 0.6] },
+  };
+  EP.light = (a, b, u) => { const A = EP.LIGHT[a], B = EP.LIGHT[b], q = clamp(u, 0, 1), pos = [0, 0.41, 0.63, 0.7, 1], at = (L, p) => { for (let i = 0; i < L.length - 1; i++) if (p <= L[i + 1][0]) return mixc(L[i][1], L[i + 1][1], (p - L[i][0]) / (L[i + 1][0] - L[i][0])); return mixc(L[L.length - 1][1], L[L.length - 1][1], 0); }; const o = { mul: pos.map((p) => [p, mixc(at(A.mul, p), at(B.mul, p), q)]) }; const sa = A.smoke || [B.smoke[0], 0], sb = B.smoke || [A.smoke[0], 0]; o.smoke = [mixc(sa[0], sb[0], q), lerp(sa[1], sb[1], q)]; return o; };
+
+  // ---------------------------------------------------------------- poses
+  const Q = (lean, armR, armL, legR, legL, hands, curl) => ({ lean, armR, armL, legR, legL, hands: hands || { R: 'fist', L: 'fist' }, curl: curl || 0 }), OP = { R: 'open', L: 'open' };
+  Object.assign(S.POSES, {
+    weary: Q(15, [14, 24], [-10, 0], [15, 1], [-17, -11], OP, 16), wearyUp: Q(6, [10, 20], [-8, 6], [15, 3], [-16, -7], OP, 5), tall: Q(-3, [14, 24], [-14, -4], [17, 6], [-17, -7], null, -3), sit: Q(-14, [34, 66], [-44, -30], [98, 70], [84, 84], OP, 16),
+    kneelReach: Q(44, [78, 70], [-22, 14], [88, 2], [-6, -92], OP, 12), pullUp: Q(-12, [80, 84], [-30, 20], [44, 6], [-22, -20], OP, -8), bow: Q(58, [36, 20], [-8, -2], [22, 2], [-20, -10], OP, 26), lookHand: Q(2, [62, 152], [-10, 4], [15, 4], [-16, -7], OP, 6), headHold: Q(26, [118, 176], [96, 168], [36, 8], [-26, -26], OP, 24), headHoldUp: Q(-14, [140, 188], [118, 182], [32, 10], [-32, -16], OP, -14),
+    clench: Q(0, [58, 150], [-24, -6], [19, 6], [-19, -8], null, 2), armShake: Q(24, [66, 72], [58, 60], [30, 4], [-30, -22], null, 14), pray: Q(4, [44, 128], [40, 126], [15, 4], [-15, -6], OP, 6), conduct: Q(-4, [112, 86], [-46, 20], [26, 8], [-28, -12], OP, -4), limbo: Q(-62, [-20, 30], [-70, -40], [62, -28], [8, -40], OP, -22), duck: Q(44, [60, 140], [10, 130], [92, -36], [-26, -96], null, 20), slip: Q(-24, [66, 150], [28, 160], [30, 14], [-34, -26], null, -12), wallRun: Q(20, [70, 120], [-60, -20], [70, -10], [-30, -80], null, 6), hover: Q(-4, [40, 28], [-40, -28], [16, -14], [-10, -34], OP, -6), hoverOpen: Q(-12, [104, 122], [-104, -122], [18, -8], [-16, -34], OP, -14), slamDown: Q(50, [96, 40], [-60, -100], [70, 10], [-60, -40], null, 18), upSwing: Q(-20, [165, 178], [-40, 20], [34, 8], [-34, -26], null, -14),
+    palmUp: Q(-6, [150, 168], [140, 165], [26, 8], [-28, -12], OP, -8), shieldUp: Q(8, [92, 118], [70, 122], [48, 8], [-46, -26], OP, 4), pushBoth: Q(26, [88, 90], [76, 86], [58, 10], [-54, -36], OP, 8), stopSign: Q(10, [96, 104], [-40, 40], [40, 10], [-36, -22], OP, 6), hug: Q(16, [70, 110], [60, 104], [30, 6], [-30, -16], OP, 10), floatLimp: Q(-20, [24, 8], [-36, -20], [22, 4], [-4, -28], OP, -12), lookUp: Q(-12, [16, 26], [-18, -6], [17, 6], [-17, -9], OP, -12), lookDown: Q(12, [16, 28], [-12, 2], [15, 3], [-16, -8], OP, 18),
+  });
+
+  // ---------------------------------------------------------------- small helpers
+  EP.A = (keys, o = {}) => Object.assign({ keys }, o);
+  EP.tilt = (x, r, dy = 0) => ({ x: x - x * Math.cos(r), y: -x * Math.sin(r) + dy, r });                                          // lean the whole body around the feet at x
+  EP.limp = (xOf, amp = 1) => (t) => { const x = xOf(t), q = x / 84 * Math.PI; return EP.tilt(x, 0.045 * amp * Math.sin(q), 9 * amp * Math.max(0, Math.sin(q))); };
+  EP.steps = (x0, x1, t0, t1, s = 1) => { const L = Math.abs(x1 - x0), v = L / (t1 - t0), st = clamp(v / s / 1.8, 70, 130) * s, d = Math.sign(x1 - x0), o = []; for (let q = st; q < L - st * 0.4; q += st) o.push([t0 + q / v, x0 + d * (q + st * 0.6)]); return o; };      // footfalls of a 'walk' key pair
+  EP.flick = (list, w = 0.12) => (t) => { let a = 0; for (const q of list) if (t > q && t < q + w * 2.4) a = Math.max(a, Math.abs(Math.sin((t - q) / w * Math.PI)) * (1 - (t - q) / (w * 2.4))); return a; };
+  EP.fade = (D, a, col = '#000000') => { if (!D.G) F.flash(D, a, col); };
+  EP.hero = (id) => X.CAST[id];
+
+  // ---------------------------------------------------------------- the black motes: what is left of the villain's power. They link scenes 1, 3, 6 and 7
+  EP.mote = (D, x, y, r, a = 1) => { if (r < 0.6 || a <= 0) return; const c = D.c; if (D.G) { c.fillStyle = rgba('#E0102E', 0.55 * a); c.beginPath(); c.arc(x, y, r * 2.3, 0, TAU); c.fill(); return; } c.globalAlpha = a; c.fillStyle = '#E0102E'; c.beginPath(); c.arc(x, y, r * 1.28, 0, TAU); c.fill(); c.fillStyle = '#080004'; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.globalAlpha = 1; };
+  /* a living swarm around (x, y). pull: [px, py, k] gathers it to a point; size of the cloud rx, ry */
+  EP.swarm = (D, x, y, n, rx, ry, t, o = {}) => { const k = o.pull ? o.pull[2] : 0; for (let i = 0; i < n; i++) { const w = 0.35 + 0.5 * h(i, 3), a = i * 2.4 + t * w * (i % 2 ? 1 : -1), d = 0.35 + 0.75 * h(i, 4); let px = x + Math.cos(a) * rx * d + 24 * noise1(t * 0.9 + i, 2), py = y + Math.sin(a * 1.3 + i) * ry * d + 20 * noise1(t * 0.8 + i, 5); if (k > 0) { const u = clamp(k * (1.5 + 0.9 * h(i, 6)) - 0.8 * h(i, 7), 0, 1), e = E.sm(u), sw = (1 - e) * 60 * u, q = t * 5 + i; px = lerp(px, o.pull[0] + Math.cos(q) * (sw + (o.r || 14) * 0.7 * h(i, 8)), e); py = lerp(py, o.pull[1] + Math.sin(q) * (sw + (o.r || 14) * 0.7 * h(i, 9)), e); } EP.mote(D, px, py, (4 + 9 * Math.pow(h(i, 5), 2)) * (o.size || 1) * (0.85 + 0.15 * Math.sin(t * 3 + i)), o.a === undefined ? 1 : o.a); } };
+  // the small orb the motes make: black, red edge, a white spark that wants out
+  EP.darkOrb = (D, x, y, r, t, white = 0) => { if (r < 1) return; const c = D.c; if (D.G) { c.fillStyle = rgba('#ff1744', 0.9); c.beginPath(); c.arc(x, y, r * 2.6, 0, TAU); c.fill(); if (white > 0) { c.fillStyle = `rgba(255,255,255,${0.7 * white})`; c.beginPath(); c.arc(x, y, r * 1.4, 0, TAU); c.fill(); } return; } for (let i = 0; i < 5; i++) { const Pp = []; for (let k = 0; k <= 10; k++) { const a = t * (3 + i * 0.6) * (i % 2 ? 1 : -1) + i * 1.3 + k * 0.17; Pp.push([x + Math.cos(a) * r * (1.35 + 0.2 * i), y + Math.sin(a) * r * (0.5 + 0.22 * i)]); } Pp.reverse(); X.ribbon(c, Pp, r * 0.19, '#E0102E'); X.ribbon(c, Pp, r * 0.12, '#070003'); } F.star(c, x, y, r * 1.34, 10, Math.floor(t * 16), t * 2, 0.72); F.cel(c, '#0a0004', '#E0102E', 4 + r * 0.05); c.beginPath(); c.arc(x, y, r * 0.55, 0, TAU); c.fillStyle = '#ff1744'; c.fill(); c.beginPath(); c.arc(x, y, r * lerp(0.26, 0.5, white), 0, TAU); c.fillStyle = '#ffffff'; c.fill(); };
+
+  // ---------------------------------------------------------------- RED's awakened aura. Red stays his colour. White core = he holds it, black streaks = it holds him.
+  /* f(t) → { k: 0..2 strength, c: 0..1 control }. Use: Object.assign(actor, EP.awk(f)) */
+  X.CAST.REDHOT = { color: '#FF1744', edge: '#6E0016', halo: [255, 60, 92], hot: '#ffd0d8' };
+  EP.awk = (f) => {
+    const J = ['aR', 'aL', 'kR', 'kL', 'P', 'C', 'S', 'eR', 'eL', 'hR', 'hL', 'H'];
+    // energy that winds around the body. front: only thin pieces below the shoulders, so the face and the pose always stay readable
+    const wind = (D, w, t, k, ctl, front) => {
+      const c = D.c, bot = Math.max(w.aR[1], w.aL[1]) - 6, top = w.H[1] - 120 * Math.min(1.4, k), n = 2 + Math.round(1.4 * Math.min(1.6, k));
+      for (let i = 0; i < n; i++) {
+        const blk = h(i, 41) > 0.12 + 0.9 * ctl, sp = blk ? -3.1 : 3.8, u0 = (t * (0.34 + 0.09 * i) + i / n) % 1, L = [];
+        for (let q = 0; q <= 26; q++) { const u = u0 - q * 0.0125; if (u < 0) break; const a = t * sp + i * 2.1 - q * 0.17, rr = (118 + 30 * (i % 3)) * (0.85 + 0.35 * u) * (0.82 + 0.22 * k); L.push([w.C[0] + Math.cos(a) * rr + 8 * noise1(t * 7 + q * 0.4, i), lerp(bot, top, u) + Math.sin(a) * 26, Math.sin(a) > 0, u]); }
+        let run = []; const out = () => { if (run.length > 3) { const wd = (front ? 5.5 : 9) + 3.5 * k; if (D.G) X.ribbon(c, run, wd * 2.4, rgba('#ff1744', 0.5)); else { X.ribbon(c, run, wd + 3.5, '#ff1744'); X.ribbon(c, run, wd, blk ? '#080004' : '#ffffff'); } } run = []; };
+        for (const p of L) { if (p[2] === front && (!front || p[1] > w.S[1] + 30)) run.push(p); else out(); } out();
+      }
+    };
+    return {
+      under: (D, w, st, t) => {
+        const { k, c: ctl } = f(t); if (k <= 0.02) return; const c = D.c;
+        if (D.G) { R.silhouette(c, w, null, st.pose, rgba('#ff1744', Math.min(0.95, 0.75 * k)), 44 + 34 * k); if (ctl > 0.02) R.silhouette(c, w, null, st.pose, rgba('#ffffff', Math.min(0.9, 0.8 * k * ctl)), 16 + 12 * k); return; }
+        const n = Math.round(8 + 10 * k); for (let i = 0; i < n; i++) { const life = 0.46, q = t / life + h(i, 3), u = q % 1, sd = Math.floor(q), p = w[J[Math.floor(h(i, sd) * 12)]], blk = h(i, sd + 4) > 0.18 + 0.85 * ctl; F.flame(D, p[0] + 46 * hs(i, sd + 2), p[1] + 34 - 120 * u, (120 + 190 * h(i, 9)) * Math.min(1.8, k) * Math.sin(Math.PI * Math.min(1, u * 1.15)), 40 + 20 * k, blk ? 'VBLACK' : 'REDHOT', i, { ang: 0.12 * hs(i, sd) }); }
+        wind(D, w, t, k, ctl, false); R.silhouette(c, w, null, st.pose, rgba('#ff1744', Math.min(1, k * 1.4)), 13 + 5 * k); if (ctl > 0.02) R.silhouette(c, w, null, st.pose, rgba('#ffffff', Math.min(1, ctl * 1.3 * Math.min(1, k * 1.3))), 6 + 4 * k); },
+      overlay: (D, w, st, t) => {
+        const { k, c: ctl } = f(t); if (k <= 0.02) return; wind(D, w, t, k, ctl, true); if (D.G) return; const fr = Math.floor(t * 15), LJ = ['aR', 'aL', 'kR', 'kL', 'eR', 'eL', 'hR', 'hL'];
+        for (let i = 0; i < 2.4 * k; i++) { if (h(fr, i) < 0.4) continue; const a = w[LJ[Math.floor(h(fr, i + 5) * 8)]], sd = a[0] > w.C[0] ? 1 : -1, an = 0.9 * hs(fr, i + 8), l = (80 + 120 * h(fr, i + 9)) * Math.min(1.5, k); F.bolt(D, a[0], a[1], a[0] + sd * Math.cos(an) * l, a[1] + Math.sin(an) * l - 30, 4.5, h(fr, i + 3) > ctl ? 'VBLACK' : 'RED', { seed: i, n: 5, jit: 0.24, br: 0 }); }
+        for (let i = 0; i < 11 * Math.min(1.6, k) * (1.15 - ctl); i++) { const a = t * (1.3 + h(i, 2)) + i * 0.7, d = 190 + 130 * h(i, 1); EP.mote(D, w.C[0] + Math.cos(a) * d, w.C[1] - 20 + Math.sin(a * 1.2) * d * 0.95, 4 + 7 * h(i, 3)); } },
+    };
+  };
+  // black energy running up one arm (0..1 along hand → shoulder → chest)
+  EP.armVein = (D, w, side, k, t) => { if (k <= 0) return; const c = D.c, a = [w['h' + side], w['e' + side], w.S, w.C], at = (u) => { const q = clamp(u, 0, 0.999) * 3, i = Math.floor(q); return [lerp(a[i][0], a[i + 1][0], q - i), lerp(a[i][1], a[i + 1][1], q - i)]; }; for (let s = 0; s < 4; s++) { const L = []; for (let i = 0; i <= 18; i++) { const u = i / 18 * k, p = at(u); L.push([p[0] + 22 * Math.sin(u * 14 - t * 12 + s * 1.6), p[1] + 18 * Math.cos(u * 12 - t * 11 + s * 1.6)]); } L.reverse(); if (D.G) X.ribbon(c, L, 34, 'rgba(255,23,68,0.6)'); else { X.ribbon(c, L, 13, '#ff1744'); X.ribbon(c, L, 8.5, s === 1 ? '#ffffff' : '#080004'); } } };
+
+  // ---------------------------------------------------------------- the broken floor slab that pins WHITE down
+  EP.SLAB = [800, -86, 0.13];
+  EP.slab = (D, x = EP.SLAB[0], y = EP.SLAB[1], r = EP.SLAB[2], o = {}) => { const c = D.c; c.save(); c.translate(x, y); c.rotate(r); const p = [[-215, -40], [-120, -56], [96, -50], [208, -30], [224, 26], [120, 46], [-150, 42], [-228, 14]]; if (D.G) { if (o.glow) { F.poly(c, p); c.lineWidth = 50; c.strokeStyle = o.glow; c.stroke(); } c.restore(); return; } F.poly(c, p); F.cel(c, o.dark || '#8d8f9b', '#4a4d5a', 5); c.fillStyle = o.lit || '#c9ccd6'; F.poly(c, [p[0], p[1], p[2], p[3], [190, -14], [-196, -18]]); c.fill(); F.crack(c, 30, 8, 120, 9, 1, 4, '#4a4d5a', 0.4, 6); c.restore(); };
+
+  // ---------------------------------------------------------------- one hero pulls another to the feet. Returns { helper, fallen } actor parts.
+  /* H helper stands at x + f*240 on the side the fallen one faces. t = moment the helper reaches down, d = length (about 2.2 s) */
+  EP.helpUp = (x, f, pose, t, d = 2.2, o = {}) => {
+    const k = d / 2.2, T = (q) => t + q * k, hx = x + f * 240, M = (q) => { const u = (q - t) / k; return [x + f * lerp(24, 118, pr(u, 0.55, 1.9, 'sm')), key(u, [[0.4, -130], [1.05, -250], [1.9, -385]]) + 8 * Math.sin(q * 3)]; }, grip = (q) => pr(q, T(0.22), T(0.5), 'sm') * (1 - pr(q, T(2.25), T(2.6), 'sm'));
+    return {
+      M, contact: T(0.5), hx,
+      helper: { f: -f, reach: [['R', M, grip]], keys: [[Math.min(t - 0.7, o.from || t - 0.7), o.pose0 || 'weary', o.hx0 === undefined ? hx : o.hx0], [T(-0.25), 'weary', hx], [T(0.2), 'kneelReach', hx], [T(0.6), 'kneelReach', hx], [T(1.05), 'pullUp', hx + f * 14], [T(1.7), 'pullUp', hx + f * 30], [T(2.2), 'wearyUp', hx + f * 30], [T(3), 'wearyUp', hx + f * 30]] },
+      fallen: { f, reach: [['R', M, (q) => pr(q, T(0.1), T(0.5), 'sm') * (1 - pr(q, T(2.25), T(2.6), 'sm'))]], eye: (q) => pr(q, T(-0.1), T(0.12)) * (0.75 + 0.25 * noise1(q * 18, x)), keys: [[t - 0.8, pose, x], [T(0.55), pose, x], [T(0.98), 'sit', x], [T(1.3), 'sit', x], [T(1.72), 'oneKnee', x - f * 6], [T(2.15), 'weary', x - f * 24], [T(3), 'weary', x - f * 24]] },
+    };
+  };
+  /* ids stand on a ring. o: { x: (t) → world x of the middle (= camera x), z: depth of the middle, r: radius (dz: depth / width of the ring), pan: (t) → angle, hy: horizon, face: (id, t) → extra turn, a: (i) → angle }
+     → { actors, order(t), at(id, t) → [x, y, scale] }. keys / aura of each hero come from o.keys(id, i) and o.act(id, i). */
+  EP.ring = (ids, o) => {
+    const n = ids.length, ang = (i, t) => (o.a ? o.a(i) : (i + 0.5) / n * TAU) + (o.pan ? o.pan(t) : 0), pos = (i, t) => { const a = ang(i, t), r = typeof o.r === 'function' ? o.r(t, ids[i]) : o.r, Z = o.z + r * (o.dz || 1) * Math.sin(a), s = 1 / (1 + Z / 2600), hy = o.hy; return [o.x(t) + r * Math.cos(a) * s, hy * (1 - s), s, Z, a]; }, actors = {};
+    ids.forEach((id, i) => { actors[id] = Object.assign({ f: 1, keys: o.keys(id, i), yaw: (t) => Math.PI - ang(i, t) + (o.face ? o.face(id, t, i) : 0), xf: (t) => { const p = pos(i, t); return { x: p[0], y: p[1], s: p[2] }; } }, o.act ? o.act(id, i) : {}); });
+    return { actors, order: (t) => ids.map((id, i) => [id, pos(i, t)[3]]).sort((a, b) => b[1] - a[1]).map((q) => q[0]), at: (id, t) => pos(ids.indexOf(id), t) };
+  };
+  // aura that comes back on, unsteady at first
+  EP.wake = (t0, lvl = 0.55, base = 0.12, seed = 1) => (t) => base + (t > t0 ? (lvl - base) * pr(t, t0, t0 + 0.9, 'out') * clamp(0.62 + 0.5 * noise1((t - t0) * 7, seed) + 0.5 * pr(t, t0 + 0.8, t0 + 2.2), 0.25, 1) : 0);
+
+  // ---------------------------------------------------------------- screen dressing
+  EP.streakUp = (D, a, dir = -1, col = 'rgba(255,255,255,1)') => F.streaks(D, a, 1, col, dir * Math.PI / 2);
+  // big dark shapes right in front of the lens, out of focus
+  EP.lens = (D, col, seed = 1, n = 5, yy = 0) => { if (D.G) return; const c = D.c, z = D.cam.z, zl = z * 1.5; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.translate(W / 2, H + 10 + yy); c.scale(zl, zl); c.translate(-D.cam.x * 1.5, 0); const xa = D.cam.x * 1.5 - 1100 / zl, xb = D.cam.x * 1.5 + 1100 / zl; U.each(xa - 400, xb + 400, 5200 / n, (i, x) => { if (h(i, seed) < 0.3) return; const k = U.tex('lens' + col + (i & 3), 360, 260, (g) => { g.filter = 'blur(9px)'; F.rock(g, 180, 170, 105, (i & 3) + 5, i & 3, col, col); F.rock(g, 95, 215, 50, (i & 3) + 9, 1, col, col); g.filter = 'none'; }), s = 0.9 + 1.1 * h(i, seed + 2); c.drawImage(k, x + 300 * hs(i, seed + 1), -140 * s, 360 * s, 260 * s); }); c.restore(); };
+  EP.title = (c, str, x, y, sz, sp, k, o = {}) => { c.font = `italic 900 ${sz}px "Inter Display", "Inter", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; let tw = 0; const L = [...str].map((q) => { const w = c.measureText(q).width + sp, r = [q, tw + w / 2]; tw += w; return r; }); L.forEach(([q, px], i) => { const u = clamp(k * (1 + (o.spread || 0.6)) - (o.spread || 0.6) * i / L.length, 0, 1); if (u <= 0) return; const s = 1 + (o.pop === undefined ? 1.2 : o.pop) * Math.pow(1 - u, 3); c.save(); c.translate(x + px - tw / 2, y); c.scale(s, s); c.globalAlpha *= u; if (o.back) { c.fillStyle = o.back; c.fillText(q, sz * 0.045, sz * 0.05); } c.fillStyle = o.col || '#fff'; c.fillText(q, 0, 0); c.restore(); }); return tw; };
+})(window);

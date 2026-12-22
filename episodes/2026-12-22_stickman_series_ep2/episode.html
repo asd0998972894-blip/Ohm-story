@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Stickman series EP.2 THE AWAKENING</title>
+<style>body{margin:0;background:#888}canvas{width:100vw}</style><canvas id="c"></canvas>
+<script src="../../formats/stickman_battle/lib/stickman.js"></script>
+<script src="../../formats/stickman_battle/lib/motion.js"></script>
+<script src="../../formats/stickman_battle/lib/rig.js"></script>
+<script src="../../formats/stickman_battle/series/lib/core.js"></script>
+<script src="../../formats/stickman_battle/series/lib/fx.js"></script>
+<script src="../../formats/stickman_battle/series/lib/cast.js"></script>
+<script src="../../formats/stickman_battle/series/lib/powers.js"></script>
+<script src="../../formats/stickman_battle/series/lib/worlds.js"></script>
+<script src="scenes/common.js"></script>
+<script src="scenes/s1_defeat.js"></script>
+<script src="scenes/s2_rise.js"></script>
+<script src="scenes/s3_strange_energy.js"></script>
+<script src="scenes/s4_training.js"></script>
+<script src="scenes/s5_awakening.js"></script>
+<script src="scenes/s6_power_test.js"></script>
+<script src="scenes/s7_villain_watches.js"></script>
+<script src="scenes/s8_next_war.js"></script>
+<script>
+  Series.init(document.getElementById('c'));
+  window.DURATION = Series.duration();
+  window.renderFrame = (t) => Series.render(t);
+  // open the page in a browser to watch it: ?play&t=20 starts at 20 s
+  if (location.search.includes('play')) { const s = +(new URLSearchParams(location.search).get('t') || 0), t0 = performance.now(); (function f() { renderFrame((s + (performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(f); })(); }
+</script>

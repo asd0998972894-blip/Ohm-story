@@ -14,7 +14,7 @@
   const S = G.Stickman, M = G.StickMotion, R = G.StickRig;
   const { clamp, lerp, noise1, rgba, mixc, hexRgb } = S, TAU = Math.PI * 2;
   const [W, H] = G.SERIES_SIZE || [1920, 1080], GS = 0.25;
-  const X = G.Series = { W, H, TAU, clamp, lerp, noise1, rgba, mixc, hexRgb, scenes: [], CAST: {}, DEBUG: false };
+  const X = G.Series = { W, H, TAU, clamp, lerp, noise1, rgba, mixc, hexRgb, scenes: [], CAST: {}, worlds: {}, DEBUG: false };
 
   // ------------------------------------------------------------ small maths
   X.h = (i, j = 0) => { const s = Math.sin(i * 127.1 + j * 311.7 + 74.7) * 43758.5453; return s - Math.floor(s); }; // 0..1
@@ -44,13 +44,14 @@
     const z = cam.z * s, co = Math.cos(cam.r || 0) * z, si = Math.sin(cam.r || 0) * z;
     c.setTransform(co, si, -si, co, (W / 2) * s - co * cam.x + si * cam.y, (H / 2) * s - si * cam.x - co * cam.y);
   };
+  X.setCam = setCam;
   X.toScreen = (cam, x, y) => { const co = Math.cos(cam.r || 0) * cam.z, si = Math.sin(cam.r || 0) * cam.z, dx = x - cam.x, dy = y - cam.y; return [W / 2 + co * dx - si * dy, H / 2 + si * dx + co * dy]; };
   X.screen = (D, f) => { D.c.save(); const s = D.G ? GS : 1; D.c.setTransform(s, 0, 0, s, 0, 0); f(D.c); D.c.restore(); };
   function flushGlow(D, amt = 1) {
     glow2.setTransform(1, 0, 0, 1, 0, 0); glow2.clearRect(0, 0, W * GS, H * GS);
     glow2.filter = `blur(${(5 + 7 * Math.min(1.4, D.cam.z)).toFixed(1)}px)`; glow2.drawImage(glow.canvas, 0, 0); glow2.filter = 'none';
     main.save(); main.setTransform(1, 0, 0, 1, 0, 0);
-    if (D.dark > 0.5) main.globalCompositeOperation = 'lighter';
+    if (D.dark > 0.5 || D.pal.add) main.globalCompositeOperation = 'lighter';
     main.globalAlpha = amt; main.drawImage(glow2.canvas, 0, 0, W, H); main.restore();
   }
 
@@ -61,6 +62,14 @@
    *  cams : [t, {x,y,z,r}, {x,y,z,r} | null, ease]    hard cut at t; glides from the first to the second view until the next cut
    *  hits : [t, power 1-4, x, y, id, opt]             spark + ring + shake + hit-stop (+ impact frame from power 3) + sound event
    *  sfx  : [t, name, gain]                           extra sound events (exported to the audio builder)
+   *  world: name in X.worlds (worlds.js). none = the training ground. stage.world does the same and may change with time
+   *  stage.pal : { add, rock, rockEdge, dust, dustEdge, radial, shadow } colours of debris / dust / speed lines in this place; add = glow adds light (dark places)
+   *  stage.rim : [colour, alpha, dx, dy, grow]        light on the edge of every hero (sun, moon ...)
+   *  actor extras: reach: [['R'|'L', (t) => [x, y], (t) => 0..1], ...]   that hand is pulled to a world point (holding hands, touching things)
+   *                xf: (t) => ({ x, y, s, flip, r })                     moves the whole actor: other floor heights, upside down, circle around the camera
+   *                yaw: (t) => radians                                   turns the body in depth (0 right, PI/2 to the camera, PI left, -PI/2 away); keep f: 1
+   *                under / overlay: (D, joints, state, t, aura)          extra drawing behind / in front of the body, in actor space
+   *  order may be a function of time (who is in front changes while the camera circles)
    */
   X.scene = (sc) => {
     sc.actors = sc.actors || {}; sc.hits = (sc.hits || []).slice().sort((a, b) => a[0] - b[0]); sc.sfx = sc.sfx || [];
@@ -98,9 +107,17 @@
     X.scenes.push(sc); X.scenes.sort((a, b) => a.t0 - b.t0);
     return sc;
   };
+  // hand targets: two-bone arm IK towards a world point, k = how much the hand obeys it
+  const reach = (A, w, tw) => { for (const [side, to, k] of A.reach) { const u = k ? clamp(k(tw), 0, 1) : 1; if (u <= 0) continue; const p = to(tw); if (!p) continue; const s = A.s, x0 = w['h' + side], q = A.xf ? unxf(A.xf(tw), p) : p, tx = lerp(x0[0], q[0] / s, u), ty = lerp(x0[1], (q[1] - (A.lane || 0)) / s, u), U = S.B.UPPER_ARM, L = S.B.FOREARM, a = w.S, dx = tx - a[0], dy = ty - a[1], d = clamp(Math.hypot(dx, dy), Math.abs(U - L) + 4, U + L - 1), b = Math.atan2(dy, dx), g = Math.acos(clamp((U * U + d * d - L * L) / (2 * U * d), -1, 1)) * w.sx; w['e' + side] = [a[0] + Math.cos(b + g) * U, a[1] + Math.sin(b + g) * U]; w['h' + side] = [a[0] + Math.cos(b) * d, a[1] + Math.sin(b) * d]; } return w; };
+  // turn the flat pose around its vertical axis: 0 = as drawn, PI/2 = faces the camera, PI = the other way, -PI/2 = shows the back
+  const SIDE = { e: 30, h: 46, k: 20, a: 30, t: 40 };
+  const turn = (w, a) => { const k = Math.cos(a), q = Math.sin(a), x0 = w.P[0], f = w.sx; for (const j in w) if (Array.isArray(w[j])) w[j][0] = x0 + (w[j][0] - x0) * k + (j.length > 1 ? (j[1] === 'R' ? -1 : 1) * SIDE[j[0]] * q : 0); w.fx = k * f; w.back = clamp((-q - 0.3) / 0.3, 0, 1); if (k < 0) w.sx = w.facing = -f; return w; };
+  const jts = (A, tw, st) => { const w = R.joints(st || A.trk(tw)); if (A.yaw) turn(w, A.yaw(tw)); return A.reach ? reach(A, w, tw) : w; };
+  const toxf = (q, p) => { const s = q.s === undefined ? 1 : q.s, x = p[0] * s, y = p[1] * s * (q.flip || 1), co = Math.cos(q.r || 0), si = Math.sin(q.r || 0); return [(q.x || 0) + x * co - y * si, (q.y || 0) + x * si + y * co]; };
+  const unxf = (q, p) => { const s = q.s === undefined ? 1 : q.s, dx = p[0] - (q.x || 0), dy = p[1] - (q.y || 0), co = Math.cos(q.r || 0), si = Math.sin(q.r || 0); return [(dx * co + dy * si) / s, (-dx * si + dy * co) / s / (q.flip || 1)]; };
   X.joints = (A, tw) => {
-    const st = A.trk(tw), w = R.joints(st), s = A.s, ly = A.lane || 0, o = { f: w.sx, st, loc: w };
-    for (const k in w) if (Array.isArray(w[k])) o[k] = [w[k][0] * s, w[k][1] * s + ly];
+    const st = A.trk(tw), w = jts(A, tw, st), s = A.s, ly = A.lane || 0, o = { f: w.sx, st, loc: w }, q = A.xf && A.xf(tw);
+    for (const k in w) if (Array.isArray(w[k])) { o[k] = [w[k][0] * s, w[k][1] * s + ly]; if (q) o[k] = toxf(q, o[k]); }
     return o;
   };
 
@@ -130,13 +147,14 @@
   X.drawActor = (D, A, lt, tw) => {
     if (A.time) D = Object.assign({}, D, { t: A.time(lt) });          // own clock (frozen time)
     const al = val(A.alpha, lt, 1); if (al <= 0.01) return;
-    const c = D.c, ch = A.ch, au = val(A.aura, lt, 1), st = A.trk(tw), loc = R.joints(st), s = A.s;
+    const c = D.c, ch = A.ch, au = val(A.aura, lt, 1), st = A.trk(tw), loc = jts(A, tw, st), s = A.s;
     let cut = -1e9; for (const q of A.cuts) if (q <= tw) cut = Math.max(cut, q); cut = Math.max(cut, D.cam.cut < lt - 0.001 ? -1e9 : -1e9);
-    const hist = (dt) => R.joints(A.trk(Math.max(cut, tw - dt)));
-    c.save(); c.globalAlpha *= al; c.translate(0, A.lane || 0); c.scale(s, s);
-    if (D.G) { if (au > 0) ch.glow(D, A, st, loc, au, lt); c.restore(); return; }
+    const hist = (dt) => jts(A, Math.max(cut, tw - dt));
+    c.save(); c.globalAlpha *= al; if (A.xf) { const q = A.xf(tw), k = q.s === undefined ? 1 : q.s; c.translate(q.x || 0, q.y || 0); c.rotate(q.r || 0); c.scale(k, k * (q.flip || 1)); } c.translate(0, A.lane || 0); c.scale(s, s);
+    if (D.G) { if (A.under) A.under(D, loc, st, lt, au); if (au > 0) ch.glow(D, A, st, loc, au, lt); if (A.overlay) A.overlay(D, loc, st, lt, au); c.restore(); return; }
     // floor shadow
-    if (!A.noShadow) { const hgt = Math.max(0, -loc.P[1] - 300), k = clamp(1 - hgt / 1400, 0.15, 1); c.fillStyle = D.dark > 0.5 ? 'rgba(0,0,0,0.5)' : `rgba(40,40,60,${0.17 * k})`; c.beginPath(); c.ellipse(loc.C[0], 6, 150 * (0.6 + 0.4 * k), 15 * k, 0, 0, TAU); c.fill(); }
+    if (!A.noShadow) { const hgt = Math.max(0, -loc.P[1] - 300), k = clamp(1 - hgt / 1400, 0.15, 1); c.fillStyle = D.pal.shadow || (D.dark > 0.5 ? 'rgba(0,0,0,0.5)' : `rgba(40,40,60,${0.17 * k})`); c.beginPath(); c.ellipse(loc.C[0], 6, 150 * (0.6 + 0.4 * k), 15 * k, 0, 0, TAU); c.fill(); }
+    if (A.under) A.under(D, loc, st, lt, au);
     if (ch.behind) ch.behind(D, A, st, loc, au, lt, hist);
     // body ghosts on fast moves
     const p1 = hist(1 / 60), sp = Math.hypot(loc.C[0] - p1.C[0], loc.C[1] - p1.C[1]) * 60;
@@ -147,8 +165,10 @@
       const v = Math.hypot(pts[0][0] - pts[2][0], pts[0][1] - pts[2][1]) / 0.024;
       if (v > 1700) { const k = clamp((v - 1700) / 2500, 0.25, 1); ribbon(c, pts, 30, rgba(ch.halo, 0.75 * k)); ribbon(c, pts, 17, rgba(ch.color, 0.95 * k)); ribbon(c, pts, 7, `rgba(255,255,255,${0.9 * k})`); }
     }
+    const rim = D.stage && D.stage.rim; if (rim && !ch.dark) { c.save(); c.translate(rim[2], rim[3]); R.silhouette(c, loc, hist(1 / 30), st.pose, rgba(rim[0], rim[1]), rim[4] === undefined ? 4 : rim[4]); c.restore(); }
     ch.body(D, A, st, loc, au, lt, hist);
     if (ch.sharp && au > 0.05) ch.sharp(D, A, st, loc, au, lt, hist);
+    if (A.overlay) A.overlay(D, loc, st, lt, au);
     c.restore();
   };
 
@@ -160,10 +180,10 @@
     let sc = X.scenes[0]; for (const s of X.scenes) if (s.t0 <= t + 1e-6) sc = s;
     const lt = t - sc.t0, cam0 = camAt(sc, lt), cam = X.reframe ? X.reframe(cam0, sc, lt, t) : cam0, tw = sc.warp(lt);
     const stg = typeof sc.stage === 'function' ? sc.stage(lt) : sc.stage || {};
-    const D = { c: main, G: false, t, lt, cam, dark: stg.dark || 0, sc, stage: stg };
+    const D = { c: main, G: false, t, lt, cam, dark: stg.dark || 0, pal: stg.pal || {}, sc, stage: stg }, place = X.worlds[stg.world || sc.world];
     main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1; main.globalCompositeOperation = 'source-over'; main.filter = 'none';
-    X.stage(D, stg);
-    const order = sc.order || Object.keys(sc.actors), acts = order.map((id) => sc.actors[id]).filter((A) => A && (!A.show || (lt >= A.show[0] && lt < A.show[1])));
+    (place || X.stage)(D, stg);
+    const order = (typeof sc.order === 'function' ? sc.order(lt) : sc.order) || Object.keys(sc.actors), acts = order.map((id) => sc.actors[id]).filter((A) => A && (!A.show || (lt >= A.show[0] && lt < A.show[1])));
     // back glow, back effects, actors
     glow.setTransform(1, 0, 0, 1, 0, 0); glow.clearRect(0, 0, W * GS, H * GS); setCam(glow, cam, GS); D.c = glow; D.G = true;
     if (sc.back) { glow.save(); sc.back(D, lt); glow.restore(); }
@@ -182,12 +202,13 @@
         if (g) flushGlow(D);
       }
     }
+    if (place && place.fore) { main.save(); place.fore(D, stg); main.restore(); }     // things between the camera and the actors (leaves, mist, snow)
     main.setTransform(1, 0, 0, 1, 0, 0);
     // speed lines + impact frames from hits, then the scene's own overlay
     for (const h of live) {
       const age = lt - h[0], p = h[1]; if (p < 3 || (h[5] && h[5].noimpact)) continue;
       const [sx, sy] = X.toScreen(cam, h[2], h[3]);
-      if (age < 0.28) X.fx.radial(D, sx, sy, 1 - age / 0.28, D.dark > 0.5 ? '#ff5068' : '#000', p === 4 ? 1.2 : 0.8);
+      if (age < 0.28) X.fx.radial(D, sx, sy, 1 - age / 0.28, D.pal.radial || (D.dark > 0.5 ? '#ff5068' : '#000'), p === 4 ? 1.2 : 0.8);
       const f = Math.floor(age * 60 + 0.01);
       if (f < 2 || (p === 4 && f >= 4 && f < 6)) X.fx.invert(main, X.CAST[h[4]] ? X.CAST[h[4]].color : '#ffffff', sx, sy, p);
     }
