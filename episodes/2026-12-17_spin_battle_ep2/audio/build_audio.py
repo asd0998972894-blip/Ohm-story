@@ -174,13 +174,13 @@ def sfx_bed():
         P(S.pop(500, 1000), T, -14); P(S.whoosh(0.3, 600, 3000, 2), T + W['release'] - 0.15, -16)
         tk = np.zeros(N, dtype=np.float32)
         S.place(tk, S.ticks(T + W['release'], RED[k], RED[k] + 1), 0); S.place(tk, S.ticks(T + W['release'] + 0.03, NAB[k], NAB[k] + 1) * 0.8, 0); out += tk * 10 ** (-17 / 20)
-        for who, st in (('r', RED[k]), ('n', NAB[k])): P(S.ding(), st, -14); P(S.transform((who, k) in big), st + 0.02, -10 if (who, k) in big else -13)
+        for who, st in (('r', RED[k]), ('n', NAB[k])): P(S.ding(), st, -14); P(S.transform((who, k) in big), st + 0.02, -10 if (who, k) in big else -19 if (who, k) in {('n', 1), ('r', 3)} else -13)
     P(S.splat(), RED[0] + 0.1, -9); P(S.boing(0.5), RED[0] + 0.4, -15); P(S.screech(), NAB[0] + 0.15, -20); P(S.whoosh(0.6, 200, 1500), NAB[0] + 0.1, -13)
     for j in range(8): P(clock_tick(j % 2 == 0), RED[1] + 0.15 + j * 0.13, -13)
     P(S.gong(), RED[1], -10); P(S.shimmer(1.6), RED[1] + 0.1, -12); P(time_stop(), RED[1] + 1.2, -11)
-    P(S.whoosh(0.8, 300, 1800, 1.0), NAB[1], -9); P(S.sad_trombone(), NAB[1] + 0.35, -16)
+    P(S.whoosh(0.8, 300, 1800, 1.0), NAB[1], -18); P(S.sad_trombone(), NAB[1] + 0.65, -17)   # quiet: the voice says 'wind?' here
     P(S.thud(), RED[2] + 0.35, -8); P(bat_hit(), NAB[2] + 0.2, -12)
-    P(meow(), RED[3] + 0.15, -9); P(S.screech(), NAB[3] + 0.15, -13); P(S.whoosh(0.5, 400, 2500, 1.4), NAB[3] + 0.3, -13)
+    P(meow(), RED[3] + 0.6, -10); P(S.screech(), NAB[3] + 0.15, -13); P(S.whoosh(0.5, 400, 2500, 1.4), NAB[3] + 0.3, -13)
     P(S.rumble_rise(0.8), RED[4], -11); P(S.boing(), NAB[4] + 0.05, -13); P(S.sad_trombone(), NAB[4] + 0.4, -14)
     P(S.whoosh(0.7, 200, 2000, 1.5), W['merge'] - 0.3, -12); P(S.impact(), W['fight'], -6); P(S.gong(), W['fight'], -12)
     # ---- fight
@@ -220,7 +220,9 @@ def main():
     S.write(AUD / 'narration.wav', build_narration()); S.write(AUD / 'music_wheel.wav', music_wheel()); S.write(AUD / 'music_fight.wav', music_fight()); S.write(AUD / 'sfx_bed.wav', S.norm(sfx_bed(), 0.9))
     (AUD / 'music_cues.csv').write_text(f'# start,end,file,volume_db (self-made with ohm_synth.py)\n0,{WL},{AUD / "music_wheel.wav"},-15\n{WL},{WL + FL},{AUD / "music_fight.wav"},-14\n')
     (AUD / 'sfx.csv').write_text(f'# time,file,volume_db\n0,{AUD / "sfx_bed.wav"},-5\n')
-    subprocess.run([sys.executable, str(ROOT / '.claude/skills/ohm-audio-mix/scripts/ohm_mix.py'), '--narration', str(AUD / 'narration.wav'), '--music-cues', str(AUD / 'music_cues.csv'), '--sfx', str(AUD / 'sfx.csv'), '--tp', '-3', '--out', str(AUD / 'mix.wav')], check=True)
+    subprocess.run([sys.executable, str(ROOT / '.claude/skills/ohm-audio-mix/scripts/ohm_mix.py'), '--narration', str(AUD / 'narration.wav'), '--music-cues', str(AUD / 'music_cues.csv'), '--sfx', str(AUD / 'sfx.csv'), '--tp', '-3', '--out', str(AUD / 'mix_raw.wav')], check=True)
+    # nothing useful lives above 16 kHz, and those clicks made the AAC encoder overshoot the peak limit
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(AUD / 'mix_raw.wav'), '-af', 'lowpass=f=16000', '-t', str(WL + FL), str(AUD / 'mix.wav')], check=True)
 
 
 if __name__ == '__main__':

@@ -154,7 +154,7 @@ export default {
     if (t < W.splitIn[0]) {
       if (t < 2.05) full({ pos: [3.4, 3.4, -4.5], look: [0, 4.7, Z], fov: 40 }, { pos: [2.0, 3.8, -1.8], look: [0, 4.8, Z], fov: 36 }, pr(0, 2.05, A.ease.out));
       else if (t < 3.35) full({ pos: [-2.8, 2.6, 2.6], look: [0, 4.6, -Z], fov: 40 }, { pos: [-1.8, 3.0, 0.4], look: [0, 4.9, -Z], fov: 37 }, pr(2.05, 3.35, A.ease.out));
-      else full({ pos: [-6.0, 11.5, Z + 16], look: [0.9, 3.0, -3], fov: 40 }, { pos: [-4.8, 10.0, Z + 13.8], look: [0.8, 3.3, -3], fov: 38 }, pr(3.35, 5.4, A.ease.linear));
+      else full({ pos: [-6.0, 11.5, Z + 16], look: [1.0, 3.0, -3], fov: 40 }, { pos: [-4.8, 10.0, Z + 13.8], look: [1.7, 3.3, -3], fov: 40 }, pr(3.35, 5.4, A.ease.linear));
     } else if (t >= W.merge) {
       full({ pos: [-9.0, 15, Z + 22], look: [0.4, 3.0, -4], fov: 40 }, { pos: [-6.5, 12, Z + 17], look: [1.6, 3.4, -4], fov: 40 }, pr(W.merge, W.end, A.ease.out));
       const a = t - W.fight, sh = a > 0 && a < 0.5 ? 0.25 * (1 - a / 0.5) : 0; cam.nabil.position.x += Math.sin(t * 61) * sh; cam.nabil.position.y += Math.cos(t * 53) * sh;
