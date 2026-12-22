@@ -38,8 +38,8 @@ export const S5 = [
   // "that big rock over there ..."
   ['5c1', 64.36, 65.75, (k) => {
     const { c, w, fx, T, t } = k; k.light('day', 'storm', 0.4); w.shadow(12, 18, 18); w.hill.update(-9, { shake: 0.35, t: T, eye: (T - 65.1) * 1.5 }); k.dragon({ ...DRAGON.sleep, lid: 1 });
-    c.put(c.by.girl, 4.2, 33.4, { ry: 2.6, pose: add(A.POSES.pointFwd, { shoulderR: [0.05 * Math.sin(T * 9), 0, 0] }), expr: 'surprised', t: T }); c.put(c.by.baker, 1.2, 28.6, { ry: 2.4, pose: 'shocked', expr: 'surprised', t: T }); for (let i = 0; i < 3; i++) fx.dust(65.1 + i * 0.1, 11.5, 3 - i * 0.8, 19, { n: 7, r: 2, life: 0.8, size: 1.5, seed: i });
-    k.cam([[0, [6.6, 5.4, 46], [8.0, 4.4, 22], 40], [1.39, [8.4, 4.6, 37.5], [12.4, 3.4, 18], 36]], { shake: 0.06 });
+    c.put(c.by.girl, 5.9, 31.6, { ry: 2.55, pose: add(A.POSES.pointFwd, { shoulderR: [0.05 * Math.sin(T * 9), 0, 0] }), expr: 'surprised', t: T }); c.put(c.by.baker, 1.2, 28.6, { ry: 2.4, pose: 'shocked', expr: 'surprised', t: T }); for (let i = 0; i < 3; i++) fx.dust(65.1 + i * 0.1, 11.5, 3 - i * 0.8, 19, { n: 7, r: 2, life: 0.8, size: 1.5, seed: i });
+    k.cam([[0, [6.8, 5.4, 46], [8.4, 4.4, 22], 40], [1.39, [10.2, 4.6, 37.5], [14.4, 3.6, 18], 36]], { shake: 0.06 });
   }],
   // ... opens its eye
   ['5c2', 65.75, 67.12, (k) => {
@@ -104,23 +104,23 @@ export const S6 = [
   ['6c2', 79.2, 79.88, (k) => {
     const { c, w, T, t } = k; k.light('storm'); k.face = 0.5; w.shadow(0, 16, 20); w.sign.visible = false; w.hill.update(20); const j = P(T, W('s06c', 4) - 0.05, W('s06c', 4) + 0.55, ease.inOut); k.dragon({ ...FACE, jaw: lerp(0.12, 1.08, j), hr: [lerp(0.1, -0.16, j), 0, 0], head: [0.4, 6.6, 9.8] });
     c.put(c.ohm, G0[0], G0[1] + 1.2, { ry: Math.PI, pose: add(A.POSES.shocked, { torso: [-0.2, 0, 0], shoulderL: [-0.6, 0, 0.3], shoulderR: [-0.4, 0, -0.3] }), expr: 'scared', t: T, idle: 0.4 }); w.sword.inHand(c.handR(c.ohm), 0.3);
-    k.cam([[0, [8.6, 3.2, 33.0], [0.3, 6.4, 15], 46], [1.22, [7.4, 3.0, 31.0], [0.3, 6.0, 15], 48]], { shake: 0.05 + 0.1 * j, e: ease.linear });
+    k.cam([[0, [8.2, 3.4, 35.5], [-0.2, 6.2, 16], 47], [0.8, [7.4, 3.2, 34.0], [-0.2, 5.9, 16], 48]], { shake: 0.05 + 0.1 * j, e: ease.linear });
   }],
   // seen from inside the mouth
   ['6c3', 79.88, 80.42, (k) => {
     const { c, w, T, t } = k; k.light('storm'); k.face = 0.9; w.shadow(0, 16, 20); w.sign.visible = false; w.hill.update(20); k.dragon({ ...FACE, jaw: 1.08, hr: [-0.1, 0, 0], head: [0.4, 6.2, 9.8] });
-    c.put(c.ohm, G0[0], G0[1] + 2.2, { ry: Math.PI, pose: add(A.POSES.shocked, { torso: [-0.2 + 0.02 * Math.sin(T * 40), 0, 0], shoulderL: [-0.6, 0, 0.3], shoulderR: [-0.4, 0, -0.3] }), expr: 'scared', t: T, idle: 0.4 }); w.sword.inHand(c.handR(c.ohm), 0.3); const p = k.at('mouth', V(0, 0.9, -1.4 + t * 0.8)); k.cam([[0, [p.x, p.y, p.z], [0.5, 3.6, 24], 62], [9, [p.x, p.y, p.z], [0.5, 3.6, 24], 62]], { shake: 0.05 });
+    c.put(c.ohm, G0[0], G0[1] + 2.2, { ry: Math.PI, pose: add(A.POSES.shocked, { torso: [-0.2 + 0.02 * Math.sin(T * 40), 0, 0], shoulderL: [-0.6, 0, 0.3], shoulderR: [-0.4, 0, -0.3] }), expr: 'scared', t: T, idle: 0.4 }); w.sword.inHand(c.handR(c.ohm), 0.3); const p = k.at('mouth', V(0, -0.5, -3.7 + t * 1.0)); k.cam([[0, [p.x, p.y, p.z], [0.5, 3.7, 24], 66], [9, [p.x, p.y, p.z], [0.5, 3.7, 24], 66]], { shake: 0.04 });
   }],
   // the hero raises his sword
   ['6d1', 80.42, 81.95, (k) => {
     const { c, w, fx, T, t } = k; k.light('storm'); k.face = 1.0; w.shadow(0, 24, 14); w.sign.visible = false; w.hill.update(20); const up = P(T, W('s06d', 1) - 0.1, W('s06d', 1) + 0.35, ease.back);
     c.put(c.ohm, G0[0], G0[1] + 1.2, { ry: Math.PI + 0.1, pose: A.blendPose(A.POSES.shocked, { ...POSE.heroSword, shoulderR: [-1.15, 0, 0.12], elbowR: [-0.95, 0, 0], shoulderL: [-1.15, 0, -0.35], elbowL: [-0.85, 0, 0], torso: [0.02, 0.1, 0], head: [0, -0.05, 0] }, up), expr: up > 0.5 ? 'determined' : 'scared', t: T, idle: 0.4 }); w.sword.inHand(c.handR(c.ohm), lerp(0.3, -0.62, up), 0); fx.star(81.25, 1.6, 10.6, 21, { size: 3.4, life: 0.45 }); fx.set('lines', 0.4 * up);
-    k.cam([[0, [2.6, 2.0, 10.2], [0.5, 5.2, 23], 42], [1.53, [1.4, 1.8, 11.4], [0.5, 5.6, 23], 42]]);
+    k.cam([[0, [2.6, 2.0, 9.6], [0.5, 5.8, 23], 45], [1.53, [1.4, 1.8, 10.4], [0.5, 6.6, 23], 46]]);
   }],
   // ... but his legs do not agree
   ['6d2', 81.95, 83.55, (k) => {
     const { c, w, T, t } = k; k.light('storm'); k.face = 1.35; w.shadow(0, 24, 9); w.sign.visible = false; w.hill.update(20); const s = Math.sin(T * 58), s2 = Math.sin(T * 47 + 1), a = 0.5 + 0.5 * P(t, 0, 0.6);
     c.put(c.ohm, G0[0] + s * 0.03, G0[1] + 1.2, { ry: Math.PI + 0.1, pose: add({ ...POSE.heroSword, shoulderR: [-1.15, 0, 0.12], elbowR: [-0.95, 0, 0], shoulderL: [-1.15, 0, -0.35], elbowL: [-0.85, 0, 0], hipL: [-0.32, 0, -0.1], kneeL: [0.6, 0, 0], hipR: [-0.32, 0, 0.1], kneeR: [0.6, 0, 0], hipsY: -0.16 }, { hipL: [0.12 * s * a, 0, 0.16 * s2 * a], hipR: [-0.12 * s * a, 0, 0.16 * s2 * a], kneeL: [0.2 * s * a, 0, 0], kneeR: [-0.2 * s * a, 0, 0], torso: [0.02 * s, 0.03 * s2, 0] }), expr: 'scared', t: T, idle: 0 }); w.sword.inHand(c.handR(c.ohm), -0.62 + s * 0.05, s2 * 0.04);
-    k.cam([[0, [-2.0, 3.2, 11.6], [0.5, 4.6, 23], 38], [0.55, [-1.8, 1.5, 12.8], [0.5, 1.7, 23], 34], [1.6, [-1.2, 1.4, 13.6], [0.5, 1.7, 23], 33]], { shake: 0.02 });
+    k.cam([[0, [-2.0, 3.2, 11.6], [0.5, 4.6, 23], 38], [0.55, [-1.8, 1.7, 12.6], [0.5, 1.9, 23], 34], [1.6, [-1.2, 1.6, 13.4], [0.5, 1.9, 23], 33]], { shake: 0.02 });
   }],
 ];

@@ -298,7 +298,7 @@ export function createDragon({ colors = {}, seed = 5, flower = true } = {}) {
   const tr = Array.from({ length: TN }, () => [r(), r(), r()]);
 
   // ---------------------------------------------------------------- per-frame update
-  const p0 = V(), p1 = V(), p2 = V(), p3 = V(), T = V(), U = V(), Sd = V(), bl = V(), hl = V(), hf = V(), q = V(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), D0 = V(), K = V(), E1 = V(1, 1, 1);
+  const p0 = V(), p1 = V(), p2 = V(), p3 = V(), T = V(), U = V(), Sd = V(), bl = V(), hl = V(), hf = V(), q = V(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), D0 = V(), K = V(), E1 = V(1, 1, 1), HI = new THREE.Matrix4();
   const bez = (a, b, c, d, u, o) => { const w = 1 - u; return o.set(0, 0, 0).addScaledVector(a, w * w * w).addScaledVector(b, 3 * w * w * u).addScaledVector(c, 3 * w * u * u).addScaledVector(d, u * u * u); };
   const bezT = (a, b, c, d, u, o) => { const w = 1 - u; o.set(0, 0, 0).addScaledVector(a, -3 * w * w).addScaledVector(b, 3 * w * w - 6 * w * u).addScaledVector(c, 6 * w * u - 3 * u * u).addScaledVector(d, 3 * u * u); return o.normalize(); };
   let spikeN = 0;
@@ -312,6 +312,7 @@ export function createDragon({ colors = {}, seed = 5, flower = true } = {}) {
     // head
     head.position.set(...st.head); head.rotation.set(st.hr[0], st.hr[1], st.hr[2]); head.updateMatrix();
     jaw.rotation.x = st.jaw * 0.78; tongue.rotation.x = -st.jaw * 0.12 + Math.sin(t * 9) * 0.03 * st.jaw; tongue.scale.set(1, 1, 1);
+    HI.copy(head.matrix).invert();
     // neck curve
     p0.set(0, 1.7, 9.6).applyMatrix4(B); bl.set(1, 0, 0).transformDirection(B);
     p1.set(0, st.nUp, 1).normalize().transformDirection(B).multiplyScalar(st.n1).add(p0);
@@ -323,7 +324,9 @@ export function createDragon({ colors = {}, seed = 5, flower = true } = {}) {
       Sd.copy(bl).lerp(hl, u).addScaledVector(T, -T.dot(Sd)).normalize(); U.copy(T).cross(Sd);
       const w = lerp(3.0, 1.75, Math.min(1, u * 1.25)) * (1 + 0.04 * Math.sin(t * 1.9 - u * 3) * st.breath);
       neck.setRing(i, D0, U, Sd, w * 0.95, w, w);
-      if (i > 0 && i < NR - 1 && st.horn > 0.01) spike(D0, U, Sd, T, w * 0.92, (0.75 + 0.35 * Math.sin(u * Math.PI)) * st.horn);
+      if (i > 0 && i < NR - 1 && st.horn > 0.01 && U.y > -0.3) {      // not on the underside of a bent neck, and not where it would poke into the head
+        E1.copy(D0).addScaledVector(U, w * 0.92 + 0.8).applyMatrix4(HI); if (!(Math.abs(E1.x) < 2.6 && E1.y < 2.4 && E1.y > -5 && E1.z > -0.4 && E1.z < 11)) spike(D0, U, Sd, T, w * 0.92, (0.75 + 0.35 * Math.sin(u * Math.PI)) * st.horn);
+      }
     }
     neck.commit();
     // tail curve
