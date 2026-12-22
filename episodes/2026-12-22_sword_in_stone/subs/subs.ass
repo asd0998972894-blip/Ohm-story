@@ -1,0 +1,143 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Karaoke,Loma,164,&H002FC8FF,&H00FFFFFF,&H00140A06,&H78000000,-1,0,0,0,100,100,0,0,1,9,5,5,40,40,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.15,0:00:01.37,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf29}ดาบ{\kf21}เล่ม{\kf42}นี้
+Dialogue: 0,0:00:01.37,0:00:02.37,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf29}ร้อย{\kf14}ปี{\kf28}แล้ว
+Dialogue: 0,0:00:02.37,0:00:02.92,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf14}ไม่{\kf14}มี{\kf21}ใคร
+Dialogue: 0,0:00:02.92,0:00:03.63,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}ดึง{\kf27}ออก
+Dialogue: 0,0:00:03.63,0:00:04.20,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf9}แต่{\kf14}พอ{\kf29}โอม
+Dialogue: 0,0:00:04.20,0:00:04.72,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf30}ดึง
+Dialogue: 0,0:00:04.72,0:00:05.96,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}หลุด{\kf29}เฉย{\kf40}เลย
+Dialogue: 0,0:00:06.12,0:00:07.29,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf29}แล้ว{\kf21}ทั้ง{\kf48}เมือง
+Dialogue: 0,0:00:07.29,0:00:07.81,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k16}{\kf14}ก็{\kf21}วิ่ง
+Dialogue: 0,0:00:07.81,0:00:08.77,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}หนี{\kf47}ตาย
+Dialogue: 0,0:00:09.41,0:00:09.93,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k11}{\kf27}ย้อน{\kf14}ไป
+Dialogue: 0,0:00:09.93,0:00:11.24,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf14}เมื่อ{\kf89}เช้า
+Dialogue: 0,0:00:11.38,0:00:12.08,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}โอม{\kf21}เดิน{\kf21}ผ่าน
+Dialogue: 0,0:00:12.08,0:00:13.13,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}เมือง{\kf14}นี้{\kf53}พอดี
+Dialogue: 0,0:00:13.13,0:00:14.01,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf26}กลาง{\kf43}เมือง{\kf14}มี
+Dialogue: 0,0:00:14.01,0:00:15.12,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf36}เนิน{\kf47}หิน
+Dialogue: 0,0:00:15.18,0:00:15.80,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ปัก{\kf21}ดาบ{\kf14}อยู่
+Dialogue: 0,0:00:15.80,0:00:16.52,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}เล่ม{\kf30}นึง
+Dialogue: 0,0:00:16.52,0:00:17.07,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf14}เขา{\kf21}ว่า{\kf14}กัน
+Dialogue: 0,0:00:17.07,0:00:17.78,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}ว่า{\k29}{\kf21}ใคร
+Dialogue: 0,0:00:17.78,0:00:18.38,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}ดึง{\kf22}ออก
+Dialogue: 0,0:00:18.38,0:00:19.44,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf14}ได้{\kf14}เป็น{\kf59}ราชา
+Dialogue: 0,0:00:19.44,0:00:19.96,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k12}{\kf19}คน{\kf21}เลย
+Dialogue: 0,0:00:19.96,0:00:20.54,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf29}แห่{\kf14}กัน{\kf14}มา
+Dialogue: 0,0:00:20.54,0:00:21.16,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf48}ดึง
+Dialogue: 0,0:00:21.16,0:00:21.97,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf25}ทุก{\kf33}วัน
+Dialogue: 0,0:00:21.97,0:00:23.41,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf54}อัศวิน{\kf57}ดึง
+Dialogue: 0,0:00:23.50,0:00:24.31,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ไม่{\kf26}ขยับ
+Dialogue: 0,0:00:25.08,0:00:26.44,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf29}จอม{\kf35}พลัง{\kf39}ดึง
+Dialogue: 0,0:00:26.47,0:00:27.56,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf46}กางเกง{\kf34}ขาด
+Dialogue: 0,0:00:27.56,0:00:29.00,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf41}พ่อมด{\kf29}เสก{\kf42}ใส่
+Dialogue: 0,0:00:29.00,0:00:29.52,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k9}{\kf21}ไฟ{\kf21}ลุก
+Dialogue: 0,0:00:29.52,0:00:30.50,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}หมวก{\kf48}ตัวเอง
+Dialogue: 0,0:00:30.50,0:00:31.71,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf43}สุดท้าย{\kf21}ทั้ง{\kf34}เมือง
+Dialogue: 0,0:00:31.71,0:00:32.26,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}เอา{\kf21}เชือก{\kf7}มา
+Dialogue: 0,0:00:32.26,0:00:33.09,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf14}ช่วย{\kf14}กัน{\kf27}ลาก
+Dialogue: 0,0:00:34.36,0:00:35.44,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf43}เชือก{\kf32}ขาด
+Dialogue: 0,0:00:35.51,0:00:36.06,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf22}กลิ้ง{\kf14}กัน{\kf14}ไป
+Dialogue: 0,0:00:36.06,0:00:36.92,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf22}คนละ{\kf42}ทาง
+Dialogue: 0,0:00:36.92,0:00:38.35,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ที่{\kf43}แปลก{\kf56}คือ
+Dialogue: 0,0:00:38.35,0:00:39.35,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ตก{\kf71}กลางคืน
+Dialogue: 0,0:00:39.35,0:00:39.97,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf22}เนิน{\kf14}หิน{\kf21}มัน
+Dialogue: 0,0:00:39.97,0:00:40.82,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf29}กรน{\kf28}ด้วย
+Dialogue: 0,0:00:41.56,0:00:42.08,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k11}{\kf20}พอ{\kf21}ถึง
+Dialogue: 0,0:00:42.08,0:00:43.17,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf28}ตา{\kf53}โอม
+Dialogue: 0,0:00:43.17,0:00:44.01,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf36}คน{\kf28}ขำ{\kf14}กัน
+Dialogue: 0,0:00:44.01,0:00:44.73,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf14}ทั้ง{\kf50}เมือง
+Dialogue: 0,0:00:44.73,0:00:45.25,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k13}{\kf20}โอม{\kf10}ไม่{\kf8}ได้
+Dialogue: 0,0:00:45.25,0:00:46.77,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf24}อยาก{\kf14}เป็น{\kf85}ราชา
+Dialogue: 0,0:00:46.87,0:00:47.93,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf12}แค่{\kf27}อยาก{\kf35}รู้
+Dialogue: 0,0:00:47.93,0:00:48.45,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k16}{\kf22}แล้ว{\kf14}ก็
+Dialogue: 0,0:00:48.45,0:00:49.54,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf36}เห็น{\kf48}ว่า
+Dialogue: 0,0:00:49.54,0:00:50.09,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf29}ดาบ{\kf21}มัน
+Dialogue: 0,0:00:50.09,0:00:50.92,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf22}ปัก{\kf44}เอียง
+Dialogue: 0,0:00:50.92,0:00:51.74,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf41}คนอื่น{\kf21}ดึง{\kf14}ขึ้น
+Dialogue: 0,0:00:51.74,0:00:52.44,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf59}ตรง ๆ
+Dialogue: 0,0:00:52.44,0:00:52.96,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k20}{\kf18}มัน{\kf14}ก็
+Dialogue: 0,0:00:52.96,0:00:53.79,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf29}ติด{\kf33}สิ
+Dialogue: 0,0:00:53.79,0:00:54.39,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf20}โอม{\kf14}เลย{\kf21}ดึง
+Dialogue: 0,0:00:54.39,0:00:55.41,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf86}เฉียง ๆ
+Dialogue: 0,0:00:55.41,0:00:56.42,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf67}เบา ๆ
+Dialogue: 0,0:00:56.81,0:00:57.45,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf57}ป๊อก
+Dialogue: 0,0:00:57.45,0:00:58.04,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf26}หลุด
+Dialogue: 0,0:00:58.98,0:00:59.53,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ทั้ง{\kf29}เมือง
+Dialogue: 0,0:00:59.53,0:01:00.32,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}เฮ{\kf30}ลั่น
+Dialogue: 0,0:01:00.33,0:01:01.67,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf43}ราชา{\kf21}องค์{\kf37}ใหม่
+Dialogue: 0,0:01:01.75,0:01:02.62,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}เดี๋ยว{\kf32}นะ
+Dialogue: 0,0:01:02.67,0:01:03.19,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k6}{\kf28}ทำไม{\kf18}พื้น
+Dialogue: 0,0:01:03.19,0:01:04.05,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf18}มัน{\kf40}สั่น
+Dialogue: 0,0:01:04.58,0:01:05.22,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf17}หิน{\kf21}ก้อน{\kf21}ใหญ่
+Dialogue: 0,0:01:05.22,0:01:05.96,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf14}ตรง{\kf36}นั้น
+Dialogue: 0,0:01:05.96,0:01:06.89,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ลืม{\kf39}ตา
+Dialogue: 0,0:01:07.01,0:01:07.53,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k23}{\kf14}นี่{\kf14}มัน
+Dialogue: 0,0:01:07.53,0:01:08.51,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}ไม่ใช่{\kf29}เนิน{\kf31}หิน
+Dialogue: 0,0:01:08.51,0:01:09.03,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k23}{\kf14}นี่{\kf14}มัน
+Dialogue: 0,0:01:09.03,0:01:10.05,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}หลัง{\kf53}มังกร
+Dialogue: 0,0:01:11.81,0:01:12.43,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}คน{\kf14}ที่{\kf21}เฮ
+Dialogue: 0,0:01:12.43,0:01:13.21,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf50}เมื่อกี้
+Dialogue: 0,0:01:13.23,0:01:14.28,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf36}หาย{\kf43}เกลี้ยง
+Dialogue: 0,0:01:14.28,0:01:15.86,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf27}ทิ้ง{\kf43}ราชา{\kf55}ไว้
+Dialogue: 0,0:01:15.97,0:01:16.90,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf22}คน{\kf38}เดียว
+Dialogue: 0,0:01:17.49,0:01:18.18,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf43}มังกร{\kf21}ก้ม
+Dialogue: 0,0:01:18.18,0:01:19.00,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf14}ลง{\kf40}มา
+Dialogue: 0,0:01:19.20,0:01:20.41,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}อ้า{\kf29}ปาก{\kf48}กว้าง
+Dialogue: 0,0:01:20.41,0:01:21.22,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf26}โอม{\kf21}ยก{\kf29}ดาบ
+Dialogue: 0,0:01:21.22,0:01:21.98,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf59}สู้
+Dialogue: 0,0:01:21.98,0:01:22.50,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k9}{\kf14}แต่{\kf29}ขา
+Dialogue: 0,0:01:22.50,0:01:23.62,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf28}สั่น{\kf60}พั่บ ๆ
+Dialogue: 0,0:01:23.62,0:01:24.50,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf5}แต่{\kf58}มังกร
+Dialogue: 0,0:01:24.50,0:01:25.44,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ดัน{\kf60}ร้องไห้
+Dialogue: 0,0:01:25.44,0:01:25.96,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k21}{\kf17}ไม่{\kf14}ได้
+Dialogue: 0,0:01:25.96,0:01:26.95,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf29}โกรธ{\kf49}นะ
+Dialogue: 0,0:01:26.95,0:01:28.17,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf18}มัน{\kf76}ดีใจ
+Dialogue: 0,0:01:28.17,0:01:29.00,Karaoke,,0,0,0,,{\pos(540,1604)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}เพราะ{\kf21}ดาบ{\kf36}วิเศษ
+Dialogue: 0,0:01:29.00,0:01:29.72,Karaoke,,0,0,0,,{\pos(540,1604)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}ที่{\kf21}ทั้ง{\kf29}เมือง
+Dialogue: 0,0:01:29.72,0:01:30.60,Karaoke,,0,0,0,,{\pos(540,1604)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf29}แย่ง{\kf31}กัน
+Dialogue: 0,0:01:31.36,0:01:32.46,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf36}จริง ๆ {\k7}{\kf41}คือ
+Dialogue: 0,0:01:32.46,0:01:32.98,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k13}{\kf25}เสี้ยน{\kf14}ตำ
+Dialogue: 0,0:01:32.98,0:01:33.78,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf29}หลัง{\kf27}มัน
+Dialogue: 0,0:01:33.78,0:01:34.38,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf33}เสียง{\kf22}กรน
+Dialogue: 0,0:01:34.38,0:01:35.53,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}ทุก{\kf66}คืน
+Dialogue: 0,0:01:35.57,0:01:36.09,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k16}{\kf14}คือ{\kf21}มัน
+Dialogue: 0,0:01:36.09,0:01:36.80,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf29}ร้อง{\kf25}เจ็บ
+Dialogue: 0,0:01:36.80,0:01:37.78,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf34}ร้อย{\kf36}ปี
+Dialogue: 0,0:01:37.78,0:01:38.33,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf14}มี{\kf14}แต่{\kf21}คน
+Dialogue: 0,0:01:38.33,0:01:39.37,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf21}ดึง{\kf54}แรง ๆ
+Dialogue: 0,0:01:39.43,0:01:40.19,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf29}ยิ่ง{\kf42}ดึง
+Dialogue: 0,0:01:40.19,0:01:40.87,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf22}ยิ่ง{\kf23}เจ็บ
+Dialogue: 0,0:01:40.87,0:01:42.05,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf14}มี{\kf29}แค่{\kf56}โอม
+Dialogue: 0,0:01:42.05,0:01:42.57,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k9}{\kf21}ที่{\kf21}ดึง
+Dialogue: 0,0:01:42.57,0:01:43.37,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf52}เบา ๆ
+Dialogue: 0,0:01:43.76,0:01:45.55,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf69}สรุป{\kf77}โอม
+Dialogue: 0,0:01:45.55,0:01:46.07,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k9}{\kf11}ไม่{\kf11}ได้{\kf21}เป็น
+Dialogue: 0,0:01:46.07,0:01:46.65,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf56}ราชา
+Dialogue: 0,0:01:46.65,0:01:47.14,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k25}{\kf9}แต่{\kf14}ได้
+Dialogue: 0,0:01:47.14,0:01:48.01,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf28}เพื่อน{\kf43}ใหม่
+Dialogue: 0,0:01:48.01,0:01:49.15,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf22}ตัว{\kf21}เท่า{\kf38}บ้าน
+Dialogue: 0,0:01:49.16,0:01:49.78,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ขี่{\kf36}มังกร
+Dialogue: 0,0:01:49.78,0:01:50.58,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf29}กลับ{\kf31}บ้าน
+Dialogue: 0,0:01:50.58,0:01:51.71,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf29}เท่{\kf21}กว่า{\kf30}อีก
+Dialogue: 0,0:01:52.57,0:01:53.38,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf22}เดี๋ยว{\kf27}นะ
+Dialogue: 0,0:01:53.57,0:01:54.12,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf29}ทำไม{\kf21}มัน
+Dialogue: 0,0:01:54.12,0:01:55.06,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf14}บิน{\kf52}เอียง ๆ
+Dialogue: 0,0:01:55.66,0:01:56.24,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf43}อ๋อ
+Dialogue: 0,0:01:56.24,0:01:57.14,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf21}ที่{\kf36}ก้น
+Dialogue: 0,0:01:57.18,0:01:57.64,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k25}{\kf14}ยัง{\kf7}มี
+Dialogue: 0,0:01:57.64,0:01:58.42,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf14}อีก{\kf37}เล่ม
+Dialogue: 0,0:01:58.42,0:01:59.09,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf20}ใคร{\kf14}จะ{\kf28}อาสา
+Dialogue: 0,0:01:59.09,0:01:59.97,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\kf14}ดึง{\kf21}เล่ม{\kf28}นี้
+Dialogue: 0,0:01:59.97,0:02:01.13,Karaoke,,0,0,0,,{\pos(540,1470)\fscx84\fscy84\t(0,80,\fscx104\fscy104)\t(80,150,\fscx100\fscy100)}{\k5}{\kf36}คอมเมนต์{\kf7}มา{\kf40}เลย
