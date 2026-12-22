@@ -7,7 +7,7 @@ import * as X from '../../lib/battle_fx.js';
 import { createHud, textCanvas, popScale, createSubs } from '../../lib/hud.js';
 import { setViews } from '../../lib/stage.js';
 import { createCast, PO, mixPose, env, V, TOP, setCam, two, one } from './cast.js';
-import { CUES, HITS, LEN, MAX, hpAt } from './timeline.js';
+import { SUBS, HITS, LEN, MAX, hpAt } from './timeline.js';
 
 const { clamp01, lerp, ease } = A;
 const ARROW = 0.14, ROCK = 0.22;
@@ -60,7 +60,7 @@ export function makeFight(key, { beats, stops = [], spikes = [], texts = [], fx:
   // everything about one moment, as plain data
   function evalState(cast, t) {
     const b = beatAt(t), tp = X.hitStop(t, stops), S = cast.fresh(), { M, R, K, G } = S;
-    [M.x, M.z] = b.man; [R.x, R.z] = b.red; M.s = b.s ?? 1; M.wake = b.wake ?? 0; M.bulk = M.wake ? 1.9 : 1; Object.assign(M, { back: 0, arrow: 0, rock: null, plus: null, glow: 0 }); Object.assign(R, { adv: 0, flame: 0, swoosh: 0, scratch: null });
+    [M.x, M.z] = b.man; [R.x, R.z] = b.red; M.s = b.s ?? 1; M.wake = b.wake ?? 0; M.bulk = M.wake ? 1.9 : 1; Object.assign(M, { tag: 0, back: 0, arrow: 0, rock: null, plus: null, glow: 0 }); Object.assign(R, { adv: 0, flame: 0, swoosh: 0, scratch: null });
     K.jump = null; Object.assign(S, { t, tp, b, u: clamp01((t - b.t) / (b.end - b.t)) });
     const bounce = Math.abs(Math.sin(tp * 5.2)) * 0.07; M.add = { hipsY: bounce }; R.add = { hipsY: Math.abs(Math.sin(tp * 5.2 + 0.8)) * 0.07 };
     for (const h of hits) { const a = tp - h.t; if (a > 1.6 || a < -0.8) continue; if (beatAt(h.t) === b || b.pre?.includes(h.id)) ACT[h.kind](a, h, S, b); else if (a > 0 && h.kind === 'bat') M.hits.push([h.t, 0.2]); }
@@ -83,13 +83,13 @@ export function makeFight(key, { beats, stops = [], spikes = [], texts = [], fx:
     duration: LENGTH, mood: 'sunset', bloom: 0.45, evalState, beats,
     setup(ctx) {
       const { scene, stage } = ctx, cast = createCast(ctx, { spikes }), { fx } = cast; castRef = cast;
-      const impacts = [], rings = [], steam = 0xe8f4ea;
+      const impacts = [], rings = [], steam = 0xb4c2b8;
       // automatic effects for every hit in the log
       for (const h of hits) {
         const S = evalState(cast, h.t), m = cast.chest('man', S), r = cast.chest('red', S), [fx0, fz0] = S.fwd, ms = S.M.s, tm = h.t, front = m.clone().add(V(-fx0 * 0.9 * ms, 0.4, -fz0 * 0.9 * ms)), rf = r.clone().add(V(fx0 * 0.9, 0.5, fz0 * 0.9)), feet = V(S.M.x, TOP, S.M.z);
         if (h.kind === 'bat') { impacts.push({ t: tm, at: front, size: h.crit ? 5.4 : 3.4 }); fx.drops.add({ t: tm, n: h.crit ? 18 : 10, at: front, speed: 5, up: 7, size: [0.12, 0.34], dir: [fx0 * 4, fz0 * 4], life: 1.6 }); fx.puffs.add({ t: tm, n: 14, at: V(S.R.x, TOP + 0.3, S.R.z), flat: true, spread: 4, life: 0.9, size: [0.8, 2], color: 0xb8a48c, alpha: 0.4 }); }
         if (h.kind === 'bow') { impacts.push({ t: tm, at: rf, size: 2.6, color: 0xd8ffe4 }); fx.sparks.add({ t: tm, n: 26, at: rf, spread: 9, life: 0.5, grav: 9, size: [0.3, 0.05], color: 0xb8ffd0, color2: 0x39ff88, alpha: 0.9 }); }
-        if (h.kind === 'fire') { fx.puffs.add({ t: tm - 0.02, dur: (S.b.fireDur ?? 0.34) + 0.15, n: S.b.fireDur ? 110 : 44, at: m, r: 0.9 * ms, spread: 2.4, v: [fx0 * 3, 5, fz0 * 3], life: 1.3, size: [0.9 * ms, 3 * ms], color: steam, alpha: 0.3 }); fx.sparks.add({ t: tm, dur: 0.3, n: 34, at: front, spread: 7, v: [0, 4, 0], life: 0.7, size: [0.32, 0.05], color: 0xffc060, color2: 0xff4a10, alpha: 0.9 }); }
+        if (h.kind === 'fire') { fx.puffs.add({ t: tm - 0.02, dur: (S.b.fireDur ?? 0.34) + 0.15, n: S.b.fireDur ? 64 : 30, at: m, r: 0.9 * ms, spread: 2.4, v: [fx0 * 3, 5, fz0 * 3], life: 1.2, size: [0.8 * ms, 2.6 * ms], color: steam, alpha: 0.17 }); fx.sparks.add({ t: tm, dur: 0.3, n: 34, at: front, spread: 7, v: [0, 4, 0], life: 0.7, size: [0.32, 0.05], color: 0xffc060, color2: 0xff4a10, alpha: 0.9 }); }
         if (h.kind === 'frog') fx.drops.add({ t: tm, n: 7, at: feet.clone().add(V(0, 1, 0)), speed: 4, up: 5, size: [0.1, 0.24], life: 1.2 });
         if (h.kind === 'rock' && !S.b.noRock && !S.b.pebble) { impacts.push({ t: tm, at: rf, size: 3.4, color: 0xffe8c8 }); fx.stones.add({ t: tm, n: 18, at: rf, speed: 6, up: 7, size: [0.12, 0.46], dir: [-fx0 * 3, -fz0 * 3], life: 1.7 }); fx.puffs.add({ t: tm, n: 22, at: rf, spread: 5, life: 1, size: [0.8, 2.4], color: 0xb09a7c, alpha: 0.45 }); }
         if (h.kind === 'cat') { impacts.push({ t: tm, at: V(S.R.x + fx0, TOP + 5.6, S.R.z + fz0), size: 2.4, color: 0xffd8a0 }); }
@@ -103,7 +103,7 @@ export function makeFight(key, { beats, stops = [], spikes = [], texts = [], fx:
       const hp = X.createHpPanel(hud, { left: { name: 'แมน', icon: '🟢', max: MAX.man, a: '#9affb4', b: '#16b454' }, right: { name: 'เรด', icon: '😈', max: MAX.red, a: '#ffa08c', b: '#d8202a' } });
       const dmg = X.createDamage(hud, hits, screenAt), speed = X.createSpeedLines(hud), claw = X.createClawSlash(hud);
       const T = texts.map((x) => ({ ...x, item: hud.add(textCanvas(x.text, { size: 150, color: '#ffe14a', stroke: '#8a1408', strokeWidth: 24, ...x.style }), { x: 540, y: x.y ?? 1380, z: 8, opacity: 0 }) }));
-      const subs = createSubs(hud, CUES[key]);
+      const subs = createSubs(hud, SUBS[key]);
       // a beat with split: [camTop, camBottom] shows เรด above and แมน below (same layout as the wheels)
       const main = { camera: stage.camera, rect: [0, 0, 1, 1] }, top = { camera: new THREE.PerspectiveCamera(40, 1.125, 0.1, 500), rect: [0, 0.5, 1, 0.5], visible: false }, bar = hud.bar({ x: 540, y: 960, w: 1080, h: 210, color: 0x0b0816, opacity: 0, z: 0 });
       setViews(stage, [main, top, { scene: hud.scene, camera: hud.camera, overlay: true, keepAspect: true }]);
@@ -114,6 +114,7 @@ export function makeFight(key, { beats, stops = [], spikes = [], texts = [], fx:
       const { cast, extra, hud } = st, { fx, kit, man, red, rock, pool } = cast, S = evalState(cast, t), { M, R, K, G, b, u, tp } = S, [fx0, fz0] = S.fwd;
       cast.place(t, S, tp); cast.fxUpdate(t); extra.impacts.update(t); extra.rings.update(t); pool.off();
       const mChest = cast.chest('man', S), rChest = cast.chest('red', S);
+      if (b.lamp) pool.set(1, V(b.lamp[0], b.lamp[1], b.lamp[2]), 0xffe8d8, b.lamp[3], 15);   // soft light on a face that would be in the shade
       // arrow, rock, fire, swing trail, scratches, healing
       fx.arrow.set(M.arrow, F2.fromFighter(man, -0.5, 4.55, 3), rChest.clone().add(V(fx0 * 0.5, 0.75, fz0 * 0.5)), 0.15, M.s); if (M.nocked && M.aim > 0.5) pool.set(1, F2.fromFighter(man, -0.5, 4.6, 3), 0x39ff88, 9 * M.pull, 9);
       if (M.rock != null && M.rock > -0.56 && M.rock < 0 && !b.noRock) {

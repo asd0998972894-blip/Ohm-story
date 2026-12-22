@@ -69,8 +69,8 @@ export function createFlame(scene, count = 300, seed = 3) {
     q.forEach(([a, b, d, e], i) => {
       const u = (t * (1.6 + b * 0.7) + a) % 1.18, hit = Math.max(0, u - 1) / 0.18, uu = Math.min(1, u), th = d * TAU + t * 3, R = (0.12 + uu * 0.75) * width * Math.sqrt(e) + hit * 3.2 * splash * width;
       p.copy(from).addScaledVector(dir, uu * len - hit * 0.8).addScaledVector(sx, Math.cos(th) * R).addScaledVector(sy, Math.sin(th) * R); p.y += uu * uu * 0.3 + hit * 0.8;
-      c.set(0xfff0b0); c2.set(uu < 0.45 ? 0xffa21e : e < 0.5 ? 0xff5a10 : 0xe0260a); c.lerp(c2, clamp01(uu * 2.2 + e * 0.3));
-      P.set(i, p.x, p.y, p.z, (0.45 + uu * 1.5) * width * (0.7 + b * 0.6) * (1 - hit * 0.5), k * (0.85 - hit * 0.7), c);
+      c.set(0xffd27a); c2.set(uu < 0.45 ? 0xffa21e : e < 0.5 ? 0xff5a10 : 0xe0260a); c.lerp(c2, clamp01(uu * 2.2 + e * 0.3));
+      P.set(i, p.x, p.y, p.z, (0.45 + uu * 1.5) * width * (0.7 + b * 0.6) * (1 - hit * 0.5), k * (0.5 - hit * 0.4), c);
     }); P.commit();
   } };
 }

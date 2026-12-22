@@ -17,11 +17,11 @@ const beats = [
     act(t, { R }) { if (t < bat1 - 0.3) R.pose = mixPose(R.pose, run(t), 0.7); } },
   // 3 แมน flips back and draws
   { t: 2.62, man: [0, 6.2], red: [0, -5], pre: ['R1.bow'], cam: one([6.6, 2.6, -6.5], 'man', 11.5, { p2: [5.4, 3.2, -5.4], h2: 9, y: 3.9, dx: -0.04 }),
-    act(t, { M }) { const k = clamp01((t - 2.62) / 0.5); if (k < 1) { M.pivot = 3; M.rx = -k * Math.PI * 2; M.y = Math.sin(Math.PI * k) * 2.4; M.z -= (1 - k) * 2.6; M.bow = 0; M.pose = PO.rockLift; M.tag = 0; M.drip = 0; M.puddle = 0; } else M.tag = clamp01((t - 3.15) / 0.2); } },
+    act(t, { M }) { const k = clamp01((t - 2.62) / 0.5); if (k < 1) { M.pivot = 3; M.rx = -k * Math.PI * 2; M.y = Math.sin(Math.PI * k) * 2.4; M.z -= (1 - k) * 2.6; M.bow = 0; M.pose = PO.rockLift; M.tag = 0; M.drip = 0; M.puddle = 0; } } },
   // 4 the arrow lands
   { t: bow1 - 0.13, man: [0, 6.2], red: [0, -5], cam: one([5.6, 4.8, 5.4], 'red', 9.6, { p2: [5.0, 4.6, 4.6], h2: 8.8, y: 3.8, dx: 0.04 }) },
   // 5 the dent in the jelly fills up again
-  { t: T0('f3') - 0.02, man: [0, 5], red: [0, -9], cam: one([6.2, 5.0, -5.5], 'man', 9.2, { p2: [4.4, 5.2, -5.0], h2: 6.8, y: 3.9, y2: 4.3 }),
+  { t: T0('f3') - 0.02, man: [0, 5], red: [0, -9], cam: one([6.2, 5.0, -5.5], 'man', 9.2, { p2: [4.4, 5.2, -5.0], h2: 6.8, y: 3.9, y2: 4.3 }), lamp: [3.4, 4.6, -0.6, 15],
     act(t, { M, K }) { const dent = 1 - ease.inOut(clamp01((t - heal1 + 0.1) / 0.45)); M.rz = 0.1 * dent; M.x -= 0.15 * dent; M.pose = mixPose({ torso: [0.22 * dent, 0.1, 0.05], head: [0.3, 0.2, 0], shoulderL: [-1.0, -0.2, 0.15], elbowL: [-1.35, 0, 0], shoulderR: [-1.0, 0.2, -0.15], elbowR: [-1.35, 0, 0], hipsY: -0.05 }, { ...PO.guard, head: [-0.1, 0.25, 0] }, clamp01((t - heal1 - 0.55) / 0.3)); M.hits.push([T0('f3') - 0.1, 0.3]); M.expr = t < REV('f3') ? 'surprised' : 'happy'; K.set = { sit: 1, look: [0, 0.5, 0] }; M.bow = 1; } },
   // 6 เรด breathes in ...
   { t: T0('f4') - 0.15, man: [0, 6], red: [0, -4], cam: one([4.6, 3.6, 6.4], 'red', 9, { p2: [3.4, 4.0, 5.4], h2: 6.2, y: 4.2, y2: 4.9 }), shake: 0.03,

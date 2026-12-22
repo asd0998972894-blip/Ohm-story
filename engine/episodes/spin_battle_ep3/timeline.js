@@ -72,6 +72,8 @@ for (const [k, s] of Object.entries(SCENES)) {
   LEN[k] = r2(Math.round(t * 30) / 30); total += LEN[k];
 }
 export const TOTAL = r2(total);
+// the same lines for the subtitles: a line leaves the screen before the next one comes in (createSubs keeps each one 0.25 s longer)
+export const SUBS = Object.fromEntries(Object.entries(CUES).map(([k, list]) => { const s = list.filter((c) => !c.noSub); return [k, s.map((c, i) => ({ ...c, d: s[i + 1] ? Math.min(c.d, r2(s[i + 1].t - c.t - 0.3)) : c.d }))]; }));
 const cue = {}; for (const list of Object.values(CUES)) for (const c of list) cue[c.id] = c;
 export const T0 = (id) => cue[id].t;                              // line starts (scene time)
 export const REV = (id) => r2(cue[id].t + cue[id].r);             // the key word starts

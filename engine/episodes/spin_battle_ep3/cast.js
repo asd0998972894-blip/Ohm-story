@@ -101,6 +101,8 @@ export function createCast({ scene, stage, lights }, { light = 'fight', spikes =
   C.fxUpdate = (t) => { fx.puffs.update(t); fx.sparks.update(t); fx.stones.update(t); fx.drops.update(t); fx.spikes.update(t); };
   C.chest = (who, S) => { const s = who === 'man' ? S.M : S.R; return V(s.x, TOP + s.y + 3.6 * s.s, s.z); };
   C.mute = () => X.muteKitLights(scene);
+  // everything that only shows when a shot asks for it starts hidden
+  const o0 = V(0, -20, 0), z1 = V(0, 0, 1); fx.arrow.set(0, o0, z1, 0, 1); fx.scratch.set(-1, o0, 1); fx.plus.set(-1, o0, 1); fx.swoosh.set(0, o0, 0, 1, 0, {}); fx.shout.set(0, o0, z1, 0); fx.flame.update(0, o0, z1, 0);
   return C;
 }
 
