@@ -1,0 +1,13 @@
+PASS  resolution 1920x1080: 1920x1080
+PASS  60 fps constant: 60/1
+PASS  9000 frames: 9000
+PASS  video length 150 s: 150.000000
+PASS  audio length: 150.000000
+PASS  H.264 yuv420p + AAC 48 kHz: h264 yuv420p aac 48000
+PASS  no still picture (longest run of identical frames < 6): 3 frames at 124.40s
+PASS  every second moves: calmest second: 148 (0.60), median 7.17
+PASS  no black frames: 0
+PASS  loudness -14 LUFS +-1: -14.0 LUFS
+PASS  true peak <= -1 dBTP: -2.8 dBTP
+PASS  silence > 0.5 s: none
+size: 95.7 MB
