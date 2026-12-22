@@ -74,7 +74,7 @@
 
   // ============================================================== 99.0 - 104.2  he drops to a knee. It goes inside.
   {
-    const sink = [0.9, 2.5], f3 = (t) => ({ k: key(t, [[0, 1.3], [sink[0], 1.45], [sink[1], 0.42], [5.4, 0.34]]) + 0.35 * EP.flick([3.35, 4.3])(t), c: clamp(0.45 + 0.4 * pr(t, 1, 2.6) - 0.75 * EP.flick([3.35, 4.3])(t), 0, 1) }), actors = {}, W8 = { BLUE: [-420, 'stopSign'], ORANGE: [-640, 'guard'], CYAN: [500, 'guard'], PURPLE: [720, 'stance'] };
+    const sink = [0.9, 2.5], f3 = (t) => ({ k: key(t, [[0, 1.3], [sink[0], 1.45], [sink[1], 0.3], [3.2, 0.1], [5.4, 0.1]]) + 0.5 * EP.flick([3.35, 4.3])(t), c: clamp(0.45 + 0.4 * pr(t, 1, 2.6) - 0.85 * EP.flick([3.35, 4.3])(t), 0, 1) }), actors = {}, W8 = { BLUE: [-420, 'stopSign'], ORANGE: [-640, 'guard'], CYAN: [500, 'guard'], PURPLE: [720, 'stance'] };
     for (const id in W8) actors[id] = { foe: HX, lane: -20, idle: 1.4, aura: 0.5, keys: [[0, W8[id][1], W8[id][0]], [2.7, W8[id][1], W8[id][0]], [3.5, 'weary', W8[id][0]], [6, 'weary', W8[id][0]]] };
     actors.RED = Object.assign({ f: 1, idle: 1.3, aura: (t) => key(t, [[0, 1.1], [2.5, 0.6]]), keys: [[0, 'stagger', HX], [0.45, 'oneKnee', HX - 6, 0, 0, 'in2'], [1.6, 'oneKnee', HX - 6, 0, 0, null, { idle: 3 }], [2.7, 'oneKnee', HX - 6], [3.1, 'kneelReach', HX - 6], [5.4, 'kneelReach', HX - 6]], xf: () => ({ y: 34 }), reach: [['R', (t) => [HX + 118 + 6 * noise1(t * 16), -330 + 5 * noise1(t * 18, 3)], (t) => pr(t, 2.8, 3.3, 'sm')]] }, EP.awk(f3));
     X.scene({ id: 'c7', t0: 99.0, t1: 104.2, world: 'ruins', order: ['ORANGE', 'BLUE', 'CYAN', 'PURPLE', 'RED'], actors, hits: [[0.45, 1, HX, 30, 'RED', { nofx: 1, nostop: 1, mute: 1 }]], quakes: [[0, 1.6, 8]], sfx: [[0.42, 'kneedown', 1], [sink[0], 'absorb', 1], [2.6, 'silence', 1], [2.75, 'heart', 1], [3.35, 'glitch', 0.6], [4.3, 'glitch', 0.6]],
@@ -86,7 +86,7 @@
 
   // ============================================================== 104.2 - 110.0  he does not understand it. Not here. He looks at the horizon.
   {
-    const f4 = (t) => ({ k: 0.32 + 0.4 * EP.flick([1.15])(t), c: clamp(0.9 - 0.9 * EP.flick([1.15])(t), 0, 1) }), fly = 3.55, actors = {}, W9 = { BLUE: -330, ORANGE: -600, WHITE: -860, GREEN: -1120, CYAN: 640, PURPLE: 900, VOID: 1160, YELLOW: -1380, MAGENTA: 1420 };
+    const f4 = (t) => ({ k: 0.08 + 0.55 * EP.flick([1.15])(t), c: clamp(0.9 - 0.9 * EP.flick([1.15])(t), 0, 1) }), fly = 3.55, actors = {}, W9 = { BLUE: -330, ORANGE: -600, WHITE: -860, GREEN: -1120, CYAN: 640, PURPLE: 900, VOID: 1160, YELLOW: -1380, MAGENTA: 1420 };
     Object.keys(W9).forEach((id, i) => { const x = W9[id]; actors[id] = { f: x < HX ? 1 : -1, lane: i % 2 ? 20 : -16, idle: 1.4, aura: 0.45, keys: [[0, 'weary', x], [2.2 + 0.08 * i, 'wearyUp', x], [2.9 + 0.08 * i, 'tall', x, 0, 0, null, { f: 1 }], [6, 'tall', x, 0, 0, null, { f: 1 }]] }; });
     actors.RED = Object.assign({ f: 1, idle: 1.2, aura: 0.6, keys: [[0, 'oneKnee', HX], [0.8, 'lookHand', HX], [2.0, 'lookHand', HX], [2.6, 'clench', HX], [3.2, 'tall', HX], [6, 'tall', HX]], xf: () => ({ y: 34 }) }, EP.awk(f4));
     X.scene({ id: 'c8', t0: 104.2, t1: 110.0, world: 'ruins', order: Object.keys(W9).concat('RED'), actors, hits: [], sfx: [[1.15, 'glitch', 0.6], [2.6, 'clench', 0.8], [fly, 'flyover', 1]],

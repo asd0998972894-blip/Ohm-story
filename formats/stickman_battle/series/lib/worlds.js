@@ -2,7 +2,7 @@
  * Same rules as everything else: pure functions of time, drawn with code, no picture files.
  *
  *   ruins    the EP.1 training ground, relit: o.mul (sky-to-ground colours), sun, rays, smoke, stars, ash     + every option of X.stage
- *   forest   giant misty trees, light shafts, glowing mushrooms: wind, leaves, trunks
+ *   forest   giant misty trees, light shafts, glowing mushrooms: wind, leaves, skip (trees to leave out), roof (closed roof of leaves), front: 0 (no dark trunks near the lens)
  *   snow     peaks over a sea of clouds, a cliff that can crack: wind, cliff, crack, white
  *   field    energy field, hexagon floor and pylons: night, wave, tiles, pylons, charge
  *   isles    floating rocks above the clouds at sunset: low, drift
@@ -117,6 +117,7 @@
     c.fillStyle = 'rgba(214,246,196,0.32)'; for (const [i, x] of rng2(x0, x1, 420)) { c.beginPath(); c.ellipse(x + 120 * hs(i, 1), -46 + 60 * h(i, 2), 150 + 120 * h(i, 3), 13 + 10 * h(i, 4), 0, 0, TAU); c.fill(); }
     c.fillStyle = 'rgba(12,44,38,0.4)'; for (const [i, x] of rng2(x0, x1, 350)) { c.beginPath(); c.ellipse(x + 120 * hs(i, 6), 40 + 190 * h(i, 7), 190 + 140 * h(i, 8), 16 + 16 * h(i, 9), 0, 0, TAU); c.fill(); }
     U.each(x0 - 400, x1 + 400, 980, (i, x) => { const j = i + 400, px = x + hs(j, 1) * 160; if (o.skip && o.skip(px)) return; U.trunk(c, px, FHY + 48, 150 + 60 * h(j, 2), 3300, j, '#1e4a41', { branches: 3, lit: '#8fd0a8', side: 1, bark: '#12332d', moss: '#2f7355', moss2: '#4d9b6d' }); const n = 2 + Math.floor(3 * h(j, 4)); for (let m = 0; m < n; m++) U.shroom(c, px + (m % 2 ? 1 : -1) * (190 + 50 * m) + 20 * hs(j, m), FHY + 66 + 16 * h(j, m + 7), 46 + 40 * h(j, m + 3), m % 2 ? '#7df5e0' : '#a9f7b8', 0.85 + 0.15 * Math.sin(t * 2 + j + m), j + m); });
+    if (o.roof) { const cl = [clump(11, ['#1f5a48', '#2f7a5c', '#4d9b6d']), clump(12, ['#2b6c54', '#46946d', '#86c78c'])]; c.fillStyle = '#1f5a48'; c.fillRect(x0, -3250, x1 - x0, 1300); for (let r = 6; r >= 0; r--) U.each(x0 - 600, x1 + 600, 330, (i, x) => { const j = i * 7 + r, s = 1.25 + 0.5 * h(j, 5); c.drawImage(cl[r > 3 ? 1 : 0], x - 450 * s + hs(j, 3) * 150 + 14 * Math.sin(t + j), -1950 - r * 260 - 90 * h(j, 4) - 280 * s, 900 * s, 560 * s); }); }
     const fr = [fern(7, ['#1f5a48', '#4c9a74']), fern(8, ['#22614b', '#5fae7f'])]; U.each(x0 - 300, x1 + 300, 300, (i, x) => { if (h(i, 71) < 0.3) return; const s = 0.42 + 0.34 * h(i, 72), k = i & 1, sw = 0.035 * wind * Math.sin(t * 1.7 + i); c.save(); c.translate(x + 80 * hs(i, 73), FHY + 34); c.transform(1, 0, -sw, 1, 0, 0); c.drawImage(fr[k], -350 * s, -350 * s, 700 * s, 360 * s); c.restore(); });
     c.fillStyle = '#69b48a'; c.beginPath(); U.each(x0, x1, 21, (i, x) => { const l = 16 + 30 * h(i, 81), y = FHY + 26 + 130 * h(i, 82), sw = 6 * wind * Math.sin(t * 2.4 + i * 0.3); c.moveTo(x - 4, y); c.lineTo(x + 9 * hs(i, 83) + sw, y - l); c.lineTo(x + 4, y); }); c.fill();
     c.setTransform(1, 0, 0, 1, 0, 0);
