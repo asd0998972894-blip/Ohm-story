@@ -5,12 +5,12 @@ PASS  video length 300 s: 300.000000
 PASS  audio length: 300.000000
 PASS  H.264 yuv420p + AAC 48 kHz: h264 yuv420p aac 48000
 CHECK  no still picture (longest run of identical frames < 6): 27 frames at 297.93s
-CHECK  every second moves: calmest second: 299 (0.14), median 3.66
-CHECK  no black frames: 94
+CHECK  every second moves: calmest second: 299 (0.14), median 3.70
+CHECK  no black frames: 95
 PASS  loudness -14 LUFS +-1: -14.1 LUFS
-PASS  true peak <= -1 dBTP: -2.3 dBTP
+PASS  true peak <= -1 dBTP: -2.2 dBTP
 PASS  silence > 0.5 s: none
-size: 95.6 MB
+size: 95.2 MB
 
 หมายเหตุ: ข้อที่ขึ้น CHECK ทั้ง 3 ข้อตั้งใจให้เป็นแบบนั้น
 - ภาพนิ่ง 27 เฟรม (297.5–297.95 วินาที) คือจังหวะตัดเป็นจอดำสนิทในตอนจบ ตามที่ผู้ใช้กำหนด
