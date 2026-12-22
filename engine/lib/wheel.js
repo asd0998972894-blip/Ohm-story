@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { THAI_FONT } from './hud.js';
 import { clamp01 } from './actions.js';
+import { drawWeightedFace, slotArc } from './wheel_face.js';
 
 const TAU = Math.PI * 2;
 
@@ -75,6 +76,7 @@ export function drawWheelFace(slots, palette = ['#7b3fe4', '#3a7bf0']) {
   g.lineWidth = 14; g.strokeStyle = '#ffd35a'; g.beginPath(); g.arc(cx, cy, R - 7, 0, TAU); g.stroke();
   return c;
 }
+function weightedCanvas(slots) { const c = document.createElement('canvas'); c.width = c.height = 1024; drawWeightedFace(c, slots); return c; }
 function shade(hex, k) { const c = new THREE.Color(hex); c.lerp(new THREE.Color(0xffffff), k); return '#' + c.getHexString(); }
 function star(g, x, y, r, color) {
   g.save(); g.translate(x, y); g.beginPath();
@@ -89,6 +91,11 @@ export function stopAngle(startAngle, slotIndex, { n = 8, turns = 4, land = 0 } 
   const k = Math.floor((startAngle - turns * TAU - target) / TAU);
   return target + k * TAU;
 }
+// Same for a weighted face (Spin Battle v2: slices as wide as their odds, see wheel_face.js)
+export function stopAngleWeighted(startAngle, slots, slotIndex, { turns = 4, land = 0 } = {}) {
+  const [a0, a1] = slotArc(slots, slotIndex), target = (a0 + a1) / 2 + land * (a1 - a0) / 2;
+  return target + Math.floor((startAngle - turns * TAU - target) / TAU) * TAU;
+}
 // ease-out spin with a long slow tail; t0 = release, t1 = stop
 export function spinAngle(t, t0, t1, a0, a1) {
   if (t <= t0) return a0;
@@ -97,7 +104,7 @@ export function spinAngle(t, t0, t1, a0, a1) {
   return a0 + (a1 - a0) * (1 - Math.pow(1 - p, 3.6));
 }
 
-export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight = 4.2, rimColor = 0xffc94a } = {}) {
+export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight = 4.2, rimColor = 0xffc94a, weighted = false } = {}) {
   const root = new THREE.Group();
   const gold = new THREE.MeshStandardMaterial({ color: rimColor, metalness: 0.85, roughness: 0.28 });
   const darkMetal = new THREE.MeshStandardMaterial({ color: 0x2a2630, metalness: 0.6, roughness: 0.45 });
@@ -118,14 +125,14 @@ export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight =
   const spin = new THREE.Group(); flip.add(spin);
   const back = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.3, 64), darkMetal);
   back.rotation.x = Math.PI / 2; back.castShadow = true; spin.add(back);
-  const faceTextures = faces.map((f) => { const tx = new THREE.CanvasTexture(drawWheelFace(f.slots, PALETTES[f.key] || undefined)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx; });
+  const faceTextures = faces.map((f) => { const tx = new THREE.CanvasTexture(weighted ? weightedCanvas(f.slots) : drawWheelFace(f.slots, PALETTES[f.key] || undefined)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx; });
   const faceMat = new THREE.MeshStandardMaterial({ map: faceTextures[0], roughness: 0.42, metalness: 0.05, emissive: 0xffffff, emissiveMap: faceTextures[0], emissiveIntensity: 0.22 });
   const face = new THREE.Mesh(new THREE.CircleGeometry(R * 0.985, 96), faceMat); face.position.z = 0.16; spin.add(face);
   // back side shows the same face mirrored (visible during the flip)
   const face2 = new THREE.Mesh(new THREE.CircleGeometry(R * 0.985, 96), faceMat); face2.position.z = -0.16; face2.rotation.y = Math.PI; spin.add(face2);
   const rim = new THREE.Mesh(new THREE.TorusGeometry(R, 0.13, 12, 96), gold); rim.castShadow = true; spin.add(rim);
   // pegs on the slot borders
-  const n = 8, wedge = TAU / n;
+  const n = weighted ? 20 : 8, wedge = TAU / n;   // weighted: evenly spaced pegs (slices have different widths)
   for (let i = 0; i < n; i++) {
     const a = Math.PI / 2 - (i * wedge + wedge / 2);
     const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.3, 8), gold);
@@ -156,7 +163,7 @@ export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight =
   const pointerCap = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.3, 20), gold); pointerCap.rotation.x = Math.PI / 2; pointerPivot.add(pointerCap);
   const winLight = new THREE.PointLight(0xffe08a, 0, 9, 1.5); winLight.position.set(0, standHeight + R * 0.6, 1.6); root.add(winLight);
 
-  let curFace = 0;
+  let curFace = 0, glowKey = -1;
   function setFace(i) { if (i === curFace) return; curFace = i; faceMat.map = faceTextures[i]; faceMat.emissiveMap = faceTextures[i]; faceMat.needsUpdate = true; }
 
   // angle: spin angle (radians); speed: |dAngle/dt| (for the pointer); winner: slot index or -1; win: 0..1 glow amount;
@@ -168,7 +175,7 @@ export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight =
     flip.rotation.y = flipK < 1 ? flipK * TAU : 0;
     if (flipK >= 0.25 || flipK >= 1) setFace(fi);
     // pointer: pegs push it while spinning, then it settles with a little wobble
-    const u = (((Math.PI / 8 - angle) % wedge) + wedge) % wedge / wedge;  // 0 right after a peg passes
+    const u = (((wedge / 2 - angle) % wedge) + wedge) % wedge / wedge;  // 0 right after a peg passes
     const push = Math.exp(-u * 9) * Math.min(1, speed / 3) * 0.55 + Math.max(0, 0.12 - u) * (speed < 0.3 ? 1.5 : 0);
     pointerPivot.rotation.z = -push;
     // bulbs: chase while idle/spinning, all flash on a win
@@ -177,9 +184,14 @@ export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight =
       const flash = 0.25 + 0.75 * (Math.sin(t * 22) > 0 ? 1 : 0);
       bulbs[i].emissiveIntensity = (1 - win) * (0.4 + chase * 1.6) + win * flash * 2.6;
     }
-    if (winner >= 0) glow.rotation.z = -winner * wedge;
-    glowMat.opacity = win * (0.16 + 0.1 * Math.sin(t * 14));
-    winLight.intensity = win * 14;
+    if (winner >= 0 && weighted) {
+      const key = curFace * 100 + winner;
+      if (key !== glowKey) { glowKey = key; const [a0, a1] = slotArc(faces[curFace].slots, winner); glow.geometry.dispose(); glow.geometry = new THREE.CircleGeometry(R * 0.97, 24, Math.PI / 2 - a1, a1 - a0); }
+      glow.rotation.z = 0;
+    } else if (winner >= 0) glow.rotation.z = -winner * wedge;
+    const gk = weighted ? 0.4 : 1;   // weighted slices have small labels: keep them readable
+    glowMat.opacity = win * gk * (0.16 + 0.1 * Math.sin(t * 14));
+    winLight.intensity = win * 14 * gk * gk;
   }
   update(0);
   return { root, update, setFace, radius: R, standHeight, faces, wedge };
