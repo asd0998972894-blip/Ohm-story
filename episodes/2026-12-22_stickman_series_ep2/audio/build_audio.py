@@ -2,13 +2,14 @@
 
     node formats/stickman_battle/series/render.mjs episodes/2026-12-22_stickman_series_ep2/episode.html --events episodes/2026-12-22_stickman_series_ep2/audio/events.json
     python3 episodes/2026-12-22_stickman_series_ep2/audio/build_audio.py
+    (one scene changed: build_audio.py sfx only=222.4-245   new SFX just there, everything else keeps the sound of the last run)
 
 The instruments, the two motifs (heroes / villain) and the fight sounds are EP.1's (its build_audio.py is loaded as a module), so the series keeps one sound.
 New here: the music of this episode, long "beds" (wind, hum, energy) and one recipe for every new event name.
 SFX times come from events.json (exported from the scenes), so picture and sound can not drift apart. No narration in this episode.
 Outputs: audio/music.wav, audio/sfx_bed.wav, audio/mix.wav (exactly 300 s)
 """
-import importlib.util, json, subprocess, sys
+import importlib.util, json, subprocess, sys, wave
 from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from multiprocessing import get_context
@@ -406,7 +407,7 @@ R = {
     'awakening2': (1.35, 1, lambda v: mixd(2.6, (boom(2.4, 1.3), 0, 1.1), (beam(1.2, 82), 0, 0.5), (nz(E.choir((52, 59, 64, 71), 1.8, 1.7)), 0, 0.5), (S.shimmer(1.5, 2600, 60, 24), 0.02, 0.4))), 'groundsplit': (1.05, 1, lambda v: mixd(2.8, (debris(40, 2.4, 25, 1.8), 0, 0.8), *[(S.crunch(5), 0.3 * i, 0.6) for i in range(5)], (boom(2.2, 1.0), 0, 0.8), (S.rumble_rise(1.4), 0, 0.4))),
     'columnfall': (0.95, 3, lambda v: mixd(2.0, (creak(0.3, 54 + 9 * v, v), 0, 0.3), (boom(1.6, 0.9), 0.22, 1), (debris(18, 1.6, 80 + v, 1.7), 0.2, 0.8))), 'wildbeam': (1.0, 3, lambda v: mixd(1.4, (E.distort(beam(0.65, 64 + 9 * v), 3), 0, 0.8), (boom(1.2, 0.8), 0.05, 0.8), (S.screech(0.4), 0, 0.2))),
     'roarstorm': (0.95, 1, lambda v: mixd(2.3, (monster(2.0), 0, 0.7), (wind(2.2, 300, 1800, 47), 0, 0.7), (boom(2.0, 1.0), 0, 0.7))), 'bindtight': (0.5, 1, lambda v: mixd(0.9, (creak(0.7, 110, 6), 0, 0.7), (S.hiss(0.6), 0, 0.3), (burst(0.1, 1200), 0.1, 0.6))), 'skydraw': (0.85, 1, lambda v: mixd(1.5, (S.whoosh(1.2, 240, 7200, 1.2), 0, 0.9), (S.zap(1.1, 27), 0, 0.5), (S.sine(S.glide(110, 880, 1.1), 1.1) * hump(1.1), 0, 0.4))),
-    'footrock': (0.62, 2, lambda v: mixd(0.7, (S.thud(0.45), 0, 1), (debris(6, 0.5, 90 + v, 1.2), 0.01, 0.5))), 'pulseoff': (0.5, 1, lambda v: mixd(1.7, (reverse(S.whoosh(0.5, 300, 2600)), 0, 0.6), (S.bell(494, 1.2), 0.42, 0.3), (E.heart(), 0.45, 0.6))), 'pebbles': (0.2, 1, lambda v: debris(14, 1.5, 29, 0.35)),
+    'cordsnap': (0.5, 3, lambda v: mixd(0.5, (S.highpass(S.noise(0.05), 2000) * S.env_exp(int(0.05 * SR), 0.012), 0, 1), (swish(0.22, 700 + 180 * v, 5600), 0, 0.5), (drop(320 - 40 * v, 70, 0.32), 0.005, 0.8), (creak(0.12, 150, 3 + v), 0, 0.3))), 'footrock': (0.62, 2, lambda v: mixd(0.7, (S.thud(0.45), 0, 1), (debris(6, 0.5, 90 + v, 1.2), 0.01, 0.5))), 'pulseoff': (0.5, 1, lambda v: mixd(1.7, (reverse(S.whoosh(0.5, 300, 2600)), 0, 0.6), (S.bell(494, 1.2), 0.42, 0.3), (E.heart(), 0.45, 0.6))), 'pebbles': (0.2, 1, lambda v: debris(14, 1.5, 29, 0.35)),
     'columnlast': (0.6, 1, lambda v: S.lowpass(mixd(2.4, (boom(2.0, 0.8), 0.15, 1), (debris(16, 1.8, 33, 1.6), 0.15, 0.7)), 1100)), 'motefall': (0.3, 1, lambda v: mixd(1.2, (S.bell(932, 1.0), 0, 0.5), (S.sine(S.glide(900, 300, 0.9), 0.9) * env(0.9, 0.3), 0, 0.4))), 'intodark': (0.85, 1, lambda v: mixd(1.1, (S.whoosh(0.9, 2600, 110, 0.9), 0, 1), (sub(0.9, 100, 28), 0.1, 0.6))),
     # 7: the villain watches, the heroes gather
     'climb': (0.42, 1, lambda v: mixd(3.2, (S.whoosh(3.1, 90, 620, 0.9), 0, 1), (S.rumble_rise(3.0), 0, 0.3))), 'motetouch': (0.36, 1, lambda v: mixd(1.6, (S.bell(311, 1.5), 0, 0.6), (S.bell(233, 1.5), 0.02, 0.5), (reverse(S.shimmer(0.6, 1400, 20, 31)), 0, 0.3))), 'crushmote': (0.42, 1, lambda v: mixd(0.8, (S.crunch(2), 0, 0.8), (drop(200, 50, 0.5), 0, 0.4))),
@@ -458,6 +459,14 @@ def room(x, size, mix, seed):
     return np.stack(out, 1)
 
 
+# "only=222.4-245" on the command line: new sound just there, the rest stays exactly as it was in the last run (one scene was changed)
+ONLY = next((tuple(map(float, a[5:].split('-'))) for a in sys.argv[1:] if a.startswith('only=')), None)
+
+
+def rd(f):
+    with wave.open(str(f), 'rb') as w: return np.frombuffer(w.readframes(N), dtype='<i2').astype(np.float32).reshape(-1, 2) / 32768
+
+
 def build(kind):
     S._rng = rg(7 if kind == 'music' else 11)
     if kind == 'music':
@@ -470,7 +479,9 @@ def build(kind):
     else: y = room(S.soft_clip(sfx_bed().x * 0.75, 1.3), 1.1, 0.16, 31)
     a, b = (int(t * SR) for t in BLACK); f = int(0.02 * SR); y[a:a + f] *= np.linspace(1, 0, f)[:, None]; y[a + f:b] = 0
     y[-int(0.12 * SR):] *= np.linspace(1, 0, int(0.12 * SR))[:, None]
-    S.write(AUD / ('music_raw.wav' if kind == 'music' else 'sfx_bed_raw.wav'), y / np.max(np.abs(y)) * 0.92)
+    y = y / np.max(np.abs(y)) * 0.92; f = AUD / ('music_raw.wav' if kind == 'music' else 'sfx_bed_raw.wav')
+    if ONLY: w = np.interp(np.arange(N) / SR, (ONLY[0] - 0.3, ONLY[0], ONLY[1], ONLY[1] + 0.6), (0, 1, 1, 0)).astype(np.float32)[:, None]; y = np.where(w > 0, rd(f) * (1 - w) + y * w, rd(f))
+    S.write(f, y)
     return kind
 
 
@@ -501,10 +512,7 @@ def eq(x):
 def master():
     """SFX push the music down while they sound; then one look-ahead limiter holds both together.
     The loudness step of ohm_mix.py then only turns the volume, so quiet scenes stay quiet and loud ones do not pump."""
-    import wave
-    def rd(n):
-        with wave.open(str(AUD / f'{n}.wav'), 'rb') as w: return np.frombuffer(w.readframes(N), dtype='<i2').astype(np.float32).reshape(-1, 2) / 32768
-    m, s = eq(rd('music_raw')), eq(rd('sfx_bed_raw')); a, b = (10 ** (VOL[k] / 20) for k in ('music', 'sfx_bed')); h = SR // 200; k = N // h; pos = (np.arange(k) + 0.5) * h; at = np.arange(N)
+    m, s = eq(rd(AUD / 'music_raw.wav')), eq(rd(AUD / 'sfx_bed_raw.wav')); a, b = (10 ** (VOL[k] / 20) for k in ('music', 'sfx_bed')); h = SR // 200; k = N // h; pos = (np.arange(k) + 0.5) * h; at = np.arange(N)
     e = follow(np.sqrt(((s * b).reshape(k, h, 2) ** 2).mean((1, 2))), 0.2, h / SR); m *= np.interp(at, pos, 1 - 0.42 * np.clip(e / 0.16, 0, 1)).astype(np.float32)[:, None]
     over = np.maximum(1, true_peak(m * a + s * b, h) / CEIL); over = np.maximum.reduce([np.roll(over, -i) for i in range(-1, 4)]); G = 1 / (1 + follow(over - 1, 0.11, h / SR))
     G = np.interp(at, pos, G).astype(np.float32)[:, None]; S.write(AUD / 'music.wav', m * G); S.write(AUD / 'sfx_bed.wav', s * G)

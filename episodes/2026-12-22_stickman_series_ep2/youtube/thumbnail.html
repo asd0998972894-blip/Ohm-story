@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>EP.2 thumbnail</title><canvas id="c"></canvas>
+<script src="../../../formats/stickman_battle/lib/stickman.js"></script><script src="../../../formats/stickman_battle/lib/motion.js"></script><script src="../../../formats/stickman_battle/lib/rig.js"></script>
+<script src="../../../formats/stickman_battle/series/lib/core.js"></script><script src="../../../formats/stickman_battle/series/lib/fx.js"></script><script src="../../../formats/stickman_battle/series/lib/cast.js"></script><script src="../../../formats/stickman_battle/series/lib/foes.js"></script>
+<script src="../../../formats/stickman_battle/series/lib/powers.js"></script><script src="../../../formats/stickman_battle/series/lib/worlds.js"></script><script src="../scenes/common.js"></script><script src="../scenes/s6_power_test.js"></script>
+<script>
+// YouTube cover, 16:9. Made with the locked cast. Render: render.mjs thumbnail.html --sheet out.jpg --times 0.3 --cols 1 --w 1920
+const X = Series, F = X.fx, U = X.wu, EP = window.EP, a = {}; X.init(document.getElementById('c'));
+// ORANGE stretches his hand out to RED. RED wants to take it, but the shadow behind him has his other hand.
+const RX = 370, OX = -590, HX = -75, HY = -650, GR = [RX + 270, -505]; let S;
+a.ORANGE = { f: 1, scale: 1.25, aura: 1.2, noShadow: true, reach: [['R', () => [HX - 62, HY]]], keys: [[0, 'plead', OX], [2, 'plead', OX]] };
+a.RED = Object.assign({ f: -1, scale: 1.25, aura: 1.2, noShadow: true, reach: [['R', () => [HX + 62, HY]], ['L', () => GR]], keys: [[0, 'plead', RX], [2, 'plead', RX]] }, EP.awk(() => ({ k: 1.0, c: 0.97 })));
+a.SHADE = EP.shade({ f: -1, at: () => [RX + 330, -215, 2.5], root: () => [RX + 40, -420], aura: 1.5, keys: [[0, 'shLoom', null, { f: -1 }], [2, 'shLoom', null, { f: -1 }]], reach: [['R', () => GR]] });
+S = X.scene({ t0: 0, t1: 2, world: 'arena', order: ['SHADE', 'RED', 'ORANGE'], actors: a, cams: [[0, { x: 0, y: -440, z: 0.98, r: 0 }]], stage: () => EP.arenaAt(236, { front: 0, bits: 0 }),
+  back: (D) => { if (D.G) return; U.soft(D.c, RX + 200, -660, 1500, 1200, '#ff1f3d', 0.9); U.soft(D.c, OX, -620, 900, 900, '#ff7a1a', 0.5); U.soft(D.c, HX, HY, 620, 620, '#fff1dc', 0.7); },
+  front: (D, t) => { EP.shadeGrip(D, t, 'R'); F.star(D.c, HX, HY, 74, 8, 3, 0.3, 0.22); D.c.fillStyle = '#ffffff'; D.c.fill(); },
+  over: (D) => {
+    if (D.G) return;
+    U.vignette(D, 0.45, '#080004');
+    X.screen(D, (c) => {
+      c.textAlign = 'left'; c.lineJoin = 'round'; c.translate(56, 1012); c.transform(1, -0.04, -0.12, 1, 0, 0);
+      const T = (s, x, y, size, fill) => { c.font = `italic 900 ${size}px "Inter Display", Inter, sans-serif`; c.strokeStyle = '#000'; c.lineWidth = 44; c.strokeText(s, x, y); c.fillStyle = '#E0102E'; c.fillText(s, x + 12, y + 12); c.fillStyle = fill; c.fillText(s, x, y); return x + c.measureText(s).width; };
+      T('AWAKENING', 10, 0, 250, '#fff'); T('THE', 34, -204, 134, '#FFD21E');
+    });
+  } });
+window.DURATION = 2; window.renderFrame = (t) => X.render(t);
+</script>
