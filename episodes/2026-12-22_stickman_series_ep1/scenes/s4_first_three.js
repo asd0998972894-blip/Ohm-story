@@ -56,7 +56,7 @@
       front: (D, t) => { for (const [a, x] of [[1.12, 380], [1.5, 240]]) F.debris(D, x, -240, t - a, 14, 1300, x, { fill: '#dff7ff', edge: '#00507F', size: 1.1 });
         if (t > 2.0 && t < 2.6) F.beam(D, -640, -470, -40, -520, 120 * env(t, 2.0, 2.55, 0.06, 0.2), 'BLUE'); if (t < 4.31) P.iceBlock(D, 20, 620, 1080, pr(t, 2.14, 2.34), key(t, [[3.48, 0], [3.52, 0.3], [3.78, 0.34], [3.82, 0.62], [4.03, 0.66], [4.07, 1]]), pr(t, 3.4, 4.2)); if (t > 3.3 && t < 4.3) { const q = D.sc.J('VILLAIN', t); P.bigEyes(D, q.H[0] - 12, q.H[1] + 6, 40, 1.15 * E.back(pr(t, 3.3, 3.42)), -0.4); } if (t > 0.6) P.iceWave(D, 60, 1, 3, (t - 2.2) * (t < 4.31 ? 1 : 0), { h: 300, step: 170 });
         for (let i = 0; i < 3; i++) F.debris(D, 20, -300 - 260 * i, t - 4.3, 16, 2200, i + 40, { fill: i % 2 ? '#2a0008' : '#bfefff', edge: '#E0102E', size: 1.9 }); },
-      over: (D, t) => { if (t > 2.75 && t < 4.28) { const c = D.c, g = c.createRadialGradient(960, 540, 420, 960, 540, 1150); g.addColorStop(0, 'rgba(0,20,40,0)'); g.addColorStop(1, `rgba(10,20,40,${0.55 * env(t, 2.75, 4.28, 0.4, 0.05)})`); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = g; c.fillRect(0, 0, 1920, 1080); } } });
+      over: (D, t) => { if (t > 2.75 && t < 4.28) { const c = D.c, g = c.createRadialGradient(X.W / 2, X.H / 2, 420, X.W / 2, X.H / 2, 1150); g.addColorStop(0, 'rgba(0,20,40,0)'); g.addColorStop(1, `rgba(10,20,40,${0.55 * env(t, 2.75, 4.28, 0.4, 0.05)})`); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = g; c.fillRect(0, 0, X.W, X.H); } } });
   }
 
   // ============================================================== 66.9 - 70.3  he is behind BLUE. STOLEN ICE: black spikes, then the tendril slam

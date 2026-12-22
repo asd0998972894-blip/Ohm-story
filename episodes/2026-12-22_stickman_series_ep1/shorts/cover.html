@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>EP.1 Short cover</title><script>window.SERIES_SIZE = [1080, 1920];</script><canvas id="c"></canvas>
+<script src="../../../formats/stickman_battle/lib/stickman.js"></script><script src="../../../formats/stickman_battle/lib/motion.js"></script><script src="../../../formats/stickman_battle/lib/rig.js"></script>
+<script src="../../../formats/stickman_battle/series/lib/core.js"></script><script src="../../../formats/stickman_battle/series/lib/fx.js"></script><script src="../../../formats/stickman_battle/series/lib/cast.js"></script><script src="../../../formats/stickman_battle/series/lib/powers.js"></script>
+<script>
+// Shorts cover, 9:16. Made with the locked cast. Render: render.mjs cover.html --sheet out.jpg --times 0.5 --cols 1 --w 1080
+const X = Series, F = X.fx; X.init(document.getElementById('c'));
+const VX = 0, P = ['guard', 'charge', 'stance', 'lowGuard', 'fightIdle'], a = {};
+const back = ['WHITE', 'VOID', 'PURPLE', 'MAGENTA', 'CYAN'], front = ['YELLOW', 'GREEN', 'BLUE', 'ORANGE', 'RED'];
+// two rows of five, everyone's face visible (heroes are drawn smaller on the cover only)
+back.forEach((id, i) => { a[id] = { f: 1, scale: 0.5, aura: 1.1, noShadow: true, keys: [[0, i % 2 ? 'guard' : 'stance', -370 + 185 * i, 215], [2, i % 2 ? 'guard' : 'stance']] }; });
+front.forEach((id, i) => { a[id] = { f: 1, scale: 0.56, aura: 1.1, keys: [[0, P[i], -385 + 190 * i], [2, P[i]]] }; });
+a.VILLAIN = { f: -1, halo: 0, aura: 2, keys: [[0, 'vSig', VX, 330], [2, 'vSig']] };
+X.scene({ t0: 0, t1: 2, actors: a, order: ['VILLAIN'].concat(back, front), cams: [[0, { x: 0, y: -720, z: 1.05 }]], stage: { dark: 1, red: 1, dmg: 1, burn: 1, motes: 60 },
+  back: (D) => X.eclipse(D, VX, -960, 450, 1, {}),
+  over: (D) => {
+    if (D.G) return;
+    X.screen(D, (c) => {
+      c.textAlign = 'left'; c.lineJoin = 'round'; c.translate(70, 385); c.transform(1, -0.04, -0.12, 1, 0, 0);
+      const T = (s, x, size, fill) => { c.font = `italic 900 ${size}px "Inter Display", Inter, sans-serif`; c.strokeStyle = '#000'; c.lineWidth = 44; c.strokeText(s, x, 0); c.fillStyle = '#E0102E'; c.fillText(s, x + 12, 12); c.fillStyle = fill; c.fillText(s, x, 0); return x + c.measureText(s).width; };
+      let x = T('10', 40, 370, '#fff'); x = T('VS', x + 30, 160, '#FFD21E'); T('1', x + 45, 370, '#FF2A45');
+    });
+  } });
+window.DURATION = 2; window.renderFrame = (t) => X.render(t);
+</script>

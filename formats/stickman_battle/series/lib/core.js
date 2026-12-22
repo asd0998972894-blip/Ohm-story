@@ -13,7 +13,7 @@
   'use strict';
   const S = G.Stickman, M = G.StickMotion, R = G.StickRig;
   const { clamp, lerp, noise1, rgba, mixc, hexRgb } = S, TAU = Math.PI * 2;
-  const W = 1920, H = 1080, GS = 0.25;
+  const [W, H] = G.SERIES_SIZE || [1920, 1080], GS = 0.25;
   const X = G.Series = { W, H, TAU, clamp, lerp, noise1, rgba, mixc, hexRgb, scenes: [], CAST: {}, DEBUG: false };
 
   // ------------------------------------------------------------ small maths
@@ -158,7 +158,7 @@
   X.render = (t) => {
     t = clamp(t, 0, DUR() - 1e-4);
     let sc = X.scenes[0]; for (const s of X.scenes) if (s.t0 <= t + 1e-6) sc = s;
-    const lt = t - sc.t0, cam = camAt(sc, lt), tw = sc.warp(lt);
+    const lt = t - sc.t0, cam0 = camAt(sc, lt), cam = X.reframe ? X.reframe(cam0, sc, lt, t) : cam0, tw = sc.warp(lt);
     const stg = typeof sc.stage === 'function' ? sc.stage(lt) : sc.stage || {};
     const D = { c: main, G: false, t, lt, cam, dark: stg.dark || 0, sc, stage: stg };
     main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1; main.globalCompositeOperation = 'source-over'; main.filter = 'none';
@@ -231,7 +231,7 @@
     c.restore();
     // ground plane (world space)
     setCam(c, cam, 1);
-    const x0 = cam.x - 1150 / z, x1 = cam.x + 1150 / z, by = Math.max(400, cam.y + 720 / z), top = -70;
+    const x0 = cam.x - 1150 / z, x1 = cam.x + 1150 / z, by = Math.max(400, cam.y + (H * 2 / 3) / z), top = -70;
     const gg = c.createLinearGradient(0, top, 0, 700); gg.addColorStop(0, mix3(mixc('#eceef3', '#ffccd2', rd), '#2a040b', dk)); gg.addColorStop(1, mix3(mixc('#cfd3dc', '#e8909c', rd), '#0a0103', dk));
     c.fillStyle = gg; c.fillRect(x0, top, x1 - x0, by - top);
     c.strokeStyle = mix3(mixc('#b9bec9', '#cf7a86', rd), '#7a0a1c', dk); c.lineWidth = 2.5; c.globalAlpha = 0.6; c.beginPath();
