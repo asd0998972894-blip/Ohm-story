@@ -60,6 +60,7 @@
     taper(c, W.P, [2 * W.C[0] - (W.P[0] + W.N[0]) / 2, 2 * W.C[1] - (W.P[1] + W.N[1]) / 2], W.N, 44 + g * 2, 50 + g * 2, 30 + g * 2);
     c.beginPath(); c.arc(W.H[0], W.H[1], 66 + g, 0, TAU); c.fill();
     for (const s of ['L', 'R']) { const e = W['e' + s], p = W['h' + s], d = Math.atan2(p[1] - e[1], p[0] - e[0]); X.claw(c, p[0] + Math.cos(d) * 12, p[1] + Math.sin(d) * 12, d, 54, hands[s] === 'open' ? 1 : 0, g, W.sx * (s === 'R' ? 1 : -1)); } };
+  X.vSil = vSil;
   // one black tendril with a burning red edge
   X.tendril = (D, x, y, ang, len, w, seed, o = {}) => { const c = D.c, n = 16, P = [], t = D.t * (o.speed || 1); let px = x, py = y, a = ang; for (let i = 0; i <= n; i++) { P.push([px, py]); const u = i / n; a = ang + (o.bend || 0) * u + Math.sin(t * 2.6 - u * 5 + seed * 2.1) * 0.55 * u + noise1(t * 0.9 + u * 1.7, seed) * 0.9 * u; px += Math.cos(a) * len / n; py += Math.sin(a) * len / n; } P.reverse(); const tip = P[0], Q = P.slice().reverse();
     if (D.G) { X.ribbon(c, Q, w * 1.7, rgba(V, 0.55)); return tip; } X.ribbon(c, Q, w * 1.35, V); X.ribbon(c, Q.map((p, i) => [p[0] + Math.sin(i * 1.7 + t * 9 + seed) * w * 0.12, p[1]]), w * 1.12, i2(seed) ? VH : '#ff1c3c'); X.ribbon(c, Q, w * 0.92, '#070002'); return tip; };
