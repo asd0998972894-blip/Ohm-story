@@ -134,7 +134,8 @@ export default {
     for (const who of ['man', 'red']) { const k = STOP[who].filter((x) => x <= t).length - 1; burst[who].update(t, k >= 0 ? STOP[who][k] : null, V(0, TOP, who === 'man' ? Z : -Z), { man: [0x39ff88, 0xc8a060, 0xb8ffd0, 0xffa040, 0xffd040], red: [0xff3a4a, 0xff7a2a, 0xffb060, 0x6ae04a, 0xff9a7a] }[who][Math.max(0, k)], who === 'man' && k === 4 ? 1.3 : 0.9); }
     if (merged) for (const b of [burst.man, burst.red]) b.update(t, null, V());
     const ga = t - glow, gk = merged ? 0 : clamp01(ga / 0.15); beam.update(t, { grow: ga > 0 && !merged ? 1 : 0, width: Math.max(0.001, ease.out(gk)) }); halo.visible = ga > 0 && !merged; halo.position.set(0, 5, Z + 2.6); halo.scale.setScalar(13 * ease.out(gk) + Math.sin(t * 9) * 0.5); halo.material.opacity = 0.32;
-    if (ga > 0 && !merged) pool.set(0, V(0, 7, Z + 2.4), 0xffc040, 34, 20); else if (!merged) pool.set(0, V(0.8, 5.4, Z - 5), 0xffe6d6, 13, 13);   // soft light on แมน's face if (R.fire > 0 && !merged) pool.set(1, V(0, 4.4, -Z + 3), 0xff7a2a, 12 * R.fire * (0.85 + Math.sin(t * 31) * 0.15), 12);
+    if (ga > 0 && !merged) pool.set(0, V(0, 7, Z + 2.4), 0xffc040, 34, 20); else if (!merged) pool.set(0, V(0.8, 5.4, Z - 5), 0xffe6d6, 13, 13);
+    if (!merged) pool.set(1, V(0.4, 4.9, -Z + 4.2), R.fire > 0.5 ? 0xffa468 : 0xffe2d0, 13 + 3 * R.fire * Math.sin(t * 31) * 0.4, 13);      // soft light on both faces, warmer on เรด once his hands burn
     fx.swoosh.set(R.u, V(R.x, TOP + 3.95, R.z), R.ry, 4.9, merged ? 0 : R.swoosh ?? 0, {});
 
     // ---- cameras: focus 0 = fighter + wheel, 1 = fighter, -1 = wheel
