@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover (1080x1920). All text stays between y = 240 and y = 1680: TikTok's profile grid crops a 9:16 cover to that middle part. plate.png comes from engine/episodes/sword_in_stone/thumb.js. Screenshot with: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #1b1030; font-family: "Loma", sans-serif; font-weight: bold; }
+  img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; filter: saturate(1.12) contrast(1.05); }
+  .sky { position: absolute; left: 0; top: 0; width: 1080px; height: 760px; background: linear-gradient(rgba(22,8,44,.62) 0%, rgba(22,8,44,.5) 55%, rgba(22,8,44,0) 100%); }
+  .low { position: absolute; left: 0; bottom: 0; width: 1080px; height: 520px; background: linear-gradient(rgba(16,6,30,0), rgba(16,6,30,.75)); }
+  .t { position: absolute; left: 0; width: 1080px; text-align: center; line-height: 1.1; paint-order: stroke fill; white-space: nowrap; }
+  .t1 { top: 246px; font-size: 218px; color: #ffdf3c; -webkit-text-stroke: 32px #2a0a00; text-shadow: 0 14px 0 #2a0a00, 0 24px 50px rgba(0,0,0,.7); transform: rotate(-3deg); }
+  .t2 { top: 462px; font-size: 142px; color: #fff; -webkit-text-stroke: 28px #1a0833; text-shadow: 0 12px 0 #1a0833, 0 20px 40px rgba(0,0,0,.6); transform: rotate(-3deg); }
+  .t2 b { color: #ff5a3a; }
+  .hook { position: absolute; left: 50%; top: 1500px; font-size: 100px; line-height: 1.25; color: #fff; background: #e0242c; border: 8px solid #fff; border-radius: 36px; padding: 4px 44px 22px; white-space: nowrap; transform: translateX(-50%) rotate(-3deg); box-shadow: 0 14px 40px rgba(0,0,0,.55); }
+</style></head>
+<body>
+  <img src="plate.png"><div class="sky"></div><div class="low"></div>
+  <div class="t t1">100 ปี</div>
+  <div class="t t2">ไม่มีใคร<b>ดึงออก!</b></div>
+  <div class="hook">โอมดึงทีเดียว...</div>
+</body></html>
