@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><canvas id="c"></canvas>
+<script src="../../lib/stickman.js"></script><script src="../../lib/motion.js"></script><script src="../../lib/rig.js"></script>
+<script src="../lib/core.js"></script><script src="../lib/fx.js"></script><script src="../lib/cast.js"></script><script src="../lib/powers.js"></script>
+<script>
+// model sheet: t < 2 → the ten heroes, t >= 2 → the villain (signature pose), t >= 4 → size comparison
+const X = Series; X.init(document.getElementById('c'));
+const P = ['guard', 'stance', 'charge', 'lowGuard', 'dashLow', 'powerup', 'raise', 'beam', 'fightIdle', 'raise'];
+const a = {}; X.HEROES.forEach((id, i) => { a[id] = { f: 1, keys: [[0, P[i], -2025 + 450 * i], [2, P[i]]] }; });
+X.scene({ t0: 0, t1: 2, actors: a, cams: [[0, { x: 0, y: -330, z: 0.42 }]], stage: { motes: 0 } });
+X.scene({ t0: 2, t1: 4, actors: { VILLAIN: { f: 1, halo: 1, aura: 1.4, keys: [[0, 'vSig', 0], [2, 'vSig']] } }, cams: [[0, { x: 0, y: -520, z: 0.8 }]], stage: { motes: 0 } });
+X.scene({ t0: 4, t1: 6, actors: { VILLAIN: { f: -1, keys: [[0, 'vIdle', 400], [2, 'vIdle']] }, ORANGE: { f: 1, keys: [[0, 'fightIdle', -400], [2, 'fightIdle']] } }, cams: [[0, { x: 0, y: -430, z: 0.75 }]] });
+X.scene({ t0: 6, t1: 8, actors: { VILLAIN: { f: 1, halo: 1, aura: 1.6, keys: [[0, 'vSig', 0], [2, 'vSig']] } }, cams: [[0, { x: 0, y: -520, z: 0.8 }]], stage: { dark: 1, dmg: 1 } });
+window.DURATION = 8; window.renderFrame = (t) => X.render(t);
+</script>
