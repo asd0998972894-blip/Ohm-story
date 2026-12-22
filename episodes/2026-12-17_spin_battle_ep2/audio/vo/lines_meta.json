@@ -1,0 +1,154 @@
+{
+ "e1": {
+  "text": "[warmly] ตอนหน้าอยากให้โอมสุ่มได้อะไร คอมเมนต์มาเลย!",
+  "reused_from": "spin_battle_ep1/e1.mp3"
+ },
+ "e2": {
+  "text": "ถ้าอยากมาอยู่ในนี้... ติดตามไว้เลย เดี๋ยวผมทำให้!",
+  "reused_from": "spin_battle_ep1/e2.mp3"
+ },
+ "f1": {
+  "text": "[excited] สปายพุ่งฟันก่อนเลย!",
+  "gen": "C1Kb1DRRadjQ0cQPw5TH"
+ },
+ "f10": {
+  "text": "[excited] เลือดใกล้หมด... หมาป่าคลั่งแล้ว!",
+  "gen": "EmkjVziXDCUXMMIlmDG3"
+ },
+ "f11": {
+  "text": "[surprised] แต่โล่ที่ดูไร้ค่า... กันไว้ได้!",
+  "gen": "ItSqvNrhFap3W7HGtO3v"
+ },
+ "f12": {
+  "text": "[nervous] สปายเหลือเลือดแค่... เก้า!",
+  "gen": "Qqo6TfXf4QYpV6tNyH2w"
+ },
+ "f13": {
+  "text": "[dramatically] รวมพลังครั้งสุดท้าย...",
+  "gen": "no0CCUlbkYHrptUolEvz"
+ },
+ "f14": {
+  "text": "[shouting] สายฟ้าช็อตน้ำ!",
+  "gen": "UYF4e2Yp7ZdMWA6NhjZI"
+ },
+ "f15": {
+  "text": "[excited] สปายชนะ!",
+  "gen": "uNvkdDOHjbslUSTtaK6w"
+ },
+ "f2": {
+  "text": "[surprised] เรดเอาโล่ฟาดกลับ... คริติคอล!",
+  "gen": "8cdTpLR5Z2mFQINfGVfO"
+ },
+ "f3": {
+  "text": "[excited] สายฟ้าช็อตน้ำ... แพ้ทางเต็ม ๆ!",
+  "gen": "w7uPcwGB6NJF0sAbvl5y"
+ },
+ "f4": {
+  "text": "[nervous] แต่เรดเป็นแวมไพร์... ตีไป ดูดเลือดไป!",
+  "gen": "W5NvXZvziVHkp5oJvN5q"
+ },
+ "f5": {
+  "text": "[shouting] สายฟ้า... คริติคอล!",
+  "gen": "QTvG7AqKzgZROlEOWIt8"
+ },
+ "f6": {
+  "text": "[nervous] นกอินทรีชี้จุดอ่อน... เรดเลยคริติคอลรัว ๆ!",
+  "gen": "7oHK9jdMxkHrZoefEUAZ"
+ },
+ "f7": {
+  "text": "[dramatically] เรดจนตรอก... ท่าไม้ตาย!",
+  "gen": "wIK4y6ZJw397OqAF78C0"
+ },
+ "f8": {
+  "text": "[shouting] กระโดดทุบพื้น!",
+  "gen": "51eHrmon3X2iaBh45r8i"
+ },
+ "f9": {
+  "text": "[shouting] สปายสวนด้วย... ระเบิดพลัง!",
+  "gen": "bPoZOGolDrlCIqGiCgFy"
+ },
+ "h1": {
+  "text": "[excited] คนดูชื่อสปาย... ท้าสู้เรด!",
+  "gen": "eFFfoMzcM4OTacOvUrM9"
+ },
+ "h2": {
+  "text": "[excited] สุ่มได้อะไร ต้องสู้ด้วยสิ่งนั้น!",
+  "reused_from": "spin_battle_ep1/h1.mp3"
+ },
+ "r1a": {
+  "text": "[excited] วงแรก, เผ่า!",
+  "reused_from": "spin_battle_ep1/r1a.mp3"
+ },
+ "r1b": {
+  "text": "[excited] เรดได้... แวมไพร์!",
+  "gen": "xvKWiCz87aIU2SECf5tT"
+ },
+ "r1c": {
+  "text": "[excited] ส่วนสปาย... มนุษย์หมาป่า!",
+  "gen": "pITiDhEJ4VZZ6EqUvr0z"
+ },
+ "r2a": {
+  "text": "[excited] วงสอง, พลัง!",
+  "reused_from": "spin_battle_ep1/r2a.mp3"
+ },
+ "r2b": {
+  "text": "เรดได้น้ำ!",
+  "gen": "iPhILzsHiwkmTuN9DE8U"
+ },
+ "r2c": {
+  "text": "[excited] ส่วนสปาย... สายฟ้า!",
+  "gen": "Y5dyYbSlNMOpwr8XS6nY"
+ },
+ "r2d": {
+  "text": "[mischievously] เดี๋ยวนะ... สายฟ้าช็อตน้ำนี่หว่า",
+  "gen": "UN1w0SpqAkdADIClU9Ar"
+ },
+ "r3a": {
+  "text": "[excited] วงสาม, อาวุธ!",
+  "reused_from": "spin_battle_ep1/r3a.mp3"
+ },
+ "r3b": {
+  "text": "[surprised] เรดได้... โล่?",
+  "gen": "QmdIXZ7OeN4JDf4Fl11r"
+ },
+ "r3c": {
+  "text": "[excited] ส่วนสปาย... ดาบ!",
+  "gen": "VH9ZBZThcl8LebrmRkR7"
+ },
+ "r3d": {
+  "text": "[mischievously] โล่จะไปทำอะไรได้...",
+  "gen": "h0JnJBpgzvmuf1xe9Gvp"
+ },
+ "r4a": {
+  "text": "[excited] วงสี่, คู่หู!",
+  "reused_from": "spin_battle_ep1/r4a.mp3"
+ },
+ "r4b": {
+  "text": "[excited] เรดได้นกอินทรี!",
+  "gen": "g4vFagOFiNNFj5LPmKOy"
+ },
+ "r4c": {
+  "text": "[excited] ส่วนสปาย... หมาป่า!",
+  "gen": "BA9RVotzl4Eg2TX1rQZJ"
+ },
+ "r5a": {
+  "text": "[dramatically] วงสุดท้าย... ท่าไม้ตาย!",
+  "gen": "D4CimYtTFbYEYmD119rD"
+ },
+ "r5b": {
+  "text": "[excited] เรดได้... กระโดดทุบพื้น!",
+  "gen": "fkIehHoJJt49P9lugOOp"
+ },
+ "r5c": {
+  "text": "[shouting] สปายยังไม่มีของแรร์... การันตี!",
+  "gen": "P0Z1bcjROgnMRbdDkMcA"
+ },
+ "r5d": {
+  "text": "[excited] สปายได้... ระเบิดพลัง!",
+  "gen": "RYwP8LYxkHrRYytkhNzZ"
+ },
+ "r5e": {
+  "text": "[shouting] สู้!",
+  "reused_from": "spin_battle_ep1/r5e.mp3"
+ }
+}

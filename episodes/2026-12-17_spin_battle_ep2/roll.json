@@ -1,0 +1,555 @@
+{
+ "seed": "4582df8cd8db93857d43b191a72ce991",
+ "trial": false,
+ "rolledAt": "2026-12-22T05:17:33.463Z",
+ "names": [
+  "สปาย",
+  "เรด"
+ ],
+ "fighters": [
+  {
+   "name": "สปาย",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "สายฟ้า",
+     "icon": "⚡",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "แวมไพร์",
+     "icon": "🧛",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "กระโดดทุบพื้น",
+     "icon": "💥",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "สปาย",
+  "byDecision": false,
+  "rounds": 10,
+  "final": {
+   "สปาย": 9,
+   "เรด": 0
+  },
+  "maxHp": {
+   "สปาย": 196,
+   "เรด": 196
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "สปาย"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 189
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 182
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "สปาย"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 29,
+    "el": "lightning",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 163
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 157
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "power",
+    "dmg": 19,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 163
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "pet",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 146
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "สปาย"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 156
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 132
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "สปาย"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 46,
+    "el": "lightning",
+    "mult": 1.5,
+    "crit": true,
+    "hpLeft": 113
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 106
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "power",
+    "dmg": 15,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 117
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 107
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "สปาย"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 102
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 93
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "สปาย"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 23,
+    "el": "lightning",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 82
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 73
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "กระโดดทุบพื้น"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "ult",
+    "dmg": 28,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 65
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 6,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "สปาย"
+   },
+   {
+    "t": "ult",
+    "who": "สปาย",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 55,
+    "el": "lightning",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 24
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 55
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "สปาย"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "สปาย",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 16
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "power",
+    "dmg": 15,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 40
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "pet",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 22
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "สปาย"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 12
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สปาย",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 9
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "สปาย"
+   },
+   {
+    "t": "hit",
+    "who": "สปาย",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 28,
+    "el": "lightning",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}
