@@ -1,0 +1,1170 @@
+{
+ "TOTAL": 116.367,
+ "START": {
+  "s1": 0,
+  "s2": 6.2,
+  "s3": 45.567,
+  "s4": 61.867,
+  "s5": 90.067,
+  "s6": 108.4
+ },
+ "LEN": {
+  "s1": 6.2,
+  "s2": 39.367,
+  "s3": 16.3,
+  "s4": 28.2,
+  "s5": 18.333,
+  "s6": 7.967
+ },
+ "MAX": {
+  "man": 196,
+  "red": 221
+ },
+ "WHEEL": {
+  "splitIn": [
+   0,
+   0.42
+  ],
+  "start": [
+   0,
+   5.94,
+   13.08,
+   18.56,
+   26.71
+  ],
+  "release": 0.62,
+  "stopRed": [
+   3.01,
+   8.47,
+   15.58,
+   21.39,
+   30.25
+  ],
+  "stopMan": [
+   4.77,
+   9.51,
+   17.49,
+   23.06,
+   36.21
+  ],
+  "pity": 33.09,
+  "manRelease5": 33.96,
+  "merge": 37.58,
+  "fight": 38.03
+ },
+ "CUES": {
+  "s1": [
+   {
+    "id": "h1",
+    "t": 0.4,
+    "d": 2.17,
+    "r": 1.1,
+    "r2": null,
+    "text": "อยากเข้าคลิป... ต้องรอดจากเรด!",
+    "noSub": false
+   },
+   {
+    "id": "h2",
+    "t": 2.72,
+    "d": 3.13,
+    "r": 1.26,
+    "r2": null,
+    "text": "คนดูชื่อแมน... สุ่มได้อะไร ต้องสู้ด้วยสิ่งนั้น!",
+    "noSub": false
+   }
+  ],
+  "s2": [
+   {
+    "id": "r1a",
+    "t": 0,
+    "d": 1.43,
+    "r": 0.8,
+    "r2": null,
+    "text": "วงแรก, เผ่า!",
+    "noSub": false
+   },
+   {
+    "id": "r1b",
+    "t": 1.93,
+    "d": 1.68,
+    "r": 1.08,
+    "r2": null,
+    "text": "เรดได้... ปีศาจ!",
+    "noSub": false
+   },
+   {
+    "id": "r1c",
+    "t": 3.81,
+    "d": 1.68,
+    "r": 0.96,
+    "r2": null,
+    "text": "ส่วนแมน... สไลม์?",
+    "noSub": false
+   },
+   {
+    "id": "r2a",
+    "t": 5.94,
+    "d": 1.45,
+    "r": 0.84,
+    "r2": null,
+    "text": "วงสอง, พลัง!",
+    "noSub": false
+   },
+   {
+    "id": "r2b",
+    "t": 7.89,
+    "d": 2.11,
+    "r": 0.58,
+    "r2": 1.62,
+    "text": "เรดได้ไฟ, แมนได้ดิน!",
+    "noSub": false
+   },
+   {
+    "id": "r2c",
+    "t": 10.15,
+    "d": 2.63,
+    "r": 1.3,
+    "r2": null,
+    "text": "เดี๋ยวนะ... สไลม์แพ้ไฟนี่หว่า",
+    "noSub": false
+   },
+   {
+    "id": "r3a",
+    "t": 13.08,
+    "d": 1.35,
+    "r": 0.96,
+    "r2": null,
+    "text": "วงสาม, อาวุธ!",
+    "noSub": false
+   },
+   {
+    "id": "r3b",
+    "t": 14.93,
+    "d": 1.5,
+    "r": 0.65,
+    "r2": null,
+    "text": "เรดได้ไม้เบสบอล!",
+    "noSub": false
+   },
+   {
+    "id": "r3c",
+    "t": 16.53,
+    "d": 1.63,
+    "r": 0.96,
+    "r2": null,
+    "text": "ส่วนแมน... ธนู!",
+    "noSub": false
+   },
+   {
+    "id": "r4a",
+    "t": 18.56,
+    "d": 1.59,
+    "r": 0.88,
+    "r2": null,
+    "text": "วงสี่, คู่หู!",
+    "noSub": false
+   },
+   {
+    "id": "r4b",
+    "t": 20.65,
+    "d": 1.13,
+    "r": 0.74,
+    "r2": null,
+    "text": "เรดได้กบ!",
+    "noSub": false
+   },
+   {
+    "id": "r4c",
+    "t": 21.88,
+    "d": 1.72,
+    "r": 1.18,
+    "r2": null,
+    "text": "ส่วนแมนได้... แมว?",
+    "noSub": false
+   },
+   {
+    "id": "r4d",
+    "t": 23.75,
+    "d": 2.61,
+    "r": 1.72,
+    "r2": null,
+    "text": "แมวตัวแค่นี้... จะช่วยอะไรได้?",
+    "noSub": false
+   },
+   {
+    "id": "r5a",
+    "t": 26.71,
+    "d": 2.12,
+    "r": 1.14,
+    "r2": null,
+    "text": "วงสุดท้าย... ท่าไม้ตาย!",
+    "noSub": false
+   },
+   {
+    "id": "r5b",
+    "t": 29.23,
+    "d": 1.92,
+    "r": 1.02,
+    "r2": null,
+    "text": "เรดได้... ตะโกนขู่?",
+    "noSub": false
+   },
+   {
+    "id": "r5c",
+    "t": 31.35,
+    "d": 1.64,
+    "r": 0,
+    "r2": null,
+    "text": "แมนยังไม่ได้แรร์เลย...",
+    "noSub": false
+   },
+   {
+    "id": "r5d",
+    "t": 33.09,
+    "d": 0.92,
+    "r": 0,
+    "r2": null,
+    "text": "การันตี!",
+    "noSub": false
+   },
+   {
+    "id": "r5e",
+    "t": 34.91,
+    "d": 2.32,
+    "r": 1.3,
+    "r2": null,
+    "text": "ระดับตำนาน... ร่างที่สอง!!",
+    "noSub": false
+   },
+   {
+    "id": "r5f",
+    "t": 38.03,
+    "d": 0.64,
+    "r": 0,
+    "r2": null,
+    "text": "สู้!",
+    "noSub": true
+   }
+  ],
+  "s3": [
+   {
+    "id": "f1",
+    "t": 0.1,
+    "d": 2.22,
+    "r": 1.38,
+    "r2": null,
+    "text": "เรดเร็วกว่า... หวดก่อนเลย!",
+    "noSub": false
+   },
+   {
+    "id": "f2",
+    "t": 2.82,
+    "d": 1.23,
+    "r": 0.3,
+    "r2": null,
+    "text": "แมนยิงธนูสวน!",
+    "noSub": false
+   },
+   {
+    "id": "f3",
+    "t": 4.65,
+    "d": 2.1,
+    "r": 1,
+    "r2": null,
+    "text": "แถมสไลม์... แผลหายเองได้!",
+    "noSub": false
+   },
+   {
+    "id": "f4",
+    "t": 7.35,
+    "d": 2.5,
+    "r": 1.58,
+    "r2": null,
+    "text": "แต่เรดพ่นไฟ... สไลม์ระเหย!",
+    "noSub": false
+   },
+   {
+    "id": "f5",
+    "t": 10.85,
+    "d": 2.74,
+    "r": 0.86,
+    "r2": 1.92,
+    "text": "โดนหวด โดนเผา... กบยังมาซ้ำ!",
+    "noSub": false
+   }
+  ],
+  "s4": [
+   {
+    "id": "f6",
+    "t": 0.1,
+    "d": 1.95,
+    "r": 1.36,
+    "r2": null,
+    "text": "เรดหวดเต็มแรง... คริติคอล!",
+    "noSub": false
+   },
+   {
+    "id": "f7",
+    "t": 2.65,
+    "d": 2.51,
+    "r": 1.44,
+    "r2": null,
+    "text": "แย่แล้ว... แมนจะไม่ไหวแล้ว!",
+    "noSub": false
+   },
+   {
+    "id": "f8",
+    "t": 5.76,
+    "d": 1.87,
+    "r": 0.98,
+    "r2": null,
+    "text": "แมนปล่อย... ร่างที่สอง!",
+    "noSub": false
+   },
+   {
+    "id": "f9",
+    "t": 8.83,
+    "d": 1.75,
+    "r": 0.84,
+    "r2": null,
+    "text": "เลือดฟื้น แถมแรงขึ้นอีก!",
+    "noSub": false
+   },
+   {
+    "id": "f10",
+    "t": 11.18,
+    "d": 2.03,
+    "r": 1.26,
+    "r2": null,
+    "text": "เลือดเท่ากันเป๊ะ... ผลัดกันตี!",
+    "noSub": false
+   },
+   {
+    "id": "f11",
+    "t": 17.21,
+    "d": 2.53,
+    "r": 1.38,
+    "r2": null,
+    "text": "เรดจนมุม... เลยตะโกนขู่!",
+    "noSub": false
+   },
+   {
+    "id": "f12",
+    "t": 20.74,
+    "d": 3.16,
+    "r": 2.1,
+    "r2": null,
+    "text": "แมนกลัวจน... ตีเบาลงเฉย!",
+    "noSub": false
+   },
+   {
+    "id": "f13",
+    "t": 24.5,
+    "d": 2.41,
+    "r": 1.1,
+    "r2": 1.84,
+    "text": "เรดหวดมา... แมวเตือน หลบทัน!",
+    "noSub": false
+   }
+  ],
+  "s5": [
+   {
+    "id": "f14",
+    "t": 0.1,
+    "d": 1.76,
+    "r": 1.06,
+    "r2": null,
+    "text": "เรดอัดไฟ... คริติคอล!",
+    "noSub": false
+   },
+   {
+    "id": "f15",
+    "t": 4.66,
+    "d": 2.23,
+    "r": 1.52,
+    "r2": null,
+    "text": "เลือดใกล้หมด... ทั้งคู่!",
+    "noSub": false
+   },
+   {
+    "id": "f16",
+    "t": 7.49,
+    "d": 2.62,
+    "r": 1.38,
+    "r2": null,
+    "text": "แมนซัดหิน... เรดเหลือเลือดแค่เจ็ด!",
+    "noSub": false
+   },
+   {
+    "id": "f17",
+    "t": 10.71,
+    "d": 1.85,
+    "r": 0,
+    "r2": null,
+    "text": "แล้วแมวที่ดูไร้ค่า...",
+    "noSub": false
+   },
+   {
+    "id": "f18",
+    "t": 13.16,
+    "d": 1.79,
+    "r": 0.32,
+    "r2": 1.2,
+    "text": "ข่วนคริติคอล! เรดล้ม!",
+    "noSub": false
+   },
+   {
+    "id": "f19",
+    "t": 15.75,
+    "d": 0.88,
+    "r": 0,
+    "r2": null,
+    "text": "แมนชนะ!",
+    "noSub": true
+   }
+  ],
+  "s6": [
+   {
+    "id": "e1",
+    "t": 0.35,
+    "d": 2.73,
+    "r": 1.9,
+    "r2": null,
+    "text": "ตอนหน้าอยากให้โอมสุ่มได้อะไร คอมเมนต์มาเลย!",
+    "noSub": true
+   },
+   {
+    "id": "e2",
+    "t": 3.38,
+    "d": 3.38,
+    "r": 1.64,
+    "r2": 2.48,
+    "text": "ถ้าอยากมาอยู่ในนี้... ติดตามไว้เลย เดี๋ยวผมทำให้!",
+    "noSub": true
+   }
+  ]
+ },
+ "HITS": {
+  "s3": [
+   {
+    "t": 1.66,
+    "id": "R1.bat",
+    "r": 1,
+    "who": "red",
+    "kind": "bat",
+    "amt": -12,
+    "crit": false,
+    "man": 184,
+    "red": 221
+   },
+   {
+    "t": 3.68,
+    "id": "R1.bow",
+    "r": 1,
+    "who": "man",
+    "kind": "bow",
+    "amt": -9,
+    "crit": false,
+    "man": 184,
+    "red": 212
+   },
+   {
+    "t": 5.75,
+    "id": "R1.regen",
+    "r": 1,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 191,
+    "red": 212
+   },
+   {
+    "t": 8.88,
+    "id": "R2.fire",
+    "r": 2,
+    "who": "red",
+    "kind": "fire",
+    "amt": -26,
+    "crit": false,
+    "man": 165,
+    "red": 212
+   },
+   {
+    "t": 9.95,
+    "id": "R2.frog",
+    "r": 2,
+    "who": "red",
+    "kind": "frog",
+    "amt": -7,
+    "crit": false,
+    "man": 158,
+    "red": 212
+   },
+   {
+    "t": 10.23,
+    "id": "R2.rock",
+    "r": 2,
+    "who": "man",
+    "kind": "rock",
+    "amt": -11,
+    "crit": false,
+    "man": 158,
+    "red": 201
+   },
+   {
+    "t": 10.47,
+    "id": "R2.cat",
+    "r": 2,
+    "who": "man",
+    "kind": "cat",
+    "amt": -4,
+    "crit": false,
+    "man": 158,
+    "red": 197
+   },
+   {
+    "t": 10.67,
+    "id": "R2.regen",
+    "r": 2,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 165,
+    "red": 197
+   },
+   {
+    "t": 11.13,
+    "id": "R3.bat",
+    "r": 3,
+    "who": "red",
+    "kind": "bat",
+    "amt": -25,
+    "crit": true,
+    "man": 140,
+    "red": 197
+   },
+   {
+    "t": 11.43,
+    "id": "R3.bow",
+    "r": 3,
+    "who": "man",
+    "kind": "bow",
+    "amt": -10,
+    "crit": false,
+    "man": 140,
+    "red": 187
+   },
+   {
+    "t": 11.57,
+    "id": "R3.regen",
+    "r": 3,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 147,
+    "red": 187
+   },
+   {
+    "t": 11.83,
+    "id": "R4.fire",
+    "r": 4,
+    "who": "red",
+    "kind": "fire",
+    "amt": -28,
+    "crit": false,
+    "man": 119,
+    "red": 187
+   },
+   {
+    "t": 12.99,
+    "id": "R4.frog",
+    "r": 4,
+    "who": "red",
+    "kind": "frog",
+    "amt": -8,
+    "crit": false,
+    "man": 111,
+    "red": 187
+   },
+   {
+    "t": 13.77,
+    "id": "R4.rock",
+    "r": 4,
+    "who": "man",
+    "kind": "rock",
+    "amt": -11,
+    "crit": false,
+    "man": 111,
+    "red": 176
+   },
+   {
+    "t": 13.99,
+    "id": "R4.cat",
+    "r": 4,
+    "who": "man",
+    "kind": "cat",
+    "amt": -5,
+    "crit": false,
+    "man": 111,
+    "red": 171
+   },
+   {
+    "t": 14.11,
+    "id": "R4.regen",
+    "r": 4,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 118,
+    "red": 171
+   },
+   {
+    "t": 14.41,
+    "id": "R5.bat",
+    "r": 5,
+    "who": "red",
+    "kind": "bat",
+    "amt": -13,
+    "crit": false,
+    "man": 105,
+    "red": 171
+   },
+   {
+    "t": 14.73,
+    "id": "R5.bow",
+    "r": 5,
+    "who": "man",
+    "kind": "bow",
+    "amt": -8,
+    "crit": false,
+    "man": 105,
+    "red": 163
+   },
+   {
+    "t": 14.85,
+    "id": "R5.regen",
+    "r": 5,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 112,
+    "red": 163
+   },
+   {
+    "t": 15.15,
+    "id": "R6.fire",
+    "r": 6,
+    "who": "red",
+    "kind": "fire",
+    "amt": -25,
+    "crit": false,
+    "man": 87,
+    "red": 163
+   },
+   {
+    "t": 15.39,
+    "id": "R6.frog",
+    "r": 6,
+    "who": "red",
+    "kind": "frog",
+    "amt": -7,
+    "crit": false,
+    "man": 80,
+    "red": 163
+   },
+   {
+    "t": 15.69,
+    "id": "R6.rock",
+    "r": 6,
+    "who": "man",
+    "kind": "rock",
+    "amt": -11,
+    "crit": false,
+    "man": 80,
+    "red": 152
+   },
+   {
+    "t": 15.93,
+    "id": "R6.cat",
+    "r": 6,
+    "who": "man",
+    "kind": "cat",
+    "amt": -5,
+    "crit": false,
+    "man": 80,
+    "red": 147
+   },
+   {
+    "t": 16.09,
+    "id": "R6.regen",
+    "r": 6,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 87,
+    "red": 147
+   }
+  ],
+  "s4": [
+   {
+    "t": 1.58,
+    "id": "R7.bat",
+    "r": 7,
+    "who": "red",
+    "kind": "bat",
+    "amt": -25,
+    "crit": true,
+    "man": 62,
+    "red": 147
+   },
+   {
+    "t": 6.79,
+    "id": "R7.ult",
+    "r": 7,
+    "who": "man",
+    "kind": "ult",
+    "amt": 0,
+    "crit": false,
+    "man": 62,
+    "red": 147
+   },
+   {
+    "t": 8.93,
+    "id": "R7.awaken",
+    "r": 7,
+    "who": "man",
+    "kind": "awaken",
+    "amt": 78,
+    "crit": false,
+    "man": 140,
+    "red": 147
+   },
+   {
+    "t": 10.28,
+    "id": "R7.regen",
+    "r": 7,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 147,
+    "red": 147
+   },
+   {
+    "t": 13.41,
+    "id": "R8.fire",
+    "r": 8,
+    "who": "red",
+    "kind": "fire",
+    "amt": -23,
+    "crit": false,
+    "man": 124,
+    "red": 147
+   },
+   {
+    "t": 13.63,
+    "id": "R8.frog",
+    "r": 8,
+    "who": "red",
+    "kind": "frog",
+    "amt": -6,
+    "crit": false,
+    "man": 118,
+    "red": 147
+   },
+   {
+    "t": 13.93,
+    "id": "R8.rock",
+    "r": 8,
+    "who": "man",
+    "kind": "rock",
+    "amt": -15,
+    "crit": false,
+    "man": 118,
+    "red": 132
+   },
+   {
+    "t": 14.16,
+    "id": "R8.cat",
+    "r": 8,
+    "who": "man",
+    "kind": "cat",
+    "amt": -8,
+    "crit": false,
+    "man": 118,
+    "red": 124
+   },
+   {
+    "t": 14.29,
+    "id": "R8.regen",
+    "r": 8,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 125,
+    "red": 124
+   },
+   {
+    "t": 14.51,
+    "id": "R9.bat",
+    "r": 9,
+    "who": "red",
+    "kind": "bat",
+    "amt": -12,
+    "crit": false,
+    "man": 113,
+    "red": 124
+   },
+   {
+    "t": 14.83,
+    "id": "R9.bow",
+    "r": 9,
+    "who": "man",
+    "kind": "bow",
+    "amt": -13,
+    "crit": false,
+    "man": 113,
+    "red": 111
+   },
+   {
+    "t": 14.95,
+    "id": "R9.regen",
+    "r": 9,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 120,
+    "red": 111
+   },
+   {
+    "t": 15.26,
+    "id": "R10.fire",
+    "r": 10,
+    "who": "red",
+    "kind": "fire",
+    "amt": -28,
+    "crit": false,
+    "man": 92,
+    "red": 111
+   },
+   {
+    "t": 15.49,
+    "id": "R10.frog",
+    "r": 10,
+    "who": "red",
+    "kind": "frog",
+    "amt": -8,
+    "crit": false,
+    "man": 84,
+    "red": 111
+   },
+   {
+    "t": 15.81,
+    "id": "R10.rock",
+    "r": 10,
+    "who": "man",
+    "kind": "rock",
+    "amt": -15,
+    "crit": false,
+    "man": 84,
+    "red": 96
+   },
+   {
+    "t": 16.03,
+    "id": "R10.cat",
+    "r": 10,
+    "who": "man",
+    "kind": "cat",
+    "amt": -6,
+    "crit": false,
+    "man": 84,
+    "red": 90
+   },
+   {
+    "t": 16.16,
+    "id": "R10.regen",
+    "r": 10,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 91,
+    "red": 90
+   },
+   {
+    "t": 16.41,
+    "id": "R11.bat",
+    "r": 11,
+    "who": "red",
+    "kind": "bat",
+    "amt": -12,
+    "crit": false,
+    "man": 79,
+    "red": 90
+   },
+   {
+    "t": 16.77,
+    "id": "R11.bow",
+    "r": 11,
+    "who": "man",
+    "kind": "bow",
+    "amt": -12,
+    "crit": false,
+    "man": 79,
+    "red": 78
+   },
+   {
+    "t": 16.93,
+    "id": "R11.regen",
+    "r": 11,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 86,
+    "red": 78
+   },
+   {
+    "t": 18.97,
+    "id": "R12.ult",
+    "r": 12,
+    "who": "red",
+    "kind": "ult",
+    "amt": 0,
+    "crit": false,
+    "man": 86,
+    "red": 78
+   },
+   {
+    "t": 19.34,
+    "id": "R12.scared",
+    "r": 12,
+    "who": "man",
+    "kind": "scared",
+    "amt": 0,
+    "crit": false,
+    "man": 86,
+    "red": 78
+   },
+   {
+    "t": 23.7,
+    "id": "R12.rock",
+    "r": 12,
+    "who": "man",
+    "kind": "rock",
+    "amt": -12,
+    "crit": false,
+    "man": 86,
+    "red": 66
+   },
+   {
+    "t": 24.02,
+    "id": "R12.cat",
+    "r": 12,
+    "who": "man",
+    "kind": "cat",
+    "amt": -3,
+    "crit": false,
+    "man": 86,
+    "red": 63
+   },
+   {
+    "t": 24.22,
+    "id": "R12.regen",
+    "r": 12,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 93,
+    "red": 63
+   },
+   {
+    "t": 26.39,
+    "id": "R13.dodge",
+    "r": 13,
+    "who": "man",
+    "kind": "dodge",
+    "amt": 0,
+    "crit": false,
+    "man": 93,
+    "red": 63
+   },
+   {
+    "t": 27.53,
+    "id": "R13.bow",
+    "r": 13,
+    "who": "man",
+    "kind": "bow",
+    "amt": -8,
+    "crit": false,
+    "man": 93,
+    "red": 55
+   },
+   {
+    "t": 27.83,
+    "id": "R13.regen",
+    "r": 13,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 100,
+    "red": 55
+   }
+  ],
+  "s5": [
+   {
+    "t": 1.21,
+    "id": "R14.fire",
+    "r": 14,
+    "who": "red",
+    "kind": "fire",
+    "amt": -36,
+    "crit": true,
+    "man": 64,
+    "red": 55
+   },
+   {
+    "t": 2.21,
+    "id": "R14.frog",
+    "r": 14,
+    "who": "red",
+    "kind": "frog",
+    "amt": -7,
+    "crit": false,
+    "man": 57,
+    "red": 55
+   },
+   {
+    "t": 2.48,
+    "id": "R14.rock",
+    "r": 14,
+    "who": "man",
+    "kind": "rock",
+    "amt": -14,
+    "crit": false,
+    "man": 57,
+    "red": 41
+   },
+   {
+    "t": 2.72,
+    "id": "R14.cat",
+    "r": 14,
+    "who": "man",
+    "kind": "cat",
+    "amt": -7,
+    "crit": false,
+    "man": 57,
+    "red": 34
+   },
+   {
+    "t": 2.86,
+    "id": "R14.regen",
+    "r": 14,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 64,
+    "red": 34
+   },
+   {
+    "t": 3.11,
+    "id": "R15.bat",
+    "r": 15,
+    "who": "red",
+    "kind": "bat",
+    "amt": -12,
+    "crit": false,
+    "man": 52,
+    "red": 34
+   },
+   {
+    "t": 3.44,
+    "id": "R15.bow",
+    "r": 15,
+    "who": "man",
+    "kind": "bow",
+    "amt": -11,
+    "crit": false,
+    "man": 52,
+    "red": 23
+   },
+   {
+    "t": 3.58,
+    "id": "R15.regen",
+    "r": 15,
+    "who": "man",
+    "kind": "regen",
+    "amt": 7,
+    "crit": false,
+    "man": 59,
+    "red": 23
+   },
+   {
+    "t": 3.91,
+    "id": "R16.fire",
+    "r": 16,
+    "who": "red",
+    "kind": "fire",
+    "amt": -24,
+    "crit": false,
+    "man": 35,
+    "red": 23
+   },
+   {
+    "t": 4.24,
+    "id": "R16.frog",
+    "r": 16,
+    "who": "red",
+    "kind": "frog",
+    "amt": -8,
+    "crit": false,
+    "man": 27,
+    "red": 23
+   },
+   {
+    "t": 8.21,
+    "id": "R16.rock",
+    "r": 16,
+    "who": "man",
+    "kind": "rock",
+    "amt": -16,
+    "crit": false,
+    "man": 27,
+    "red": 7
+   },
+   {
+    "t": 13.28,
+    "id": "R16.cat",
+    "r": 16,
+    "who": "man",
+    "kind": "cat",
+    "amt": -14,
+    "crit": true,
+    "man": 27,
+    "red": 0
+   },
+   {
+    "t": 14.56,
+    "id": "R16.ko",
+    "r": 16,
+    "who": "red",
+    "kind": "ko",
+    "amt": 0,
+    "crit": false,
+    "man": 27,
+    "red": 0
+   }
+  ]
+ }
+}

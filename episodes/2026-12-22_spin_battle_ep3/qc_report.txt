@@ -1,0 +1,17 @@
+[PASS] resolution 9:16: 1080x1920
+[PASS] codec: h264 yuv420p
+[PASS] frame rate: 30.00 fps
+[PASS] duration: 116.37 s
+[PASS] audio format: aac 48000 Hz
+[PASS] loudness: -14.9 LUFS (target -14)
+[PASS] true peak: -1.5 dBTP (max -1.0)
+[PASS] silence gaps: none
+[PASS] no still/slideshow shots: none
+[PASS] black frames: none
+contact sheet: episodes/2026-12-22_spin_battle_ep3/qc_sheet.jpg  (check Ohm's face, hair, outfit in every frame)
+
+ตรวจเพิ่มเอง:
+[PASS] สแกนหาเฟรมเสีย (ก้อนดำ) ครบ 3,491 เฟรม: ไม่พบ
+[PASS] เลขเลือดบนจอเทียบผลสุ่มจริง 23 จังหวะ: ตรงทุกจังหวะ (จบที่ แมน 27 / เรด 0)
+[PASS] ภาพกับเสียงเอฟเฟกต์ 10 จังหวะใหญ่: เริ่มพร้อมกัน
+[PASS] เสียงพากย์ดังกว่าเพลงและเอฟเฟกต์ทุกประโยค: ต่ำสุด 4.8 dB, ค่ากลาง 8.6 dB
