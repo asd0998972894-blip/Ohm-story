@@ -131,14 +131,14 @@ export function createBurst(scene, { count = 120, seed = 7 } = {}) {
   const light = new THREE.PointLight(0xffffff, 0, 14, 1.5); scene.add(light);
   const c = new THREE.Color(), white = new THREE.Color(0xffffff);
   // t0 = when the burst fires; pos = THREE.Vector3 centre (feet); color = hex
-  function update(t, t0, pos, color = 0xffffff, scale = 1) {
+  function update(t, t0, pos, color = 0xffffff, scale = 1, glow = 1) {   // glow < 1 = softer flash (quick hits on white clothes)
     const a = t - t0, on = t0 != null && a >= 0 && a < 1.2;
     flash.visible = ring.visible = on;
     if (!on) { for (let i = 0; i < count; i++) P.hide(i); P.commit(); light.intensity = 0; return; }
     const f = clamp01(1 - a / 0.35);
-    flash.position.set(pos.x, pos.y + 3 * scale, pos.z); flash.scale.setScalar((3 + a * 14) * scale); flash.material.color.set(color).lerp(white, 0.5); flash.material.opacity = f * f;
+    flash.position.set(pos.x, pos.y + 3 * scale, pos.z); flash.scale.setScalar((3 + a * 14) * scale); flash.material.color.set(color).lerp(white, 0.5); flash.material.opacity = f * f * glow;
     ring.position.set(pos.x, pos.y + 0.08, pos.z); ring.scale.setScalar((0.5 + ease.out(clamp01(a / 0.7)) * 7) * scale); ring.material.color.set(color); ring.material.opacity = (1 - clamp01(a / 0.7)) * 0.9;
-    light.position.set(pos.x, pos.y + 3, pos.z + 1.5); light.color.set(color); light.intensity = f * 60;
+    light.position.set(pos.x, pos.y + 3, pos.z + 1.5); light.color.set(color); light.intensity = f * 60 * glow;
     for (let i = 0; i < count; i++) {
       const [dx, dy, dz, sp] = dirs[i], d = ease.out(clamp01(a / 0.9)) * 5 * sp * scale;
       c.set(color).lerp(white, i % 3 === 0 ? 0.7 : 0.1);

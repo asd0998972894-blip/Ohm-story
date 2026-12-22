@@ -1,0 +1,388 @@
+{
+ "seed": "7002c55fe971ffc5729ae6e2ea7fa632",
+ "trial": false,
+ "rolledAt": "2026-12-22T03:47:16.813Z",
+ "names": [
+  "นาบิ้ล",
+  "เรด"
+ ],
+ "fighters": [
+  {
+   "name": "นาบิ้ล",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "เอลฟ์",
+     "icon": "🧝",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ไก่",
+     "icon": "🐔",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 8,
+  "final": {
+   "นาบิ้ล": 0,
+   "เรด": 65
+  },
+  "maxHp": {
+   "นาบิ้ล": 145,
+   "เรด": 162
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 156
+   },
+   {
+    "t": "slip",
+    "who": "เรด"
+   },
+   {
+    "t": "skip",
+    "who": "เรด"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "นาบิ้ล"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "นาบิ้ล",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 144
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 33,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 112
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 104
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 138
+   },
+   {
+    "t": "slip",
+    "who": "เรด"
+   },
+   {
+    "t": "skip",
+    "who": "เรด"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 14,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 124
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 113
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 31,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 73
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 66
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 101
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 58
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "นาบิ้ล"
+   },
+   {
+    "t": "ult",
+    "who": "นาบิ้ล",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 36,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 65
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 36,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 22
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 15
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "dodge",
+    "who": "นาบิ้ล",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "slip",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "skip",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 34,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "นาบิ้ล"
+   }
+  ]
+ }
+}

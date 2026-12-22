@@ -23,11 +23,14 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 | `lib/rival.js` | **เรด** คู่แข่งประจำซีรีส์ "สุ่มสู้" (`createRival()`) ใช้ข้อต่อชื่อเดียวกับโอม ท่าใน `actions.js` จึงใช้กับเรดได้ทั้งหมด มีสีหน้าเพิ่มคือ `smirk` |
 | `lib/wheel.js` | **วงล้อสุ่ม 3D** 8 ช่อง (`createWheel`) มีภาษาไทย + อีโมจิ ช่องหายากสีทอง ไฟรอบวง และเข็มที่กระดิกเมื่อผ่านหมุด; วงทั้ง 5 ของซีรีส์อยู่ใน `BATTLE_WHEELS`; ใช้ `stopAngle()` + `spinAngle()` กำหนดว่าจะหยุดที่ช่องไหน |
 | `lib/forms.js` | **ชุดแปลงร่าง** (เพิ่มชิ้นส่วนอย่างเดียว ไม่แตะหน้า ผม หรือชุดของโอม): `dragonKit` (เขา ปีก หาง), `robotKit`, `createAura` (ไฟ/น้ำที่มือและเท้า), `bananaKit`, `hammerKit`, `phoenixKit`, `wolfKit`, `createBurst` (แฟลชตอนแปลงร่าง), `createOrb`, `createParticles` |
+| `lib/forms2.js` | ชุดแปลงร่างเพิ่ม: `goblinKit`, เอลฟ์, `batKit` (ไม้เบสบอล), ไก่, กบ, `bombCharm`, `createFireball`, `createBlast` (ระเบิด) ดูได้ที่ `shots/test_forms2.js` |
+| `lib/forms3.js` | ชุดแปลงร่าง EP2: `vampireKit`, `slimeKit`, `eagleKit`, `catKit`, `chairMesh`, ลม (`createSwirl`, `createTornado`), หยุดเวลา (`createClock`, `createBolt`), ดูดเลือด (`createDrain`) ดูได้ที่ `shots/test_forms3.js` |
 | `lib/arena.js` | ลานต่อสู้หินตอนพลบค่ำ สไตล์ Toon World (สร้างจาก `toonworld.js`) มีเสาและคบไฟ ป่าสน ภูเขา (`createArena`) ใช้ซ้ำทุกตอนของซีรีส์ |
 | `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma) |
 | `lib/stage.js` → `setViews()` | **แบ่งจอ**: เรนเดอร์หลายกล้องในเฟรมเดียว และขยับขนาดแต่ละช่องได้ทุกเฟรม |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `episodes/spin_battle_ep1/wheel_split.js` | สุ่มสู้ EP.1 ช่วงหมุนวงล้อ 5 วงแบบแบ่งจอ (ตัวอย่างการใช้ทุกอย่างข้างบนรวมกัน) |
+| `episodes/spin_battle_ep2/` | สุ่มสู้ EP.2 (กติกา v2 วงล้อกว้างตาม % ด้วย `weighted: true`): `beats.js` = เวลาทุกจังหวะ, `log.js` = บันทึกการต่อสู้, `wheel_split.js`, `fight.js` (มีหลอดเลือดและเลขดาเมจจากบันทึก) |
 | `shots/` | `test_wheel.js`, `test_forms.js` (ดูชุดแปลงร่างทั้งหมด) และตัวอย่างเดิม: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า); ฉาก Toon World: `test_toon_castle_night.js`, `test_toon_village_day.js`, `test_toon_street_day.js`, `test_toon_arena.js` |
 
 ## เขียนช็อตใหม่

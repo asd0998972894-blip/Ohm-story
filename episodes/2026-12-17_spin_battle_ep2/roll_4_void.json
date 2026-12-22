@@ -1,0 +1,671 @@
+{
+ "seed": "b0b6946cc97a1fff0735f1c494552050",
+ "trial": false,
+ "rolledAt": "2026-12-22T03:47:16.856Z",
+ "names": [
+  "นาบิ้ล",
+  "เรด"
+ ],
+ "fighters": [
+  {
+   "name": "นาบิ้ล",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โครงกระดูก",
+     "icon": "💀",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ดิน",
+     "icon": "🪨",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "หอก",
+     "icon": "🔱",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ร่างที่สอง",
+     "icon": "🌟",
+     "tier": "L",
+     "weight": 2,
+     "index": 9,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 15,
+  "final": {
+   "นาบิ้ล": 0,
+   "เรด": 26
+  },
+  "maxHp": {
+   "นาบิ้ล": 170,
+   "เรด": 136
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 158
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 133
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 11,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 147
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 145
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 122
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 118
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 134
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 114
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 12,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 122
+   },
+   {
+    "t": "block",
+    "who": "นาบิ้ล",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "wind",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 96
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 88
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 109
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 84
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 8,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 101
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 94
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 10,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 74
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 70
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 83
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 66
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 10,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 73
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 71
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 10,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 56
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 52
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ร่างที่สอง"
+   },
+   {
+    "t": "awaken",
+    "who": "เรด",
+    "heal": 54
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 104
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 27,
+    "el": "earth",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 44
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 38
+   },
+   {
+    "t": "ult",
+    "who": "นาบิ้ล",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 24
+   },
+   {
+    "t": "meteor_hit",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 43,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 61
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 59
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "เรด"
+   },
+   {
+    "t": "block",
+    "who": "นาบิ้ล",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "block",
+    "who": "นาบิ้ล",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 9,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 50
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 48
+   },
+   {
+    "t": "round",
+    "n": 13,
+    "first": "เรด"
+   },
+   {
+    "t": "dodge",
+    "who": "นาบิ้ล",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 38
+   },
+   {
+    "t": "round",
+    "n": 14,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 12,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 12
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 6
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 10,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 28
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 26
+   },
+   {
+    "t": "round",
+    "n": 15,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "นาบิ้ล"
+   }
+  ]
+ }
+}

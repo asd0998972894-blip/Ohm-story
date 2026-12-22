@@ -3,113 +3,13 @@
   "text": "[excited] นาบิ้ล คนดูของช่องนี้... ขอท้าสู้เรด!",
   "gen": "99MpxlCifjeklbhyTe1c"
  },
- "r1b": {
-  "text": "[excited] เรดได้... เอลฟ์!",
-  "gen": "yitOdO29ymZ9OPdnTfQx"
- },
- "r1c": {
-  "text": "[surprised] ส่วนนาบิ้ล... ก็อบลิน?",
-  "gen": "bAo5uCbHI8mdDllB2EAf"
- },
- "r2b": {
-  "text": "[excited] เรดได้... ไฟ!",
-  "gen": "YCwqDkGV7GXp69tZEEMO"
- },
- "r2c": {
-  "text": "[excited] ส่วนนาบิ้ล... ก็ไฟ!",
-  "gen": "aByVa2gqkUytiCAfgunR"
- },
- "r2d": {
-  "text": "[nervous] เดี๋ยวนะ... เอลฟ์ใช้ไฟแรงกว่านี่หว่า",
-  "gen": "zCW50qAyNW1NlNPwzqAy"
- },
- "r3b": {
-  "text": "[surprised] เรดได้... กล้วย?",
-  "gen": "jSuDqnHsPxVdxO3MBny9"
- },
  "r3c": {
   "text": "[excited] ส่วนนาบิ้ล... ไม้เบสบอล!",
   "gen": "im1Mb9CFGRJsH5jE4YH2"
  },
- "r4b": {
-  "text": "[laughs] เรดได้... ไก่!",
-  "gen": "wtoPOOQF1oMZxPrK6Z1D"
- },
- "r4c": {
-  "text": "[surprised] ส่วนนาบิ้ล... กบ?",
-  "gen": "kezaKXpivLlqGdX23kgn"
- },
  "r5a": {
   "text": "[dramatically] วงสุดท้าย... ท่าไม้ตาย!",
   "gen": "NYB5JO8LthyAdCLpMXiA"
- },
- "r5p": {
-  "text": "[shouting] การันตีของแรร์ทั้งคู่!",
-  "gen": "W9qZVBJ6e4YXqEErr4Ap"
- },
- "r5b": {
-  "text": "[excited] เรดได้... อุกกาบาต!",
-  "gen": "pAEgT4NtjjabzNdIDuBt"
- },
- "r5c": {
-  "text": "[excited] ส่วนนาบิ้ล... ระเบิดพลัง!",
-  "gen": "SI8ILBaDPCjBVE4zrhpf"
- },
- "f2": {
-  "text": "[excited] นาบิ้ลหวดกลับ... เต็ม ๆ!",
-  "gen": "jD7cmAXZpDiIplsXC6i9"
- },
- "f4": {
-  "text": "[nervous] แต่ไฟของเอลฟ์... แรงกว่า!",
-  "gen": "7W97MBgal3QJpissygQk"
- },
- "f5": {
-  "text": "[laughs] ไก่ก็จิกไม่หยุด!",
-  "gen": "RjU08UctcRSRx8s31eS1"
- },
- "f6": {
-  "text": "นาบิ้ลหวดอีกที... เรดหลบ!",
-  "gen": "iJuruQBzWsdjYPUlvfQS"
- },
- "f8": {
-  "text": "[laughs] นาบิ้ลเหยียบเปลือกกล้วย!",
-  "gen": "DWbtYvWSw3Qllnqzt314"
- },
- "f9": {
-  "text": "[excited] ลุกไม่ทัน... โดนไฟเต็ม ๆ!",
-  "gen": "NL28XDFFDslvANi16DSB"
- },
- "f10": {
-  "text": "[nervous] เลือดนาบิ้ล... เหลือนิดเดียว",
-  "gen": "3pdyBWtAGGja200VVAoB"
- },
- "f11": {
-  "text": "[shouting] ท่าไม้ตาย... ระเบิดพลัง!",
-  "gen": "V88znZng6UyHotFYQ7Iq"
- },
- "f12": {
-  "text": "[surprised] เรดกระเด็น... แต่ยังไม่ล้ม!",
-  "gen": "zQjthv1at5xwJGOEpAeU"
- },
- "f13": {
-  "text": "[laughs] แล้วนาบิ้ลก็... ลื่นกล้วยอีกรอบ!",
-  "gen": "wqLXHko1bLrF60bzRIbR"
- },
- "f14": {
-  "text": "[dramatically] ไฟลูกสุดท้าย... ตูม!",
-  "gen": "D9dCUF7vgHij1i9NPpDe"
- },
- "f15": {
-  "text": "[excited] เรดชนะ!",
-  "gen": "rRbUon0WBTwyyPkBY706"
- },
- "f16": {
-  "text": "[laughs] อุกกาบาตยังไม่ทันได้ใช้เลย!",
-  "gen": "OHsitlk2ZGCjw9D8HFoI"
- },
- "f17": {
-  "text": "[warmly] นาบิ้ลสู้สุดใจ... แต่แพ้กล้วย!",
-  "gen": "YoVc2K4oKpFMXj6KxRDR"
  },
  "h1": {
   "text": "[excited] สุ่มได้อะไร ต้องสู้ด้วยสิ่งนั้น!",
@@ -157,18 +57,104 @@
   "gen": "YXBc9QfkHLbXfDfJjrhv",
   "from": "EP1"
  },
- "f7": {
-  "text": "[mischievously] แล้วกล้วยที่ดูไร้ค่า...",
-  "dur": 2.56,
-  "gen": "Li6LNT9mu2yPA2G17owr",
-  "from": "EP1 f5"
+ "r1b": {
+  "text": "[laughs] เรดได้... สไลม์!",
+  "gen": "HROkVDnRqfc0iaog1zoQ"
  },
- "f1": {
-  "text": "[excited] เรดเปิดก่อน... ด้วยกล้วย!",
-  "gen": "xo3vsMmlHVhMSa7wMSeH"
+ "r1c": {
+  "text": "[excited] ส่วนนาบิ้ล... แวมไพร์!",
+  "gen": "admw11AQrO9pcY7IaiYV"
  },
- "f3": {
-  "text": "นาบิ้ลปล่อยไฟ... กบตวัดลิ้นซ้ำ!",
-  "gen": "VZvYJXrryBFfaQ6anr6I"
+ "r2b": {
+  "text": "[shouting] เรดได้... หยุดเวลา! ของตำนาน!",
+  "gen": "Dq3ByKnMBxOqJDwbT4kG"
+ },
+ "r2c": {
+  "text": "[nervous] ส่วนนาบิ้ล... ลม?",
+  "gen": "0P5BIYLAfFRgG7JXgMxI"
+ },
+ "r3b": {
+  "text": "[excited] เรดได้... ค้อนยักษ์!",
+  "gen": "P7VpPjzvwlLgHMJ9oHcB"
+ },
+ "r4b": {
+  "text": "[surprised] เรดได้... แมว?",
+  "gen": "ESVnGiceN3qQXhPFa47H"
+ },
+ "r4c": {
+  "text": "[excited] ส่วนนาบิ้ล... นกอินทรี!",
+  "gen": "1UVW9AsRm4wcApQdc7Zj"
+ },
+ "r5b": {
+  "text": "[excited] เรดได้... ระเบิดพลัง!",
+  "gen": "gTXPSeKSPNTOYyrjhgkV"
+ },
+ "r5c": {
+  "text": "[laughs] ส่วนนาบิ้ล... ปาเก้าอี้?",
+  "gen": "htlxDMrFXY04J45mwmCt"
+ },
+ "g1": {
+  "text": "[excited] นาบิ้ลเปิดก่อน... หวดเต็ม ๆ!",
+  "gen": "CBl1TnvKPgzgIiRLZhnr"
+ },
+ "g2": {
+  "text": "[dramatically] แต่เรด... หยุดเวลา!",
+  "gen": "zMnp5K8D7StT1dWbA8ug"
+ },
+ "g3": {
+  "text": "[nervous] นาบิ้ลขยับไม่ได้... โดนฟรีสองรอบ!",
+  "gen": "xT4ZryLgaFNJNxfYX0ig"
+ },
+ "g4": {
+  "text": "[excited] เวลาเดินต่อ... นกอินทรีโฉบเลย!",
+  "gen": "FsZQbqGhGiurfMpgxvRp"
+ },
+ "g5": {
+  "text": "[mischievously] แวมไพร์ดูดเลือด... สไลม์ก็งอกเลือด!",
+  "gen": "LF7HxuZ0Cr4BmWKuD1g4"
+ },
+ "g6": {
+  "text": "[nervous] สู้กันเป็นสิบรอบ... ยังไม่มีใครล้ม!",
+  "gen": "BTgA5CXEkz87pjZfXrLE"
+ },
+ "g7": {
+  "text": "[dramatically] เรดใช้ท่าไม้ตาย... ระเบิดพลัง!",
+  "gen": "gtnp1QO4JcGFq6w7XG7m"
+ },
+ "g8": {
+  "text": "[surprised] แต่นาบิ้ล... หลบได้!",
+  "gen": "SVpu2zxnN53VB7Zx8VGw"
+ },
+ "g9": {
+  "text": "[excited] ถึงตานาบิ้ลบ้าง... ปาเก้าอี้!",
+  "gen": "NR5t16UGuxvg036eeHvI"
+ },
+ "g10": {
+  "text": "[laughs] เก้าอี้ธรรมดา... แต่เข้าเต็มหัว!",
+  "gen": "DrZKpsqQgzA2mQekowvd"
+ },
+ "g11": {
+  "text": "[nervous] เลือดเรด... เหลือนิดเดียว!",
+  "gen": "avzx5qIzyjsuMV5kqhck"
+ },
+ "g12": {
+  "text": "[surprised] ลมซัดเข้าไป... เหลือเลือดแค่หนึ่ง!",
+  "gen": "Q09bcyPynxoRo1ri2tvL"
+ },
+ "g13": {
+  "text": "[shouting] แล้วนกอินทรี... ก็ปิดเกม!",
+  "gen": "BqtaJ6Bw7sYUVq2Tzw5Y"
+ },
+ "g14": {
+  "text": "[shouting] นาบิ้ลชนะ!",
+  "gen": "mYSJxN6uxGMFprdml9XJ"
+ },
+ "g15": {
+  "text": "[laughs] มีพลังระดับตำนาน... แต่แพ้คนปาเก้าอี้!",
+  "gen": "u4cKP1zB7GnLeQRA0jG3"
+ },
+ "r2d": {
+  "text": "[nervous] เดี๋ยวนะ... อันนี้โหดเกินไปแล้ว!",
+  "gen": "X35FGLg7ZmHAjYuZNOXZ"
  }
 }

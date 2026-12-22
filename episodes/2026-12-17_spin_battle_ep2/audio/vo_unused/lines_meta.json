@@ -1,0 +1,116 @@
+{
+ "r1b": {
+  "text": "[excited] เรดได้... เอลฟ์!",
+  "gen": "yitOdO29ymZ9OPdnTfQx"
+ },
+ "r1c": {
+  "text": "[surprised] ส่วนนาบิ้ล... ก็อบลิน?",
+  "gen": "bAo5uCbHI8mdDllB2EAf"
+ },
+ "r2b": {
+  "text": "[excited] เรดได้... ไฟ!",
+  "gen": "YCwqDkGV7GXp69tZEEMO"
+ },
+ "r2c": {
+  "text": "[excited] ส่วนนาบิ้ล... ก็ไฟ!",
+  "gen": "aByVa2gqkUytiCAfgunR"
+ },
+ "r2d": {
+  "text": "[nervous] เดี๋ยวนะ... เอลฟ์ใช้ไฟแรงกว่านี่หว่า",
+  "gen": "zCW50qAyNW1NlNPwzqAy"
+ },
+ "r3b": {
+  "text": "[surprised] เรดได้... กล้วย?",
+  "gen": "jSuDqnHsPxVdxO3MBny9"
+ },
+ "r4b": {
+  "text": "[laughs] เรดได้... ไก่!",
+  "gen": "wtoPOOQF1oMZxPrK6Z1D"
+ },
+ "r4c": {
+  "text": "[surprised] ส่วนนาบิ้ล... กบ?",
+  "gen": "kezaKXpivLlqGdX23kgn"
+ },
+ "r5p": {
+  "text": "[shouting] การันตีของแรร์ทั้งคู่!",
+  "gen": "W9qZVBJ6e4YXqEErr4Ap"
+ },
+ "r5b": {
+  "text": "[excited] เรดได้... อุกกาบาต!",
+  "gen": "pAEgT4NtjjabzNdIDuBt"
+ },
+ "r5c": {
+  "text": "[excited] ส่วนนาบิ้ล... ระเบิดพลัง!",
+  "gen": "SI8ILBaDPCjBVE4zrhpf"
+ },
+ "f2": {
+  "text": "[excited] นาบิ้ลหวดกลับ... เต็ม ๆ!",
+  "gen": "jD7cmAXZpDiIplsXC6i9"
+ },
+ "f4": {
+  "text": "[nervous] แต่ไฟของเอลฟ์... แรงกว่า!",
+  "gen": "7W97MBgal3QJpissygQk"
+ },
+ "f5": {
+  "text": "[laughs] ไก่ก็จิกไม่หยุด!",
+  "gen": "RjU08UctcRSRx8s31eS1"
+ },
+ "f6": {
+  "text": "นาบิ้ลหวดอีกที... เรดหลบ!",
+  "gen": "iJuruQBzWsdjYPUlvfQS"
+ },
+ "f8": {
+  "text": "[laughs] นาบิ้ลเหยียบเปลือกกล้วย!",
+  "gen": "DWbtYvWSw3Qllnqzt314"
+ },
+ "f9": {
+  "text": "[excited] ลุกไม่ทัน... โดนไฟเต็ม ๆ!",
+  "gen": "NL28XDFFDslvANi16DSB"
+ },
+ "f10": {
+  "text": "[nervous] เลือดนาบิ้ล... เหลือนิดเดียว",
+  "gen": "3pdyBWtAGGja200VVAoB"
+ },
+ "f11": {
+  "text": "[shouting] ท่าไม้ตาย... ระเบิดพลัง!",
+  "gen": "V88znZng6UyHotFYQ7Iq"
+ },
+ "f12": {
+  "text": "[surprised] เรดกระเด็น... แต่ยังไม่ล้ม!",
+  "gen": "zQjthv1at5xwJGOEpAeU"
+ },
+ "f13": {
+  "text": "[laughs] แล้วนาบิ้ลก็... ลื่นกล้วยอีกรอบ!",
+  "gen": "wqLXHko1bLrF60bzRIbR"
+ },
+ "f14": {
+  "text": "[dramatically] ไฟลูกสุดท้าย... ตูม!",
+  "gen": "D9dCUF7vgHij1i9NPpDe"
+ },
+ "f15": {
+  "text": "[excited] เรดชนะ!",
+  "gen": "rRbUon0WBTwyyPkBY706"
+ },
+ "f16": {
+  "text": "[laughs] อุกกาบาตยังไม่ทันได้ใช้เลย!",
+  "gen": "OHsitlk2ZGCjw9D8HFoI"
+ },
+ "f17": {
+  "text": "[warmly] นาบิ้ลสู้สุดใจ... แต่แพ้กล้วย!",
+  "gen": "YoVc2K4oKpFMXj6KxRDR"
+ },
+ "f7": {
+  "text": "[mischievously] แล้วกล้วยที่ดูไร้ค่า...",
+  "dur": 2.56,
+  "gen": "Li6LNT9mu2yPA2G17owr",
+  "from": "EP1 f5"
+ },
+ "f1": {
+  "text": "[excited] เรดเปิดก่อน... ด้วยกล้วย!",
+  "gen": "xo3vsMmlHVhMSa7wMSeH"
+ },
+ "f3": {
+  "text": "นาบิ้ลปล่อยไฟ... กบตวัดลิ้นซ้ำ!",
+  "gen": "VZvYJXrryBFfaQ6anr6I"
+ }
+}

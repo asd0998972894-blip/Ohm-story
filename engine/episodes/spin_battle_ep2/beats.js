@@ -1,52 +1,66 @@
 // Spin Battle EP2 (Nabil vs Red): every beat time in one place. Read by wheel_split.js, fight.js and audio/build_audio.py.
-// Results come from episodes/2026-12-17_spin_battle_ep2/roll.json (seed 4587db88cf2fd7d8c42582271b783ea9). Do not change them.
-export const ROLL = {                         // slot index in WHEELS_V2[k].slots
-  red:   [6, 0, 0, 0, 8],                     // elf, fire, banana, chicken, METEOR (pity)
-  nabil: [1, 0, 1, 3, 7],                     // goblin, fire, bat, frog, POWER BLAST (pity)
+import { LOG } from './log.js';
+export const ROLL = {                         // slot index in WHEELS_V2[k].slots (from roll.json)
+  red:   [2, 9, 5, 1, 7],                     // slime, TIME STOP (legendary), giant hammer, cat, power blast
+  nabil: [7, 2, 1, 5, 2],                     // VAMPIRE (rare), wind, bat, eagle, chair throw
 };
 // ---- wheel shot (seconds)
 export const W = {
-  splitIn: [5.25, 5.65], start: [5.7, 11.1, 19.1, 24.4, 30.6], release: [0.6, 0.6, 0.6, 0.6, 2.75],
-  red: [2.53, 2.45, 2.5, 3.63, 4.8], nabil: [4.3, 4.28, 4.03, 5.33, 6.8],
-  pity: 2.15, merge: 38.75, fight: 40.0, end: 41.3,
+  splitIn: [5.25, 5.65], start: [5.7, 12.4, 21.9, 27.5, 33.2], release: 0.6,
+  red: [3.25, 2.4, 2.32, 2.53, 3.05], nabil: [5.4, 8.3, 4.18, 4.25, 6.2],
+  merge: 40.9, fight: 42.1, end: 43.4,
 };
 // ---- fight shot (seconds)
 export const F = {
-  ban1: 1.45, bat1: 3.4, fireN1: [4.75, 5.1, 5.5], tongue1: 6.1, fireR1: [7.4, 8.5, 8.95], peck1: [10.1, 11.7],
-  bat2: 12.2, ban2: 12.85, fireN2: [13.1, 13.3, 13.55], tongue2: 13.8, fireR2: [13.95, 14.12, 14.35], peck2: [14.4, 14.85],
-  dodge: 16.35, ban3: 17.0, toss1: 17.7, land1: 18.4, slip1: 20.4, fall1: 21.6, fireR3: [22.1, 22.75, 23.1], peck3: [23.6, 24.3],
-  charge: 27.1, boom: 28.6, redLand: 30.7, ban4: 32.9, toss2: 33.1, land2: 33.6, slip2: 34.3, fall2: 35.25,
-  fireR4: [35.7, 36.8, 37.2], ko: 37.2, koLand: 38.4, win: 39.0, look: 40.6, bonk: 43.05, sit: 43.6, outro: 46.6, comment: 46.9, you: 49.9, follow: 51.3, end: 54.4,
+  bat1: 1.5, clock: 2.85, freeze: 3.5, bolt2: 5.0, cat2: 5.55, ham3: 6.45, resume: 7.7, dodge4: 8.15, eagle4: 8.9, dodge4b: 9.75, cat4: 10.2,
+  montA: [10.75, 18.0], wind12: 18.2, eagle12: 18.5, bombUp: 18.9, bombThrow: 21.45, boom: 21.95, land: 22.95, bat13: 23.45, ham13: 23.95,
+  chairUp: 24.3, chairThrow: 25.55, chair: 26.05, bolt14: 29.75, cat14: 30.0, montB: [30.2, 32.9], close: 33.0, windUp: 34.7, wind18: 36.15, diveUp: 37.2, ko: 38.75, koLand: 39.7,
+  win: 40.5, sit: 41.8, outro: 45.9, comment: 46.1, you: 49.1, follow: 50.5, end: 53.4,
 };
-// HP after every hit, straight from the battle log: [time, who was hit, damage, HP left]
-export const MAXHP = { nabil: 145, red: 162 };
-export const HITS = [
-  [F.ban1, 'nabil', 9, 136], [F.bat1, 'red', 12, 150],
-  [F.fireN1[2], 'red', 14, 136], [F.tongue1 + 0.15, 'red', 4, 132], [F.fireR1[2], 'nabil', 24, 112], [10.9, 'nabil', 8, 104],
-  [F.bat2, 'red', 11, 121], [F.ban2, 'nabil', 9, 95],
-  [F.fireN2[2], 'red', 14, 107], [F.tongue2 + 0.1, 'red', 5, 102], [F.fireR2[2], 'nabil', 23, 72], [14.6, 'nabil', 8, 64],
-  [F.ban3, 'nabil', 8, 56], [F.fireR3[2], 'nabil', 24, 32], [23.95, 'nabil', 7, 25],
-  [F.boom + 0.12, 'red', 36, 66], [F.ban4, 'nabil', 6, 19], [F.ko, 'nabil', 25, 0],
-];
+// attacks inside each round (times of every hit and dodge, in log order)
+const T = {
+  1: [F.bat1], 2: [F.bolt2, F.cat2], 3: [F.ham3], 4: [F.dodge4, F.eagle4, F.dodge4b, F.cat4],
+  5: [11.05, 11.6], 6: [12.2, 12.55, 13.05, 13.45], 7: [14.1, 14.6], 8: [15.1, 15.3, 15.55, 15.8], 9: [16.15, 16.5], 10: [16.85, 17.05, 17.25, 17.45], 11: [17.7, 17.95],
+  12: [F.wind12, F.eagle12, F.boom], 13: [F.bat13, F.ham13], 14: [F.chair, F.bolt14, F.cat14], 15: [30.45, 30.75], 16: [31.1, 31.3, 31.55, 31.75], 17: [32.15, 32.55], 18: [F.wind18, F.ko],
+};
+// round labels on screen (round number, start time)
+export const ROUNDS = [[1, 0.2], [2, 4.3], [3, 5.95], [4, 7.75], [5, 10.7], [6, 11.9], [7, 13.75], [8, 14.85], [9, 15.95], [10, 16.7], [11, 17.58], [12, 18.05], [13, 23.1], [14, 24.2], [15, 30.25], [16, 30.95], [17, 31.95], [18, 34.6]];
+export const MAXHP = { nabil: 196, red: 196 };
+// EV: every attack [{ t, r, who, to, kind, el, dmg, crit, dodged }]; HP: every HP change [{ t, who, d, hp }], computed from the log
+const KIND = { nabil: { weapon: 'bat', power: 'wind', pet: 'eagle', ult: 'chair' }, red: { weapon: 'hammer', power: 'bolt', pet: 'cat', ult: 'bomb' } };
+// a dodge entry only names who dodged; the attack that missed follows from the round (checked against roll.txt)
+const DODGED = { 4: ['bat', 'hammer'], 8: ['eagle'], 11: ['hammer'], 12: ['bomb'], 15: ['bat'] };
+export const EV = [], HP = [];
+{
+  const hp = { ...MAXHP };
+  LOG.forEach((round, i) => {
+    const r = i + 1, times = [...T[r]], dod = [...(DODGED[r] || [])]; let last = 0;
+    for (const [who, kind, a, b, left] of round) {
+      const other = who === 'nabil' ? 'red' : 'nabil';
+      if (KIND[who][kind] && a != null) { last = times.shift(); hp[other] = left; EV.push({ t: last, r, who, to: other, kind: KIND[who][kind], dmg: a, crit: !!b }); HP.push({ t: last, who: other, d: -a, hp: left, crit: !!b }); }
+      else if (kind === 'dodge') { last = times.shift(); EV.push({ t: last, r, who: other, to: who, kind: dod.shift(), dodged: true }); }
+      else if (kind === 'heal') { const v = Math.min(MAXHP[who], hp[who] + a), t = last + (b === 'regen' ? 0.22 : 0.1); if (v !== hp[who]) HP.push({ t, who, d: v - hp[who], hp: v, why: b }); hp[who] = v; }
+    }
+    if (times.length) throw new Error(`round ${r}: ${times.length} beats left over`);
+  });
+  HP.sort((x, y) => x.t - y.t);
+}
 const S = W.start;
 export const CUES = {
   wheel_split: [
-    { id: 'h0', t: 0.12, d: 3.14, text: 'นาบิ้ล คนดูของช่องนี้... ขอท้าสู้เรด!' },
-    { id: 'h1', t: 3.3, d: 2.17, text: 'สุ่มได้อะไร ต้องสู้ด้วยสิ่งนั้น!' },
-    { id: 'r1a', t: S[0], d: 1.43, text: 'วงแรก, เผ่า!', noSub: true }, { id: 'r1b', t: S[0] + 1.5, d: 1.6, text: 'เรดได้... เอลฟ์!' }, { id: 'r1c', t: S[0] + 3.2, d: 1.72, text: 'ส่วนนาบิ้ล... ก็อบลิน?' },
-    { id: 'r2a', t: S[1], d: 1.45, text: 'วงสอง, พลัง!', noSub: true }, { id: 'r2b', t: S[1] + 1.5, d: 1.54, text: 'เรดได้... ไฟ!' }, { id: 'r2c', t: S[1] + 3.1, d: 1.91, text: 'ส่วนนาบิ้ล... ก็ไฟ!' }, { id: 'r2d', t: S[1] + 5.1, d: 2.78, text: 'เดี๋ยวนะ... เอลฟ์ใช้ไฟแรงกว่านี่หว่า' },
-    { id: 'r3a', t: S[2], d: 1.35, text: 'วงสาม, อาวุธ!', noSub: true }, { id: 'r3b', t: S[2] + 1.4, d: 1.48, text: 'เรดได้... กล้วย?' }, { id: 'r3c', t: S[2] + 3.0, d: 1.96, text: 'ส่วนนาบิ้ล... ไม้เบสบอล!' },
-    { id: 'r4a', t: S[3], d: 1.59, text: 'วงสี่, คู่หู!', noSub: true }, { id: 'r4b', t: S[3] + 1.6, d: 2.53, text: 'เรดได้... ไก่!' }, { id: 'r4c', t: S[3] + 4.2, d: 1.57, text: 'ส่วนนาบิ้ล... กบ?' },
-    { id: 'r5a', t: S[4], d: 2.11, text: 'วงสุดท้าย... ท่าไม้ตาย!', noSub: true }, { id: 'r5p', t: S[4] + 2.15, d: 1.59, text: 'การันตีของแรร์ทั้งคู่!', noSub: true }, { id: 'r5b', t: S[4] + 3.8, d: 1.84, text: 'เรดได้... อุกกาบาต!' }, { id: 'r5c', t: S[4] + 5.7, d: 2.07, text: 'ส่วนนาบิ้ล... ระเบิดพลัง!' },
+    { id: 'h0', t: 0.12, d: 3.14, text: 'นาบิ้ล คนดูของช่องนี้... ขอท้าสู้เรด!' }, { id: 'h1', t: 3.3, d: 2.17, text: 'สุ่มได้อะไร ต้องสู้ด้วยสิ่งนั้น!' },
+    { id: 'r1a', t: S[0], d: 1.43, text: 'วงแรก, เผ่า!', noSub: true }, { id: 'r1b', t: S[0] + 1.45, d: 2.71, text: 'เรดได้... สไลม์!' }, { id: 'r1c', t: S[0] + 4.25, d: 2.02, text: 'ส่วนนาบิ้ล... แวมไพร์!' },
+    { id: 'r2a', t: S[1], d: 1.45, text: 'วงสอง, พลัง!', noSub: true }, { id: 'r2b', t: S[1] + 1.5, d: 2.86, text: 'เรดได้... หยุดเวลา! ของตำนาน!' }, { id: 'r2d', t: S[1] + 4.4, d: 2.5, text: 'เดี๋ยวนะ... อันนี้โหดเกินไปแล้ว!' }, { id: 'r2c', t: S[1] + 6.95, d: 1.92, text: 'ส่วนนาบิ้ล... ลม?' },
+    { id: 'r3a', t: S[2], d: 1.35, text: 'วงสาม, อาวุธ!', noSub: true }, { id: 'r3b', t: S[2] + 1.4, d: 1.67, text: 'เรดได้... ค้อนยักษ์!' }, { id: 'r3c', t: S[2] + 3.15, d: 1.96, text: 'ส่วนนาบิ้ล... ไม้เบสบอล!' },
+    { id: 'r4a', t: S[3], d: 1.59, text: 'วงสี่, คู่หู!', noSub: true }, { id: 'r4b', t: S[3] + 1.6, d: 1.56, text: 'เรดได้... แมว?' }, { id: 'r4c', t: S[3] + 3.25, d: 2.0, text: 'ส่วนนาบิ้ล... นกอินทรี!' },
+    { id: 'r5a', t: S[4], d: 2.11, text: 'วงสุดท้าย... ท่าไม้ตาย!', noSub: true }, { id: 'r5b', t: S[4] + 2.15, d: 1.83, text: 'เรดได้... ระเบิดพลัง!' }, { id: 'r5c', t: S[4] + 4.05, d: 2.82, text: 'ส่วนนาบิ้ล... ปาเก้าอี้?' },
     { id: 'r5e', t: W.fight, d: 0.64, text: 'สู้!', noSub: true },
   ],
   fight: [
-    { id: 'f1', t: 0.3, d: 1.81, text: 'เรดเปิดก่อน... ด้วยกล้วย!' }, { id: 'f2', t: 2.3, d: 1.87, text: 'นาบิ้ลหวดกลับ... เต็ม ๆ!' }, { id: 'f3', t: 4.5, d: 2.62, text: 'นาบิ้ลปล่อยไฟ... กบตวัดลิ้นซ้ำ!' },
-    { id: 'f4', t: 7.3, d: 2.32, text: 'แต่ไฟของเอลฟ์... แรงกว่า!' }, { id: 'f5', t: 9.8, d: 1.9, text: 'ไก่ก็จิกไม่หยุด!' }, { id: 'f6', t: 14.9, d: 2.0, text: 'นาบิ้ลหวดอีกที... เรดหลบ!' },
-    { id: 'f7', t: 17.1, d: 1.89, text: 'แล้วกล้วยที่ดูไร้ค่า...' }, { id: 'f8', t: 19.1, d: 2.26, text: 'นาบิ้ลเหยียบเปลือกกล้วย!' }, { id: 'f9', t: 22.0, d: 2.11, text: 'ลุกไม่ทัน... โดนไฟเต็ม ๆ!' },
-    { id: 'f10', t: 24.5, d: 2.42, text: 'เลือดนาบิ้ล... เหลือนิดเดียว' }, { id: 'f11', t: 27.1, d: 2.03, text: 'ท่าไม้ตาย... ระเบิดพลัง!', noSub: true }, { id: 'f12', t: 29.9, d: 1.81, text: 'เรดกระเด็น... แต่ยังไม่ล้ม!' },
-    { id: 'f13', t: 32.0, d: 3.32, text: 'แล้วนาบิ้ลก็... ลื่นกล้วยอีกรอบ!' }, { id: 'f14', t: 35.65, d: 2.02, text: 'ไฟลูกสุดท้าย... ตูม!' }, { id: 'f15', t: F.win, d: 0.94, text: 'เรดชนะ!', noSub: true },
-    { id: 'f16', t: 40.6, d: 2.79, text: 'อุกกาบาตยังไม่ทันได้ใช้เลย!' }, { id: 'f17', t: 43.7, d: 2.72, text: 'นาบิ้ลสู้สุดใจ... แต่แพ้กล้วย!' },
+    { id: 'g1', t: 0.22, d: 2.2, text: 'นาบิ้ลเปิดก่อน... หวดเต็ม ๆ!' }, { id: 'g2', t: 2.6, d: 1.57, text: 'แต่เรด... หยุดเวลา!' }, { id: 'g3', t: 4.4, d: 3.04, text: 'นาบิ้ลขยับไม่ได้... โดนฟรีสองรอบ!' }, { id: 'g4', t: 7.65, d: 2.44, text: 'เวลาเดินต่อ... นกอินทรีโฉบเลย!' },
+    { id: 'g5', t: 10.7, d: 3.25, text: 'แวมไพร์ดูดเลือด... สไลม์ก็งอกเลือด!' }, { id: 'g6', t: 14.3, d: 2.78, text: 'สู้กันเป็นสิบรอบ... ยังไม่มีใครล้ม!' }, { id: 'g7', t: 18.4, d: 2.71, text: 'เรดใช้ท่าไม้ตาย... ระเบิดพลัง!' }, { id: 'g8', t: 21.3, d: 1.66, text: 'แต่นาบิ้ล... หลบได้!' },
+    { id: 'g9', t: 24.15, d: 2.32, text: 'ถึงตานาบิ้ลบ้าง... ปาเก้าอี้!' }, { id: 'g10', t: 26.55, d: 3.38, text: 'เก้าอี้ธรรมดา... แต่เข้าเต็มหัว!' }, { id: 'g11', t: 32.45, d: 2.16, text: 'เลือดเรด... เหลือนิดเดียว!' }, { id: 'g12', t: 34.95, d: 2.2, text: 'ลมซัดเข้าไป... เหลือเลือดแค่หนึ่ง!' },
+    { id: 'g13', t: 37.4, d: 2.16, text: 'แล้วนกอินทรี... ก็ปิดเกม!' }, { id: 'g14', t: F.win, d: 1.08, text: 'นาบิ้ลชนะ!', noSub: true }, { id: 'g15', t: 41.9, d: 3.82, text: 'มีพลังระดับตำนาน... แต่แพ้คนปาเก้าอี้!' },
     { id: 'e1', t: F.comment, d: 2.73, text: 'ตอนหน้าอยากให้โอมสุ่มได้อะไร คอมเมนต์มาเลย!', noSub: true }, { id: 'e2', t: F.you, d: 3.38, text: 'ถ้าอยากมาอยู่ในนี้... ติดตามไว้เลย เดี๋ยวผมทำให้!', noSub: true },
   ],
 };

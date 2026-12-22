@@ -1,0 +1,873 @@
+{
+ "seed": "5f4b660ad1641e8bdb292b6329bbe6bd",
+ "trial": false,
+ "rolledAt": "2026-12-22T03:47:16.938Z",
+ "names": [
+  "นาบิ้ล",
+  "เรด"
+ ],
+ "fighters": [
+  {
+   "name": "นาบิ้ล",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "สไลม์",
+     "icon": "🟢",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ร่างที่สอง",
+     "icon": "🌟",
+     "tier": "L",
+     "weight": 2,
+     "index": 9,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "หุ่นยนต์",
+     "icon": "🤖",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ธนู",
+     "icon": "🏹",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 16,
+  "final": {
+   "นาบิ้ล": 0,
+   "เรด": 64
+  },
+  "maxHp": {
+   "นาบิ้ล": 196,
+   "เรด": 213
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 180
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 211
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 15,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 172
+   },
+   {
+    "t": "poisoned",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 162
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 195
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 191
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 153
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 147
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 189
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 138
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 15,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 130
+   },
+   {
+    "t": "poisoned",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 121
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 176
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 171
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 112
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 106
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 169
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 97
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 23,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 81
+   },
+   {
+    "t": "poisoned",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 71
+   },
+   {
+    "t": "ult",
+    "who": "นาบิ้ล",
+    "name": "ร่างที่สอง"
+   },
+   {
+    "t": "awaken",
+    "who": "นาบิ้ล",
+    "heal": 78
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 140
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 134
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 166
+   },
+   {
+    "t": "slip",
+    "who": "เรด"
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 125
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "skip",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 15,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 151
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 145
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 123
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 117
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 137
+   },
+   {
+    "t": "slip",
+    "who": "เรด"
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เรด"
+   },
+   {
+    "t": "skip",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 8,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 129
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 120
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 116
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 110
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 14,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 109
+   },
+   {
+    "t": "poisoned",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 98
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 8,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 102
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 95
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 89
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 13,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 83
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 91
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 74
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 14,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 13,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 68
+   },
+   {
+    "t": "poisoned",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 58
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 7,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 84
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 68
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 49
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 15,
+    "first": "เรด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "ult",
+    "dmg": 33,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 23
+   },
+   {
+    "t": "hit",
+    "who": "นาบิ้ล",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 64
+   },
+   {
+    "t": "poison",
+    "who": "นาบิ้ล",
+    "dmg": 9,
+    "hpLeft": 14
+   },
+   {
+    "t": "heal",
+    "who": "นาบิ้ล",
+    "amount": 7,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 16,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "power",
+    "dmg": 14,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 7
+   },
+   {
+    "t": "poisoned",
+    "who": "นาบิ้ล"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นาบิ้ล",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "นาบิ้ล"
+   }
+  ]
+ }
+}

@@ -79,7 +79,7 @@ function drawFace(g, W, H, expr, blink, C) {
 }
 
 export function createRival({ style = 'white' } = {}) {
-  const C = RED_STYLES[style] || RED_STYLES.white;
+  const C = { ...(RED_STYLES[style] || RED_STYLES.white) };   // own copy, so a form can recolour the skin
   const mat = (name, color, o) => matBase(`${style}-${name}`, color, o);
   const M = {
     skin: mat('r-skin', C.skin, { noise: 3, rough: 0.6 }), hair: mat('r-hair', C.hair, { noise: 12, rough: 0.6 }),
@@ -176,5 +176,5 @@ export function createRival({ style = 'white' } = {}) {
     }
     hips.position.y = 2.45 + (pose.hipsY || 0);
   }
-  return { root, joints, hands: { L: armL.hand, R: armR.hand }, setPose, setExpression, expressions: EXPRESSIONS, height: 6.2, name: 'red', style };
+  return { root, joints, hands: { L: armL.hand, R: armR.hand }, setPose, setExpression, expressions: EXPRESSIONS, height: 6.2, name: 'red', style, colors: C };
 }
