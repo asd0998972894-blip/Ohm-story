@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { THAI_FONT } from './hud.js';
 import { clamp01 } from './actions.js';
+import { drawWeightedFace, slotArc } from './wheel_face.js';
 
 const TAU = Math.PI * 2;
 
@@ -97,6 +98,13 @@ export function spinAngle(t, t0, t1, a0, a1) {
   return a0 + (a1 - a0) * (1 - Math.pow(1 - p, 3.6));
 }
 
+// v2 weighted wheels (faces with weighted: true, slots carry `weight`): slices are as wide as their odds.
+export function stopAngleWeighted(startAngle, slots, i, { turns = 4, land = 0 } = {}) {
+  const [a0, a1] = slotArc(slots, i), target = (a0 + a1) / 2 + land * (a1 - a0) / 2;
+  return target + Math.floor((startAngle - turns * TAU - target) / TAU) * TAU;
+}
+function weightedCanvas(f) { const c = document.createElement('canvas'); c.width = c.height = 1024; drawWeightedFace(c, f.slots, { font: THAI_FONT }); return c; }
+
 export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight = 4.2, rimColor = 0xffc94a } = {}) {
   const root = new THREE.Group();
   const gold = new THREE.MeshStandardMaterial({ color: rimColor, metalness: 0.85, roughness: 0.28 });
@@ -118,7 +126,7 @@ export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight =
   const spin = new THREE.Group(); flip.add(spin);
   const back = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.3, 64), darkMetal);
   back.rotation.x = Math.PI / 2; back.castShadow = true; spin.add(back);
-  const faceTextures = faces.map((f) => { const tx = new THREE.CanvasTexture(drawWheelFace(f.slots, PALETTES[f.key] || undefined)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx; });
+  const faceTextures = faces.map((f) => { const tx = new THREE.CanvasTexture(f.weighted ? weightedCanvas(f) : drawWheelFace(f.slots, PALETTES[f.key] || undefined)); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 8; return tx; });
   const faceMat = new THREE.MeshStandardMaterial({ map: faceTextures[0], roughness: 0.42, metalness: 0.05, emissive: 0xffffff, emissiveMap: faceTextures[0], emissiveIntensity: 0.22 });
   const face = new THREE.Mesh(new THREE.CircleGeometry(R * 0.985, 96), faceMat); face.position.z = 0.16; spin.add(face);
   // back side shows the same face mirrored (visible during the flip)
@@ -177,7 +185,12 @@ export function createWheel({ radius = 2.6, faces = BATTLE_WHEELS, standHeight =
       const flash = 0.25 + 0.75 * (Math.sin(t * 22) > 0 ? 1 : 0);
       bulbs[i].emissiveIntensity = (1 - win) * (0.4 + chase * 1.6) + win * flash * 2.6;
     }
-    if (winner >= 0) glow.rotation.z = -winner * wedge;
+    const wf = faces[curFace];
+    if (winner >= 0 && wf.weighted) {                       // glow slice exactly as wide as the slot
+      const [g0, g1] = slotArc(wf.slots, winner), key = curFace + ':' + winner;
+      if (glow.userData.key !== key) { glow.userData.key = key; glow.geometry.dispose(); glow.geometry = new THREE.CircleGeometry(R * 0.97, 24, Math.PI / 2 - (g1 - g0) / 2, g1 - g0); }
+      glow.rotation.z = -(g0 + g1) / 2;
+    } else if (winner >= 0) glow.rotation.z = -winner * wedge;
     glowMat.opacity = win * (0.16 + 0.1 * Math.sin(t * 14));
     winLight.intensity = win * 14;
   }

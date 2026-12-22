@@ -1,0 +1,566 @@
+{
+ "seed": "923416b58349db704434efc83bcfa128",
+ "trial": false,
+ "rolledAt": "2026-12-22T14:20:26.730Z",
+ "names": [
+  "sundaysunthai",
+  "เรด"
+ ],
+ "fighters": [
+  {
+   "name": "sundaysunthai",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ธนู",
+     "icon": "🏹",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ไก่",
+     "icon": "🐔",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 12,
+  "final": {
+   "sundaysunthai": 0,
+   "เรด": 60
+  },
+  "maxHp": {
+   "sundaysunthai": 145,
+   "เรด": 170
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 163
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 138
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 9,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 154
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 152
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "power",
+    "dmg": 14,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 124
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 117
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 143
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 105
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "sundaysunthai",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 141
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "power",
+    "dmg": 16,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 89
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 83
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 133
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 75
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 9,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 124
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 122
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "power",
+    "dmg": 15,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 60
+   },
+   {
+    "t": "dodge",
+    "who": "sundaysunthai",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 116
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 53
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "ult",
+    "who": "sundaysunthai",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 26,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 90
+   },
+   {
+    "t": "dodge",
+    "who": "sundaysunthai",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 47
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 81
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 38
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "sundaysunthai",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 79
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "power",
+    "dmg": 17,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 21
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 12
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 72
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 5
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "sundaysunthai"
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 10,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 62
+   },
+   {
+    "t": "hit",
+    "who": "sundaysunthai",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 60
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "sundaysunthai",
+    "kind": "ult",
+    "dmg": 37,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "sundaysunthai"
+   }
+  ]
+ }
+}
