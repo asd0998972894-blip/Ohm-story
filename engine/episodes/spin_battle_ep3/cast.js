@@ -1,6 +1,7 @@
 // Spin Battle EP3: the arena, แมน, เรด, everything the wheels gave them, and place(): puts one frame together.
 // Every scene of the episode uses this, so faces, outfits, forms and light stay the same from cut to cut.
 import * as THREE from 'three';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { createArena, ARENA_TOP } from '../../lib/arena.js';
 import { createRival } from '../../lib/rival.js';
 import { createViewer, VIEWER_ACCENTS } from '../../lib/viewer.js';
@@ -51,7 +52,17 @@ export function setLight(lights, stage, kind) {
   lights.fill.color.set(0x6a5a8a); lights.fill.intensity = L.fill; stage.renderer.toneMappingExposure = 1.1;
 }
 
+// A light that touches a surface makes one endlessly bright pixel, and the glow step then paints a big black block over that frame.
+// This step runs just before the glow: it caps such a pixel (or swaps a broken one for its neighbour); normal pixels pass through unchanged.
+export function guardGlow(stage) {
+  const pass = new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; bool bad(vec3 c){ return any(isnan(c)) || any(isinf(c)); }
+      void main(){ vec4 c = texture2D(tDiffuse, vUv); if (bad(c.rgb)) { c = texture2D(tDiffuse, vUv + vec2(0.003, 0.0)); if (bad(c.rgb)) c = texture2D(tDiffuse, vUv - vec2(0.0, 0.003)); if (bad(c.rgb)) c = vec4(0.0, 0.0, 0.0, 1.0); } c.rgb = min(c.rgb, vec3(60.0)); gl_FragColor = c; }` });
+  stage.composer.insertPass(pass, stage.composer.passes.indexOf(stage.bloomPass));
+}
+
 export function createCast({ scene, stage, lights }, { light = 'fight', spikes = [], seed = 3 } = {}) {
+  guardGlow(stage);
   const arena = createArena(scene); setLight(lights, stage, light);
   const man = createViewer({ name: '@แมน', accent: GREEN }), red = createRival();
   for (const f of [man, red]) { f.root.rotation.order = 'YXZ'; scene.add(f.root); }

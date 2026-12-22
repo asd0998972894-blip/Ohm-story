@@ -37,6 +37,7 @@ export default {
     let expr = 'happy';
     if (part2) { x = lerp(7.6, 2.0, w2); ry = lerp(-Math.PI / 2, -Math.PI + 0.1, ease.inOut(clamp01((w2 - 0.75) / 0.25))); walking = w2 < 1 ? 1 - ease.inOut(clamp01((w2 - 0.85) / 0.15)) : 0; pose = mixPose(mixPose(A.POSES.relaxed, SHOW, env(t, step[1] - 0.1, step[1] + 0.15, promise - 0.3, promise - 0.05)), POINT, env(t, promise - 0.2, promise + 0.05, 99, 100)); }
     ohm.root.position.set(x, TOP, 4.8); ohm.root.rotation.y = ry; ohm.setPose(A.addPose(mixPose(pose, A.walk(t, { speed: 1.5 }), walking), A.idle(t + 0.7))); ohm.setExpression(expr, A.isBlinking(t, 3)); cast.pool.off();
+    cast.pool.set(0, part2 ? V(2.4, 8, -3) : V(0, 8.5, -4), 0xfff0ea, part2 ? 24 : 29, 24);      // soft light on the faces, so the skin keeps its real colour against the sunset
     const dark = part2 ? ease.out(clamp01((t - next) / 0.2)) : 0; stage.renderer.toneMappingExposure = 1.1 - 0.26 * dark; ghost.set(t, { k: part2 ? clamp01((t - next - 0.05) / 0.3) : 0, light: dark });
     // camera
     const q = clamp01(t / next), q2 = clamp01((t - next) / (LEN.s6 - next)), wide = ease.inOut(clamp01((t - step[0]) / (step[1] - step[0])));

@@ -78,7 +78,7 @@ const beats = [
   { t: T0('f13') - 0.08, man: [0, 14], red: [0, -4], ...big, cam: one([3.6, 1.8, 11], 'red', 10.5, { p2: [3.2, 1.7, 12], h2: 8.8, y: 3.8 }),
     act(t, { R, M }) { R.adv = (t - 24.4) * 8.2; R.pose = run(t, 2.2); R.rage = 1; R.swing = 1; R.u = 0; R.pose.torso = [0.25, -0.5, 0]; } },
   // 16 the cat shouts a warning
-  { t: REV('f13') - 0.08, man: [0, 14], red: [0, 4], ...big, cam: one([5.6, 1.5, 4.6], () => [3.2, 1.5, 10.6], 5.6, { p2: [5.0, 1.4, 5.6], h2: 4.9 }),
+  { t: REV('f13') - 0.08, man: [0, 14], red: [0, 4], ...big, cam: one([5.6, 1.6, 4.4], () => [3.2, 2.0, 10.6], 6.2, { p2: [5.0, 1.5, 5.4], h2: 5.7 }),
     act(t, { M, R, K, G }) { R.show = false; R.smoke = 0; G.k = 0; const a = t - REV('f13'), hop = Math.abs(Math.sin(Math.max(0, a) * 9)) * 0.55 * clamp01(a / 0.05); K.at = [3.2, hop, 10.6]; K.ry = 2.75; K.set = { sit: 0.25, alert: 1, yawn: 0, claw: 0, look: [-0.12, 0, Math.sin(t * 24) * 0.06], blink: false }; K.shout = 1; M.pose = PO.tremble; M.expr = 'scared'; M.tag = 0; } },
   // 17 dodged! the bat hits the pillar
   { t: REV2('f13') - 0.2, man: [0, 14.1], red: [0, 12.2], ...big, dash: 5, cam: two([12.6, 4.6, 7.2], [12.0, 4.2, 7.8], { fill: 0.44, y: 4.2, a: [-1.2, 15.8], b: [-2.6, 10.6] }),

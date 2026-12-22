@@ -85,7 +85,7 @@ export default makeFight('s5', {
     // the giant fireball: grows over เรด's hands, flies, bursts on แมน
     const { M, R, b } = S, top = V(R.x, TOP + 10.6, R.z), g = ease.out(clamp01(t / 0.7)), p = clamp01((t - thrown - 0.06) / (boom - thrown - 0.06)), hit = V(0, TOP + 5.2, 4), burst = clamp01((t - boom) / 0.18);
     const pos = top.clone().lerp(hit, ease.in(p) * 0.4 + p * 0.6), r = t < boom ? 0.4 + 2.5 * g + Math.sin(t * 30) * 0.05 : 2.9 + burst * 2.6; extra.ball.set(t, pos, t < boom + 0.18 ? r : 0, t < boom ? 1 : 1 - burst, p > 0 ? V(0, -2, 9) : V());
-    if (t < boom + 0.6) pool.set(0, t < boom ? pos.clone().add(V(2, -2, 2)) : hit.clone().add(V(3, 1, 3)), 0xff7a2a, t < boom ? 50 * g : 120 * (1 - clamp01((t - boom) / 0.6)), 26);
+    if (t < boom + 0.6) pool.set(0, t < boom ? pos.clone().add(V(4.5, -1, -1)) : hit.clone().add(V(3, 1, 3)), 0xff7a2a, t < boom ? 50 * g : 120 * (1 - clamp01((t - boom) / 0.6)), 26);
     // the cat held up by แมน: both palms under its arms
     if (M.liftCat) { const L = F2.palm(cast.man, 'L'), Rr = F2.palm(cast.man, 'R'), c = cast.kit.cat.group, m = L.add(Rr).multiplyScalar(0.5); c.position.set(m.x, m.y - 0.55 + Math.sin(t * 6) * 0.05, m.z - 0.15); c.rotation.set(0, Math.PI, Math.sin(t * 3.2) * 0.1, 'YXZ'); c.scale.setScalar(1.18 * M.liftCat); }
     extra.confetti.update(t, win, V(0, TOP, 4)); if (t > win - 0.2) pool.set(0, V(0, 6, -3), 0xffe0a0, 30, 18);
