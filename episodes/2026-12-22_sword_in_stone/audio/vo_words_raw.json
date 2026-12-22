@@ -1,0 +1,4028 @@
+{
+"s01a": {
+"text": "[dramatically] ดาบเล่มนี้... ร้อยปีแล้ว ไม่มีใครดึงออก!",
+"dur": 4.16,
+"words": [
+{
+"text": "[dramatically]",
+"type": "word",
+"start": 0,
+"end": 0.2
+},
+{
+"text": "ดา",
+"type": "word",
+"start": 0.24,
+"end": 0.48
+},
+{
+"text": "บ",
+"type": "word",
+"start": 0.48,
+"end": 0.56
+},
+{
+"text": "เล่",
+"type": "word",
+"start": 0.56,
+"end": 0.72
+},
+{
+"text": "ม",
+"type": "word",
+"start": 0.72,
+"end": 0.8
+},
+{
+"text": "นี้...",
+"type": "word",
+"start": 0.8,
+"end": 1.36
+},
+{
+"text": "ร้",
+"type": "word",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.76,
+"end": 1.84
+},
+{
+"text": "ย",
+"type": "word",
+"start": 1.84,
+"end": 1.92
+},
+{
+"text": "ปี",
+"type": "word",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "แล้",
+"type": "word",
+"start": 2.08,
+"end": 2.32
+},
+{
+"text": "ว",
+"type": "word",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "ไม่",
+"type": "word",
+"start": 2.72,
+"end": 2.88
+},
+{
+"text": "มี",
+"type": "word",
+"start": 2.88,
+"end": 3.04
+},
+{
+"text": "ใค",
+"type": "word",
+"start": 3.04,
+"end": 3.2
+},
+{
+"text": "ร",
+"type": "word",
+"start": 3.2,
+"end": 3.28
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.44,
+"end": 3.52
+},
+{
+"text": "อ",
+"type": "word",
+"start": 3.52,
+"end": 3.627
+},
+{
+"text": "อ",
+"type": "word",
+"start": 3.627,
+"end": 3.733
+},
+{
+"text": "ก!",
+"type": "word",
+"start": 3.733,
+"end": 4.16
+}
+]
+},
+"s01b": {
+"text": "[excited] แต่พอโอมดึง... หลุดเฉยเลย!",
+"dur": 2.64,
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.114
+},
+{
+"text": "แต่",
+"type": "word",
+"start": 0.137,
+"end": 0.24
+},
+{
+"text": "พ",
+"type": "word",
+"start": 0.24,
+"end": 0.32
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.32,
+"end": 0.4
+},
+{
+"text": "โอ",
+"type": "word",
+"start": 0.4,
+"end": 0.6
+},
+{
+"text": "ม",
+"type": "word",
+"start": 0.6,
+"end": 0.72
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 0.72,
+"end": 0.92
+},
+{
+"text": "ง...",
+"type": "word",
+"start": 0.92,
+"end": 1.2
+},
+{
+"text": "ห",
+"type": "word",
+"start": 1.36,
+"end": 1.4
+},
+{
+"text": "ลุ",
+"type": "word",
+"start": 1.4,
+"end": 1.52
+},
+{
+"text": "ด",
+"type": "word",
+"start": 1.52,
+"end": 1.6
+},
+{
+"text": "เฉ",
+"type": "word",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "ย",
+"type": "word",
+"start": 1.76,
+"end": 1.92
+},
+{
+"text": "เล",
+"type": "word",
+"start": 1.92,
+"end": 2.133
+},
+{
+"text": "ย!",
+"type": "word",
+"start": 2.133,
+"end": 2.64
+}
+]
+},
+"s01c": {
+"text": "[nervous] แล้วทั้งเมือง... ก็วิ่งหนีตาย!",
+"dur": 3.2,
+"words": [
+{
+"text": "[nervous]",
+"type": "word",
+"start": 0,
+"end": 0.26
+},
+{
+"text": "แล้",
+"type": "word",
+"start": 0.32,
+"end": 0.56
+},
+{
+"text": "ว",
+"type": "word",
+"start": 0.56,
+"end": 0.64
+},
+{
+"text": "ทั้",
+"type": "word",
+"start": 0.64,
+"end": 0.827
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.827,
+"end": 0.88
+},
+{
+"text": "เมื",
+"type": "word",
+"start": 0.88,
+"end": 1.067
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.067,
+"end": 1.173
+},
+{
+"text": "ง...",
+"type": "word",
+"start": 1.173,
+"end": 1.52
+},
+{
+"text": "ก็",
+"type": "word",
+"start": 1.76,
+"end": 1.92
+},
+{
+"text": "วิ่",
+"type": "word",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.08,
+"end": 2.16
+},
+{
+"text": "ห",
+"type": "word",
+"start": 2.16,
+"end": 2.2
+},
+{
+"text": "นี",
+"type": "word",
+"start": 2.2,
+"end": 2.4
+},
+{
+"text": "ตา",
+"type": "word",
+"start": 2.4,
+"end": 2.667
+},
+{
+"text": "ย!",
+"type": "word",
+"start": 2.667,
+"end": 3.2
+}
+]
+},
+"s02a": {
+"text": "ย้อนไปเมื่อเช้า... โอมเดินผ่านเมืองนี้พอดี",
+"dur": 3.92,
+"words": [
+{
+"text": "ย้",
+"type": "word",
+"start": 0,
+"end": 0.213
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.213,
+"end": 0.267
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.267,
+"end": 0.32
+},
+{
+"text": "ไป",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "เมื่",
+"type": "word",
+"start": 0.48,
+"end": 0.6
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.6,
+"end": 0.64
+},
+{
+"text": "เช้า...",
+"type": "word",
+"start": 0.64,
+"end": 1.76
+},
+{
+"text": "โอ",
+"type": "word",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "ม",
+"type": "word",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "เดิ",
+"type": "word",
+"start": 2.4,
+"end": 2.56
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.56,
+"end": 2.64
+},
+{
+"text": "ผ่า",
+"type": "word",
+"start": 2.64,
+"end": 2.827
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.827,
+"end": 2.88
+},
+{
+"text": "เมื",
+"type": "word",
+"start": 2.88,
+"end": 3.013
+},
+{
+"text": "อ",
+"type": "word",
+"start": 3.013,
+"end": 3.067
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.067,
+"end": 3.12
+},
+{
+"text": "นี้",
+"type": "word",
+"start": 3.12,
+"end": 3.28
+},
+{
+"text": "พ",
+"type": "word",
+"start": 3.28,
+"end": 3.36
+},
+{
+"text": "อ",
+"type": "word",
+"start": 3.36,
+"end": 3.44
+},
+{
+"text": "ดี",
+"type": "word",
+"start": 3.44,
+"end": 4
+}
+]
+},
+"s02b": {
+"text": "กลางเมืองมีเนินหิน... ปักดาบอยู่เล่มนึง",
+"dur": 3.76,
+"words": [
+{
+"text": "ก",
+"type": "word",
+"start": 0,
+"end": 0.2
+},
+{
+"text": "ลา",
+"type": "word",
+"start": 0.2,
+"end": 0.28
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.28,
+"end": 0.32
+},
+{
+"text": "เมื",
+"type": "word",
+"start": 0.32,
+"end": 0.533
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.533,
+"end": 0.667
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.667,
+"end": 0.8
+},
+{
+"text": "มี",
+"type": "word",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "เนิ",
+"type": "word",
+"start": 0.96,
+"end": 1.24
+},
+{
+"text": "น",
+"type": "word",
+"start": 1.24,
+"end": 1.36
+},
+{
+"text": "หิ",
+"type": "word",
+"start": 1.36,
+"end": 1.66
+},
+{
+"text": "น...",
+"type": "word",
+"start": 1.66,
+"end": 2.16
+},
+{
+"text": "ปั",
+"type": "word",
+"start": 2.32,
+"end": 2.5
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.5,
+"end": 2.56
+},
+{
+"text": "ดา",
+"type": "word",
+"start": 2.56,
+"end": 2.72
+},
+{
+"text": "บ",
+"type": "word",
+"start": 2.72,
+"end": 2.8
+},
+{
+"text": "อ",
+"type": "word",
+"start": 2.8,
+"end": 2.84
+},
+{
+"text": "ยู่",
+"type": "word",
+"start": 2.84,
+"end": 2.96
+},
+{
+"text": "เล่",
+"type": "word",
+"start": 2.96,
+"end": 3.12
+},
+{
+"text": "ม",
+"type": "word",
+"start": 3.12,
+"end": 3.2
+},
+{
+"text": "นึ",
+"type": "word",
+"start": 3.2,
+"end": 3.4
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.4,
+"end": 3.84
+}
+]
+},
+"s02c": {
+"text": "[excited] เขาว่ากันว่า ใครดึงออก... ได้เป็นราชา!",
+"dur": 3.44,
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "เขา",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "ว่า",
+"type": "word",
+"start": 0.24,
+"end": 0.48
+},
+{
+"text": "กั",
+"type": "word",
+"start": 0.48,
+"end": 0.6
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.6,
+"end": 0.64
+},
+{
+"text": "ว่า",
+"type": "word",
+"start": 0.64,
+"end": 0.88
+},
+{
+"text": "ใค",
+"type": "word",
+"start": 1.2,
+"end": 1.36
+},
+{
+"text": "ร",
+"type": "word",
+"start": 1.36,
+"end": 1.44
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 1.44,
+"end": 1.6
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.68,
+"end": 1.76
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.76,
+"end": 1.84
+},
+{
+"text": "ก...",
+"type": "word",
+"start": 1.84,
+"end": 2.04
+},
+{
+"text": "ได้",
+"type": "word",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "เป็",
+"type": "word",
+"start": 2.32,
+"end": 2.44
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.44,
+"end": 2.48
+},
+{
+"text": "รา",
+"type": "word",
+"start": 2.48,
+"end": 2.72
+},
+{
+"text": "ชา!",
+"type": "word",
+"start": 2.72,
+"end": 3.28
+}
+]
+},
+"s02d": {
+"text": "คนเลยแห่กันมาดึง... ทุกวัน",
+"dur": 2.72,
+"words": [
+{
+"text": "ค",
+"type": "word",
+"start": 0,
+"end": 0.18
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.18,
+"end": 0.24
+},
+{
+"text": "เล",
+"type": "word",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "แห่",
+"type": "word",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "กั",
+"type": "word",
+"start": 0.8,
+"end": 0.92
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.92,
+"end": 0.96
+},
+{
+"text": "มา",
+"type": "word",
+"start": 0.96,
+"end": 1.12
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 1.12,
+"end": 1.32
+},
+{
+"text": "ง...",
+"type": "word",
+"start": 1.32,
+"end": 1.84
+},
+{
+"text": "ทุ",
+"type": "word",
+"start": 1.88,
+"end": 2.08
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.08,
+"end": 2.16
+},
+{
+"text": "วั",
+"type": "word",
+"start": 2.16,
+"end": 2.36
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.36,
+"end": 2.8
+}
+]
+},
+"s03a": {
+"text": "อัศวินดึง... ไม่ขยับ",
+"dur": 2.56,
+"words": [
+{
+"text": "อั",
+"type": "word",
+"start": 0,
+"end": 0.16
+},
+{
+"text": "ศ",
+"type": "word",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "วิ",
+"type": "word",
+"start": 0.32,
+"end": 0.52
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.52,
+"end": 0.64
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 0.64,
+"end": 0.88
+},
+{
+"text": "ง...",
+"type": "word",
+"start": 0.88,
+"end": 1.52
+},
+{
+"text": "ไม่",
+"type": "word",
+"start": 1.76,
+"end": 2
+},
+{
+"text": "ข",
+"type": "word",
+"start": 2,
+"end": 2.08
+},
+{
+"text": "ยั",
+"type": "word",
+"start": 2.08,
+"end": 2.28
+},
+{
+"text": "บ",
+"type": "word",
+"start": 2.28,
+"end": 2.64
+}
+]
+},
+"s03b": {
+"text": "[laughs] จอมพลังดึง... กางเกงขาด!",
+"dur": 3.52,
+"words": [
+{
+"text": "[laughs]",
+"type": "word",
+"start": 0,
+"end": 0.4
+},
+{
+"text": "จ",
+"type": "word",
+"start": 0.8,
+"end": 0.88
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.88,
+"end": 1
+},
+{
+"text": "ม",
+"type": "word",
+"start": 1,
+"end": 1.12
+},
+{
+"text": "พ",
+"type": "word",
+"start": 1.12,
+"end": 1.2
+},
+{
+"text": "ลั",
+"type": "word",
+"start": 1.2,
+"end": 1.4
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.4,
+"end": 1.52
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "ง...",
+"type": "word",
+"start": 1.76,
+"end": 2.32
+},
+{
+"text": "กา",
+"type": "word",
+"start": 2.36,
+"end": 2.48
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.48,
+"end": 2.56
+},
+{
+"text": "เก",
+"type": "word",
+"start": 2.56,
+"end": 2.72
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.72,
+"end": 2.88
+},
+{
+"text": "ขา",
+"type": "word",
+"start": 2.88,
+"end": 3.147
+},
+{
+"text": "ด!",
+"type": "word",
+"start": 3.147,
+"end": 3.6
+}
+]
+},
+"s03c": {
+"text": "พ่อมดเสกใส่... ไฟลุกหมวกตัวเอง!",
+"dur": 3.12,
+"words": [
+{
+"text": "พ่",
+"type": "word",
+"start": 0,
+"end": 0.16
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.16,
+"end": 0.24
+},
+{
+"text": "ม",
+"type": "word",
+"start": 0.24,
+"end": 0.32
+},
+{
+"text": "ด",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "เส",
+"type": "word",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.64,
+"end": 0.8
+},
+{
+"text": "ใส่...",
+"type": "word",
+"start": 0.8,
+"end": 1.52
+},
+{
+"text": "ไฟ",
+"type": "word",
+"start": 1.68,
+"end": 1.92
+},
+{
+"text": "ลุ",
+"type": "word",
+"start": 1.92,
+"end": 2.08
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.08,
+"end": 2.16
+},
+{
+"text": "ห",
+"type": "word",
+"start": 2.16,
+"end": 2.2
+},
+{
+"text": "ม",
+"type": "word",
+"start": 2.2,
+"end": 2.24
+},
+{
+"text": "ว",
+"type": "word",
+"start": 2.24,
+"end": 2.32
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "ตั",
+"type": "word",
+"start": 2.4,
+"end": 2.52
+},
+{
+"text": "ว",
+"type": "word",
+"start": 2.52,
+"end": 2.56
+},
+{
+"text": "เอ",
+"type": "word",
+"start": 2.56,
+"end": 2.773
+},
+{
+"text": "ง!",
+"type": "word",
+"start": 2.773,
+"end": 3.2
+}
+]
+},
+"s03d": {
+"text": "[excited] สุดท้ายทั้งเมือง... เอาเชือกมาช่วยกันลาก!",
+"dur": 3.04,
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "สุ",
+"type": "word",
+"start": 0.08,
+"end": 0.26
+},
+{
+"text": "ด",
+"type": "word",
+"start": 0.26,
+"end": 0.32
+},
+{
+"text": "ท้า",
+"type": "word",
+"start": 0.32,
+"end": 0.507
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.507,
+"end": 0.56
+},
+{
+"text": "ทั้",
+"type": "word",
+"start": 0.56,
+"end": 0.747
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.747,
+"end": 0.8
+},
+{
+"text": "เมื",
+"type": "word",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.96,
+"end": 1.04
+},
+{
+"text": "ง...",
+"type": "word",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "เอา",
+"type": "word",
+"start": 1.44,
+"end": 1.68
+},
+{
+"text": "เชื",
+"type": "word",
+"start": 1.68,
+"end": 1.8
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.8,
+"end": 1.84
+},
+{
+"text": "ก",
+"type": "word",
+"start": 1.84,
+"end": 1.92
+},
+{
+"text": "มา",
+"type": "word",
+"start": 1.92,
+"end": 2
+},
+{
+"text": "ช่",
+"type": "word",
+"start": 2,
+"end": 2.107
+},
+{
+"text": "ว",
+"type": "word",
+"start": 2.107,
+"end": 2.133
+},
+{
+"text": "ย",
+"type": "word",
+"start": 2.133,
+"end": 2.16
+},
+{
+"text": "กั",
+"type": "word",
+"start": 2.16,
+"end": 2.28
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.28,
+"end": 2.32
+},
+{
+"text": "ลา",
+"type": "word",
+"start": 2.32,
+"end": 2.52
+},
+{
+"text": "ก!",
+"type": "word",
+"start": 2.52,
+"end": 3.04
+}
+]
+},
+"s03e": {
+"text": "[laughs] เชือกขาด... กลิ้งกันไปคนละทาง!",
+"dur": 3.76,
+"words": [
+{
+"text": "[laughs]",
+"type": "word",
+"start": 0,
+"end": 0.32
+},
+{
+"text": "เชื",
+"type": "word",
+"start": 0.8,
+"end": 1.08
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.08,
+"end": 1.12
+},
+{
+"text": "ก",
+"type": "word",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "ขา",
+"type": "word",
+"start": 1.28,
+"end": 1.547
+},
+{
+"text": "ด...",
+"type": "word",
+"start": 1.547,
+"end": 2
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.08,
+"end": 2.12
+},
+{
+"text": "ลิ้",
+"type": "word",
+"start": 2.12,
+"end": 2.24
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.24,
+"end": 2.32
+},
+{
+"text": "กั",
+"type": "word",
+"start": 2.32,
+"end": 2.44
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.44,
+"end": 2.48
+},
+{
+"text": "ไป",
+"type": "word",
+"start": 2.48,
+"end": 2.64
+},
+{
+"text": "ค",
+"type": "word",
+"start": 2.64,
+"end": 2.72
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.72,
+"end": 2.8
+},
+{
+"text": "ละ",
+"type": "word",
+"start": 2.8,
+"end": 2.88
+},
+{
+"text": "ทา",
+"type": "word",
+"start": 2.88,
+"end": 3.2
+},
+{
+"text": "ง!",
+"type": "word",
+"start": 3.2,
+"end": 3.76
+}
+]
+},
+"s03f": {
+"text": "[mischievously] ที่แปลกคือ... ตกกลางคืน เนินหินมันกรนด้วย!",
+"dur": 4.4,
+"words": [
+{
+"text": "[mischievously]",
+"type": "word",
+"start": 0,
+"end": 0.147
+},
+{
+"text": "ที่",
+"type": "word",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "แป",
+"type": "word",
+"start": 0.4,
+"end": 0.64
+},
+{
+"text": "ล",
+"type": "word",
+"start": 0.64,
+"end": 0.76
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.76,
+"end": 0.88
+},
+{
+"text": "คื",
+"type": "word",
+"start": 0.88,
+"end": 1.16
+},
+{
+"text": "อ...",
+"type": "word",
+"start": 1.16,
+"end": 1.56
+},
+{
+"text": "ต",
+"type": "word",
+"start": 1.76,
+"end": 1.88
+},
+{
+"text": "ก",
+"type": "word",
+"start": 1.88,
+"end": 2
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2,
+"end": 2.06
+},
+{
+"text": "ลา",
+"type": "word",
+"start": 2.06,
+"end": 2.18
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.18,
+"end": 2.24
+},
+{
+"text": "คื",
+"type": "word",
+"start": 2.24,
+"end": 2.56
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.56,
+"end": 2.8
+},
+{
+"text": "เนิ",
+"type": "word",
+"start": 2.88,
+"end": 3.04
+},
+{
+"text": "น",
+"type": "word",
+"start": 3.04,
+"end": 3.12
+},
+{
+"text": "หิ",
+"type": "word",
+"start": 3.12,
+"end": 3.24
+},
+{
+"text": "น",
+"type": "word",
+"start": 3.24,
+"end": 3.28
+},
+{
+"text": "มั",
+"type": "word",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "น",
+"type": "word",
+"start": 3.44,
+"end": 3.52
+},
+{
+"text": "ก",
+"type": "word",
+"start": 3.52,
+"end": 3.64
+},
+{
+"text": "ร",
+"type": "word",
+"start": 3.64,
+"end": 3.76
+},
+{
+"text": "น",
+"type": "word",
+"start": 3.76,
+"end": 3.84
+},
+{
+"text": "ด้",
+"type": "word",
+"start": 3.84,
+"end": 3.92
+},
+{
+"text": "ว",
+"type": "word",
+"start": 3.92,
+"end": 4.04
+},
+{
+"text": "ย!",
+"type": "word",
+"start": 4.04,
+"end": 4.48
+}
+]
+},
+"s04a": {
+"text": "พอถึงตาโอม... คนขำกันทั้งเมือง",
+"dur": 3.44,
+"words": [
+{
+"text": "พ",
+"type": "word",
+"start": 0,
+"end": 0.18
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.18,
+"end": 0.24
+},
+{
+"text": "ถึ",
+"type": "word",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "ตา",
+"type": "word",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "โอ",
+"type": "word",
+"start": 0.8,
+"end": 1.16
+},
+{
+"text": "ม...",
+"type": "word",
+"start": 1.16,
+"end": 1.68
+},
+{
+"text": "ค",
+"type": "word",
+"start": 1.76,
+"end": 1.96
+},
+{
+"text": "น",
+"type": "word",
+"start": 1.96,
+"end": 2.16
+},
+{
+"text": "ขำ",
+"type": "word",
+"start": 2.16,
+"end": 2.48
+},
+{
+"text": "กั",
+"type": "word",
+"start": 2.48,
+"end": 2.6
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.6,
+"end": 2.64
+},
+{
+"text": "ทั้",
+"type": "word",
+"start": 2.64,
+"end": 2.72
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.72,
+"end": 2.8
+},
+{
+"text": "เมื",
+"type": "word",
+"start": 2.8,
+"end": 3.04
+},
+{
+"text": "อ",
+"type": "word",
+"start": 3.04,
+"end": 3.12
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.12,
+"end": 3.52
+}
+]
+},
+"s04b": {
+"text": "โอมไม่ได้อยากเป็นราชา... แค่อยากรู้",
+"dur": 3.36,
+"words": [
+{
+"text": "โอ",
+"type": "word",
+"start": 0,
+"end": 0.16
+},
+{
+"text": "ม",
+"type": "word",
+"start": 0.16,
+"end": 0.24
+},
+{
+"text": "ไม่",
+"type": "word",
+"start": 0.24,
+"end": 0.36
+},
+{
+"text": "ได้",
+"type": "word",
+"start": 0.36,
+"end": 0.453
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.453,
+"end": 0.507
+},
+{
+"text": "ยา",
+"type": "word",
+"start": 0.507,
+"end": 0.64
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.64,
+"end": 0.72
+},
+{
+"text": "เป็",
+"type": "word",
+"start": 0.72,
+"end": 0.84
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.84,
+"end": 0.88
+},
+{
+"text": "รา",
+"type": "word",
+"start": 0.88,
+"end": 1.12
+},
+{
+"text": "ชา...",
+"type": "word",
+"start": 1.12,
+"end": 2.16
+},
+{
+"text": "แค่",
+"type": "word",
+"start": 2.32,
+"end": 2.453
+},
+{
+"text": "อ",
+"type": "word",
+"start": 2.453,
+"end": 2.507
+},
+{
+"text": "ยา",
+"type": "word",
+"start": 2.507,
+"end": 2.64
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.64,
+"end": 2.76
+},
+{
+"text": "รู้",
+"type": "word",
+"start": 2.76,
+"end": 3.36
+}
+]
+},
+"s04c": {
+"text": "[mischievously] แล้วก็เห็นว่า... ดาบมันปักเอียง",
+"dur": 3.52,
+"words": [
+{
+"text": "[mischievously]",
+"type": "word",
+"start": 0,
+"end": 0.213
+},
+{
+"text": "แล้",
+"type": "word",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "ว",
+"type": "word",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "ก็",
+"type": "word",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "เห็",
+"type": "word",
+"start": 0.64,
+"end": 0.88
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.88,
+"end": 1.04
+},
+{
+"text": "ว่า...",
+"type": "word",
+"start": 1.04,
+"end": 1.72
+},
+{
+"text": "ดา",
+"type": "word",
+"start": 1.92,
+"end": 2.16
+},
+{
+"text": "บ",
+"type": "word",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "มั",
+"type": "word",
+"start": 2.24,
+"end": 2.42
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.42,
+"end": 2.48
+},
+{
+"text": "ปั",
+"type": "word",
+"start": 2.48,
+"end": 2.66
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.66,
+"end": 2.72
+},
+{
+"text": "เอี",
+"type": "word",
+"start": 2.72,
+"end": 2.96
+},
+{
+"text": "ย",
+"type": "word",
+"start": 2.96,
+"end": 3.04
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.04,
+"end": 3.36
+}
+]
+},
+"s04d": {
+"text": "คนอื่นดึงขึ้นตรง ๆ... มันก็ติดสิ!",
+"dur": 3.28,
+"words": [
+{
+"text": "ค",
+"type": "word",
+"start": 0,
+"end": 0.18
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.18,
+"end": 0.24
+},
+{
+"text": "อื่",
+"type": "word",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.64,
+"end": 0.72
+},
+{
+"text": "ขึ้",
+"type": "word",
+"start": 0.72,
+"end": 0.8
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.8,
+"end": 0.88
+},
+{
+"text": "ต",
+"type": "word",
+"start": 0.88,
+"end": 0.933
+},
+{
+"text": "ร",
+"type": "word",
+"start": 0.933,
+"end": 0.987
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.987,
+"end": 1.04
+},
+{
+"text": "ๆ...",
+"type": "word",
+"start": 1.12,
+"end": 1.84
+},
+{
+"text": "มั",
+"type": "word",
+"start": 1.88,
+"end": 2
+},
+{
+"text": "น",
+"type": "word",
+"start": 2,
+"end": 2.08
+},
+{
+"text": "ก็",
+"type": "word",
+"start": 2.08,
+"end": 2.24
+},
+{
+"text": "ติ",
+"type": "word",
+"start": 2.24,
+"end": 2.44
+},
+{
+"text": "ด",
+"type": "word",
+"start": 2.44,
+"end": 2.56
+},
+{
+"text": "สิ!",
+"type": "word",
+"start": 2.56,
+"end": 3.28
+}
+]
+},
+"s04e": {
+"text": "โอมเลยดึงเฉียง ๆ... เบา ๆ",
+"dur": 2.88,
+"words": [
+{
+"text": "โอ",
+"type": "word",
+"start": 0,
+"end": 0.16
+},
+{
+"text": "ม",
+"type": "word",
+"start": 0.16,
+"end": 0.24
+},
+{
+"text": "เล",
+"type": "word",
+"start": 0.24,
+"end": 0.347
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.347,
+"end": 0.4
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.56,
+"end": 0.64
+},
+{
+"text": "เฉี",
+"type": "word",
+"start": 0.64,
+"end": 0.747
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.747,
+"end": 0.773
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.773,
+"end": 0.8
+},
+{
+"text": "ๆ...",
+"type": "word",
+"start": 1.44,
+"end": 1.76
+},
+{
+"text": "เบา",
+"type": "word",
+"start": 1.84,
+"end": 2
+},
+{
+"text": "ๆ",
+"type": "word",
+"start": 2.48,
+"end": 2.88
+}
+]
+},
+"s04f": {
+"text": "[shouting] ป๊อก... หลุด!",
+"dur": 1.52,
+"words": [
+{
+"text": "[shouting]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "ป๊",
+"type": "word",
+"start": 0.08,
+"end": 0.16
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "ก...",
+"type": "word",
+"start": 0.4,
+"end": 0.72
+},
+{
+"text": "ห",
+"type": "word",
+"start": 0.8,
+"end": 0.84
+},
+{
+"text": "ลุ",
+"type": "word",
+"start": 0.84,
+"end": 1
+},
+{
+"text": "ด!",
+"type": "word",
+"start": 1,
+"end": 1.52
+}
+]
+},
+"s05a": {
+"text": "[excited] ทั้งเมืองเฮลั่น... ราชาองค์ใหม่!",
+"dur": 3.04,
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "ทั้",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.24,
+"end": 0.32
+},
+{
+"text": "เมื",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.48,
+"end": 0.56
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.56,
+"end": 0.64
+},
+{
+"text": "เฮ",
+"type": "word",
+"start": 0.64,
+"end": 0.88
+},
+{
+"text": "ลั่",
+"type": "word",
+"start": 0.88,
+"end": 1.04
+},
+{
+"text": "น...",
+"type": "word",
+"start": 1.04,
+"end": 1.4
+},
+{
+"text": "รา",
+"type": "word",
+"start": 1.6,
+"end": 1.84
+},
+{
+"text": "ชา",
+"type": "word",
+"start": 1.84,
+"end": 2.08
+},
+{
+"text": "อ",
+"type": "word",
+"start": 2.08,
+"end": 2.16
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "ค์",
+"type": "word",
+"start": 2.24,
+"end": 2.32
+},
+{
+"text": "ให",
+"type": "word",
+"start": 2.32,
+"end": 2.48
+},
+{
+"text": "ม่!",
+"type": "word",
+"start": 2.48,
+"end": 3.04
+}
+]
+},
+"s05b": {
+"text": "[nervous] เดี๋ยวนะ... ทำไมพื้นมันสั่น",
+"dur": 2.64,
+"words": [
+{
+"text": "[nervous]",
+"type": "word",
+"start": 0,
+"end": 0.2
+},
+{
+"text": "เดี๋",
+"type": "word",
+"start": 0.24,
+"end": 0.373
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.373,
+"end": 0.4
+},
+{
+"text": "ว",
+"type": "word",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "นะ...",
+"type": "word",
+"start": 0.48,
+"end": 1
+},
+{
+"text": "ทำ",
+"type": "word",
+"start": 1.28,
+"end": 1.44
+},
+{
+"text": "ไม",
+"type": "word",
+"start": 1.44,
+"end": 1.6
+},
+{
+"text": "พื้",
+"type": "word",
+"start": 1.6,
+"end": 1.76
+},
+{
+"text": "น",
+"type": "word",
+"start": 1.76,
+"end": 1.8
+},
+{
+"text": "มั",
+"type": "word",
+"start": 1.8,
+"end": 1.92
+},
+{
+"text": "น",
+"type": "word",
+"start": 1.92,
+"end": 2
+},
+{
+"text": "สั่",
+"type": "word",
+"start": 2,
+"end": 2.16
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.16,
+"end": 2.64
+}
+]
+},
+"s05c": {
+"text": "[surprised] หินก้อนใหญ่ตรงนั้น... ลืมตา!",
+"dur": 2.72,
+"words": [
+{
+"text": "[surprised]",
+"type": "word",
+"start": 0,
+"end": 0.187
+},
+{
+"text": "หิ",
+"type": "word",
+"start": 0.213,
+"end": 0.32
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.32,
+"end": 0.4
+},
+{
+"text": "ก้",
+"type": "word",
+"start": 0.4,
+"end": 0.533
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.533,
+"end": 0.587
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.587,
+"end": 0.64
+},
+{
+"text": "ให",
+"type": "word",
+"start": 0.64,
+"end": 0.747
+},
+{
+"text": "ญ่",
+"type": "word",
+"start": 0.747,
+"end": 0.88
+},
+{
+"text": "ต",
+"type": "word",
+"start": 0.88,
+"end": 0.933
+},
+{
+"text": "ร",
+"type": "word",
+"start": 0.933,
+"end": 0.987
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.987,
+"end": 1.04
+},
+{
+"text": "นั้",
+"type": "word",
+"start": 1.04,
+"end": 1.2
+},
+{
+"text": "น...",
+"type": "word",
+"start": 1.2,
+"end": 1.56
+},
+{
+"text": "ลื",
+"type": "word",
+"start": 1.76,
+"end": 1.84
+},
+{
+"text": "ม",
+"type": "word",
+"start": 1.84,
+"end": 2
+},
+{
+"text": "ตา!",
+"type": "word",
+"start": 2,
+"end": 2.72
+}
+]
+},
+"s05d": {
+"text": "[shouting] นี่มันไม่ใช่เนินหิน... นี่มันหลังมังกร!",
+"dur": 3.36,
+"words": [
+{
+"text": "[shouting]",
+"type": "word",
+"start": 0,
+"end": 0.133
+},
+{
+"text": "นี่",
+"type": "word",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "มั",
+"type": "word",
+"start": 0.32,
+"end": 0.44
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.44,
+"end": 0.48
+},
+{
+"text": "ไม่",
+"type": "word",
+"start": 0.48,
+"end": 0.6
+},
+{
+"text": "ใช่",
+"type": "word",
+"start": 0.6,
+"end": 0.72
+},
+{
+"text": "เนิ",
+"type": "word",
+"start": 0.72,
+"end": 0.96
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.96,
+"end": 1.04
+},
+{
+"text": "หิ",
+"type": "word",
+"start": 1.04,
+"end": 1.24
+},
+{
+"text": "น...",
+"type": "word",
+"start": 1.24,
+"end": 1.6
+},
+{
+"text": "นี่",
+"type": "word",
+"start": 1.84,
+"end": 2
+},
+{
+"text": "มั",
+"type": "word",
+"start": 2,
+"end": 2.12
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.12,
+"end": 2.16
+},
+{
+"text": "ห",
+"type": "word",
+"start": 2.16,
+"end": 2.2
+},
+{
+"text": "ลั",
+"type": "word",
+"start": 2.2,
+"end": 2.32
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "มั",
+"type": "word",
+"start": 2.4,
+"end": 2.58
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.58,
+"end": 2.64
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.64,
+"end": 2.8
+},
+{
+"text": "ร!",
+"type": "word",
+"start": 2.8,
+"end": 3.36
+}
+]
+},
+"s06a": {
+"text": "[laughs] คนที่เฮเมื่อกี้... หายเกลี้ยง!",
+"dur": 3.76,
+"words": [
+{
+"text": "[laughs]",
+"type": "word",
+"start": 0,
+"end": 0.4
+},
+{
+"text": "ค",
+"type": "word",
+"start": 0.88,
+"end": 1
+},
+{
+"text": "น",
+"type": "word",
+"start": 1,
+"end": 1.12
+},
+{
+"text": "ที่",
+"type": "word",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "เฮ",
+"type": "word",
+"start": 1.28,
+"end": 1.52
+},
+{
+"text": "เมื่",
+"type": "word",
+"start": 1.52,
+"end": 1.72
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.72,
+"end": 1.78
+},
+{
+"text": "กี้...",
+"type": "word",
+"start": 1.78,
+"end": 2.4
+},
+{
+"text": "หา",
+"type": "word",
+"start": 2.48,
+"end": 2.747
+},
+{
+"text": "ย",
+"type": "word",
+"start": 2.747,
+"end": 2.88
+},
+{
+"text": "เก",
+"type": "word",
+"start": 2.88,
+"end": 3.04
+},
+{
+"text": "ลี้",
+"type": "word",
+"start": 3.04,
+"end": 3.12
+},
+{
+"text": "ย",
+"type": "word",
+"start": 3.12,
+"end": 3.2
+},
+{
+"text": "ง!",
+"type": "word",
+"start": 3.2,
+"end": 3.76
+}
+]
+},
+"s06b": {
+"text": "ทิ้งราชาไว้... คนเดียว",
+"dur": 2.72,
+"words": [
+{
+"text": "ทิ้",
+"type": "word",
+"start": 0,
+"end": 0.16
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "รา",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "ชา",
+"type": "word",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "ไว้...",
+"type": "word",
+"start": 0.8,
+"end": 1.44
+},
+{
+"text": "ค",
+"type": "word",
+"start": 1.92,
+"end": 2.04
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.04,
+"end": 2.16
+},
+{
+"text": "เดี",
+"type": "word",
+"start": 2.16,
+"end": 2.32
+},
+{
+"text": "ย",
+"type": "word",
+"start": 2.32,
+"end": 2.4
+},
+{
+"text": "ว",
+"type": "word",
+"start": 2.4,
+"end": 2.8
+}
+]
+},
+"s06c": {
+"text": "[nervous] มังกรก้มลงมา... อ้าปากกว้าง",
+"dur": 3.68,
+"words": [
+{
+"text": "[nervous]",
+"type": "word",
+"start": 0,
+"end": 0.32
+},
+{
+"text": "มั",
+"type": "word",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.56,
+"end": 0.64
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.64,
+"end": 0.76
+},
+{
+"text": "ร",
+"type": "word",
+"start": 0.76,
+"end": 0.88
+},
+{
+"text": "ก้",
+"type": "word",
+"start": 0.88,
+"end": 1.04
+},
+{
+"text": "ม",
+"type": "word",
+"start": 1.04,
+"end": 1.12
+},
+{
+"text": "ล",
+"type": "word",
+"start": 1.12,
+"end": 1.2
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.2,
+"end": 1.28
+},
+{
+"text": "มา...",
+"type": "word",
+"start": 1.28,
+"end": 2.08
+},
+{
+"text": "อ้า",
+"type": "word",
+"start": 2.32,
+"end": 2.56
+},
+{
+"text": "ปา",
+"type": "word",
+"start": 2.56,
+"end": 2.773
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.773,
+"end": 2.88
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2.88,
+"end": 2.92
+},
+{
+"text": "ว้า",
+"type": "word",
+"start": 2.92,
+"end": 3.173
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.173,
+"end": 3.68
+}
+]
+},
+"s06d": {
+"text": "โอมยกดาบสู้... แต่ขาสั่นพั่บ ๆ",
+"dur": 3.36,
+"words": [
+{
+"text": "โอ",
+"type": "word",
+"start": 0,
+"end": 0.2
+},
+{
+"text": "ม",
+"type": "word",
+"start": 0.2,
+"end": 0.32
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.32,
+"end": 0.44
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.44,
+"end": 0.56
+},
+{
+"text": "ดา",
+"type": "word",
+"start": 0.56,
+"end": 0.72
+},
+{
+"text": "บ",
+"type": "word",
+"start": 0.72,
+"end": 0.88
+},
+{
+"text": "สู้...",
+"type": "word",
+"start": 0.88,
+"end": 1.76
+},
+{
+"text": "แต่",
+"type": "word",
+"start": 1.84,
+"end": 2
+},
+{
+"text": "ขา",
+"type": "word",
+"start": 2,
+"end": 2.32
+},
+{
+"text": "สั่",
+"type": "word",
+"start": 2.32,
+"end": 2.48
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.48,
+"end": 2.64
+},
+{
+"text": "พั่",
+"type": "word",
+"start": 2.64,
+"end": 2.72
+},
+{
+"text": "บ",
+"type": "word",
+"start": 2.72,
+"end": 2.8
+},
+{
+"text": "ๆ",
+"type": "word",
+"start": 3.04,
+"end": 3.36
+}
+]
+},
+"s07a": {
+"text": "[surprised] แต่มังกร... ดันร้องไห้!",
+"dur": 2.32,
+"words": [
+{
+"text": "[surprised]",
+"type": "word",
+"start": 0,
+"end": 0.12
+},
+{
+"text": "แต่",
+"type": "word",
+"start": 0.14,
+"end": 0.2
+},
+{
+"text": "มั",
+"type": "word",
+"start": 0.2,
+"end": 0.36
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.36,
+"end": 0.48
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "ร...",
+"type": "word",
+"start": 0.64,
+"end": 0.96
+},
+{
+"text": "ดั",
+"type": "word",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "น",
+"type": "word",
+"start": 1.28,
+"end": 1.36
+},
+{
+"text": "ร้",
+"type": "word",
+"start": 1.36,
+"end": 1.493
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.493,
+"end": 1.547
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.547,
+"end": 1.6
+},
+{
+"text": "ไห้!",
+"type": "word",
+"start": 1.6,
+"end": 2.32
+}
+]
+},
+"s07b": {
+"text": "ไม่ได้โกรธนะ... มันดีใจ!",
+"dur": 2.72,
+"words": [
+{
+"text": "ไม่",
+"type": "word",
+"start": 0,
+"end": 0.24
+},
+{
+"text": "ได้",
+"type": "word",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "โก",
+"type": "word",
+"start": 0.4,
+"end": 0.58
+},
+{
+"text": "ร",
+"type": "word",
+"start": 0.58,
+"end": 0.64
+},
+{
+"text": "ธ",
+"type": "word",
+"start": 0.64,
+"end": 0.72
+},
+{
+"text": "นะ...",
+"type": "word",
+"start": 0.72,
+"end": 1.52
+},
+{
+"text": "มั",
+"type": "word",
+"start": 1.56,
+"end": 1.68
+},
+{
+"text": "น",
+"type": "word",
+"start": 1.68,
+"end": 1.76
+},
+{
+"text": "ดี",
+"type": "word",
+"start": 1.76,
+"end": 2
+},
+{
+"text": "ใจ!",
+"type": "word",
+"start": 2,
+"end": 2.8
+}
+]
+},
+"s07c": {
+"text": "[dramatically] เพราะดาบวิเศษที่ทั้งเมืองแย่งกัน...",
+"dur": 2.88,
+"words": [
+{
+"text": "[dramatically]",
+"type": "word",
+"start": 0,
+"end": 0.14
+},
+{
+"text": "เพ",
+"type": "word",
+"start": 0.16,
+"end": 0.256
+},
+{
+"text": "ราะ",
+"type": "word",
+"start": 0.256,
+"end": 0.4
+},
+{
+"text": "ดา",
+"type": "word",
+"start": 0.4,
+"end": 0.56
+},
+{
+"text": "บ",
+"type": "word",
+"start": 0.56,
+"end": 0.64
+},
+{
+"text": "วิ",
+"type": "word",
+"start": 0.64,
+"end": 0.8
+},
+{
+"text": "เศ",
+"type": "word",
+"start": 0.8,
+"end": 0.96
+},
+{
+"text": "ษ",
+"type": "word",
+"start": 0.96,
+"end": 1.04
+},
+{
+"text": "ที่",
+"type": "word",
+"start": 1.04,
+"end": 1.28
+},
+{
+"text": "ทั้",
+"type": "word",
+"start": 1.28,
+"end": 1.467
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.467,
+"end": 1.52
+},
+{
+"text": "เมื",
+"type": "word",
+"start": 1.52,
+"end": 1.68
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.68,
+"end": 1.76
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.76,
+"end": 1.84
+},
+{
+"text": "แย่",
+"type": "word",
+"start": 1.84,
+"end": 2.04
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.04,
+"end": 2.16
+},
+{
+"text": "กั",
+"type": "word",
+"start": 2.16,
+"end": 2.36
+},
+{
+"text": "น...",
+"type": "word",
+"start": 2.36,
+"end": 2.88
+}
+]
+},
+"s07d": {
+"text": "[laughs] จริง ๆ คือ... เสี้ยนตำหลังมัน!",
+"dur": 3.68,
+"words": [
+{
+"text": "[laughs]",
+"type": "word",
+"start": 0,
+"end": 0.48
+},
+{
+"text": "จ",
+"type": "word",
+"start": 0.96,
+"end": 1
+},
+{
+"text": "ริ",
+"type": "word",
+"start": 1,
+"end": 1.08
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.08,
+"end": 1.12
+},
+{
+"text": "ๆ",
+"type": "word",
+"start": 1.28,
+"end": 1.36
+},
+{
+"text": "คื",
+"type": "word",
+"start": 1.44,
+"end": 1.68
+},
+{
+"text": "อ...",
+"type": "word",
+"start": 1.68,
+"end": 2.24
+},
+{
+"text": "เสี้",
+"type": "word",
+"start": 2.28,
+"end": 2.4
+},
+{
+"text": "ย",
+"type": "word",
+"start": 2.4,
+"end": 2.48
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.48,
+"end": 2.56
+},
+{
+"text": "ตำ",
+"type": "word",
+"start": 2.56,
+"end": 2.72
+},
+{
+"text": "ห",
+"type": "word",
+"start": 2.72,
+"end": 2.76
+},
+{
+"text": "ลั",
+"type": "word",
+"start": 2.76,
+"end": 2.92
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.92,
+"end": 3.04
+},
+{
+"text": "มั",
+"type": "word",
+"start": 3.04,
+"end": 3.2
+},
+{
+"text": "น!",
+"type": "word",
+"start": 3.2,
+"end": 3.68
+}
+]
+},
+"s07e": {
+"text": "เสียงกรนทุกคืน... คือมันร้องเจ็บ",
+"dur": 3.44,
+"words": [
+{
+"text": "เสี",
+"type": "word",
+"start": 0,
+"end": 0.24
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.24,
+"end": 0.32
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.32,
+"end": 0.4
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.4,
+"end": 0.48
+},
+{
+"text": "ร",
+"type": "word",
+"start": 0.48,
+"end": 0.56
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.56,
+"end": 0.64
+},
+{
+"text": "ทุ",
+"type": "word",
+"start": 0.64,
+"end": 0.8
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.8,
+"end": 0.88
+},
+{
+"text": "คื",
+"type": "word",
+"start": 0.88,
+"end": 1.24
+},
+{
+"text": "น...",
+"type": "word",
+"start": 1.24,
+"end": 2
+},
+{
+"text": "คื",
+"type": "word",
+"start": 2.16,
+"end": 2.28
+},
+{
+"text": "อ",
+"type": "word",
+"start": 2.28,
+"end": 2.32
+},
+{
+"text": "มั",
+"type": "word",
+"start": 2.32,
+"end": 2.5
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.5,
+"end": 2.56
+},
+{
+"text": "ร้",
+"type": "word",
+"start": 2.56,
+"end": 2.72
+},
+{
+"text": "อ",
+"type": "word",
+"start": 2.72,
+"end": 2.8
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.8,
+"end": 2.88
+},
+{
+"text": "เจ็",
+"type": "word",
+"start": 2.88,
+"end": 3.16
+},
+{
+"text": "บ",
+"type": "word",
+"start": 3.16,
+"end": 3.52
+}
+]
+},
+"s07f": {
+"text": "ร้อยปี มีแต่คนดึงแรง ๆ... ยิ่งดึงยิ่งเจ็บ",
+"dur": 4.48,
+"words": [
+{
+"text": "ร้",
+"type": "word",
+"start": 0,
+"end": 0.24
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.24,
+"end": 0.32
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.32,
+"end": 0.4
+},
+{
+"text": "ปี",
+"type": "word",
+"start": 0.4,
+"end": 0.8
+},
+{
+"text": "มี",
+"type": "word",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "แต่",
+"type": "word",
+"start": 1.28,
+"end": 1.44
+},
+{
+"text": "ค",
+"type": "word",
+"start": 1.44,
+"end": 1.56
+},
+{
+"text": "น",
+"type": "word",
+"start": 1.56,
+"end": 1.68
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.84,
+"end": 1.92
+},
+{
+"text": "แร",
+"type": "word",
+"start": 1.92,
+"end": 2.027
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.027,
+"end": 2.08
+},
+{
+"text": "ๆ...",
+"type": "word",
+"start": 2.16,
+"end": 2.88
+},
+{
+"text": "ยิ่",
+"type": "word",
+"start": 2.96,
+"end": 3.2
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.2,
+"end": 3.28
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 3.28,
+"end": 3.56
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.56,
+"end": 3.76
+},
+{
+"text": "ยิ่",
+"type": "word",
+"start": 3.76,
+"end": 3.84
+},
+{
+"text": "ง",
+"type": "word",
+"start": 3.84,
+"end": 4
+},
+{
+"text": "เจ็",
+"type": "word",
+"start": 4,
+"end": 4.24
+},
+{
+"text": "บ",
+"type": "word",
+"start": 4.24,
+"end": 4.56
+}
+]
+},
+"s07g": {
+"text": "[warmly] มีแค่โอม... ที่ดึงเบา ๆ",
+"dur": 2.88,
+"words": [
+{
+"text": "[warmly]",
+"type": "word",
+"start": 0,
+"end": 0.14
+},
+{
+"text": "มี",
+"type": "word",
+"start": 0.16,
+"end": 0.32
+},
+{
+"text": "แค่",
+"type": "word",
+"start": 0.32,
+"end": 0.64
+},
+{
+"text": "โอ",
+"type": "word",
+"start": 0.64,
+"end": 0.96
+},
+{
+"text": "ม...",
+"type": "word",
+"start": 0.96,
+"end": 1.36
+},
+{
+"text": "ที่",
+"type": "word",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 1.76,
+"end": 1.94
+},
+{
+"text": "ง",
+"type": "word",
+"start": 1.94,
+"end": 2
+},
+{
+"text": "เบา",
+"type": "word",
+"start": 2,
+"end": 2.16
+},
+{
+"text": "ๆ",
+"type": "word",
+"start": 2.48,
+"end": 2.88
+}
+]
+},
+"s08a": {
+"text": "สรุปโอม... ไม่ได้เป็นราชา",
+"dur": 3.28,
+"words": [
+{
+"text": "ส",
+"type": "word",
+"start": 0,
+"end": 0.18
+},
+{
+"text": "รุ",
+"type": "word",
+"start": 0.18,
+"end": 0.32
+},
+{
+"text": "ป",
+"type": "word",
+"start": 0.32,
+"end": 0.8
+},
+{
+"text": "โอ",
+"type": "word",
+"start": 0.8,
+"end": 1.2
+},
+{
+"text": "ม...",
+"type": "word",
+"start": 1.2,
+"end": 1.68
+},
+{
+"text": "ไม่",
+"type": "word",
+"start": 2.08,
+"end": 2.2
+},
+{
+"text": "ได้",
+"type": "word",
+"start": 2.2,
+"end": 2.32
+},
+{
+"text": "เป็",
+"type": "word",
+"start": 2.32,
+"end": 2.48
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.48,
+"end": 2.56
+},
+{
+"text": "รา",
+"type": "word",
+"start": 2.56,
+"end": 2.72
+},
+{
+"text": "ชา",
+"type": "word",
+"start": 2.72,
+"end": 3.36
+}
+]
+},
+"s08b": {
+"text": "[excited] แต่ได้เพื่อนใหม่... ตัวเท่าบ้าน!",
+"dur": 2.56,
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.114
+},
+{
+"text": "แต่",
+"type": "word",
+"start": 0.137,
+"end": 0.24
+},
+{
+"text": "ได้",
+"type": "word",
+"start": 0.24,
+"end": 0.4
+},
+{
+"text": "เพื่",
+"type": "word",
+"start": 0.4,
+"end": 0.64
+},
+{
+"text": "อ",
+"type": "word",
+"start": 0.64,
+"end": 0.68
+},
+{
+"text": "น",
+"type": "word",
+"start": 0.68,
+"end": 0.72
+},
+{
+"text": "ให",
+"type": "word",
+"start": 0.72,
+"end": 0.88
+},
+{
+"text": "ม่...",
+"type": "word",
+"start": 0.88,
+"end": 1.32
+},
+{
+"text": "ตั",
+"type": "word",
+"start": 1.44,
+"end": 1.6
+},
+{
+"text": "ว",
+"type": "word",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "เท่า",
+"type": "word",
+"start": 1.68,
+"end": 1.92
+},
+{
+"text": "บ้า",
+"type": "word",
+"start": 1.92,
+"end": 2.213
+},
+{
+"text": "น!",
+"type": "word",
+"start": 2.213,
+"end": 2.64
+}
+]
+},
+"s08c": {
+"text": "[excited] ขี่มังกรกลับบ้าน... เท่กว่าอีก!",
+"dur": 2.8,
+"words": [
+{
+"text": "[excited]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "ขี่",
+"type": "word",
+"start": 0.08,
+"end": 0.32
+},
+{
+"text": "มั",
+"type": "word",
+"start": 0.32,
+"end": 0.44
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.44,
+"end": 0.48
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.48,
+"end": 0.6
+},
+{
+"text": "ร",
+"type": "word",
+"start": 0.6,
+"end": 0.72
+},
+{
+"text": "ก",
+"type": "word",
+"start": 0.72,
+"end": 0.76
+},
+{
+"text": "ลั",
+"type": "word",
+"start": 0.76,
+"end": 0.92
+},
+{
+"text": "บ",
+"type": "word",
+"start": 0.92,
+"end": 1.04
+},
+{
+"text": "บ้า",
+"type": "word",
+"start": 1.04,
+"end": 1.307
+},
+{
+"text": "น...",
+"type": "word",
+"start": 1.307,
+"end": 1.52
+},
+{
+"text": "เท่",
+"type": "word",
+"start": 1.68,
+"end": 2
+},
+{
+"text": "ก",
+"type": "word",
+"start": 2,
+"end": 2.04
+},
+{
+"text": "ว่า",
+"type": "word",
+"start": 2.04,
+"end": 2.24
+},
+{
+"text": "อี",
+"type": "word",
+"start": 2.24,
+"end": 2.48
+},
+{
+"text": "ก!",
+"type": "word",
+"start": 2.48,
+"end": 2.8
+}
+]
+},
+"s08d": {
+"text": "[nervous] เดี๋ยวนะ... ทำไมมันบินเอียง ๆ",
+"dur": 3.12,
+"words": [
+{
+"text": "[nervous]",
+"type": "word",
+"start": 0,
+"end": 0.32
+},
+{
+"text": "เดี๋",
+"type": "word",
+"start": 0.4,
+"end": 0.533
+},
+{
+"text": "ย",
+"type": "word",
+"start": 0.533,
+"end": 0.56
+},
+{
+"text": "ว",
+"type": "word",
+"start": 0.56,
+"end": 0.64
+},
+{
+"text": "นะ...",
+"type": "word",
+"start": 0.64,
+"end": 1.36
+},
+{
+"text": "ทำ",
+"type": "word",
+"start": 1.52,
+"end": 1.68
+},
+{
+"text": "ไม",
+"type": "word",
+"start": 1.68,
+"end": 1.84
+},
+{
+"text": "มั",
+"type": "word",
+"start": 1.84,
+"end": 2.02
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.02,
+"end": 2.08
+},
+{
+"text": "บิ",
+"type": "word",
+"start": 2.08,
+"end": 2.2
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.2,
+"end": 2.24
+},
+{
+"text": "เอี",
+"type": "word",
+"start": 2.24,
+"end": 2.56
+},
+{
+"text": "ย",
+"type": "word",
+"start": 2.56,
+"end": 2.64
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.64,
+"end": 2.72
+},
+{
+"text": "ๆ",
+"type": "word",
+"start": 2.8,
+"end": 3.12
+}
+]
+},
+"s08e": {
+"text": "[laughs] อ๋อ ที่ก้น... ยังมีอีกเล่ม!",
+"dur": 4,
+"words": [
+{
+"text": "[laughs]",
+"type": "word",
+"start": 0,
+"end": 0.4
+},
+{
+"text": "อ๋",
+"type": "word",
+"start": 0.88,
+"end": 1.2
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.2,
+"end": 1.36
+},
+{
+"text": "ที่",
+"type": "word",
+"start": 1.52,
+"end": 1.76
+},
+{
+"text": "ก้",
+"type": "word",
+"start": 1.76,
+"end": 2.04
+},
+{
+"text": "น...",
+"type": "word",
+"start": 2.04,
+"end": 2.72
+},
+{
+"text": "ยั",
+"type": "word",
+"start": 2.8,
+"end": 2.92
+},
+{
+"text": "ง",
+"type": "word",
+"start": 2.92,
+"end": 2.96
+},
+{
+"text": "มี",
+"type": "word",
+"start": 2.96,
+"end": 3.04
+},
+{
+"text": "อี",
+"type": "word",
+"start": 3.04,
+"end": 3.12
+},
+{
+"text": "ก",
+"type": "word",
+"start": 3.12,
+"end": 3.2
+},
+{
+"text": "เล่",
+"type": "word",
+"start": 3.2,
+"end": 3.48
+},
+{
+"text": "ม!",
+"type": "word",
+"start": 3.48,
+"end": 4
+}
+]
+},
+"s08f": {
+"text": "[warmly] ใครจะอาสาดึงเล่มนี้... คอมเมนต์มาเลย!",
+"dur": 3.04,
+"words": [
+{
+"text": "[warmly]",
+"type": "word",
+"start": 0,
+"end": 0.067
+},
+{
+"text": "ใค",
+"type": "word",
+"start": 0.08,
+"end": 0.24
+},
+{
+"text": "ร",
+"type": "word",
+"start": 0.24,
+"end": 0.32
+},
+{
+"text": "จะ",
+"type": "word",
+"start": 0.32,
+"end": 0.48
+},
+{
+"text": "อา",
+"type": "word",
+"start": 0.48,
+"end": 0.64
+},
+{
+"text": "สา",
+"type": "word",
+"start": 0.64,
+"end": 0.8
+},
+{
+"text": "ดึ",
+"type": "word",
+"start": 0.8,
+"end": 0.92
+},
+{
+"text": "ง",
+"type": "word",
+"start": 0.92,
+"end": 0.96
+},
+{
+"text": "เล่",
+"type": "word",
+"start": 0.96,
+"end": 1.12
+},
+{
+"text": "ม",
+"type": "word",
+"start": 1.12,
+"end": 1.2
+},
+{
+"text": "นี้...",
+"type": "word",
+"start": 1.2,
+"end": 1.64
+},
+{
+"text": "ค",
+"type": "word",
+"start": 1.84,
+"end": 1.893
+},
+{
+"text": "อ",
+"type": "word",
+"start": 1.893,
+"end": 1.947
+},
+{
+"text": "ม",
+"type": "word",
+"start": 1.947,
+"end": 2
+},
+{
+"text": "เม",
+"type": "word",
+"start": 2,
+"end": 2.107
+},
+{
+"text": "น",
+"type": "word",
+"start": 2.107,
+"end": 2.16
+},
+{
+"text": "ต์",
+"type": "word",
+"start": 2.16,
+"end": 2.24
+},
+{
+"text": "มา",
+"type": "word",
+"start": 2.24,
+"end": 2.32
+},
+{
+"text": "เล",
+"type": "word",
+"start": 2.32,
+"end": 2.533
+},
+{
+"text": "ย!",
+"type": "word",
+"start": 2.533,
+"end": 3.04
+}
+]
+}
+}
