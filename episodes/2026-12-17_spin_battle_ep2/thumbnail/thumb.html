@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover for Spin Battle EP2 (1080x1920). plate.png: node render.mjs episodes/spin_battle_ep2/thumb.js <this folder>/plate.png --still 1 ; then: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #120c1e; font-family: "Loma", "Noto Color Emoji", sans-serif; font-weight: bold; }
+  .half { position: absolute; left: 0; width: 1080px; height: 960px; overflow: hidden; } .top { top: 0; } .bot { top: 960px; }
+  .top img { position: absolute; left: 0; top: 170px; width: 1080px; } .bot img { position: absolute; left: 0; top: -960px; width: 1080px; }
+  .sky { position: absolute; left: 0; top: 0; width: 1080px; height: 460px; background: linear-gradient(#2a1236 0%, #2a1236 37%, rgba(42,18,54,0) 100%); }
+  .band { position: absolute; left: 0; top: 941px; width: 1080px; height: 38px; background: #0b0816; border-top: 8px solid #ffc94a; border-bottom: 8px solid #ffc94a; }
+  .vs { position: absolute; left: 860px; top: 960px; transform: translate(-50%, -50%) rotate(-6deg); font-size: 110px; color: #fff; background: #14101f; border: 10px solid #ffc94a; border-radius: 80px; padding: 6px 40px 18px; -webkit-text-stroke: 10px #b3202a; paint-order: stroke fill; }
+  .t1 { position: absolute; left: 0; width: 1080px; text-align: center; paint-order: stroke fill; line-height: 1.15; top: 40px; font-size: 128px; color: #ffe14a; -webkit-text-stroke: 22px #3a0a00; text-shadow: 0 12px 0 #3a0a00; transform: rotate(-3deg); }
+  .lab { position: absolute; left: 30px; padding: 8px 28px 20px; border-radius: 28px; font-size: 66px; color: #fff; border: 6px solid #fff; transform: rotate(-3deg); }
+  .lab b { color: #ffe14a; }
+</style></head>
+<body>
+  <div class="half top"><img src="plate.png"><div class="sky"></div></div><div class="half bot"><img src="plate.png"></div><div class="band"></div>
+  <div class="t1">คนดูขอท้าสู้!</div>
+  <div class="lab" style="top:770px;background:#b3202a">เรด: หยุดเวลา ⏳ <b>2%</b></div>
+  <div class="lab" style="top:1730px;background:#0d7f9c">นาบิ้ล: ปาเก้าอี้ 🪑?!</div>
+  <div class="vs">VS</div>
+</body></html>
