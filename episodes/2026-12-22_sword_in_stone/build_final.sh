@@ -12,5 +12,5 @@ export -f part
 for i in 0 1 2 3 4 5 6 7 8 9; do [ -f "$OUT/part$i.mp4" ] || echo $i; done | xargs -r -P 4 -I{} bash -c 'part {}'
 for i in 0 1 2 3 4 5 6 7 8 9; do echo "file '$OUT/part$i.mp4'"; done > "$OUT/parts.txt"
 ffmpeg -y -v error -f concat -safe 0 -i "$OUT/parts.txt" -vf "ass=$EP/subs/subs.ass" -an -c:v libx264 -preset veryfast -crf 12 -pix_fmt yuv420p "$OUT/edit.mp4"
-python3 "$ROOT/.claude/skills/ohm-qc-export/scripts/ohm_export.py" --video "$OUT/edit.mp4" --audio "$EP/audio/mix.wav" --crf 24 --out "$EP/final.mp4"      # crf 24: about 85 MB (GitHub takes files up to 100 MB)
+python3 "$ROOT/.claude/skills/ohm-qc-export/scripts/ohm_export.py" --video "$OUT/edit.mp4" --audio "$EP/audio/mix.wav" --crf 24 --out "$EP/final.mp4"      # crf 24: about 95 MB (GitHub takes files up to 100 MB)
 cd "$EP" && python3 "$ROOT/.claude/skills/ohm-qc-export/scripts/ohm_qc.py" final.mp4 --sheet qc_sheet.jpg | tee qc_report.txt
