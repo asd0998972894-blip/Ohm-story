@@ -22,6 +22,7 @@
     weary: Q(15, [14, 24], [-10, 0], [15, 1], [-17, -11], OP, 16), wearyUp: Q(6, [10, 20], [-8, 6], [15, 3], [-16, -7], OP, 5), tall: Q(-3, [14, 24], [-14, -4], [17, 6], [-17, -7], null, -3), sit: Q(-14, [34, 66], [-44, -30], [98, 70], [84, 84], OP, 16),
     kneelReach: Q(44, [78, 70], [-22, 14], [88, 2], [-6, -92], OP, 12), pullUp: Q(-12, [80, 84], [-30, 20], [44, 6], [-22, -20], OP, -8), bow: Q(58, [36, 20], [-8, -2], [22, 2], [-20, -10], OP, 26), lookHand: Q(2, [62, 152], [-10, 4], [15, 4], [-16, -7], OP, 6), headHold: Q(26, [118, 176], [96, 168], [36, 8], [-26, -26], OP, 24), headHoldUp: Q(-14, [140, 188], [118, 182], [32, 10], [-32, -16], OP, -14),
     clench: Q(0, [58, 150], [-24, -6], [19, 6], [-19, -8], null, 2), armShake: Q(24, [66, 72], [58, 60], [30, 4], [-30, -22], null, 14), pray: Q(4, [44, 128], [40, 126], [15, 4], [-15, -6], OP, 6), conduct: Q(-4, [112, 86], [-46, 20], [26, 8], [-28, -12], OP, -4), limbo: Q(-62, [-20, 30], [-70, -40], [62, -28], [8, -40], OP, -22), duck: Q(44, [60, 140], [10, 130], [92, -36], [-26, -96], null, 20), slip: Q(-24, [66, 150], [28, 160], [30, 14], [-34, -26], null, -12), wallRun: Q(20, [70, 120], [-60, -20], [70, -10], [-30, -80], null, 6), hover: Q(-4, [40, 28], [-40, -28], [16, -14], [-10, -34], OP, -6), hoverOpen: Q(-12, [104, 122], [-104, -122], [18, -8], [-16, -34], OP, -14), slamDown: Q(50, [96, 40], [-60, -100], [70, 10], [-60, -40], null, 18), upSwing: Q(-20, [165, 178], [-40, 20], [34, 8], [-34, -26], null, -14),
+    punchDown: Q(58, [26, 8], [-96, -70], [90, 4], [-24, -84], null, 22), pulled: Q(4, [72, 40], [-72, -40], [40, 14], [-40, -20], null, -6), brace: Q(30, [112, 150], [84, 150], [66, 4], [-52, -40], OP, 10), pushOn: Q(24, [92, 88], [96, 158], [44, 6], [-50, -36], OP, 4),
     palmUp: Q(-6, [150, 168], [140, 165], [26, 8], [-28, -12], OP, -8), shieldUp: Q(8, [92, 118], [70, 122], [48, 8], [-46, -26], OP, 4), pushBoth: Q(26, [88, 90], [76, 86], [58, 10], [-54, -36], OP, 8), stopSign: Q(10, [96, 104], [-40, 40], [40, 10], [-36, -22], OP, 6), hug: Q(16, [70, 110], [60, 104], [30, 6], [-30, -16], OP, 10), floatLimp: Q(-20, [24, 8], [-36, -20], [22, 4], [-4, -28], OP, -12), lookUp: Q(-12, [16, 26], [-18, -6], [17, 6], [-17, -9], OP, -12), lookDown: Q(12, [16, 28], [-12, 2], [15, 3], [-16, -8], OP, 18),
   });
 
@@ -78,11 +79,11 @@
   // ---------------------------------------------------------------- one hero pulls another to the feet. Returns { helper, fallen } actor parts.
   /* H helper stands at x + f*240 on the side the fallen one faces. t = moment the helper reaches down, d = length (about 2.2 s) */
   EP.helpUp = (x, f, pose, t, d = 2.2, o = {}) => {
-    const k = d / 2.2, T = (q) => t + q * k, hx = x + f * 240, M = (q) => { const u = (q - t) / k; return [x + f * lerp(24, 118, pr(u, 0.55, 1.9, 'sm')), key(u, [[0.4, -130], [1.05, -250], [1.9, -385]]) + 8 * Math.sin(q * 3)]; }, grip = (q) => pr(q, T(0.22), T(0.5), 'sm') * (1 - pr(q, T(2.25), T(2.6), 'sm'));
+    const k = d / 2.2, T = (q) => t + q * k, hx = x + f * (o.d || 240), M = (q) => { const u = (q - t) / k; return [x + f * lerp(24, 118, pr(u, 0.55, 1.9, 'sm')), key(u, [[0.4, -130], [1.05, -250], [1.9, -385]]) + 8 * Math.sin(q * 3)]; }, grip = (q) => pr(q, T(0.22), T(0.5), 'sm') * (1 - pr(q, T(2.25), T(2.6), 'sm'));
     return {
       M, contact: T(0.5), hx,
       helper: { f: -f, reach: [['R', M, grip]], keys: [[Math.min(t - 0.7, o.from || t - 0.7), o.pose0 || 'weary', o.hx0 === undefined ? hx : o.hx0], [T(-0.25), 'weary', hx], [T(0.2), 'kneelReach', hx], [T(0.6), 'kneelReach', hx], [T(1.05), 'pullUp', hx + f * 14], [T(1.7), 'pullUp', hx + f * 30], [T(2.2), 'wearyUp', hx + f * 30], [T(3), 'wearyUp', hx + f * 30]] },
-      fallen: { f, reach: [['R', M, (q) => pr(q, T(0.1), T(0.5), 'sm') * (1 - pr(q, T(2.25), T(2.6), 'sm'))]], eye: (q) => pr(q, T(-0.1), T(0.12)) * (0.75 + 0.25 * noise1(q * 18, x)), keys: [[t - 0.8, pose, x], [T(0.55), pose, x], [T(0.98), 'sit', x], [T(1.3), 'sit', x], [T(1.72), 'oneKnee', x - f * 6], [T(2.15), 'weary', x - f * 24], [T(3), 'weary', x - f * 24]] },
+      fallen: { f, reach: [['R', M, (q) => pr(q, T(0.1), T(0.5), 'sm') * (1 - pr(q, T(2.25), T(2.6), 'sm'))]], eye: (q) => pr(q, T(-0.1), T(0.12)) * (0.75 + 0.25 * noise1(q * 18, x)), keys: [[t - 0.8, pose, x], [T(0.55), pose, x], [T(0.98), o.mid || 'sit', x], [T(1.3), o.mid || 'sit', x], [T(1.72), 'oneKnee', x - f * 6], [T(2.15), 'weary', x - f * 24], [T(3), 'weary', x - f * 24]] },
     };
   };
   /* ids stand on a ring. o: { x: (t) → world x of the middle (= camera x), z: depth of the middle, r: radius (dz: depth / width of the ring), pan: (t) → angle, hy: horizon, face: (id, t) → extra turn, a: (i) → angle }
@@ -94,6 +95,24 @@
   };
   // aura that comes back on, unsteady at first
   EP.wake = (t0, lvl = 0.55, base = 0.12, seed = 1) => (t) => base + (t > t0 ? (lvl - base) * pr(t, t0, t0 + 0.9, 'out') * clamp(0.62 + 0.5 * noise1((t - t0) * 7, seed) + 0.5 * pr(t, t0 + 0.8, t0 + 2.2), 0.25, 1) : 0);
+
+  // ---------------------------------------------------------------- fights
+  /* two fighters trade blows around cx between start and T (same rules as in EP.1: one attacks, the other answers) */
+  const MOVES = [['jab', 'parry', 'hR', 1], ['cross', 'headSnap', 'hL', 2], ['sideKick', 'blockHigh', 'aR', 1], ['spinKick', 'duck', 'aR', 0], ['hook', 'recoil', 'hR', 1], ['kneeUp', 'hurtBend', 'kR', 2], ['uppercut', 'recoil', 'hR', 1], ['elbow', 'slip', 'eR', 0]];
+  EP.spar = (a, b, cx, seed, T, o = {}) => {
+    const dt = o.dt || 0.36, g = o.gap || 185, t0 = o.start || 0.02, KA = [[t0 - 0.02, 'fightIdle', cx - g]], KB = [[t0 - 0.02, 'fightIdle', cx + g]], hits = []; let c = cx, i = 0;
+    for (let t = t0; t < T - 0.3; t += dt * (0.9 + 0.25 * h(seed, i)), i++) {
+      const m = MOVES[Math.floor(h(seed, i + 3) * MOVES.length)], first = h(seed, i + 60) > 0.5, [K1, K2, s, id1] = first ? [KA, KB, 1, a] : [KB, KA, -1, b], push = m[3] === 2 ? 60 : 20; c += s * push * 0.6 * (Math.abs(c - cx) > 110 && Math.sign(c - cx) === s ? -0.4 : 1);
+      K1.push([t + 0.07, i % 2 ? 'windUp' : 'windupR', c - s * g], [t + 0.15, m[0], c - s * (g - 45), 0, null, 'quick'], [t + 0.22, m[0], c - s * (g - 50)], [t + dt * 0.94, 'fightIdle', c - s * g]);
+      K2.push([t + 0.1, 'fightIdle', c + s * (g - 10)], [t + 0.165, m[1], c + s * (g + push * 0.4), 0, null, 'quick'], [t + 0.24, m[1], c + s * (g + push)], [t + dt * 0.96, 'fightIdle', c + s * g]);
+      if (m[3]) hits.push([t + 0.15, 1, `${id1}.${m[2]}`, 0, id1, Object.assign({ dx: s * 24, nostop: true, shake: 0.3, mute: 1 }, o.hit)]);
+    }
+    return { KA, KB, hits };
+  };
+  // after-images: the same body, a moment ago
+  EP.ghosts = (D, id, t, list, col, a = 0.6) => { if (D.G) return; const A = D.sc.actors[id]; list.forEach((dt, i) => { const J = X.joints(A, D.sc.warp(Math.max(0, t - dt))); D.c.save(); D.c.translate(0, A.lane || 0); R.silhouette(D.c, J.loc, null, J.st.pose, rgba(Array.isArray(col) ? col[i % col.length] : col, a * (1 - i / list.length)), 2); D.c.restore(); }); };
+  /* something winds around a limb and holds it: from the floor point x0 to joint a, then in coils up to joint b. id = colour of the owner */
+  EP.bind = (D, w, a, b, x0, k, id, t, o = {}) => { if (k <= 0) return; const c = D.c, q = F.col(id), A = w[a], Bb = w[b], n = 34, L = [], dx = Bb[0] - A[0], dy = Bb[1] - A[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l, y0 = o.y0 === undefined ? 10 : o.y0; for (let i = 0; i <= n; i++) { const u = i / n * k; if (u < 0.5) { const v = u / 0.5; L.push([lerp(x0, A[0], v) + Math.sin(v * Math.PI) * 60 * (o.bow || 1) * Math.sin(t * 3 + x0), lerp(y0, A[1], v) - Math.sin(v * Math.PI) * 70]); } else { const v = (u - 0.5) / 0.5, g = 30 * Math.sin(v * TAU * 2.4 + 0.6); L.push([A[0] + dx * v + nx * g, A[1] + dy * v + ny * g]); } } L.reverse(); const W0 = o.w || 17; if (D.G) { X.ribbon(c, L, W0 * 2.4, rgba(q.halo, 0.8)); return; } const rib = (wd, cl) => { c.beginPath(); L.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1])); c.lineWidth = wd; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = cl; c.stroke(); }; rib(W0 + 9, q.color); rib(W0, id === 'PURPLE' ? '#12001f' : q.edge); if (id !== 'PURPLE') rib(W0 * 0.42, q.hot || '#ffffff'); if (id === 'GREEN') for (let i = 3; i < n; i += 4) { const p = L[i], g = i % 8 ? 1 : -1; F.poly(c, [[p[0] - 9, p[1]], [p[0] + 9, p[1]], [p[0] + 6 * g, p[1] - 26 * g]]); c.fillStyle = q.color; c.fill(); } };
 
   // ---------------------------------------------------------------- screen dressing
   EP.streakUp = (D, a, dir = -1, col = 'rgba(255,255,255,1)') => F.streaks(D, a, 1, col, dir * Math.PI / 2);
