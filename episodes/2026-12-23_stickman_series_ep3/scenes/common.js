@@ -50,6 +50,12 @@
   EP.tilt = (x, r, dy = 0) => ({ x: x - x * Math.cos(r), y: -x * Math.sin(r) + dy, r });                                          // lean the whole body around the feet at x
 
   // ================================================================ PART 2: new for EP.3
+  // ---------------------------------------------------------------- the end of a beam that something stops: the four layers of F.beam closed with a boiling round front (call it right after F.beam with the same numbers)
+  EP.beamEnd = (D, x0, y0, x1, y1, w, id, o = {}) => {
+    const c = D.c, k = X.CAST[id], L = Math.hypot(x1 - x0, y1 - y0), t = D.t * (o.speed || 1), sd = o.seed || 1, tp = Math.min(1, 0.35 + L / (w * 1.3)); if (L < 4 || w < 1) return; c.save(); c.translate(x1, y1); c.rotate(Math.atan2(y1 - y0, x1 - x0));
+    const cap = (q, jit, sp, r, cl) => { const e = (s) => w * q * 0.5 * tp * (1 + jit * noise1(L * 0.009 - t * sp, s)), T = e(sd), B = e(sd + 5), P0 = [[-2, -T]]; for (let i = 0; i <= 26; i++) { const a = -Math.PI / 2 + Math.PI * i / 26, m = 1 + 0.3 * noise1(i * 0.5 - t * 9, sd + 2 + q * 7); P0.push([Math.cos(a) * r * w * m, Math.sin(a) * (a < 0 ? T : B)]); } P0.push([-2, B]); F.poly(c, P0); c.fillStyle = cl; c.fill(); };
+    if (D.G) cap(1.9, 0.15, 20, 0.5, rgba(k.halo, 0.85)); else { cap(1.16, 0.34, 26, 0.33, k.edge); cap(1, 0.24, 26, 0.28, k.color); cap(0.66, 0.26, 32, 0.21, rgba(mixc(k.color, '#ffffff', 0.55), 1)); cap(0.36, 0.3, 38, 0.13, k.dark ? '#100004' : '#fff'); } c.restore();
+  };
   // ---------------------------------------------------------------- real running legs for an actor whom `xf` carries around (a circle around RAVEN): win(t) = 0..1, per = seconds for two steps, ph = phase 0..2
   EP.sprint = (A, win, per = 0.26, ph = 0) => {
     const trk = A.trk, L = X.LOCO, two = (u) => ((u % 2) + 2) % 2, sm = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }, leg = (q) => (q < 0.36 ? [lerp(72, 12, q / 0.36), lerp(-4, -57, q / 0.36)] : [L.TH(q), L.SH(q)]), hip = X.curve([[0, 212], [0.15, 178], [0.36, 236], [0.68, 268], [1, 212]]);
