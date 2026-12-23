@@ -35,7 +35,7 @@ All settings live in `characters/ohm/voice/ohm_voice.json`; reference samples si
    prints each line's length and the pause points.
 6. **Time the shot to the voice**: write a cue table (`engine/episodes/<ep>/vo_cues.js`, see spin_battle_ep1)
    with `t` (start in the shot) and `d` (length), then move the shot's beats so reveals land on the words.
-   The same table drives subtitles (`createSubs` in `engine/lib/hud.js`) and the mix.
+   The same table drives subtitles (skill `ohm-subs` for OHM STORY, `createSubs` in `engine/lib/hud.js` for other formats) and the mix.
 7. Commit `audio/vo/*.mp3` (they cost credits). Processed WAVs are rebuilt, not committed.
 
 ## Only this voice
