@@ -50,6 +50,14 @@
   EP.tilt = (x, r, dy = 0) => ({ x: x - x * Math.cos(r), y: -x * Math.sin(r) + dy, r });                                          // lean the whole body around the feet at x
 
   // ================================================================ PART 2: new for EP.3
+  // ---------------------------------------------------------------- real running legs for an actor whom `xf` carries around (a circle around RAVEN): win(t) = 0..1, per = seconds for two steps, ph = phase 0..2
+  EP.sprint = (A, win, per = 0.26, ph = 0) => {
+    const trk = A.trk, L = X.LOCO, two = (u) => ((u % 2) + 2) % 2, sm = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); }, leg = (q) => (q < 0.36 ? [lerp(72, 12, q / 0.36), lerp(-4, -57, q / 0.36)] : [L.TH(q), L.SH(q)]), hip = X.curve([[0, 212], [0.15, 178], [0.36, 236], [0.68, 268], [1, 212]]);
+    A.trk = (t) => {
+      const g = sm(win(t)), st = trk(t); if (g <= 0) return st; const p = (st.pose = Object.assign({}, st.pose)), q = two(t / per * 2 + ph), mix = (a, b) => [lerp(a[0], b[0], g), lerp(a[1], b[1], g)], H0 = -R.joints({ pose: p, x: 0, air: 0, rot: 0, facing: 1 }).P[1] + st.air;
+      p.legR = mix(p.legR, leg(q)); p.legL = mix(p.legL, leg(two(q + 1))); p.lean = lerp(p.lean, 58 + 4 * Math.sin(q * Math.PI * 2), g); p.loco = g; st.air = Math.max(0, lerp(H0, hip(q % 1), g) + R.joints({ pose: p, x: 0, air: 0, rot: 0, facing: 1 }).P[1]); return st;
+    };
+  };
   // ---------------------------------------------------------------- how each hero stands and shows the new form (approved design sheet)
   Object.assign(S.POSES, {
     show: Q(1, [30, 18], [-30, -18], [15, 6], [-15, -6]), sRed: Q(6, [40, 120], [-46, -8], [26, 8], [-26, -12]), sCyan: Q(12, [50, 100], [-58, -20], [34, 4], [-34, -22]), sPur: Q(-4, [62, 116], [-60, -112], [12, 6], [-12, -6], OP), sVio: Q(2, [44, 60], [-52, -30], [22, 8], [-22, -8]),
