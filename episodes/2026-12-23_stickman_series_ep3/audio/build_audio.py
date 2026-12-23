@@ -19,7 +19,7 @@ import music as M
 AUD = Path(__file__).resolve().parent
 EV = sorted(json.loads((AUD / 'events.json').read_text())['events'], key=lambda e: (e['t'], e.get('sfx') != 'silence'))
 A.AUD = E.AUD = AUD; A.EV = E.EV = EV
-A.BLACK = (292.5, 293.1)                                                                     # the cut to black before the first text: no sound at all
+A.BLACK = (292.5, 293.1)                                                                     # the cut to black before the first text: the last note dies away in 0.16 s, then no sound at all
 mixd, boom, sub, punch, swish, beam, monster, crackle, reverse, drop, distort = A.mixd, A.boom, A.sub, A.punch, A.swish, A.beam, A.monster, A.crackle, A.reverse, A.drop, E.distort
 nz, env, hump, ramp, burst, swell, slide, tone, wind, energy, debris, metal, creak, shards, feet, chirps, flap, glitch = (getattr(A, k) for k in 'nz env hump ramp burst swell slide tone wind energy debris metal creak shards feet chirps flap glitch'.split())
 at = lambda d, *p: np.interp(S.t_(d), *zip(*p)).astype(np.float32)                           # a volume curve: at(length, (time, level), ...)
@@ -194,7 +194,7 @@ def build(kind):
             if k: i = int(e['t'] * SR); L = min(int(0.5 * SR), N - i); g[i:i + L] = np.minimum(g[i:i + L], g[i:i + L] * np.linspace(k, 1, L))
         y = A.room(S.soft_clip(x * g * 0.8, 1.2), 1.5, 0.22, 21)
     else: y = A.room(S.soft_clip(sfx_bed().x * 0.75, 1.3), 1.1, 0.15, 31)
-    a, b = (int(t * SR) for t in A.BLACK); f = int(0.02 * SR); y[a:a + f] *= np.linspace(1, 0, f)[:, None]; y[a + f:b] = 0
+    a, b = (int(t * SR) for t in A.BLACK); f = int(0.16 * SR); y[a:a + f] *= (np.linspace(1, 0, f) ** 2)[:, None]; y[a + f:b] = 0
     y[-int(0.25 * SR):] *= np.linspace(1, 0, int(0.25 * SR))[:, None]
     y = y / np.max(np.abs(y)) * 0.92; f = AUD / ('music_raw.wav' if kind == 'music' else 'sfx_bed_raw.wav')
     if A.ONLY: w = np.interp(np.arange(N) / SR, (A.ONLY[0] - 0.3, A.ONLY[0], A.ONLY[1], A.ONLY[1] + 0.6), (0, 1, 1, 0)).astype(np.float32)[:, None]; y = np.where(w > 0, A.rd(f) * (1 - w) + y * w, A.rd(f))
