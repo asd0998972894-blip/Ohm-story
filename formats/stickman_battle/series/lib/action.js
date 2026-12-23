@@ -1,6 +1,6 @@
 /* STICKMAN ANIME BATTLE SERIES — action layer (EP.2 onwards): low wide poses, snap timing, big words. Guide: ../MOTION_GUIDE.md
  *
- * Load after powers.js, before ultimates.js. It only ADDS things: a page that does not load it (EP.1) looks exactly as before.
+ * Load order: powers.js → legs.js → action.js → ultimates.js. It only ADDS things: a page that does not load it (EP.1) looks exactly as before.
  *
  *   X.fight({...})   same as X.scene({...}) plus:
  *     actors[ID].keys = X.act([[t, pose, x, air, rot, 'snap', extra], ...])   'snap' = arrives in 0.045 s; the pose before it keeps sinking (moving hold)
@@ -72,8 +72,8 @@
       const q = [k[0], k[1], k[2] === undefined || k[2] === null ? x : k[2], k[3], k[4], k[5], Object.assign({}, k[6])];
       if (q[5] === 'snap') {
         const p = L[i - 1], d = q[6].snap || 0.045, pe = (p && p[6]) || {};
-        if (p && q[0] - d > p[0] + 0.03) { const P = poseOf(p[1]); x += pe.drift || 0; if (k[2] === undefined || k[2] === null) q[2] = x; const ex = { plant: pe.slide ? false : undefined }; if (pe.f) ex.f = pe.f; K.push([q[0] - d, P.sink && !p[3] ? P.sink : P, x, (p[3] || 0) + (pe.fall || 0), null, 'out', ex]); }
-        q[5] = 'out'; q[6].plant = false;
+        if (p && q[0] - d > p[0] + 0.03) { const P = poseOf(p[1]); x += pe.drift || 0; if (k[2] === undefined || k[2] === null) q[2] = x; const ex = { plant: pe.slide ? false : undefined, held: true }; if (pe.f) ex.f = pe.f; K.push([q[0] - d, P.sink && !p[3] ? P.sink : P, x, (p[3] || 0) + (pe.fall || 0), null, 'out', ex]); }
+        q[5] = 'out'; q[6].plant = false; q[6].snapped = true;
       }
       x = q[2]; K.push(q);
     });
@@ -132,8 +132,8 @@
   const LIMBS = [['S', 'eR', 'hR'], ['S', 'eL', 'hL'], ['P', 'kR', 'aR'], ['P', 'kL', 'aL']];
   const lastCut = (A, tw) => { let c = -1e9; for (const q of A.cuts) if (q <= tw) c = Math.max(c, q); return c; };
   // fan smear: the area a fast arm or leg swept during the last frames
-  const fans = (D, sc, lt) => { const c = D.c, tw = sc.warp(lt), n = 8, dt = 0.0075; for (const id of shown(D)) { const A = sc.actors[id], k = A.ch, T = k.dark ? '#c00a26' : tone(k), cut = lastCut(A, tw), J = []; for (let i = 0; i <= n; i++) { const w = R.joints(A.trk(Math.max(cut, tw - i * dt))); J.push(w); }
-    const hip = [J[0].P[0] - J[n].P[0], J[0].P[1] - J[n].P[1]]; for (const [, m, e] of LIMBS) { const dx = J[0][e][0] - J[n][e][0] - hip[0], dy = J[0][e][1] - J[n][e][1] - hip[1], L = Math.hypot(dx, dy); if (L < 110) continue; const s = A.s, ly = A.lane || 0, p = (i, j, u) => [lerp(J[i][m][0], J[i][j][0], u) * s, lerp(J[i][m][1], J[i][j][1], u) * s + ly]; for (let i = 0; i < n; i++) { const al = (1 - i / n) * (D.G ? 0.4 : 0.62); c.fillStyle = rgba(D.G ? k.halo : i < 2 && !k.dark ? mixc(k.halo, '#ffffff', 0.55) : k.halo, al); F.poly(c, [p(i, e, 1.1), p(i + 1, e, 1.1), p(i + 1, e, 0.1), p(i, e, 0.1)]); c.fill(); } } void T; } };
+  const fans = (D, sc, lt) => { const c = D.c, tw = sc.warp(lt), n = 8, dt = 0.0075; for (const id of shown(D)) { const A = sc.actors[id], k = A.ch, T = k.dark ? '#c00a26' : tone(k), cut = lastCut(A, tw), J = []; for (let i = 0; i <= n; i++) { const st = A.trk(Math.max(cut, tw - i * dt)), w = R.joints(st); w.step = (st.pose.loco || 0) > 0.3; J.push(w); }
+    const hip = [J[0].P[0] - J[n].P[0], J[0].P[1] - J[n].P[1]]; for (const [, m, e] of LIMBS) { const dx = J[0][e][0] - J[n][e][0] - hip[0], dy = J[0][e][1] - J[n][e][1] - hip[1], L = Math.hypot(dx, dy); if (L < 110 || J[0].step) continue; const s = A.s, ly = A.lane || 0, p = (i, j, u) => [lerp(J[i][m][0], J[i][j][0], u) * s, lerp(J[i][m][1], J[i][j][1], u) * s + ly]; for (let i = 0; i < n; i++) { const al = (1 - i / n) * (D.G ? 0.4 : 0.62); c.fillStyle = rgba(D.G ? k.halo : i < 2 && !k.dark ? mixc(k.halo, '#ffffff', 0.55) : k.halo, al); F.poly(c, [p(i, e, 1.1), p(i + 1, e, 1.1), p(i + 1, e, 0.1), p(i, e, 0.1)]); c.fill(); } } void T; } };
   // dash: the shape stays behind in the power colour, the body itself is a blur
   const dashes = (D, sc, lt) => { for (const [id, t0, t1, o = {}] of sc.dash) { const A = sc.actors[id], age = lt - t0; if (age < -0.02 || age > 0.6) continue; const c = D.c, k = A.ch; if (!D.G && age >= 0) { const u = age / 0.5; if (u < 1) { const m = X.mask(D, [id], k.dark ? '#d0102c' : rgba(k.halo, 1), { tw: sc.warp(t0) }); paste(c, m, (o.a || 0.75) * (1 - u) * (1 - u), 3); } }
       if (!D.G && lt < t1 + 0.05) { const n = 14, tw = sc.warp(lt), cut = lastCut(A, tw); for (let i = n; i >= 1; i--) { const st = A.trk(Math.max(cut, tw - i * 0.0036)); c.save(); c.translate(0, A.lane || 0); c.scale(A.s, A.s); R.silhouette(c, R.joints(st), null, st.pose, i % 3 ? `rgba(8,4,8,${0.17 * (1 - i / (n + 2))})` : rgba(k.halo, 0.3 * (1 - i / (n + 2))), i * 0.4); c.restore(); } }
@@ -183,6 +183,7 @@
       for (const q of sc.hits) { const o = q[5] || {}, age = lt - q[0]; if (o.dir === undefined || age < 0 || age > 0.9) continue; const p = q[1], sz = [0, 62, 92, 140, 190][p] * (o.size || 1), sd = Math.floor(q[0] * 91) + p; F.burst(D, q[2], q[3], o.dir, age, sz, q[4], sd); if (p >= 2) F.spikes(D, q[2], q[3], age - 0.05, [0, 0, 420, 1200, 2600][p], D.dim > 0.4 ? '#c9ccd8' : '#8d93a4', [0, 0, 0.26, 0.4, 0.5][p], 0.42); if (p >= 3 && q[3] > -900 && !o.air) { F.debris(D, q[2], 0, age, p === 4 ? 24 : 11, p === 4 ? 1500 : 950, sd); F.dust(D, q[2], 0, age, p === 4 ? 30 : 12, p === 4 ? 620 : 260, sd, D.dim > 0.25 ? mixc('#eceef3', '#4a4c5a', D.dim) : undefined); } }
       skids(D, sc, lt); if (u.front) { D.c.save(); u.front(D, lt); D.c.restore(); } };
     sc.over = (D, lt) => { for (const q of sc.hits) if (q[5] && q[5].heavy) impact(D, q, lt - q[0]); if (u.over) { D.c.save(); u.over(D, lt); D.c.restore(); } for (const q of sc.says) say(D, q); };
-    return X.scene(sc);
+    const track = R.track; R.track = (ks, o) => X.legs(track(ks, o), ks, o);                                // every actor gets feet that really step (legs.js)
+    try { return X.scene(sc); } finally { R.track = track; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

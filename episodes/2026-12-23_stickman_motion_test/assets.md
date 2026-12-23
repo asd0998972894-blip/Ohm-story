@@ -1,4 +1,4 @@
-# ที่มาของภาพและเสียง: คลิปทดสอบการเคลื่อนไหว (21 วินาที)
+# ที่มาของภาพและเสียง: คลิปทดสอบการเคลื่อนไหว (23 วินาที)
 
 | รายการ | ที่มา | สิทธิ์ |
 |---|---|---|
@@ -16,5 +16,5 @@
 D=episodes/2026-12-23_stickman_motion_test; S=formats/stickman_battle/series
 node $S/render.mjs $D/episode.html --events $D/audio/events.json && python3 $D/audio/build_audio.py
 node $S/render.mjs $D/episode.html --out $D/renders/edit.mp4
-$S/export.sh $D/renders/edit.mp4 $D/audio/mix.wav $D/renders/motion_test.mp4 21 12000
+$S/export.sh $D/renders/edit.mp4 $D/audio/mix.wav $D/renders/motion_test.mp4 23 12000
 ```
