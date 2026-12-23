@@ -9,6 +9,9 @@
 | `lib/core.js` | ระบบฉาก กล้อง จังหวะโดน (hit-stop, impact frame, กล้องสั่น) และลานฝึก |
 | `lib/fx.js` | เอฟเฟกต์ทั่วไป: คลื่นกระแทก ประกาย ควัน ระเบิด ลำแสง ป้ายชื่อ ชื่อท่า |
 | `lib/powers.js` | พลังของฮีโร่ทั้งสิบ และท่าของตัวร้าย |
+| `lib/action.js` | การเคลื่อนไหวแบบใหม่ตั้งแต่ EP.2: ท่าต่ำกว้าง จังหวะต่อย คำพูดเหนือหัว ชื่อท่าเต็มจอ |
+| `lib/ultimates.js` | สกิลเต็มจอ: เสาสายฟ้า เสาไฟ หมัดยักษ์ กรงเล็บฉีกจอ |
+| `MOTION_GUIDE.md` | **คู่มือการเคลื่อนไหว อ่านก่อนเขียนฉากต่อสู้ของตอนใหม่** |
 | `render.mjs` | พรีวิว เรนเดอร์ และส่งออกเวลาเสียง |
 | `export.sh` | รวมภาพกับเสียงเป็น `final.mp4` |
 | `characters/` | ภาพต้นแบบตัวร้าย และแผ่นตัวละครรวม |
@@ -28,6 +31,7 @@
 ## ทำตอนใหม่
 1. คัดลอก `episodes/2026-12-22_stickman_series_ep1/` เป็นโฟลเดอร์ตอนใหม่ (ไม่ต้องเอา `renders/`, `final.mp4`, `qc_*`)
 2. เขียนฉากใหม่ใน `scenes/*.js` ด้วย `X.scene({...})` รูปแบบอยู่ที่หัวไฟล์ `lib/core.js`
+   ฉากต่อสู้ใช้ `X.fight({...})` ตาม `MOTION_GUIDE.md` (ใน `episode.html` ต้องโหลด `action.js` กับ `ultimates.js` เพิ่ม ดูตัวอย่างที่ `episodes/2026-12-23_stickman_motion_test/`)
 3. พรีวิว: `node formats/stickman_battle/series/render.mjs <ตอน>/episode.html --sheet sheet.jpg --range 0,20,0.5`
 4. เรนเดอร์: `node formats/stickman_battle/series/render.mjs <ตอน>/episode.html --out <ตอน>/renders/edit.mp4` (150 วินาทีใช้ราว 5 นาที)
    แก้แค่บางช่วงใช้ `--from วินาที --to วินาที`

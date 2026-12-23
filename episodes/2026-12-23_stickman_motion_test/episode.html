@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><title>Stickman series: motion test</title>
+<style>body{margin:0;background:#888}canvas{width:100vw}</style><canvas id="c"></canvas>
+<script src="../../formats/stickman_battle/lib/stickman.js"></script>
+<script src="../../formats/stickman_battle/lib/motion.js"></script>
+<script src="../../formats/stickman_battle/lib/rig.js"></script>
+<script src="../../formats/stickman_battle/series/lib/core.js"></script>
+<script src="../../formats/stickman_battle/series/lib/fx.js"></script>
+<script src="../../formats/stickman_battle/series/lib/cast.js"></script>
+<script src="../../formats/stickman_battle/series/lib/powers.js"></script>
+<script src="../../formats/stickman_battle/series/lib/action.js"></script>
+<script src="../../formats/stickman_battle/series/lib/ultimates.js"></script>
+<script src="scenes/test.js"></script>
+<script>
+  Series.init(document.getElementById('c'));
+  window.DURATION = Series.duration();
+  window.renderFrame = (t) => Series.render(t);
+  // open the page in a browser to watch it: ?play&t=5 starts at 5 s
+  if (location.search.includes('play')) { const s = +(new URLSearchParams(location.search).get('t') || 0), t0 = performance.now(); (function f() { renderFrame((s + (performance.now() - t0) / 1000) % DURATION); requestAnimationFrame(f); })(); }
+</script>
