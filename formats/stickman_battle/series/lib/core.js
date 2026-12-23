@@ -58,6 +58,7 @@
   // ------------------------------------------------------------ scenes
   /* X.scene({ id, t0, t1, actors: {RED: {foe, keys, ...}}, cams, hits, stage, back, mid, front, over, sfx })
    *  keys : [t, pose, x, air, rot, ease, extra]      t is local to the scene. x / rot carry over. facing is automatic (towards foe).
+   *         foe = 'ID' or a number (x). foeAt: (t) => 'ID' | number  when the one he looks at changes during the scene (read at every key).
    *         ease 'cut' = teleport at this time. extra = {f: facing, gait, arc, plant, curl, idle}
    *  cams : [t, {x,y,z,r}, {x,y,z,r} | null, ease]    hard cut at t; glides from the first to the second view until the next cut
    *  hits : [t, power 1-4, x, y, id, opt]             spark + ring + shake + hit-stop (+ impact frame from power 3) + sound event
@@ -86,7 +87,7 @@
       const ks = [];
       raw[id].forEach((k) => {
         let f = k.ex.f;
-        if (f === undefined) { const fx = typeof A.foe === 'number' ? A.foe : A.foe ? xAt(A.foe, k.t) : null; f = fx === null || Math.abs(fx - k.x) < 14 ? last : Math.sign(fx - k.x); }
+        if (f === undefined) { const foe = A.foeAt ? A.foeAt(k.t) : A.foe, fx = typeof foe === 'number' ? foe : foe ? xAt(foe, k.t) : null; f = fx === null || Math.abs(fx - k.x) < 14 ? last : Math.sign(fx - k.x); }
         last = f;
         const q = Object.assign({ t: k.t, pose: k.pose, x: k.x / A.s, air: k.air / A.s, rot: k.rot, facing: f }, k.ex); delete q.f;
         if (q.arc) q.arc /= A.s;
