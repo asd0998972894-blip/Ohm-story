@@ -115,6 +115,7 @@
   const jts = (A, tw, st) => { const w = R.joints(st || A.trk(tw)); if (A.yaw) turn(w, A.yaw(tw)); return A.reach ? reach(A, w, tw) : w; };
   const toxf = (q, p) => { const s = q.s === undefined ? 1 : q.s, x = p[0] * s, y = p[1] * s * (q.flip || 1), co = Math.cos(q.r || 0), si = Math.sin(q.r || 0); return [(q.x || 0) + x * co - y * si, (q.y || 0) + x * si + y * co]; };
   const unxf = (q, p) => { const s = q.s === undefined ? 1 : q.s, dx = p[0] - (q.x || 0), dy = p[1] - (q.y || 0), co = Math.cos(q.r || 0), si = Math.sin(q.r || 0); return [(dx * co + dy * si) / s, (-dx * si + dy * co) / s / (q.flip || 1)]; };
+  X.jointsAt = jts;                                                                       // joints in the actor's own space (cloth and chains look back in time with it)
   X.joints = (A, tw) => {
     const st = A.trk(tw), w = jts(A, tw, st), s = A.s, ly = A.lane || 0, o = { f: w.sx, st, loc: w }, q = A.xf && A.xf(tw);
     for (const k in w) if (Array.isArray(w[k])) { o[k] = [w[k][0] * s, w[k][1] * s + ly]; if (q) o[k] = toxf(q, o[k]); }

@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><title>EP.3 design: the ten awakened heroes</title><style>body{margin:0;background:#888}canvas{width:100vw}</style><canvas id="c"></canvas>
+<script src="../../../formats/stickman_battle/lib/stickman.js"></script><script src="../../../formats/stickman_battle/lib/motion.js"></script><script src="../../../formats/stickman_battle/lib/rig.js"></script>
+<script src="../../../formats/stickman_battle/series/lib/core.js"></script><script src="../../../formats/stickman_battle/series/lib/fx.js"></script><script src="../../../formats/stickman_battle/series/lib/cast.js"></script><script src="../../../formats/stickman_battle/series/lib/foes.js"></script><script src="../../../formats/stickman_battle/series/lib/powers.js"></script><script src="../../../formats/stickman_battle/series/lib/raven.js"></script><script src="../../../formats/stickman_battle/series/lib/awaken.js"></script><script src="../../../formats/stickman_battle/series/lib/worlds.js"></script><script src="../../../formats/stickman_battle/series/lib/city.js"></script>
+<script>
+const X = Series; X.init(document.getElementById('c'));
+X.worlds.night = (D) => { const c = D.c, g = c.createLinearGradient(0, 0, 0, X.H); g.addColorStop(0, '#0b0a1c'); g.addColorStop(0.7, '#1d1740'); g.addColorStop(1, '#0a0816'); c.fillStyle = g; c.fillRect(0, 0, X.W, X.H); X.setCam(c, D.cam, 1); c.fillStyle = '#0d0a1e'; c.fillRect(D.cam.x - 4000, 0, 8000, 2000); c.setTransform(1, 0, 0, 1, 0, 0); };
+const ORDER = ['BLUE', 'RED', 'CYAN', 'PURPLE', 'VOID', 'YELLOW', 'GREEN', 'MAGENTA', 'WHITE', 'ORANGE'];
+const st = { dark: 1, pal: { add: 1 } };
+Stickman.POSES.show = { lean: 1, curl: 0, armR: [30, 18], armL: [-30, -18], legR: [15, 6], legL: [-15, -6], hands: { R: 'fist', L: 'fist' } };
+ORDER.forEach((id, i) => X.scene({ t0: i * 2, t1: i * 2 + 2, world: 'night', awake: 1, actors: { [id]: { f: 1, aura: 1, keys: [[0, 'show', 0], [2, 'show']] } }, cams: [[0, { x: 0, y: -400, z: 1.1 }]], stage: st }));
+window.DURATION = 20; window.renderFrame = (t) => X.render(t);
+</script>
