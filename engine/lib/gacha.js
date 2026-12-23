@@ -136,13 +136,16 @@ export function rollFighters(names, rand) {
 }
 
 // ---------------------------------------------------------------- battle
-// Longer, swingier fights: every HP pool (and every heal/poison, so they keep their weight) is scaled by HP_SCALE.
-export const HP_SCALE = 1.7;
-export function buildFighter({ name, picks }) {
+// Everyone starts from the same BASE_HP, then the rolled race moves it up or down: race.hp is a % of the base
+// (human 100 = 200 HP, goblin 85 = 170 HP, dragon 155 = 310 HP). Heals and poison scale with it so they keep their weight.
+// EP2 was rolled with a base of 170 (see roll.mjs, which re-checks it with that number).
+export const BASE_HP = 200;
+export const raceHp = (race, baseHp = BASE_HP) => Math.round(race.hp * (baseHp / 100));
+export function buildFighter({ name, picks }, baseHp = BASE_HP) {
   const [race, power, weapon, pet, ult] = picks.map((p) => p.slot);
   return {
     name, race, power, weapon, pet, ult,
-    maxHp: Math.round(race.hp * HP_SCALE), hp: Math.round(race.hp * HP_SCALE),
+    maxHp: raceHp(race, baseHp), hp: raceHp(race, baseHp),
     atk: race.atk, def: race.def + (power.def || 0) + (weapon.def || 0),
     spd: race.spd + (power.spd || 0) + (weapon.spd || 0),
     dodge: (race.dodge || 0) + (power.dodge || 0) + (pet.dodge || 0),
@@ -162,8 +165,8 @@ function mult(att, def, el) {
 }
 
 // Fight until one falls (max 20 rounds; then the one with more HP % wins). Returns a log of events for the video.
-export function simulateBattle(picksA, picksB, rand, { maxRounds = 20 } = {}) {
-  const A = buildFighter(picksA), B = buildFighter(picksB);
+export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = BASE_HP } = {}) {
+  const A = buildFighter(picksA, baseHp), B = buildFighter(picksB, baseHp), HP_SCALE = baseHp / 100;
   const log = [];
   const ev = (e) => log.push(e);
   const roll = (p) => rand() < p;
