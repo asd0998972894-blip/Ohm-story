@@ -180,7 +180,7 @@
   X.render = (t) => {
     t = clamp(t, 0, DUR() - 1e-4);
     let sc = X.scenes[0]; for (const s of X.scenes) if (s.t0 <= t + 1e-6) sc = s;
-    const lt = t - sc.t0, cam0 = camAt(sc, lt), cam = X.reframe ? X.reframe(cam0, sc, lt, t) : cam0, tw = sc.warp(lt);
+    const lt = Math.abs(t - sc.t0) < 1e-6 ? 0 : t - sc.t0, cam0 = camAt(sc, lt), cam = X.reframe ? X.reframe(cam0, sc, lt, t) : cam0, tw = sc.warp(lt);
     const stg = typeof sc.stage === 'function' ? sc.stage(lt) : sc.stage || {};
     const D = { c: main, G: false, t, lt, cam, dark: stg.dark || 0, pal: stg.pal || {}, sc, stage: stg }, place = X.worlds[stg.world || sc.world];
     main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = 1; main.globalCompositeOperation = 'source-over'; main.filter = 'none';
