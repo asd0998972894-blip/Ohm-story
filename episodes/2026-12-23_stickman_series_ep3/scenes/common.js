@@ -105,8 +105,9 @@
     day: { rock: '#c3cedd', rockEdge: '#6f7f98', dust: '#eef4fb', dustEdge: '#a9b9d0', radial: '#22344e', shadow: 'rgba(30,50,90,0.2)' },
     doom: { rock: '#3a0e1c', rockEdge: '#ff6a48', dust: '#8c3444', dustEdge: '#48101e', radial: '#160208', shadow: 'rgba(12,0,8,0.42)', skid: ['#48101e', '#8c3444', '#c4606a'], furrow: '#1c0610', pole: ['#24060f', '#4a1424'], puff: ['#48101e', '#94404c'], spikes: '#e8907c' },
     gold: { rock: '#a890a0', rockEdge: '#6a5468', dust: '#f3e2cf', dustEdge: '#c3a49a', radial: '#5a3a4a', shadow: 'rgba(60,30,60,0.24)', skid: ['#b79c98', '#efdcc8', '#fff4e2'], furrow: '#6a5468', pole: ['#8a7078', '#c8aca8'], puff: ['#b79c98', '#efdcc8'], spikes: '#fff0dc' },
+    night: { rock: '#232c4a', rockEdge: '#8fa6e0', dust: '#46527c', dustEdge: '#222a48', radial: '#060912', shadow: 'rgba(4,6,18,0.5)', skid: ['#222a48', '#46527c', '#7d8cbc'], furrow: '#0a0e1c', pole: ['#0e1426', '#28335a'], puff: ['#222a48', '#4e5b88'], spikes: '#a9bbe8' },
   };
-  EP.city = (o = {}) => Object.assign({ pal: (o.gold || 0) > 0.5 ? EP.PAL.gold : (o.doom || 0) > 0.4 ? EP.PAL.doom : EP.PAL.day }, o);
+  EP.city = (o = {}) => Object.assign({ pal: (o.night || 0) > 0.5 ? EP.PAL.night : (o.gold || 0) > 0.5 ? EP.PAL.gold : (o.doom || 0) > 0.4 ? EP.PAL.doom : EP.PAL.day }, o);
 
   // ---------------------------------------------------------------- people of the city (plain, no power). z = distance behind the fighters
   EP.FOLK = [ // a calm street: some walk, some stand, talk, look at a phone. Everyone has a free lane, nobody walks through another
@@ -175,6 +176,8 @@
   EP.surgeAt = (D, x, a, R1, hh, o = {}) => { const d = o.dur || 1; if (a < 0 || a >= d) return; const u = a / d; EP.surge(D, x, R1 * (o.lin ? u : E.out(u)), hh * Math.min(1, u * 9) * (1 - 0.55 * u), 1 - pr(u, 0.62, 1), o); };
 
   // ---------------------------------------------------------------- VIOLET's chains: same links as on the wrists
+  // a chain that she whirls around her hand p. r = how far it is out, s = 1 | -1 direction, n = phase
+  EP.whirl = (D, p, t, r, s = 1, n = 0) => { if (r < 20) return; const L = []; for (let i = 0; i <= 24; i++) { const u = i / 24, b = t * 13 * s + n - s * u * 3.6; L.push([p[0] + Math.cos(b) * r * Math.pow(u, 0.7), p[1] - 30 * u + Math.sin(b) * r * 0.62 * Math.pow(u, 0.7)]); } RV.chain(D, L, 17, 1, { q: X.AW.VOID }); };
   EP.vchain = (D, x0, y0, x1, y1, k, o = {}) => RV.throwChain(D, x0, y0, x1, y1, k, Object.assign({ q: X.AW.VOID, w: 15 }, o));
   // a chain that is wrapped around a body part: coils between two joints
   EP.coil = (D, a, b, r, turns, k, o = {}) => { if (k <= 0.02) return; const n = 46, Q = [], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l; for (let i = 0; i <= n; i++) { const u = i / n, an = u * turns * TAU + (o.ph || 0); Q.push([a[0] + dx * u + nx * Math.cos(an) * r + dx / l * Math.sin(an) * r * 0.3, a[1] + dy * u + ny * Math.cos(an) * r + dy / l * Math.sin(an) * r * 0.3]); } RV.chain(D, Q, o.w || 12, k, Object.assign({ q: X.AW.VOID, tip: 0 }, o)); };
@@ -315,9 +318,9 @@
   EP.redEyes = (D, W, k, s = 1) => { if (k <= 0.01) return; const c = D.c, f = W.f || 1; c.save(); c.translate(W.H[0] + 13 * f * s, W.H[1] + 4 * s); c.globalAlpha *= Math.min(1, k); for (const [q, cl] of D.G ? [[2.3, 'rgba(255,20,24,0.95)']] : [[1.7, 'rgba(150,0,10,0.8)'], [1.3, '#ff1420'], [0.8, '#ff8a74'], [0.42, '#fff0ea']]) { c.fillStyle = cl; for (const m of [-1, 1]) { c.save(); c.translate(m * 28 * s, 0); c.scale(m * q * 1.25 * s, q * 1.25 * s); F.poly(c, [[24, -17], [-12, 1], [-15, 7], [4, 6], [19, -3]]); c.fill(); c.restore(); } } c.restore(); };
 
   // ---------------------------------------------------------------- the ultimate powers (charged in scene 6, used in scene 7)
-  // names of the ultimate moves: a column of words beside the hero. side 1 = words on the right, -1 = on the left
+  // names of the ultimate moves: a column of words beside the hero. side 1 = words on the right, -1 = on the left. o.dim: 0 = the fight goes on behind the words
   EP.NAME = { WHITE: ['CELESTIAL', 'WALL'], YELLOW: ['GOLDEN', 'GRAVITY', 'BREAK'], VOID: ['INFINITY', 'CHAIN', 'LOCK'], PURPLE: ['VOID', 'CRUSH'], CYAN: ['PHANTOM', 'CROSS'], GREEN: ['EMERALD', 'STORM'], MAGENTA: ['PINK', 'AETHER', 'DANCE'], ORANGE: ['INFERNO', 'FINAL', 'IMPACT'], RED: ['CRIMSON', 'METEOR', 'FIST'], BLUE: ['BLUE', 'NOVA', 'BREAKER'] };
-  EP.name = (id, t0, t1, side = 1, o = {}) => { const L = EP.NAME[id], n = L.length, row = 960 / n; return L.map((w, i) => [t0 + i * (o.step === undefined ? 0.104 : o.step), t1, id + '_A', w, { dx: side * W * 0.175, dy: (i - (n - 1) / 2) * row, wide: 0.6, hgt: row * 0.8, max: 620, hold: o.hold || 0 }]); };
+  EP.name = (id, t0, t1, side = 1, o = {}) => { const L = EP.NAME[id], n = L.length, row = 960 / n; return L.map((w, i) => [t0 + i * (o.step === undefined ? 0.104 : o.step), t1, id + '_A', w, { dx: side * W * 0.175, dy: (i - (n - 1) / 2) * row, wide: 0.6, hgt: row * 0.8, max: 620, hold: o.hold || 0, dim: o.dim }]); };
   // the picture takes the colour of one hero
   EP.tint = (D, id, k) => EP.wash(D, id === 'WHITE' ? '#a9bcff' : X.AW[id].color, k, 'color');
   // RED: a burning rock around the fist. ang = direction it flies to (canvas angle, 0 = right)
