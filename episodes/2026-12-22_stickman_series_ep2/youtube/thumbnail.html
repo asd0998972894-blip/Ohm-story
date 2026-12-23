@@ -1,0 +1,48 @@
+<!doctype html><meta charset="utf-8"><title>EP.2 thumbnail</title><canvas id="c"></canvas>
+<script src="../../../formats/stickman_battle/lib/stickman.js"></script><script src="../../../formats/stickman_battle/lib/motion.js"></script><script src="../../../formats/stickman_battle/lib/rig.js"></script>
+<script src="../../../formats/stickman_battle/series/lib/core.js"></script><script src="../../../formats/stickman_battle/series/lib/fx.js"></script><script src="../../../formats/stickman_battle/series/lib/cast.js"></script><script src="../../../formats/stickman_battle/series/lib/foes.js"></script>
+<script src="../../../formats/stickman_battle/series/lib/powers.js"></script><script src="../../../formats/stickman_battle/series/lib/worlds.js"></script><script src="../scenes/common.js"></script><script src="../scenes/s7_villain_watches.js"></script>
+<script>
+// YouTube cover, 16:9. Made with the locked cast. Render: render.mjs thumbnail.html --sheet thumbnail.jpg --times 0.55 --cols 1 --w 1920
+// The ten heroes light up together, RED awakened in front. Behind them the villain stands like a giant shadow. (At 0.55 s nothing floats over an eye.)
+const X = Series, F = X.fx, U = X.wu, EP = window.EP, { rgba, TAU, h } = X, a = {}; X.init(document.getElementById('c'));
+const both = (a1, a2, l1, l2) => ({ lean: 0, armR: [a1, a2], armL: [-a1, -a2], legR: [l1, l2], legL: [-l1, -l2], hands: { R: 'open', L: 'open' }, curl: 0 });
+// world = screen: x 0 is the middle, y 0 the lower edge. Farthest back first. id: [x, feet, size, pose, facing, height of the fire]
+const TEAM = {
+  VOID: [-858, -115, 0.8, 'raise', -1, 0.99], WHITE: [872, -120, 0.8, 'powerup', 1, 0.945], YELLOW: [-690, -82, 0.88, 'powerup', -1, 0.9], PURPLE: [748, -95, 0.85, 'raise', 1, 0.9], CYAN: [-510, -50, 0.95, 'victory', -1, 0.9], GREEN: [582, -66, 0.91, 'powerup', 1, 0.9],
+  BLUE: [424, -40, 0.97, 'victory', 1, 0.9], MAGENTA: [-318, -15, 1.04, 'powerup', -1, 0.756], ORANGE: [254, -15, 1.04, 'powerup', 1, 0.756], RED: [0, 262, 1.68, both(128, 150, 26, 8), 1, 0.55] }, IDS = Object.keys(TEAM);
+const fire = {}; for (const id of IDS) { const [x, y, s, pose, f, k] = TEAM[id]; fire[id] = EP.crown(id, () => k).under;
+  a[id] = { f, idle: 1, aura: 0.9, noShadow: true, trail: false, xf: () => ({ x, y, s }), keys: [[0, pose, 0, 0, 0, null, { f }], [2, pose, 0, 0, 0, null, { f }]] }; }
+
+// ---- RED awakened: his own red with a white core, as in the episode. His blood rings are drawn with two pointed ends, and without the loose drops (in a still they stick to hands and face)
+const band = (c, P, w, col) => { const L = [], Q = [], n = P.length - 1; for (let i = 0; i <= n; i++) { const p = P[Math.max(0, i - 1)], q = P[Math.min(n, i + 1)], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, k = w * Math.pow(Math.sin(Math.PI * i / n), 0.6); L.push([P[i][0] - dy / l * k, P[i][1] + dx / l * k]); Q.push([P[i][0] + dy / l * k, P[i][1] - dx / l * k]); } c.fillStyle = col; F.poly(c, L.concat(Q.reverse())); c.fill(); };
+X.CAST.LEADER = Object.assign({}, X.CAST.RED, { sharp: (D, A, st, w) => { for (const [r, v0] of [[0, -0.75], [1, 2.2]]) { const P = []; for (let i = 0; i <= 40; i++) { const v = v0 + i * 0.118, q = 100 + 26 * r; P.push([w.C[0] + Math.cos(v) * q, w.C[1] - 60 + 120 * r + Math.sin(v) * 30 + i * 0.35]); } band(D.c, P, 10, A.ch.edge); band(D.c, P, 6, A.ch.color); } } });
+Object.assign(a.RED, { as: 'LEADER', aura: 0.75,
+  under: (D, w, st) => { const line = (cl, g) => StickRig.silhouette(D.c, w, null, st.pose, cl, g); if (D.G) { line(rgba('#ff1744', 0.95), 60); line('#ffffff', 24); } else { line('#ff1744', 17); line('#ffffff', 9); } },
+  overlay: (D, w) => { if (D.G) return; D.c.fillStyle = '#050507'; D.c.beginPath(); D.c.ellipse(w.H[0], w.H[1] + 60, 36, 12, 0, 0, TAU); D.c.fill(); } }); // closes the gap between chin and arms
+
+// ---- the villain as a giant: exactly his shape and eyes (cast.js), only with finer curves because he is drawn this large
+const V = '#E0102E', limb = (c, p, m, q, w0, w1, w2) => { const n = 60, L = [], Q = [], at = (u) => { const v = 1 - u; return [v * v * p[0] + 2 * v * u * m[0] + u * u * q[0], v * v * p[1] + 2 * v * u * m[1] + u * u * q[1]]; }; for (let i = 0; i <= n; i++) { const u = i / n, o = at(u), e = at(u + 0.01), b = at(u - 0.01), dx = e[0] - b[0], dy = e[1] - b[1], l = Math.hypot(dx, dy) || 1, k = 0.5 - 0.5 * Math.cos(Math.PI * u), w = (w0 * (1 - k) * (1 - k) + 2 * w1 * k * (1 - k) + w2 * k * k) / 2; L.push([o[0] - dy / l * w, o[1] + dx / l * w]); Q.push([o[0] + dy / l * w, o[1] - dx / l * w]); } F.poly(c, L.concat(Q.reverse())); c.fill(); for (const [o, w] of [[p, w0], [q, w2]]) { c.beginPath(); c.arc(o[0], o[1], w / 2, 0, TAU); c.fill(); } };
+const giant = (c, w, col, g) => { c.fillStyle = col; for (const [k, q] of [['R', 1], ['L', -1]]) { const e = w['e' + k], p = w['h' + k], m = [e[0] + 0.35 * (e[0] - (w.S[0] + p[0]) / 2), e[1] + 0.35 * (e[1] - (w.S[1] + p[1]) / 2)], d = Math.atan2(p[1] - e[1], p[0] - e[0]); limb(c, w.S, m, p, 34 + g * 2, 33 + g * 2, 42 + g * 2); X.claw(c, p[0] + Math.cos(d) * 12, p[1] + Math.sin(d) * 12, d, 54, 1, g, q); }
+  limb(c, w.P, w.C, w.N, 44 + g * 2, 50 + g * 2, 30 + g * 2); c.beginPath(); c.arc(w.H[0], w.H[1], 66 + g, 0, TAU); c.fill(); };
+X.CAST.GIANT = Object.assign({}, X.CAST.VILLAIN, { behind: null, sharp: null, glow: () => {}, body: (D, A, st, w) => { const c = D.c; giant(c, w, V, 6); giant(c, w, '#040002', 0); c.save(); c.translate(w.H[0], w.H[1] + 6);
+  for (const [q, cl] of [[1.575, rgba(V, 0.5)], [1.2, '#ff1c3c'], [0.756, '#ffd0d6']]) { c.fillStyle = cl; for (const sg of [-1, 1]) { c.save(); c.translate(sg * 27, 0); c.scale(sg * q, q); c.beginPath(); c.moveTo(27, -19); c.quadraticCurveTo(6, -4, -17, 9); c.quadraticCurveTo(6, 15, 19, 4); c.quadraticCurveTo(26, -5, 27, -19); c.closePath(); c.fill(); c.restore(); } } c.restore(); } });
+const VP = both(16, 24, 17, 9);
+a.GIANT = { f: 1, scale: 3.4, noShadow: true, trail: false, xf: () => ({ x: 0, y: 986.2, s: 1 }), keys: [[0, VP, 0], [2, VP, 0]],
+  under: (D, w) => { for (const [k, q] of [['R', 1], ['L', -1]]) { w['e' + k] = [w.S[0] + q * 94, w.S[1] - 114]; w['h' + k] = [w.S[0] + q * 194, w.S[1] - 72]; } if (D.G) giant(D.c, w, rgba('#ff1c3c', 0.9), 16); }, // both arms spread over the team
+  // the wall of light and fire of all ten, between the villain and the heroes
+  overlay: (D, w, st, t) => { const c = D.c; c.save(); X.setCam(c, D.cam, D.G ? 0.25 : 1);
+    if (!D.G) { U.soft(c, 0, -440, 820, 660, '#ff2a4c', 0.95); U.soft(c, 0, -440, 460, 460, '#ffe9e2', 0.9); U.soft(c, TEAM.VOID[0], -330, 260, 400, '#a070ff', 0.85); U.soft(c, TEAM.WHITE[0], -330, 240, 400, '#fff3d0', 0.6); }
+    for (const id of IDS) { const [x, y, s] = TEAM[id]; c.save(); c.translate(x, y); c.scale(s, s); fire[id](D, { C: [0, -330] }, st, t); c.restore(); } c.restore(); } };
+
+X.scene({ t0: 0, t1: 2, actors: a, order: ['GIANT', ...IDS], cams: [[0, { x: 0, y: -540, z: 1, r: 0 }]], stage: { dark: 1 },
+  back: (D) => { if (D.G) return; const c = D.c, g = c.createLinearGradient(0, -1080, 0, 0); g.addColorStop(0, '#0a0a2a'); g.addColorStop(0.6, '#2a1a6a'); g.addColorStop(1, '#3a1470'); c.fillStyle = g; c.fillRect(-960, -1080, 1920, 1080);
+    for (let i = 0; i < 34; i++) { const an = (i + 0.5 * h(i, 3)) / 34 * TAU, wd = 0.03 + 0.05 * h(i, 5); c.fillStyle = i % 3 ? 'rgba(120,90,255,0.20)' : 'rgba(255,70,120,0.20)'; c.beginPath(); c.moveTo(0, -540); c.lineTo(2200 * Math.cos(an - wd), -540 + 2200 * Math.sin(an - wd)); c.lineTo(2200 * Math.cos(an + wd), -540 + 2200 * Math.sin(an + wd)); c.closePath(); c.fill(); }
+    U.soft(c, 0, -900, 1500, 1000, '#d0102e', 0.75); },
+  over: (D) => { if (D.G) return; U.vignette(D, 0.3, '#050008');
+    X.screen(D, (c) => { c.textAlign = 'left'; c.lineJoin = 'round'; c.translate(58, 1022); c.transform(1, -0.055, -0.12, 1, 0, 0); // the word climbs to the right: YouTube's time badge stays off the letters
+      const g = c.createLinearGradient(0, -120, 0, 10); g.addColorStop(0, 'rgba(12,0,26,0)'); g.addColorStop(1, 'rgba(12,0,26,1)'); c.fillStyle = g; c.fillRect(-300, -120, 2500, 500); // calm dark ground under the word, lit by the ten colours
+      for (const id of IDS) U.soft(c, TEAM[id][0] + 902, 44, id === 'RED' ? 230 : 150, 74, EP.colOf(id), id === 'VOID' ? 0.9 : 0.5);
+      const s = 'AWAKENING'; c.font = 'italic 900 278px "Inter Display", Inter, sans-serif'; c.strokeStyle = '#000'; c.lineWidth = 48; c.strokeText(s, 0, 0); c.fillStyle = '#E0102E'; c.fillText(s, 13, 13); c.fillStyle = '#fff'; c.fillText(s, 0, 0); }); } });
+window.DURATION = 2; window.renderFrame = (t) => X.render(t);
+</script>

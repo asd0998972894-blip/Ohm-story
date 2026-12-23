@@ -9,7 +9,7 @@
   const J4 = ['hR', 'hL', 'eR', 'eL', 'kR', 'kL', 'aR', 'aL', 'S', 'C', 'P', 'H'];
 
   const heroGlow = (D, A, st, W, au) => { const c = D.c, ch = A.ch; R.silhouette(c, W, null, st.pose, rgba(ch.halo, Math.min(1, 0.42 * au)), 30 + 16 * au); R.silhouette(c, W, null, st.pose, rgba(ch.halo, Math.min(1, 0.85 * au)), 14); if (ch.glowX) ch.glowX(D, A, st, W, au); };
-  const eyes = (c, W, ch, rot, glow) => { const f = W.sx; c.save(); c.translate(W.H[0], W.H[1]); c.rotate((rot || 0) * Math.PI / 180 * f); c.translate(12 * f, 2); if (glow <= 0.02) { c.restore(); return; } c.globalAlpha *= Math.min(1, glow);
+  const eyes = (c, W, ch, rot, glow) => { const f = W.sx; c.save(); c.translate(W.H[0], W.H[1]); c.rotate((rot || 0) * Math.PI / 180 * f); c.translate(12 * (W.fx === undefined ? f : W.fx), 2); if (W.back) glow *= 1 - W.back; if (glow <= 0.02) { c.restore(); return; } c.globalAlpha *= Math.min(1, glow);
     for (const [q, cl] of [[1.55, rgba(ch.halo, 0.55)], [1.18, rgba(ch.color, 1)], [0.82, ch.eye]]) { c.fillStyle = cl; for (const sg of [-1, 1]) { const ex = sg * 21; c.beginPath(); c.moveTo(ex + sg * 15 * q, -10 * q); c.lineTo(ex - sg * 12 * q, -1 * q); c.lineTo(ex - sg * 10 * q, 6 * q); c.lineTo(ex + sg * 12 * q, 5 * q); c.closePath(); c.fill(); } } c.restore(); };
   const heroBody = (D, A, st, W, au, lt, hist) => { const c = D.c, ch = A.ch, g = st.gait || 0, dk = { arm: 1 - 0.6 * g, leg: 0.7 * (1 - g), k: 0.42 - 0.3 * g }, Wp = hist(1 / 30);
     R.silhouette(c, W, Wp, st.pose, rgba(ch.color === '#FFFFFF' ? ch.edge : ch.color, 0.35 + 0.65 * Math.min(1, au)), 4.5, dk); if (ch.color === '#FFFFFF') R.silhouette(c, W, Wp, st.pose, '#ffffff', 3, dk);
@@ -60,6 +60,7 @@
     taper(c, W.P, [2 * W.C[0] - (W.P[0] + W.N[0]) / 2, 2 * W.C[1] - (W.P[1] + W.N[1]) / 2], W.N, 44 + g * 2, 50 + g * 2, 30 + g * 2);
     c.beginPath(); c.arc(W.H[0], W.H[1], 66 + g, 0, TAU); c.fill();
     for (const s of ['L', 'R']) { const e = W['e' + s], p = W['h' + s], d = Math.atan2(p[1] - e[1], p[0] - e[0]); X.claw(c, p[0] + Math.cos(d) * 12, p[1] + Math.sin(d) * 12, d, 54, hands[s] === 'open' ? 1 : 0, g, W.sx * (s === 'R' ? 1 : -1)); } };
+  X.vSil = vSil;
   // one black tendril with a burning red edge
   X.tendril = (D, x, y, ang, len, w, seed, o = {}) => { const c = D.c, n = 16, P = [], t = D.t * (o.speed || 1); let px = x, py = y, a = ang; for (let i = 0; i <= n; i++) { P.push([px, py]); const u = i / n; a = ang + (o.bend || 0) * u + Math.sin(t * 2.6 - u * 5 + seed * 2.1) * 0.55 * u + noise1(t * 0.9 + u * 1.7, seed) * 0.9 * u; px += Math.cos(a) * len / n; py += Math.sin(a) * len / n; } P.reverse(); const tip = P[0], Q = P.slice().reverse();
     if (D.G) { X.ribbon(c, Q, w * 1.7, rgba(V, 0.55)); return tip; } X.ribbon(c, Q, w * 1.35, V); X.ribbon(c, Q.map((p, i) => [p[0] + Math.sin(i * 1.7 + t * 9 + seed) * w * 0.12, p[1]]), w * 1.12, i2(seed) ? VH : '#ff1c3c'); X.ribbon(c, Q, w * 0.92, '#070002'); return tip; };
