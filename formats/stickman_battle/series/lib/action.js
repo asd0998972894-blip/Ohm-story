@@ -1,4 +1,4 @@
-/* STICKMAN ANIME BATTLE SERIES — action layer (EP.2 onwards): low wide poses, snap timing, big words. Guide: ../MOTION_GUIDE.md
+/* STICKMAN ANIME BATTLE SERIES — action layer (EP.3 onwards): low wide poses, snap timing, big words. Guide: ../MOTION_GUIDE.md
  *
  * Load order: powers.js → legs.js → action.js → ultimates.js. It only ADDS things: a page that does not load it (EP.1) looks exactly as before.
  *

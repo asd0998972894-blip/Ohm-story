@@ -1,4 +1,4 @@
-/* STICKMAN ANIME BATTLE SERIES — big skills (EP.2 onwards). Load after action.js. Made to fill the whole 16:9 picture.
+/* STICKMAN ANIME BATTLE SERIES — big skills (EP.3 onwards). Load after action.js. Made to fill the whole 16:9 picture.
  *
  *   X.ult.column(D, x, w, id, { style: 'bolt' | 'fire', k, seed })   pillar from the sky: white core, colour, dark edge; new shape every 2 frames
  *   X.ult.inside(D, [IDs])                                           black silhouettes of whoever is caught in it (call right after column)

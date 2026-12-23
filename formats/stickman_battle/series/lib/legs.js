@@ -1,4 +1,4 @@
-/* STICKMAN ANIME BATTLE SERIES — legs that really step (EP.2 onwards). Guide: ../MOTION_GUIDE.md section 5
+/* STICKMAN ANIME BATTLE SERIES — legs that really step (EP.3 onwards). Guide: ../MOTION_GUIDE.md section 5
  *
  * Load after powers.js and before action.js. X.fight() uses it for every actor by itself; a page without it (EP.1) looks exactly as before.
  *
