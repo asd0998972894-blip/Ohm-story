@@ -7,6 +7,7 @@ Outputs: audio/narration.wav, audio/music.wav, audio/sfx_bed.wav, audio/mix.wav
 All times are seconds on the final timeline and mirror the scene files s1.js ... s8.js; change them together.
 """
 import json, subprocess, sys, time
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
 
@@ -51,9 +52,20 @@ def cues():
     return json.loads(subprocess.check_output(['node', '-e', f"import('{js.as_posix()}').then(m=>console.log(JSON.stringify(m.CUES)))"]))
 
 
+def level(x):
+    """Loudness of the spoken parts only (dB RMS of the louder 50 ms pieces)."""
+    w = 2400; e = np.array([np.mean(x[i:i + w] ** 2) for i in range(0, max(1, len(x) - w), w)]) + 1e-12; return 10 * np.log10(np.mean(e[e > e.max() * 10 ** -2.2]))
+
+
+def speech(x):
+    """Keep only the band that carries speech (300 - 4000 Hz)."""
+    return S.lowpass(S.highpass(x, 300), 4000)
+
+
 def narration(C):
     out = np.zeros(N, np.float32)
-    for c in C: S.place(out, S.read(AUD / 'vo_proc' / f"{c['id']}.wav"), c['t'])
+    lines = [S.read(AUD / 'vo_proc' / f"{c['id']}.wav") for c in C]; lv = [level(x) for x in lines]; mid = np.median(lv)
+    for c, x, l in zip(C, lines, lv): S.place(out, x * db(np.clip(0.6 * (mid - l), -1.5, 3.0)), c['t'])
     # only the few sharpest peaks are held at 0.6 (look-ahead 4 ms), so the whole mix can reach -14 LUFS without distortion
     h = 192; pk = np.max(np.abs(np.pad(out, (h, h))[np.arange(0, N + 2 * h - h, h)[:, None] + np.arange(h)[None, :]].reshape(-1, h)), axis=1); need = np.minimum(1, 0.6 / np.maximum(pk, 1e-6))
     need = np.minimum(np.minimum(need, np.roll(need, 1)), np.roll(need, -1)); g = need.copy()
@@ -189,7 +201,7 @@ def music():
 
 
 # ================================================================ sound effects
-def sfx(C):
+def sfx(C, vo):
     b = Bus(); P = lambda x, t, g, pan=0.0, rv=0.12: b.add(x, t, db(g), pan, rv); st = [Y.step(h) for h in (0.7, 1.0, 0.85)]
     def steps(times, g, pan=0.0, rv=0.12): [P(st[i % 3], t, g + (-1.5 if i % 2 else 0), pan, rv) for i, t in enumerate(times)]
     W = Y.wind(14)
@@ -212,12 +224,12 @@ def sfx(C):
     bed(W, STOP + 0.1, 29.7, -20, 0.8, 0.1); P(Y.freeze(3.2), STOP, -2, rv=0.35)
     for t in (33.18, 33.40, 33.60, 33.80): P(S.whoosh(0.18, 500, 1500, 1.5), t, -21, -0.3)
     P(Y.knock(1.0), 34.22, -7, -0.3, 0.25); P(Y.knock(0.94), 34.55, -9, -0.3, 0.25); P(S.boing(0.7), 34.6, -19, -0.3)
-    P(Y.pizz(79, 0.3), 38.55, -15, -0.5); P(Y.pizz(81, 0.3), 39.2, -15, 0.5); P(Y.chomp(), BITE, -4); P(S.ding(), 40.52, -17, 0.2, 0.3); [P(S.crunch(1), t, -20) for t in (40.72, 41.0, 41.24)]; P(Y.buzz(0.6), 41.28, -14)
+    P(Y.pizz(79, 0.3), 38.55, -15, -0.5); P(Y.pizz(81, 0.3), 39.2, -15, 0.5); P(Y.chomp(), BITE, -7); P(S.ding(), 40.52, -17, 0.2, 0.3); [P(S.crunch(1), t, -20) for t in (40.72, 41.0, 41.24)]; P(Y.buzz(0.6), 41.28, -14)
     # 4. lamps die one after another, then it comes up
     for i, t in enumerate((42.2, 42.62, 43.0, 43.32, 43.6, 43.86, 44.1, 44.32)): P(Y.lamp_off(), t, -13 + 0.6 * i, 0.7 - 0.2 * i, 0.35)
     P(S.whoosh(1.7, 120, 520, 1.2), 43.0, -13, -0.4); P(S.rumble_rise(1.25), 45.02, -8, -0.3); P(Y.roar(1.4, 58), 46.2, -9, -0.15, 0.35); P(S.impact(1.6, 1.0), 46.18, -5, -0.2, 0.3); P(Y.roar(0.75, 64, 4), 47.38, -6, -0.15, 0.45)
     for i, t in grid(48.2, 53.9, 0.95): P(Y.suck(1.05), t, -15 + (1.5 if t > 50.5 else 0), 0.5 - 0.17 * i, 0.3); P(Y.sparkle(0.9, 1500, 16, 30 + i), t + 0.1, -23, 0.3, 0.4)
-    P(Y.suck(1.1, False), 53.05, -13, 0, 0.3); P(Y.clunk(1.7), 55.24, -8, 0, 0.3); P(S.screech(0.7), 55.30, -11, 0, 0.4); P(S.growl(1.0), 55.62, -10, -0.2, 0.3)
+    P(Y.suck(1.1, False), 53.05, -13, 0, 0.3); P(Y.clunk(1.7), 55.24, -8, 0, 0.3); P(S.screech(0.7), 55.30, -14, 0, 0.4); P(S.growl(1.0), 55.62, -10, -0.2, 0.3)
     # 5. chase
     P(S.whoosh(0.4, 300, 2600), 56.95, -13); steps([57.14 + 0.256 * k for k in range(9)], -13); steps([59.45 + 0.213 * k for k in range(5)], -14, 0, 0.3)
     for t, p in ((57.62, -0.5), (58.3, 0.5), (58.95, -0.4)): P(S.whoosh(0.42, 240, 2400, 1.2), t - 0.2, -11, p)
@@ -236,7 +248,7 @@ def sfx(C):
     k, t = 0, 82.0
     while t < 90.35: P(Y.bigtick(k % 2 == 0), t, -17, 0.3 * (-1) ** k, 0.25); t += 0.42 - 0.31 * min(1, (t - 82) / 3.4); k += 1
     P(S.rumble_rise(2.6), 82.0, -15); P(S.magic_sweep(1.6), 85.2, -8, 0, 0.4); P(Y.rewind(2.6, 14, 38, 26, 15), 85.3, -15, 0, 0.3)
-    r = Y.glass_break(3.4, 260, 23)[::-1]; P(r, SEAL - 3.4, -7, 0, 0.3); P(Y.roar(1.9, 74, 12)[::-1], 88.1, -7, 0, 0.45); [P(Y.suck(1.0), t, g, p, 0.3) for t, g, p in ((88.3, -12, -0.3), (89.15, -5, 0.2))]; P(S.pop(700, 160, 0.16), 90.16, -7, 0, 0.5); P(S.impact(1.4, 0.8), SEAL, -4, 0, 0.45); P(Y.knock(2.6), SEAL, -8, 0, 0.5)
+    r = Y.glass_break(3.4, 260, 23)[::-1]; P(r, SEAL - 3.4, -7, 0, 0.3); P(Y.roar(1.9, 74, 12)[::-1], 88.1, -10, 0, 0.45); [P(Y.suck(1.0), t, g, p, 0.3) for t, g, p in ((88.3, -12, -0.3), (89.15, -5, 0.2))]; P(S.pop(700, 160, 0.16), 90.16, -7, 0, 0.5); P(S.impact(1.4, 0.8), SEAL, -4, 0, 0.45); P(Y.knock(2.6), SEAL, -8, 0, 0.5)
     # 7. midnight
     for i, t in enumerate((91.62, 92.04, 92.45)): P(Y.bigtick(i % 2 == 0), t, -5, 0, 0.4)
     P(Y.tower_bell(130.8, 6), TWELVE, -4, 0, 0.35); P(Y.tower_bell(130.8, 5), 95.92, -9, 0, 0.35); P(Y.tower_bell(130.8, 5), 98.4, -17, 0, 0.35); P(S.whoosh(1.1, 200, 3200, 1.2), 93.05, -10); P(Y.cheer(3.8), 93.3, -7, 0, 0.15); P(Y.cheer(3.0, 26, 18), 95.3, -10, 0, 0.15)
@@ -249,18 +261,22 @@ def sfx(C):
     P(S.whoosh(0.5, 300, 900, 1.2), 112.72, -16); P(S.magic_sweep(1.1), 113.6, -14, 0, 0.4); P(Y.sparkle(1.5, 1700, 60, 28), VANISH, -11, 0, 0.5); P(S.whoosh(0.6, 2600, 500, 1.3), VANISH - 0.05, -14, 0, 0.4)
     P(S.pop(), 118.22, -13); P(S.pop(620, 1300), 118.42, -14); P(Y.freeze(3.0), TAP, -2, rv=0.35)
     y = b.out(2.0, 5600)
-    # give way to the voice, except for the biggest hits
-    k = np.zeros(N, np.float32); t = np.arange(N) / SR
-    for c in C: k = np.maximum(k, np.clip(np.minimum((t - c['t'] + 0.08) / 0.12, (c['t'] + c['d'] + 0.15 - t) / 0.25), 0, 1))
+    # give way to the voice (line by line, until it stands 13 dB above the effects in the speech band), except for the biggest hits
+    t = np.arange(N) / SR; g = np.zeros(N, np.float32); sv, sy = speech(vo), speech(y.mean(0))
+    for c in C:
+        i, j = int(c['t'] * SR), int((c['t'] + c['d']) * SR); near = level(sv[i:j]) - (level(sy[i:j]) - 5); cut = -np.clip(max(5.5, 13 - near), 5.5, 16)
+        g = np.minimum(g, cut * np.clip(np.minimum((t - c['t'] + 0.08) / 0.12, (c['t'] + c['d'] + 0.15 - t) / 0.25), 0, 1)).astype(np.float32)
     big = np.zeros(N, np.float32)
     for h, d in ((DIGITS[0], 0.25), (DIGITS[1], 0.25), (DIGITS[2], 0.25), (STOP, 1.2), (REVEAL - 0.1, 0.12), (GLASS, 0.3), (PUNCH, 1.2), (TWELVE, 0.25), (SEAL, 0.5), (TAP, 0.9)): big = np.maximum(big, np.clip(np.minimum((t - h + 0.03) / 0.03, (h + d - t) / 0.4), 0, 1))
-    y *= 1 - (1 - db(-5.5)) * k * (1 - big)
+    y *= db(g * (1 - big))
     return np.where(np.abs(y) > 0.75, np.sign(y) * (0.75 + 0.23 * np.tanh((np.abs(y) - 0.75) / 0.23)), y).astype(np.float32)
 
 
 def main():
-    t0 = time.time(); C = cues(); vo = narration(C); S.write(AUD / 'narration.wav', vo); a = time.time(); mu = music(); S.write(AUD / 'music.wav', mu.T); c = time.time(); fx = sfx(C); S.write(AUD / 'sfx_bed.wav', fx.T)
-    print(f'music {c - a:.0f}s, sfx {time.time() - c:.0f}s, peaks: voice {np.abs(vo).max():.2f} music {np.abs(mu).max():.2f} sfx {np.abs(fx).max():.2f}')
+    t0 = time.time(); C = cues(); vo = narration(C); S.write(AUD / 'narration.wav', vo)
+    with ProcessPoolExecutor(2) as ex: jm, js = ex.submit(music), ex.submit(sfx, C, vo); mu, fx = jm.result(), js.result()      # both at the same time
+    S.write(AUD / 'music.wav', mu.T); S.write(AUD / 'sfx_bed.wav', fx.T)
+    print(f'music and sfx {time.time() - t0:.0f}s, peaks: voice {np.abs(vo).max():.2f} music {np.abs(mu).max():.2f} sfx {np.abs(fx).max():.2f}')
     (AUD / 'music_cues.csv').write_text(f'# start,end,file,volume_db (self-made, see build_audio.py)\n0,{TOTAL},{AUD / "music.wav"},-14\n')
     (AUD / 'sfx.csv').write_text(f'# time,file,volume_db (self-made, see build_audio.py)\n0,{AUD / "sfx_bed.wav"},-5\n')
     if '--no-mix' in sys.argv: return
