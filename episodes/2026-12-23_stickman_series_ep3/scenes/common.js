@@ -59,6 +59,7 @@
     chainThrow: Q(20, [94, 92], [-50, -96], [54, 10], [-50, -34], null, 6), chainPull: Q(-28, [80, 66], [64, 72], [54, 24], [14, -14], null, -8), chainBoth: Q(-4, [96, 98], [-96, -98], [34, 8], [-34, -8], null, -4), purLift: Q(-6, [128, 150], [-126, -150], [20, 6], [-20, -6], OP, -8), purCrush: Q(14, [84, 118], [70, 128], [40, 6], [-40, -24], OP, 12),
     grSlash: Q(30, [112, 84], [-70, -110], [64, 12], [-56, -38], null, 10), grSlashL: Q(26, [-60, -110], [108, 86], [62, 12], [-54, -36], null, 8), pinkSpin: Q(-14, [112, 136], [-104, -128], [30, 60], [-8, -14], OP, -16), pinkLean: Q(-46, [118, 146], [-40, -80], [50, 6], [-18, -52], OP, -20), pinkPush: Q(20, [96, 100], [84, 96], [56, 10], [-52, -34], OP, 6),
     bluCharge: Q(10, [-44, -96], [40, 118], [48, 0], [-46, -36], null, 6), bluFists: Q(-6, [58, 150], [-58, -150], [34, 6], [-34, -6], null, -6), bluFire: Q(26, [94, 92], [86, 92], [60, 10], [-56, -38], null, 6), point: Q(8, [96, 96], [-26, -8], [26, 8], [-26, -14], { R: 'open', L: 'fist' }, 2), lookFar: Q(-2, [18, 26], [-16, -4], [17, 6], [-17, -8], null, -3), lookBack: Q(-4, [26, 36], [-22, 0], [20, 6], [-20, -8], null, -8),
+    pound: Q(6, [66, 112], [58, 118], [30, 8], [-30, -12], null, 6), roarUp: Q(-20, [-50, -96], [-70, -112], [30, 8], [-32, -14], null, -18), lookR: Q(3, [20, 34], [-22, -6], [22, 8], [-20, -10], null, 0), stopFist: Q(10, [62, 100], [-36, -70], [38, 6], [-36, -26], null, 2),
     down1: Q(48, [70, 20], [-14, 12], [88, 2], [-8, -92], OP, 20), helpHand: Q(10, [78, 84], [-24, -6], [26, 8], [-26, -14], OP, 6),
   });
   EP.SHOW = { BLUE: 'show', RED: 'sRed', CYAN: 'sCyan', PURPLE: 'sPur', VOID: 'sVio', YELLOW: 'sGold', GREEN: 'sGre', MAGENTA: 'sPink', WHITE: 'sWhi', ORANGE: 'sOra' };
@@ -66,8 +67,8 @@
   // ---------------------------------------------------------------- the city: colours of stones, dust and shadow follow the light
   EP.PAL = {
     day: { rock: '#c3cedd', rockEdge: '#6f7f98', dust: '#eef4fb', dustEdge: '#a9b9d0', radial: '#22344e', shadow: 'rgba(30,50,90,0.2)' },
-    doom: { rock: '#3a0e1c', rockEdge: '#ff6a48', dust: '#8c3444', dustEdge: '#48101e', radial: '#160208', shadow: 'rgba(12,0,8,0.42)', skid: ['#48101e', '#8c3444', '#c4606a'] },
-    gold: { rock: '#a890a0', rockEdge: '#6a5468', dust: '#f3e2cf', dustEdge: '#c3a49a', radial: '#5a3a4a', shadow: 'rgba(60,30,60,0.24)', skid: ['#b79c98', '#efdcc8', '#fff4e2'] },
+    doom: { rock: '#3a0e1c', rockEdge: '#ff6a48', dust: '#8c3444', dustEdge: '#48101e', radial: '#160208', shadow: 'rgba(12,0,8,0.42)', skid: ['#48101e', '#8c3444', '#c4606a'], furrow: '#1c0610', pole: ['#24060f', '#4a1424'], puff: ['#48101e', '#94404c'], spikes: '#e8907c' },
+    gold: { rock: '#a890a0', rockEdge: '#6a5468', dust: '#f3e2cf', dustEdge: '#c3a49a', radial: '#5a3a4a', shadow: 'rgba(60,30,60,0.24)', skid: ['#b79c98', '#efdcc8', '#fff4e2'], furrow: '#6a5468', pole: ['#8a7078', '#c8aca8'], puff: ['#b79c98', '#efdcc8'], spikes: '#fff0dc' },
   };
   EP.city = (o = {}) => Object.assign({ pal: (o.gold || 0) > 0.5 ? EP.PAL.gold : (o.doom || 0) > 0.4 ? EP.PAL.doom : EP.PAL.day }, o);
 
@@ -187,6 +188,47 @@
   }
   // a walk through a real place: the actor steps along its own x while xf carries it along the path. path(t) → [X, Z], len = way in world units, [a, b] = from / to
   EP.walk = (eye, path, len, a, b, poses = ['rIdle', 'rIdle'], o = {}) => { const lx = (t) => len * clamp((t - a) / (b - a), 0, 1); return { keys: [[0, poses[0], 0], [a, poses[0], 0], [b, poses[1], len, 0, 0, 'linear', Object.assign({ gait: 'walk' }, o)], [b + 30, poses[1], len]], xf: (t) => { const q = path(t), p = U.hp(eye(t), q[0], 0, q[1]); return { x: p.x - lx(t) * p.s, y: p.y, s: p.s }; } }; };
+
+  // ---------------------------------------------------------------- the old training ground: its light, and two who train with each other (from EP.2)
+  EP.LIGHT = {
+    red: { mul: [[0, '#5e0f1c'], [0.42, '#e0483a'], [0.66, '#ff8a66'], [1, '#6a1a2a']], smoke: ['#a8323a', 0.75] }, grey: { mul: [[0, '#76839b'], [0.42, '#b9c3d2'], [0.62, '#cdd4df'], [1, '#7c869a']], smoke: ['#aab3c2', 0.7] },
+    gold: { mul: [[0, '#d69a55'], [0.42, '#ffdc98'], [0.66, '#fff0c9'], [1, '#bf8c5e']], smoke: ['#f5ddb6', 0.8] }, dusk: { mul: [[0, '#171d49'], [0.4, '#41428c'], [0.6, '#a674ad'], [0.7, '#54549a'], [1, '#1a1f48']], smoke: ['#4a5096', 0.6] },
+  };
+  EP.LIGHT.night = { mul: [[0, '#4a1a48'], [0.42, '#b04a68'], [0.66, '#d0706c'], [1, '#421638']], smoke: ['#8a3450', 0.6] };
+  EP.light = (a, b, u) => { const A = EP.LIGHT[a], B = EP.LIGHT[b], q = clamp(u, 0, 1), pos = [0, 0.41, 0.63, 0.7, 1], at = (L, p) => { for (let i = 0; i < L.length - 1; i++) if (p <= L[i + 1][0]) return mixc(L[i][1], L[i + 1][1], (p - L[i][0]) / (L[i + 1][0] - L[i][0])); return mixc(L[L.length - 1][1], L[L.length - 1][1], 0); }; const o = { mul: pos.map((p) => [p, mixc(at(A.mul, p), at(B.mul, p), q)]) }; const sa = A.smoke || [B.smoke[0], 0], sb = B.smoke || [A.smoke[0], 0]; o.smoke = [mixc(sa[0], sb[0], q), lerp(sa[1], sb[1], q)]; return o; };
+  const MOVES = [['jab', 'parry', 'hR', 1], ['cross', 'headSnap', 'hL', 2], ['sideKick', 'blockHigh', 'aR', 1], ['spinKick', 'duck', 'aR', 0], ['hook', 'recoil', 'hR', 1], ['kneeUp', 'hurtBend', 'kR', 2], ['uppercut', 'recoil', 'hR', 1], ['elbow', 'slip', 'eR', 0]];
+  EP.spar = (a, b, cx, seed, T, o = {}) => {
+    const dt = o.dt || 0.36, g = o.gap || 185, t0 = o.start || 0.02, KA = [[t0 - 0.02, 'fightIdle', cx - g]], KB = [[t0 - 0.02, 'fightIdle', cx + g]], hits = []; let c = cx, i = 0;
+    for (let t = t0; t < T - 0.3; t += dt * (0.9 + 0.25 * h(seed, i)), i++) {
+      const m = MOVES[Math.floor(h(seed, i + 3) * MOVES.length)], first = h(seed, i + 60) > 0.5, [K1, K2, s, id1] = first ? [KA, KB, 1, a] : [KB, KA, -1, b], push = m[3] === 2 ? 60 : 20; c += s * push * 0.6 * (Math.abs(c - cx) > 110 && Math.sign(c - cx) === s ? -0.4 : 1);
+      K1.push([t + 0.07, i % 2 ? 'windUp' : 'windupR', c - s * g], [t + 0.15, m[0], c - s * (g - 45), 0, null, 'quick'], [t + 0.22, m[0], c - s * (g - 50)], [t + dt * 0.94, 'fightIdle', c - s * g]);
+      K2.push([t + 0.1, 'fightIdle', c + s * (g - 10)], [t + 0.165, m[1], c + s * (g + push * 0.4), 0, null, 'quick'], [t + 0.24, m[1], c + s * (g + push)], [t + dt * 0.96, 'fightIdle', c + s * g]);
+      if (m[3]) hits.push([t + 0.15, 1, `${id1}.${m[2]}`, 0, id1, Object.assign({ dx: s * 24, nostop: true, shake: 0.3, mute: 1 }, o.hit)]);
+    }
+    return { KA, KB, hits };
+  };
+  EP.ruins = (o = {}) => Object.assign({ dmg: 1, burn: 0.35, motes: 0, wind: 0.6, craters: [[240, 620, 1, 0]] }, o);
+  // colours of a place lit by one hero
+  EP.palOf = (id) => { const q = X.AW[id], m = id === 'WHITE' ? '#a9bcff' : q.color, k = (a) => rgba(mixc(m, '#07040c', a), 1); return { add: 1, rock: k(0.86), rockEdge: m, dust: k(0.72), dustEdge: k(0.45), radial: k(0.9), shadow: 'rgba(0,0,0,0.4)', skid: [k(0.8), k(0.62), k(0.35)], furrow: '#050208', pole: [k(0.86), k(0.7)], puff: [k(0.85), k(0.66)], spikes: rgba(mixc(m, '#ffffff', 0.45), 1) }; };
+
+  // ---------------------------------------------------------------- close-up background: the colour of one hero, light that flies past. options: col, dir (deg), k
+  X.worlds.close = (D, o) => {
+    const c = D.c, t = D.t, q = X.AW[o.id] || X.AW.BLUE, col = o.id === 'WHITE' ? '#a9bcff' : q.color, dk = mixc(col, '#05030c', 0.86), k = o.k === undefined ? 1 : o.k, a = (o.dir || 0) * Math.PI / 180, sd = o.seed || 1; c.setTransform(1, 0, 0, 1, 0, 0); const g = c.createLinearGradient(0, 0, W * 0.5, H); g.addColorStop(0, rgba(mixc(col, '#05030c', 0.93), 1)); g.addColorStop(0.55, rgba(dk, 1)); g.addColorStop(1, rgba(mixc(col, '#05030c', 0.62), 1)); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    X.setCam(c, { x: 0, y: 0, z: 1 }, 1); U.soft(c, (o.gx || 0), (o.gy || 60), 1250, 820, col, 0.5 * k); c.rotate(a); for (let i = 0; i < 46; i++) { const v = 1700 + 3200 * h(i, sd), L = 260 + 900 * h(i, sd + 2), y = 1500 * (h(i, sd + 1) - 0.5), x = 1700 - ((t * v + h(i, sd + 3) * 5000) % (3400 + L)), w = 2 + 9 * Math.pow(h(i, sd + 4), 3); c.fillStyle = i % 6 === 0 ? 'rgba(255,255,255,0.75)' : rgba(mixc(col, '#ffffff', 0.35 * h(i, 9)), 0.2 + 0.5 * h(i, sd + 5)); F.poly(c, [[x, y - w / 2], [x + L, y - w * 0.12], [x + L, y + w * 0.12], [x, y + w / 2]]); c.fill(); }
+    // two bands of colour behind the hero
+    for (const [y, hh, al, sp] of [[-170, 210, 0.2, 1], [130, 120, 0.3, -1]]) { const n = 18, A = [], B = []; for (let i = 0; i <= n; i++) { const x = -1500 + 3000 * i / n; A.push([x, y - hh / 2 + 34 * noise1(x * 0.004 - t * 3 * sp, 3)]); B.push([x, y + hh / 2 + 34 * noise1(x * 0.004 - t * 3 * sp, 7)]); } F.poly(c, A.concat(B.reverse())); c.fillStyle = rgba(col, al * k); c.fill(); }
+    c.setTransform(1, 0, 0, 1, 0, 0); U.vignette(D, 0.55, '#04020a'); };
+
+  // ---------------------------------------------------------------- the team in two staggered rows, BLUE in front. [x, lane, scale]
+  EP.TEAM = { PURPLE: [-1210, -64, 0.94], YELLOW: [-735, -64, 0.94], GREEN: [-250, -64, 0.94], MAGENTA: [250, -64, 0.94], VOID: [735, -64, 0.94], WHITE: [-970, 40, 1.05], RED: [-490, 40, 1.05], BLUE: [0, 52, 1.12], CYAN: [490, 40, 1.05], ORANGE: [970, 40, 1.05] };
+  EP.ROWS = ['PURPLE', 'YELLOW', 'GREEN', 'MAGENTA', 'VOID', 'WHITE', 'ORANGE', 'RED', 'CYAN', 'BLUE'];
+  EP.teamUp = (f) => Object.fromEntries(EP.ROWS.map((id, i) => { const [x, lane, scale] = EP.TEAM[id]; return [id, Object.assign({ f: 1, lane, scale, idle: 1 }, f(id, x, i))]; }));
+  // light that runs along a curve: pts = [[x, y], …] newest first. One hero's colour
+  EP.streak = (D, id, pts, w, a = 1) => { if (pts.length < 2 || a <= 0.01) return; const c = D.c, q = X.AW[id], n = pts.length, sh = (m) => { const A = [], B = []; pts.forEach((p, i) => { const u = i / (n - 1), r = pts[Math.min(n - 1, i + 1)], s = pts[Math.max(0, i - 1)], dx = r[0] - s[0], dy = r[1] - s[1], l = Math.hypot(dx, dy) || 1, e = w * m * 0.5 * Math.pow(1 - u, 0.8); A.push([p[0] - dy / l * e, p[1] + dx / l * e]); B.push([p[0] + dy / l * e, p[1] - dx / l * e]); }); F.poly(c, A.concat(B.reverse())); }; c.save(); c.globalAlpha *= a; if (D.G) { sh(2.4); c.fillStyle = rgba(q.halo, 0.7); c.fill(); c.restore(); return; } const main = id === 'WHITE' ? '#c4d2ff' : q.color; sh(1.25); c.fillStyle = q.edge; c.fill(); sh(1); c.fillStyle = main; c.fill(); sh(0.42); c.fillStyle = '#ffffff'; c.fill(); c.restore(); };
+  // the head of such a light: a small burning star
+  EP.comet = (D, id, x, y, r) => { const c = D.c, q = X.AW[id], main = id === 'WHITE' ? '#c4d2ff' : q.color; if (D.G) { c.fillStyle = rgba(q.halo, 0.9); c.beginPath(); c.arc(x, y, r * 2, 0, TAU); c.fill(); return; } F.star(c, x, y, r * 1.5, 9, Math.floor(D.t * 24), D.t * 5, 0.55); c.fillStyle = main; c.fill(); c.beginPath(); c.arc(x, y, r * 0.8, 0, TAU); c.fillStyle = '#ffffff'; c.fill(); };
+  // rocks with a rim of light that the heroes stand on, seen from behind (the city lies in the distance). y = height of the edge
+  EP.ledge = (D, y, col, edge, x0 = -2600, x1 = 2600) => { if (D.G) return; const c = D.c, P0 = [[x0, y + 900]]; for (let x = x0; x <= x1; x += 130) P0.push([x, y + 16 * noise1(x * 0.011, 3) + 10 * hs(Math.round(x / 130), 5)]); P0.push([x1, y + 900]); F.poly(c, P0); c.fillStyle = col; c.fill(); c.beginPath(); P0.slice(1, -1).forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](p[0], p[1])); c.lineWidth = 7; c.strokeStyle = edge; c.stroke(); for (let i = 0; i < 26; i++) { const x = x0 + (x1 - x0) * h(i, 41), yy = y + 26 + 200 * Math.pow(h(i, 42), 1.6); F.rock(c, x, yy, 14 + 46 * h(i, 43) * (1 + (yy - y) / 160), i, i, mixc(col, '#000000', 0.25) && rgba(mixc(col, '#000000', 0.25), 1), edge); } };
 
   // ---------------------------------------------------------------- looking straight up between the towers (worm's eye). The camera stays at { x: 0, y: 0, z: 1 }
   /* options: doom, gold 0..1, vx, vy = where all towers meet, sway, col: [[colour, amount], …] light in the middle, open 0..1 the clouds part and let gold light in */
