@@ -35,5 +35,6 @@ centre of the text at y = 1490 of 1920 (low, but above the buttons and caption o
 
 ## How the timing works
 `thai_align.py` turns each word into rough speech sounds and lines them up with the recording, starting from
-`ohm_voice_model.npz`, a small model of the channel's locked voice. Tested on lines it had never heard: median error about 5 ms,
-9 of 10 words within 20 ms. A new word that is read wrongly can be added to `SPECIAL` in `thai_align.py`.
+`ohm_voice_model.npz`, a small model of the channel's locked voice. Checked against joins whose true time is known: median error 15 ms.
+On lines it had never heard it gives nearly the same times as a model trained on them (median 5 ms apart, 9 of 10 words within 20 ms).
+A new word that is read wrongly can be added to `SPECIAL` in `thai_align.py`.
