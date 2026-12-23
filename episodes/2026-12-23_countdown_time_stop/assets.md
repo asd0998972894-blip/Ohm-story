@@ -11,4 +11,4 @@
 - ไม่ได้ใช้ MusicGen หรือโมเดลสร้างเพลง ภาพ หรือวิดีโอใด ๆ
 - เสียงฝูงชนเป็นเสียงสังเคราะห์ ไม่มีคำพูดจริง และไม่มีเสียงของคนจริง
 - สร้างเสียงใหม่ทั้งชุด: `python3 episodes/2026-12-23_countdown_time_stop/audio/build_audio.py`
-- เรนเดอร์ภาพใหม่ทั้งเรื่อง: `cd engine/episodes/countdown_time_stop && ./render_parts.sh ../../../episodes/2026-12-23_countdown_time_stop/renders/parts 4`
+- เรนเดอร์ภาพใหม่ทั้งเรื่อง: `cd engine/episodes/countdown_time_stop && ./render_parts.sh ../../../episodes/2026-12-23_countdown_time_stop/renders/parts 4` แล้วต่อไฟล์ใน `parts/` ตามลำดับ s1–s8 ด้วย FFmpeg (concat) และส่งออกด้วย `ohm_export.py --crf 24`

@@ -33,6 +33,7 @@ await Promise.race([page.waitForFunction('window.__ready === true', null, { time
 const duration = await page.evaluate('window.__duration');
 const run = (times, q) => page.evaluate(async ({ times, q }) => {
   const c = document.getElementById('c'), wait = []; let ms = 0;
+  window.__renderAt(times[0]);                                                 // warm-up: things that follow the camera of the previous frame settle before the first real frame
   for (let i = 0; i < times.length; i++) {
     const t0 = performance.now(); window.__renderAt(times[i]);
     const blob = new Promise((r) => c.toBlob(r, 'image/jpeg', q)); ms += performance.now() - t0;

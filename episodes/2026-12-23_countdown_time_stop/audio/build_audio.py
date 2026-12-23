@@ -226,7 +226,7 @@ def sfx(C, vo):
     P(Y.knock(1.0), 34.22, -7, -0.3, 0.25); P(Y.knock(0.94), 34.55, -9, -0.3, 0.25); P(S.boing(0.7), 34.6, -19, -0.3)
     P(Y.pizz(79, 0.3), 38.55, -15, -0.5); P(Y.pizz(81, 0.3), 39.2, -15, 0.5); P(Y.chomp(), BITE, -7); P(S.ding(), 40.52, -17, 0.2, 0.3); [P(S.crunch(1), t, -20) for t in (40.72, 41.0, 41.24)]; P(Y.buzz(0.6), 41.28, -14)
     # 4. lamps die one after another, then it comes up
-    for i, t in enumerate((42.2, 42.62, 43.0, 43.32, 43.6, 43.86, 44.1, 44.32)): P(Y.lamp_off(), t, -13 + 0.6 * i, 0.7 - 0.2 * i, 0.35)
+    for i, t in enumerate((42.2, 42.62, 43.0, 43.32, 43.6, 43.86, 44.1, 44.32)): P(Y.lamp_off(), t, -15 + 0.6 * i, 0.7 - 0.2 * i, 0.35)
     P(S.whoosh(1.7, 120, 520, 1.2), 43.0, -13, -0.4); P(S.rumble_rise(1.25), 45.02, -8, -0.3); P(Y.roar(1.4, 58), 46.2, -9, -0.15, 0.35); P(S.impact(1.6, 1.0), 46.18, -5, -0.2, 0.3); P(Y.roar(0.75, 64, 4), 47.38, -6, -0.15, 0.45)
     for i, t in grid(48.2, 53.9, 0.95): P(Y.suck(1.05), t, -15 + (1.5 if t > 50.5 else 0), 0.5 - 0.17 * i, 0.3); P(Y.sparkle(0.9, 1500, 16, 30 + i), t + 0.1, -23, 0.3, 0.4)
     P(Y.suck(1.1, False), 53.05, -13, 0, 0.3); P(Y.clunk(1.7), 55.24, -8, 0, 0.3); P(S.screech(0.7), 55.30, -14, 0, 0.4); P(S.growl(1.0), 55.62, -10, -0.2, 0.3)
@@ -240,7 +240,7 @@ def sfx(C, vo):
     steps([63.44, 63.64, 63.86, 64.12], -13, 0, 0.35); P(Y.clunk(0.7), 63.42, -11, 0, 0.45)
     for i, t in grid(64.5, 75.5, 0.46): t = 0.1 + 0.46 * round((t - 0.1) / 0.46); P(Y.bigtick(i % 2 == 0), t, -9 if 64.9 <= t < 66.1 else (-15 if t < 72.6 else -18), 0.15 * (-1) ** i, 0.35)
     P(S.whoosh(0.7, 300, 1600), 67.5, -20); P(Y.box(76, 1.2, 0.7), 68.72, -13, 0, 0.5); P(Y.box(75, 1.4, 0.7), 68.9, -13, 0, 0.5)
-    P(S.ding(), 71.72, -10, 0, 0.4); P(Y.sparkle(0.9, 2400, 24), 71.72, -16, 0, 0.4); P(S.whoosh(0.4, 300, 1300), 73.1, -18); P(Y.ice(1.42), 73.62, -8, 0.15, 0.3); P(Y.glass_break(0.8, 40, 5), 75.07, -13, 0.15, 0.25); P(S.rumble_rise(0.6), 75.5, -8)
+    P(S.ding(), 71.72, -10, 0, 0.4); P(Y.sparkle(0.9, 2400, 24), 71.72, -16, 0, 0.4); P(S.whoosh(0.4, 300, 1300), 73.1, -18); P(Y.ice(1.42), 73.62, -8, 0.15, 0.3); P(Y.glass_break(0.8, 40, 5), 75.07, -13, 0.15, 0.25); P(S.rumble_rise(0.6), 75.5, -14)
     P(Y.glass_break(2.4, 240), GLASS, -1.5, 0, 0.3); P(S.impact(1.8, 1.2), GLASS, -3, 0, 0.3); P(Y.roar(2.0, 54, 9), GLASS + 0.12, -10, 0, 0.4); P(S.whoosh(1.5, 700, 130, 1), 76.7, -11); P(Y.sparkle(2.4, 3200, 40, 17), 76.6, -18, 0.2, 0.5)
     P(S.rumble_rise(0.9), 78.5, -14); P(Y.sparkle(0.8, 1700, 26, 19), 78.55, -17); P(S.whoosh(0.45, 700, 260, 1.4), 79.7, -13); P(S.whoosh(0.42, 260, 4200, 1.3), 80.02, -8); P(Y.roar(0.8, 78, 7), 79.62, -10, 0.2, 0.3)
     P(S.impact(1.5, 1.2), PUNCH, -1.5, 0, 0.35); P(Y.knock(1.9), PUNCH, -5); P(Y.clunk(1.0, 1.0), PUNCH, -4, 0, 0.35); P(S.ding(), PUNCH + 0.04, -15, 0, 0.6)
@@ -267,7 +267,7 @@ def sfx(C, vo):
         i, j = int(c['t'] * SR), int((c['t'] + c['d']) * SR); near = level(sv[i:j]) - (level(sy[i:j]) - 5); cut = -np.clip(max(5.5, 13 - near), 5.5, 16)
         g = np.minimum(g, cut * np.clip(np.minimum((t - c['t'] + 0.08) / 0.12, (c['t'] + c['d'] + 0.15 - t) / 0.25), 0, 1)).astype(np.float32)
     big = np.zeros(N, np.float32)
-    for h, d in ((DIGITS[0], 0.25), (DIGITS[1], 0.25), (DIGITS[2], 0.25), (STOP, 1.2), (REVEAL - 0.1, 0.12), (GLASS, 0.3), (PUNCH, 1.2), (TWELVE, 0.25), (SEAL, 0.5), (TAP, 0.9)): big = np.maximum(big, np.clip(np.minimum((t - h + 0.03) / 0.03, (h + d - t) / 0.4), 0, 1))
+    for h, d in ((DIGITS[0], 0.25), (DIGITS[1], 0.25), (DIGITS[2], 0.25), (STOP, 1.2), (REVEAL - 0.1, 0.12), (60.5, 0.4), (GLASS, 0.3), (PUNCH, 1.2), (TWELVE, 0.25), (SEAL, 0.5), (TAP, 0.9)): big = np.maximum(big, np.clip(np.minimum((t - h + 0.03) / 0.03, (h + d - t) / 0.4), 0, 1))
     y *= db(g * (1 - big))
     return np.where(np.abs(y) > 0.75, np.sign(y) * (0.75 + 0.23 * np.tanh((np.abs(y) - 0.75) / 0.23)), y).astype(np.float32)
 
