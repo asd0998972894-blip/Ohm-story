@@ -1,0 +1,536 @@
+{
+ "seed": "eb724c277957ffebdd1d6beda48bec2f",
+ "trial": false,
+ "rolledAt": "2026-12-23T13:39:24.598Z",
+ "names": [
+  "art ful got you",
+  "เรด"
+ ],
+ "fighters": [
+  {
+   "name": "art ful got you",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "แวมไพร์",
+     "icon": "🧛",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ร่างที่สอง",
+     "icon": "🌟",
+     "tier": "L",
+     "weight": 2,
+     "index": 9,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 8,
+  "final": {
+   "art ful got you": 0,
+   "เรด": 137
+  },
+  "maxHp": {
+   "art ful got you": 170,
+   "เรด": 196
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 161
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 191
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "power",
+    "dmg": 12,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 149
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "poisoned",
+    "who": "art ful got you"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 139
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 182
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 179
+   },
+   {
+    "t": "poison",
+    "who": "art ful got you",
+    "dmg": 9,
+    "hpLeft": 130
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 124
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 175
+   },
+   {
+    "t": "poison",
+    "who": "art ful got you",
+    "dmg": 9,
+    "hpLeft": 115
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "power",
+    "dmg": 15,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 100
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "poisoned",
+    "who": "art ful got you"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 90
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 21,
+    "el": "water",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 159
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 156
+   },
+   {
+    "t": "poison",
+    "who": "art ful got you",
+    "dmg": 9,
+    "hpLeft": 81
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 73
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "slip",
+    "who": "art ful got you"
+   },
+   {
+    "t": "skip",
+    "who": "art ful got you"
+   },
+   {
+    "t": "poison",
+    "who": "art ful got you",
+    "dmg": 9,
+    "hpLeft": 64
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "power",
+    "dmg": 14,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 50
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "poisoned",
+    "who": "art ful got you"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 40
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "ult",
+    "who": "art ful got you",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 32,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 131
+   },
+   {
+    "t": "poison",
+    "who": "art ful got you",
+    "dmg": 9,
+    "hpLeft": 31
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 24
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "slip",
+    "who": "art ful got you"
+   },
+   {
+    "t": "skip",
+    "who": "art ful got you"
+   },
+   {
+    "t": "poison",
+    "who": "art ful got you",
+    "dmg": 9,
+    "hpLeft": 15
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "power",
+    "dmg": 13,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 2
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "poisoned",
+    "who": "art ful got you"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "pet",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "ko",
+    "who": "art ful got you"
+   }
+  ]
+ }
+}
