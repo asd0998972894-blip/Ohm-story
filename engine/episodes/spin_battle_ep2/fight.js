@@ -436,6 +436,9 @@ export default {
       v.set(0, ARENA_TOP + (n.who === 'you' && !standing ? 3.4 : 5.6), n.who === 'red' ? rz : (t > 38.3 ? 4 : yz)).project(camera);
       const side = n.who === 'red' ? -1 : 1, off = n.kind === 'heal' ? -40 : 70;
       const x = Math.min(900, Math.max(180, (v.x * 0.5 + 0.5) * 1080 + side * off)), y = Math.min(1340, Math.max(480, (v.y * 0.5 + 0.5) * 1920)) + A.ease.out(A.clamp01(a / life)) * 130;
+      // poison tick during a close-up of the other fighter: show it under the poisoned fighter's own HP bar
+      const behind = n.kind === 'tick' && ((t >= 21.35 && t < 22.45) || (t >= 33.2 && t < 35.05));
+      if (behind) { n.item.set({ x: 950, y: 1560, scale: 0.8 * popScale(t, n.t, { dur: 0.12 }), opacity: 1, rot: -0.04 }); continue; }
       n.item.set({ x, y, scale: popScale(t, n.t, { dur: 0.22 }), opacity: 1 - A.clamp01((a - life + 0.3) / 0.3), rot: side * -0.08 });
     }
     H.flash.set({ opacity: Math.max(0, 0.4 * (1 - (t - T.crit) / 0.14) * (t >= T.crit ? 1 : 0), 0.9 * (1 - (t - T.boom) / 0.3) * (t >= T.boom ? 1 : 0), 0.6 * (1 - (t - T.ko) / 0.16) * (t >= T.ko ? 1 : 0)) });
