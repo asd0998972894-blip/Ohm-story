@@ -2,7 +2,8 @@
 
 Heroes: their motif from EP.1. Villain: his motif from EP.1. New: RAVEN's riff (two distorted guitars), made from the villain's notes E F Bb.
 In scenes 3-4 the riff cuts off the heroes' theme every time; in scene 5 the theme gets one more player per hero;
-in scene 7 the key climbs with every pair of ultimate attacks (Em, Fm, F#m, Gm, Am) and lands in C major when the sky opens.
+in scene 7 the key climbs with every pair of ultimate attacks (Em, Fm, F#m, Gm, Am); after the last blast the music sinks into the dark:
+the broken city, their theme alone in E minor - and somebody is watching.
 """
 from functools import lru_cache
 import numpy as np
@@ -175,12 +176,22 @@ def music():
     P(strings((40, 47, 52, 59), 3.8, 1700, 2.8), 126.2, 0.4); P(strings((64, 71, 76), 1.6, 3000, 1.3), 128.4, 0.36); P(E.riser(1.4, 9000), 128.56, 0.3); roll(128.75, 129.95, 13, E.SNARE, 0.06, 0.45, 1.5)
 
     # ================================================================ 5. TEAM COMBINATION (130-180): one more player for every hero
-    P(E.crash(), 130.0, 0.5); heroic(130.0, 133.3333, 144, 'khbpc', 1.0); [P(E.taiko(50, 0.9), 130 + i * B4, 0.5 if i % 2 == 0 else 0.25) for i in range(8)]                                                                                  # WHITE
-    heroic(133.3333, 136.6667, 144, 'bpav', 0.9, bar0=2); heroic(133.3333, 136.6667, 144, 'm', 0.8, bar0=2, voice=flute, vg=1.2, oct_=12); [P(E.KICK, 134.8 + i * B4, 0.8) for i in range(5)]; P(E.riser(0.8, 8000), 135.85, 0.3)                          # GOLD: light as a feather
-    P(E.crash(), 136.6667, 0.45); heroic(136.6667, 140.3, 144, 'kshbpaxm', 1.05); roll(140.3, 141.22, 15, E.SNARE, 0.2, 0.6, 1.4); P(E.riser(0.9, 9000), 140.33, 0.45); P(E.pad((47, 54, 59, 63), 0.95, 2400), 140.3, 0.4); hit(141.25, (52, 59, 64, 71), 0.5, 1.0); cut(141.64, 0.05)   # CYAN
-    P(E.crash(), 141.6667, 0.4); heroic(141.6667, 146.6667, 144, 'kshbpamvt', 1.05, bar0=3); heroic(141.6667, 146.6667, 144, 'm', 0.7, bar0=3, voice=flute, vg=1.0, oct_=12)                                                                 # PINK
-    P(E.crash(), 146.6667, 0.4); heroic(146.6667, 150.0, 144, 'kshbpramv', 1.1, bar0=2); P(E.crash(), 150.0, 0.45); heroic(150.0, 153.3333, 144, 'kshbpramvc', 1.15)                                                                      # VOID, PURPLE
-    P(E.crash(), 153.3333, 0.45); heroic(153.3333, 156.6667, 144, 'kshbpramvcot', 1.2, bar0=2); P(E.crash(), 156.6667, 0.5); heroic(156.6667, 160.0, 144, 'kshbpramvcog', 1.3)                                                             # GREEN, ORANGE
+    # combo B, the team as a shield: his riff breaks on WHITE's bright chord, GOLD makes them light as a feather, PINK sends the blast back, then everybody strikes
+    P(E.crash(), 130.0, 0.4); raven(130.0, 131.2, 144, 1.15, 'dbg'); P(E.riser(0.95, 8000), 130.22, 0.42); cut(131.19, 0.02)
+    P(E.crash(), 131.21, 0.45); P(E.choir((60, 64, 67, 71, 76), 2.0, 1.6), 131.21, 0.56); P(strings((72, 76, 79, 84), 2.0, 3400, 0.06), 131.21, 0.32); P(E.pad((36, 48, 55), 2.0, 1000), 131.21, 0.5); heroic(130.0, 133.3333, 144, 'khb', 1.0, begin=131.24)
+    for i in range(4): P(E.brass((28 + i % 2, 34 + i % 2), 0.38, 1900), 131.6667 + i * B4, 0.36); P(E.taiko(46, 1.2), 131.6667 + i * B4, 0.6)
+    heroic(133.3333, 135.8, 144, 'bpav', 0.9, bar0=2); heroic(133.3333, 135.8, 144, 'm', 0.8, bar0=2, voice=flute, vg=1.2, oct_=12); [P(E.KICK, 134.5833 + i * B4, 0.8) for i in range(3)]; P(E.riser(0.84, 8000), 134.96, 0.34); cut(135.81, 0.02)
+    hit(135.833, (55, 62, 67, 71), 0.5, 1.05, 31); roll(136.02, 136.62, 8, E.SNARE, 0.15, 0.55, 1.2); [P(S.tom(150 - 18 * i, 0.25), 136.25 + i * u, 0.5, (i - 1.5) * 0.3) for i in range(4)]
+    P(E.crash(), 136.6667, 0.5); heroic(136.6667, 140.6, 144, 'kshbpramvx', 1.15); cut(140.6, 0.03)
+    hit(140.625, (40, 52, 53, 58), 0.4, 1.0); roll(140.8, 141.22, 8, E.SNARE, 0.25, 0.6, 1.2); P(E.riser(0.4, 9000), 140.83, 0.4); hit(141.25, (52, 59, 64, 71), 0.5, 1.15); cut(141.64, 0.05)
+    # combo A, speed and restraint: quick hats for CYAN's images, a hard stop for every chain, the stones, GREEN - and RAVEN breaks out
+    P(E.crash(), 141.6667, 0.4); heroic(141.6667, 145.18, 144, 'kshbpamox', 1.1, bar0=3); [P(E.HAT, 142.9167 + i * u / 2, 0.08, -0.3) for i in range(43)]; cut(145.18, 0.03)
+    hit(145.208, (52, 59, 64, 67), 0.45, 0.95); P(E.brass((31, 43, 50), 0.35, 2400), 145.833, 0.5); P(E.taiko(46, 1.2), 145.833, 0.8); hit(146.25, (55, 62, 67, 71), 0.4, 1.0, 31)
+    P(E.crash(), 146.6667, 0.4); heroic(146.6667, 150.0, 144, 'kshbpramv', 1.1, bar0=2); P(E.brass((36, 48, 55), 0.4, 2600), 148.3333, 0.42); P(E.taiko(46, 1.2), 148.3333, 0.8); P(strings((52, 59, 64), 1.42, 2600, 1.2), 148.56, 0.3)
+    P(E.crash(), 150.0, 0.45); heroic(150.0, 153.1, 144, 'kshbpramvc', 1.15); cut(153.1, 0.02); hit(153.125, (52, 59, 64, 71, 76), 0.3, 1.15)
+    heroic(153.3333, 154.97, 144, 'kshbpramvcot', 1.25, bar0=2); cut(154.98, 0.03); P(E.pad((28, 29), 0.8, 420), 155.0, 0.7); [P(E.brass((40 + i, 46 + i), 0.24, 2400), 155.0 + i * B4 / 2, 0.36 + 0.07 * i) for i in range(4)]; P(E.riser(0.76, 8000), 155.04, 0.45); cut(155.81, 0.02)
+    hit(155.833, (40, 52, 53, 58, 64), 0.8, 1.3); gt(155.84, 28, 0.6, 0.2); roll(156.25, 156.64, 7, E.SNARE, 0.2, 0.55, 1.2)
+    P(E.crash(), 156.6667, 0.5); heroic(156.6667, 160.0, 144, 'kshbpramvcog', 1.3)                                                             # ORANGE
     cut(160.0, 0.05); P(E.riser(0.8, 9000), 160.02, 0.55); roll(160.0, 160.8, 10, E.SNARE, 0.2, 0.6, 1.2); P(E.choir((55, 62, 67), 0.9, 1.4), 160.0, 0.4)                                                                                  # RED: three blows, three chords
     hit(160.833, (52, 59, 64, 71), 0.4, 1.1); hit(161.25, (55, 62, 67, 74), 0.4, 1.1, 31); hit(161.667, (57, 64, 69, 76), 1.7, 1.3, 33); cut(163.2, 0.3)
     heroic(163.3333, 166.25, 144, 'bpxv', 1.1, bar0=0); [P(E.KICK, 163.3333 + i * B4, 0.8) for i in range(7)]; P(E.choir((52, 59, 64, 67), 2.9, 1.3), 163.3333, 0.44); roll(164.0, 166.2, 26, E.SNARE, 0.05, 0.6, 1.7); P(E.riser(2.8, 10000), 163.4, 0.42); cut(166.22, 0.03)                    # BLUE charges
@@ -222,42 +233,55 @@ def music():
     cut(217.45, 0.08); raven(217.5, 220.0, 96, 1.2, 'dbgmc'); P(E.riser(1.6, 8000), 218.1, 0.4); roll(219.0, 219.95, 12, E.SNARE, 0.15, 0.55, 1.4)
 
     # ================================================================ 7. FINAL TEAM ATTACK (220-275), 144 BPM
-    P(E.crash(), 220.0, 0.5); raven(220.0, 221.24, 144, 1.3, 'dbgc'); cut(221.24, 0.02)
     ALL = 'kshbpramvcg'
-    card(221.25, 0); P(E.choir((60, 64, 67, 71, 76), 1.35, 1.6), 222.5, 0.6); P(strings((72, 76, 79, 84), 1.35, 3400, 0.05), 222.5, 0.36); P(E.pad((36, 48, 55), 1.4, 1200), 222.5, 0.5)                                                                      # CELESTIAL WALL
-    for i, t in enumerate((222.62, 222.9167, 223.3333)): P(E.brass((28 + i, 34 + i, 40 + i), 0.36, 2200), t, 0.5); P(E.taiko(42, 1.4), t, 0.9)
-    hit(223.75, (55, 62, 67, 71, 79), 1.1, 1.3, 31); roll(224.3, 224.96, 8, E.SNARE, 0.15, 0.5, 1.2)
-    heroic(225.0, 225.62, 144, 'kbpx', 1.1, bar0=1); cut(225.62, 0.02); card(225.625, 0); hit(227.083, (48, 55, 60, 64), 0.6, 1.3, 24, 1900)                                                                                                       # GOLDEN GRAVITY BREAK: heavy steps
-    for i in range(7): P(E.taiko(40, 1.7), 227.0833 + i * B4, 0.95 if i % 2 == 0 else 0.5); P(E.KICK, 227.0833 + i * B4, 0.9); P(E.brass((24 + (0, 0, 0, 2, 2, 4, 4)[i] + 12, 36 + (0, 0, 0, 2, 2, 4, 4)[i] + 12), 0.34, 1700), 227.0833 + i * B4, 0.4); gt(227.0833 + i * B4, 36 + (0, 0, 0, 2, 2, 4, 4)[i], 0.36, 0.14)
-    P(strings((60, 64, 67, 72), 1.7, 2600, 0.1), 227.0833, 0.34); P(strings((62, 66, 69, 74), 1.25, 3000, 0.1), 228.75, 0.38); P(E.choir((60, 67, 72), 1.7, 1.4), 227.0833, 0.4); P(E.choir((62, 69, 74), 1.3, 1.5), 228.75, 0.44); cut(229.97, 0.03)
-    def ult(t, end, tr, bar0=0, lay=ALL, name=1.25, power=1.25, begin=None):                 # name, then the theme in its key until the end of the attack
-        card(t, tr); P(E.crash(), t + name, 0.5); heroic(t + name, end, 144, lay, power, bar0=bar0, tr=tr); cut(end - 0.03, 0.03)
-    ult(230.0, 235.0, 1, 0, 'kshbpramvcg')                                                   # INFINITY CHAIN LOCK
-    ult(235.0, 238.54, 1, 2, 'kshbprmvcgt'); P(E.riser(0.4, 9000), 238.54, 0.5); hit(238.958, (53, 60, 65, 68, 72), 1.0, 1.35, 29); cut(239.97, 0.03)                                                                                              # VOID CRUSH: a breath before it closes
-    ult(240.0, 243.6, 2, 0, 'kshbpramoxcg', power=1.3); P(E.pad((42, 49, 54), 0.6, 1100), 243.62, 0.5); P(E.riser(0.5, 9000), 243.65, 0.45); hit(244.167, (54, 61, 66, 69, 73), 0.8, 1.4, 30); cut(244.97, 0.03)                                     # PHANTOM CROSS
-    ult(245.0, 248.5, 2, 2, 'kshbpramoxcgt', power=1.3); hit(248.542, (57, 61, 64, 69, 76), 0.6, 1.4, 33); cut(249.14, 0.03)                                                                                                                       # EMERALD STORM
-    ult(249.1667, 252.47, 3, 0, 'kshbpramoxc', power=1.25); hit(252.5, (55, 62, 67, 70, 74), 0.8, 1.4, 31); cut(253.3, 0.03)                                                                                                                      # PINK AETHER DANCE
-    ult(253.3333, 255.8, 3, 2, 'kshbpramocgt', power=1.35); hit(255.833, (58, 62, 65, 70, 77), 1.4, 1.45, 34); [P(E.taiko(44, 1.4), 255.8333 + i * B4, 0.8) for i in range(4)]; cut(257.46, 0.04)                                                  # INFERNO FINAL IMPACT
-    card(257.5, 5, g=1.1); P(E.riser(0.85, 10000), 258.76, 0.5); P(strings((69, 72, 76, 81), 0.95, 3600, 0.8), 258.7, 0.5); P(E.choir((57, 64, 69), 1.0, 1.4), 258.7, 0.5); cut(259.61, 0.02); hit(259.643, (57, 64, 69, 72, 76), 1.2, 1.5, 33)               # CRIMSON METEOR FIST: the fall, no beat at all
-    raven(260.0, 261.6667, 144, 1.0, 'dbgm', begin=260.8, bar0=1); cut(261.64, 0.03)
-    card(261.6667, 5, g=1.2); hit(262.917, (57, 64, 69, 72, 76), 0.5, 1.2, 33); heroic(263.3333, 266.25, 144, 'kshbpramoctvgx', 1.5, bar0=1, tr=5); P(E.crash(), 263.3333, 0.5); P(E.crash(), 265.0, 0.5)                                             # BLUE NOVA BREAKER, and all the others join in
+    def ult(t, end, tr, bar0=0, lay=ALL, name=1.25, power=1.25, g=1.0):                      # the name is one huge chord, then the theme in its key until the last blow of the attack. The bars keep the grid of the picture
+        card(t, tr, name, g); P(E.crash(), t + name, 0.5); heroic(t, end, 144, lay, power, bar0=bar0, begin=t + name - 0.01, tr=tr); cut(end - 0.03, 0.03)
+    # PHANTOM CROSS: ten cuts, a breath, all cuts open at once
+    ult(220.0, 223.33, 0, 0, 'kshbpramoxcg', power=1.3); [P(E.HAT, 221.25 + i * u / 2, 0.08, -0.3) for i in range(40)]; P(E.pad((40, 47, 52), 0.78, 1100), 223.35, 0.5); P(E.riser(0.76, 9000), 223.38, 0.45); hit(224.1667, (52, 59, 64, 67, 76), 0.8, 1.35); cut(224.97, 0.03)
+    # INFINITY CHAIN LOCK: chain after chain, then four pulls, one chord higher each: Em G Am C
+    ult(225.0, 228.33, 0, 2, 'kshbpramvcg', name=1.0417); [(P(E.brass((rt + 12, *ch), 0.36, 2600), t, 0.42), P(E.choir(ch, 0.5, 1.4), t, 0.3), P(E.taiko(44, 1.3), t, 0.85), P(E.crash(), t, 0.25), gt(t, rt + 12, 0.34, 0.13)) for t, rt, ch in ((228.35, 28, (52, 59, 64, 67)), (228.75, 31, (55, 62, 67, 71)), (229.1667, 33, (57, 64, 69, 72)), (229.5833, 36, (60, 64, 67, 72)))]; cut(229.97, 0.03)
+    # GOLDEN GRAVITY BREAK: half the speed, twice the weight. He gets up once more - and is pressed flat
+    card(230.0, 1, 1.4583, 1.05); hit(231.4583, (49, 56, 61, 65), 0.6, 1.35, 25, 1900); hit(232.0833, (51, 58, 63, 67), 0.7, 1.2, 27, 1900)
+    for i, r in enumerate((25, 25, 27, 27, 29, 29)): t = 231.4583 + (0, 1.5, 2.5, 4.5, 5.5, 7.5)[i] * B4; P(E.taiko(40, 1.7), t, 0.95 if i % 2 == 0 else 0.55); P(E.KICK, t, 0.9); P(E.brass((r + 12, r + 24), 0.34, 1700), t, 0.4); gt(t, r + 12, 0.36, 0.14)
+    P(E.brass((28, 34, 40), 1.1, 1700), 232.9167, 0.46); P(strings((64, 65, 70), 1.2, 2800, 1.0), 232.95, 0.32); P(E.riser(0.8, 7000), 233.34, 0.36); cut(234.14, 0.02); hit(234.1667, (51, 58, 63, 67, 70), 0.8, 1.45, 27, 2200); P(E.choir((63, 67, 70), 0.8, 1.5), 234.1667, 0.4); cut(234.97, 0.03)
+    # VOID CRUSH: a blow for every ring that closes, a breath, the burst
+    ult(235.0, 238.54, 1, 2, 'kshbprmvcgt'); [(P(E.taiko(46, 1.2), t, 0.75), P(E.brass((29, 41, 48), 0.24, 2300), t, 0.36)) for t in (236.875, 237.2917, 237.7083, 238.125)]; P(E.riser(0.4, 9000), 238.54, 0.5); hit(238.958, (53, 60, 65, 68, 72), 1.0, 1.35, 29); cut(239.97, 0.03)
+    # EMERALD STORM: up and up, the cross in the sky, and down
+    ult(240.0, 243.32, 2, 0, 'kshbpramoxcgt', power=1.3); P(E.pad((42, 49, 54), 0.42, 1100), 243.33, 0.5); P(E.riser(0.4, 9000), 243.34, 0.45); hit(243.75, (54, 61, 66, 69, 73), 0.8, 1.4, 30); P(E.taiko(40, 1.7), 244.61, 0.9); P(E.pad((30, 37), 0.4, 420), 244.61, 0.6); cut(244.97, 0.03)
+    # INFERNO FINAL IMPACT: three explosions, his fist against the red wall, the wall breaks
+    ult(245.0, 247.08, 2, 2, 'kshbpramocgt', name=1.0417, power=1.35); P(E.riser(0.38, 9000), 247.1, 0.45); P(strings((66, 67, 72), 0.4, 3400, 0.3), 247.1, 0.36); hit(247.5, (57, 61, 64, 69, 76), 1.1, 1.45, 33); [P(E.taiko(44, 1.4), 247.5 + i * B4, 0.8) for i in range(3)]; hit(248.75, (54, 61, 66, 69), 0.4, 1.1, 30); P(E.riser(0.38, 8000), 248.77, 0.4); cut(249.14, 0.03)
+    # CRIMSON METEOR FIST: the fall, no beat at all. Then smoke - and his light comes back
+    card(249.1667, 3, 1.0417, 1.15); P(E.riser(1.05, 10000), 250.21, 0.5); P(strings((67, 70, 74, 79), 1.1, 3600, 0.9), 250.18, 0.5); P(E.choir((55, 62, 67), 1.1, 1.4), 250.18, 0.5); cut(251.28, 0.02); hit(251.31, (55, 62, 67, 70, 74), 1.2, 1.5, 31)
+    raven(251.6667, 253.3333, 144, 1.0, 'bgm', begin=252.68, bar0=1); P(E.riser(0.6, 7000), 252.7, 0.35); raven(253.3333, 254.36, 144, 1.3, 'dbgmc'); cut(254.355, 0.02)
+    # CELESTIAL WALL: the bright chord, the sun beats on it three times, the wall strikes back
+    card(254.375, 3, 1.0417, 1.1); P(E.choir((63, 67, 70, 74, 79), 1.3, 1.6), 255.4167, 0.6); P(strings((75, 79, 82, 87), 1.3, 3400, 0.05), 255.4167, 0.36); P(E.pad((39, 51, 58), 1.3, 1200), 255.4167, 0.5)
+    for i, t in enumerate((255.54, 255.8333, 256.25)): P(E.brass((28 + i, 34 + i, 40 + i), 0.36, 2200), t, 0.5); P(E.taiko(42, 1.4), t, 0.9)
+    P(E.riser(0.38, 9000), 256.27, 0.4); hit(256.667, (58, 65, 70, 74, 82), 0.4, 1.25, 34); hit(257.0833, (57, 62, 66, 69, 74), 0.4, 1.4, 26); cut(257.47, 0.03)
+    # PINK AETHER DANCE: a dance between his attacks, the spiral
+    ult(257.5, 260.2, 3, 0, 'kshbpramoxc'); P(E.pad((43, 50, 55), 0.6, 1100), 260.21, 0.5); P(E.riser(0.6, 9000), 260.21, 0.45); hit(260.833, (55, 62, 67, 70, 74), 0.7, 1.4, 31); P(E.taiko(42, 1.5), 261.39, 0.8); cut(261.63, 0.03)
+    # BLUE NOVA BREAKER: blue against red, all the others join in, then it goes through
+    card(261.6667, 5, 1.0417, 1.2); hit(262.7083, (57, 64, 69, 72, 76), 0.4, 1.2, 33); P(E.brass((28, 34, 40), 0.3, 2200), 263.057, 0.5); P(E.taiko(42, 1.4), 263.057, 0.9); heroic(263.3333, 266.0, 144, 'kshbpramoctvgx', 1.5, bar0=1, tr=5); P(E.crash(), 263.3333, 0.5); P(E.crash(), 265.2083, 0.5)
     for i, m in enumerate((69, 72, 74, 76, 79, 81, 84, 86, 88)): P(strings((m, m - 12), 0.8, 3600, 0.02), 264.32 + 0.104 * i, 0.2 + 0.015 * i, (-0.5, 0.5)[i % 2])
-    roll(265.4, 266.6, 18, E.SNARE, 0.2, 0.7, 1.4); P(E.riser(1.3, 11000), 265.34, 0.5); cut(266.62, 0.03)
-    # the sky opens: C major
-    hit(266.667, (60, 64, 67, 72, 76), 3.0, 1.5, 24, 3000); P(E.brass((36, 48, 55, 60, 64), 2.6, 3000), 266.667, 0.45); P(strings((60, 67, 72, 76, 79, 84), 3.2, 3600, 0.05), 266.667, 0.55); P(E.crash(), 266.667, 0.5)
-    for i, m in enumerate((84, 88, 91, 96, 100, 103)): P(glass(m, 2.2), 267.97 + 0.12 * i, 0.12, (-0.5, 0.5)[i % 2])
-    P(strings((53, 60, 65, 69, 76), 2.5, 2600, 0.8), 268.9, 0.42); P(E.choir((60, 65, 69), 2.4, 1.1), 268.9, 0.34); P(horn(72, 0.9), 269.2, 0.3); P(horn(76, 0.7), 270.0, 0.3); P(horn(77, 0.8), 270.5, 0.3)
-    P(strings((57, 60, 64, 72), 2.2, 1900, 0.7), 271.0, 0.34); [pn(t, m, g, 2.4) for t, m, g in ((271.0, 76, 0.24), (271.625, 72, 0.22), (272.25, 69, 0.22))]                                                                                    # RAVEN falls: no triumph, only quiet
-    P(strings((55, 59, 62, 71), 2.0, 1700, 0.8), 273.1, 0.32); [pn(t, m, g, 2.4) for t, m, g in ((273.125, 74, 0.22), (273.75, 71, 0.2), (274.375, 67, 0.2))]
+    roll(265.4, 266.0, 10, E.SNARE, 0.2, 0.6, 1.2); hit(266.0417, (57, 64, 69, 72, 76), 0.5, 1.3, 33); roll(266.1, 266.6, 9, E.SNARE, 0.3, 0.7, 1.2); P(E.riser(1.2, 11000), 265.42, 0.5); cut(266.62, 0.03)
+    # the great light - and then the dark. A minor, sinking: they have won, but the city lies broken in the night
+    hit(266.667, (57, 64, 69, 72, 76), 3.0, 1.5, 33, 3000); P(E.brass((33, 45, 52, 57, 60), 2.6, 3000), 266.667, 0.45); P(strings((57, 64, 69, 72, 76, 81), 3.2, 3600, 0.05), 266.667, 0.55); P(E.crash(), 266.667, 0.5)
+    for i, m in enumerate((100, 96, 95, 91, 88, 84, 83, 79)): P(glass(m, 2.2), 267.97 + 0.15 * i, 0.125 - 0.006 * i, (-0.5, 0.5)[i % 2])                        # the red light goes out
+    P(strings((41, 53, 57, 60, 65), 2.0, 1900, 0.7), 268.9, 0.42); P(E.choir((53, 57, 60), 2.0, 0.9), 268.9, 0.34); P(horn(64, 0.9, 1200), 269.2, 0.32); P(horn(62, 0.7, 1100), 270.0, 0.3); P(horn(59, 1.0, 1000), 270.5, 0.3); P(strings((40, 47, 52), 1.6, 1300, 0.5), 270.2, 0.32)
+    P(E.pad((28, 35), 4.0, 340), 271.0, 0.75)                                                # RAVEN falls: his riff runs down like a machine without power
+    for t, m, d, g in ((271.1, 40, 0.3, 0.4), (271.42, 40, 0.3, 0.34), (271.76, 46, 0.36, 0.3), (272.14, 41, 0.42, 0.24)): P(horn(m, d, 900), t, g); P(gtr(m, d, 0), t, 0.1 * g, -0.5); P(gtr(m, d, 1), t, 0.1 * g, 0.5)
+    P(E.taiko(38, 1.9), 272.5, 0.6); pn(272.5, 40, 0.32, 2.6)
+    P(strings((40, 47, 52, 55), 2.2, 1400, 0.9), 273.0, 0.36); [pn(t, m, g, 2.4) for t, m, g in ((273.125, 71, 0.25), (273.75, 67, 0.23), (274.375, 64, 0.24))]
 
     # ================================================================ 8. ENDING (275-300), 96 BPM
-    for i, (ch, rt) in enumerate((((60, 64, 67), 48), ((59, 62, 67), 43), ((57, 60, 64), 45), ((57, 60, 65), 41))):                                          # their theme in C major, slow
-        t = 275 + i * 1.25; P(strings((rt, *ch), 1.7, 1700, 0.5), t, 0.3); P(E.piano(rt, 2.0), t, 0.24); [P(E.piano(ch[(0, 1, 2, 1)[k]] + 12, 1.4), t + k * 2 * q, 0.13, -0.25) for k in range(4)]
-    for s, m, L in ((0, 72, 3), (3, 71, 1), (4, 67, 4), (8, 71, 3), (11, 72, 1), (12, 74, 4), (16, 76, 3), (19, 74, 1), (20, 72, 4), (24, 74, 2), (26, 76, 2), (28, 79, 4)): pn(275 + s * q, m, 0.26, 2.2, 0.15)
-    T = A.Bus()                                                                              # the team stands together: warm horns - until the picture turns out to be the villain's screen
-    for bus, end, g in ((B, 282.5, 1.0), (T, 285.6, 1.0)):
-        for i, (ch, rt) in enumerate((((60, 64, 67, 72), 48), ((62, 65, 69, 74), 41), ((60, 64, 67, 72), 48), ((62, 67, 71, 74), 43))): t = 280 + i * 1.25; t < end and (bus.put(strings((rt, *ch), 1.6, 2400, 0.25), t, 0.42 * g), bus.put(E.brass((rt, *ch[:3]), 1.2, 1700), t, 0.24 * g), bus.put(E.taiko(50, 1.0), t, 0.3 * g))
-        for s, m, L in ((0, 72, 3), (3, 74, 1), (4, 76, 4), (8, 77, 3), (11, 76, 1), (12, 74, 4), (16, 76, 3), (19, 79, 1), (20, 84, 6), (26, 83, 2), (28, 79, 4)): t = 280 + s * q; t < end and bus.put(horn(m - 12, r4(L * q * 1.05), 2200), t, 0.36 * g)
+    for i, (rt, ch) in enumerate(((40, (47, 52, 55)), (36, (48, 52, 55)), (45, (52, 57, 60)), (47, (54, 59, 63)))):                                          # their theme, slow and alone over the dark city: Em C Am B
+        t = 275 + i * 1.25; P(strings((rt, *ch), 1.7, 1400, 0.5), t, 0.36); P(E.piano(rt, 2.2), t, 0.28); P(E.pad((rt - 12, rt), 1.45, 360), t, 0.36); [P(E.piano(ch[(0, 1, 2, 1)[k]], 1.4), t + k * 2 * q, 0.1, -0.25) for k in range(4)]
+    for t, m, g in ((275.0, 64, 0.3), (275.9375, 62, 0.25), (276.25, 59, 0.28), (276.875, 62, 0.26), (277.5, 64, 0.3), (278.125, 67, 0.3), (278.75, 66, 0.3), (279.375, 71, 0.32)): pn(t, m, g, 2.4, 0.15)
+    P(horn(54, 0.6, 1400), 278.75, 0.3); P(horn(59, 0.75, 1700), 279.375, 0.34); [P(glass(m, 2.4), t, 0.1, p) for t, m, p in ((276.3, 83, -0.4), (278.95, 82, 0.4))]                                                                             # BLUE looks to the horizon
+    T = A.Bus()                                                                              # the ten stand together: horns, low and earnest - until the picture turns out to be the villain's screen
+    for bus, end in ((B, 282.5), (T, 285.6)):
+        for i, (rt, ch) in enumerate(((40, (52, 59, 64)), (36, (52, 55, 60)), (45, (52, 57, 60)), (47, (54, 59, 63)))): t = 280 + i * 1.25; t < end and (bus.put(strings((rt, *ch), 1.6, 2000, 0.25), t, 0.44), bus.put(E.choir(ch, 1.4, 0.9), t, 0.24), bus.put(E.taiko(46, 1.2), t, 0.34))
+        for s, m, L in ((0, 64, 3), (3, 62, 1), (4, 59, 4), (8, 62, 3), (11, 64, 1), (12, 67, 4), (16, 66, 3), (19, 64, 1), (20, 71, 6), (26, 69, 2), (28, 67, 4)): t = 280 + s * q; t < end and bus.put(horn(m, r4(L * q * 1.05), 1900), t, 0.36)
+    P(E.brass((28, 40), 0.6, 900), 281.25, 0.3); P(E.brass((29, 41), 0.45, 900), 281.875, 0.34)                                                              # two low notes that do not belong to them: he is watching
     cut(282.3, 0.12); i0, i1 = int(282.2 * SR), int(286 * SR); y = S.bandpass(T.x.mean(0)[i0:i1], 1500, 1.3); y *= np.interp(np.arange(len(y)) / SR + 282.2, (282.25, 282.4, 283.2, 285.6), (0, 1, 0.75, 0)); P(y.astype(np.float32), 282.2, 0.6, 0.15)
     P(E.pad((28, 35, 40), 4.2, 430), 283.12, 0.9); P(E.choir((40, 47, 52), 4.0, 0.7), 283.2, 0.36); vill(283.75, q, 0.7, 850); vill(285.625, q * 0.8, 0.6, 1000, upto=1.5); P(E.taiko(42, 1.6), 283.125, 0.6); P(E.taiko(42, 1.6), 285.625, 0.6)            # he stays calm
     cut(287.19, 0.05); P(E.pad((28, 29), 3.4, 300), 287.3, 0.75); P(strings((40, 41), 2.2, 600, 1.6), 288.2, 0.34); [P(glass(m, 2.4), t, 0.12, p) for t, m, p in ((288.4, 76, -0.4), (288.95, 82, 0.4), (289.5, 77, -0.2))]
