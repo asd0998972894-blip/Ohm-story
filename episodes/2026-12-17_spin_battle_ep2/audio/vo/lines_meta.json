@@ -1,0 +1,194 @@
+{
+ "h1": {
+  "text": "[excited] คนดูอยากมาอยู่ในนี้... จัดให้!",
+  "dur": 2.88,
+  "gen": "338c4iXaruny9kSkr6kv",
+  "credits": 19
+ },
+ "h2": {
+  "text": "[excited] อาร์ตฟูล ก็อตยู... ปะทะเรด!",
+  "dur": 2.8,
+  "gen": "5pvIP2ujTPuejeBW2sRU",
+  "credits": 18
+ },
+ "r1b": {
+  "text": "[excited] เรดได้... แวมไพร์!",
+  "dur": 2.32,
+  "gen": "rFNmvYSw9qSX4MYF9m27",
+  "credits": 14
+ },
+ "r1c": {
+  "text": "[surprised] ส่วนอาร์ตฟูล... มนุษย์ธรรมดา?",
+  "dur": 2.88,
+  "gen": "mZWPmIxErO94ncwUHgAw",
+  "credits": 20
+ },
+ "r2b": {
+  "text": "เรดได้พิษ!",
+  "dur": 1.52,
+  "gen": "GhxBvhwwCXcBfOf6AxWY",
+  "credits": 5
+ },
+ "r2c": {
+  "text": "[excited] ส่วนอาร์ตฟูล... น้ำ!",
+  "dur": 2.48,
+  "gen": "lEPwvZ5ZGYOxHKBJ4NlD",
+  "credits": 15
+ },
+ "r3b": {
+  "text": "[surprised] เรดได้... กล้วย?",
+  "dur": 1.92,
+  "gen": "j9uOT12gpjrhdWh9L5jN",
+  "credits": 14
+ },
+ "r3c": {
+  "text": "[laughs] ส่วนอาร์ตฟูล... ก็กล้วย!",
+  "dur": 3.6,
+  "gen": "0SUIkjmmauddVKIjARyw",
+  "credits": 16
+ },
+ "r4b": {
+  "text": "เรดได้หมา!",
+  "dur": 1.52,
+  "gen": "Aq2qSstr1xPvlHric6mg",
+  "credits": 5
+ },
+ "r4c": {
+  "text": "[excited] ส่วนอาร์ตฟูล... กบ!",
+  "dur": 2.16,
+  "gen": "XwF5UFuoOAsrwN8KgQqA",
+  "credits": 14
+ },
+ "r5a": {
+  "text": "[dramatically] วงสุดท้าย... ท่าไม้ตาย!",
+  "dur": 2.72,
+  "gen": "uVyigXAXfI2bx6AxDDn8",
+  "credits": 18
+ },
+ "r5b": {
+  "text": "[shouting] เรดได้... ร่างที่สอง!",
+  "dur": 2.48,
+  "gen": "29FRM2MsrJhdesvcL3re",
+  "credits": 16
+ },
+ "r5c": {
+  "text": "[nervous] เดี๋ยวนะ... นั่นตำนาน สองเปอร์เซ็นต์นี่หว่า",
+  "dur": 3.92,
+  "gen": "oQBBRR3czQolPbkrQfZd",
+  "credits": 26
+ },
+ "r5d": {
+  "text": "[excited] อาร์ตฟูลยังไม่มีของแรร์... การันตี!",
+  "dur": 3.36,
+  "gen": "HliN13QU2xHTF7R8bO89",
+  "credits": 22
+ },
+ "r5e": {
+  "text": "[shouting] ได้... ระเบิดพลัง!",
+  "dur": 2.32,
+  "gen": "cYGwPxDqO6SzRDoi4FWu",
+  "credits": 14
+ },
+ "f1": {
+  "text": "[excited] เปิดเกม... ดวลกล้วย!",
+  "dur": 2.24,
+  "gen": "3Q55RUdPKRtSuZb6zrjb",
+  "credits": 15
+ },
+ "f2": {
+  "text": "[laughs] ฟาดกันไป ฟาดกันมา เบาหวิว!",
+  "dur": 3.76,
+  "gen": "pCgJ8mT09Rp4TIdlznpw",
+  "credits": 17
+ },
+ "f3": {
+  "text": "[excited] เรดปล่อยพิษ!",
+  "dur": 1.44,
+  "gen": "m3HoMFNmSYl2J1paabow",
+  "credits": 11
+ },
+ "f4": {
+  "text": "[nervous] ติดพิษแล้ว... เลือดไหลทุกรอบเลย",
+  "dur": 3.2,
+  "gen": "mdvagqZTlKKAPqRMtWM8",
+  "credits": 20
+ },
+ "f5": {
+  "text": "หมากัดซ้ำ เรดดูดเลือดคืนอีก!",
+  "dur": 2.88,
+  "gen": "ZkiqFvErSIH3huO4bWQX",
+  "credits": 14
+ },
+ "f6": {
+  "text": "[excited] อาร์ตฟูลสวนด้วยน้ำ!",
+  "dur": 1.92,
+  "gen": "yeQZwWlVKkWk7u7bx0I9",
+  "credits": 14
+ },
+ "f7": {
+  "text": "[shouting] คริติคอล! เข้าเต็มๆ!",
+  "dur": 2.48,
+  "gen": "4sgVLnaASoIOJMD3WxfA",
+  "credits": 15
+ },
+ "f8": {
+  "text": "[laughs] กบช่วยตบ... ได้แค่สาม!",
+  "dur": 3.6,
+  "gen": "zHooKxQOAXyKPhlioEcu",
+  "credits": 15
+ },
+ "f10": {
+  "text": "[laughs] อาร์ตฟูลเหยียบเปลือก... ลื่นเลย!",
+  "dur": 3.6,
+  "gen": "GvY4UcKDPm3afSrK6KBo",
+  "credits": 20
+ },
+ "f11": {
+  "text": "[nervous] เลือดเหลือนิดเดียวแล้ว...",
+  "dur": 2.32,
+  "gen": "tYiyzl1Q9Nn7r2faCPxI",
+  "credits": 17
+ },
+ "f12": {
+  "text": "[shouting] ท่าไม้ตาย... ระเบิดพลัง!",
+  "dur": 2.64,
+  "gen": "BAbvstDnHiJqtnOeSEpc",
+  "credits": 17
+ },
+ "f13": {
+  "text": "[surprised] แต่เรด... ยังยืนอยู่!",
+  "dur": 2,
+  "gen": "c9LERd6VVZrnHli8pF0H",
+  "credits": 16
+ },
+ "f14": {
+  "text": "[laughs] แล้วก็... ลื่นอีกรอบ!",
+  "dur": 3.12,
+  "gen": "Qce5czNbjhTOV7OMIwkG",
+  "credits": 15
+ },
+ "f15": {
+  "text": "[nervous] เหลือเลือดแค่... สอง!",
+  "dur": 2.56,
+  "gen": "sAeVUYAb20rIJqRMcfyE",
+  "credits": 15
+ },
+ "f16": {
+  "text": "[excited] แล้วหมาก็... งับปิดเกม!",
+  "dur": 2.72,
+  "gen": "CUQfRhAXB384EYfd2LMl",
+  "credits": 16
+ },
+ "w1": {
+  "text": "[excited] เรดชนะ!",
+  "dur": 1.36,
+  "gen": "wo34J1AV6U0IUKsj1KMU",
+  "credits": 8
+ },
+ "w2": {
+  "text": "[surprised] ที่โหดคือ... ร่างที่สอง ยังไม่ได้ใช้เลย!",
+  "dur": 3.92,
+  "gen": "e1q6o6E9EjzD7TEmpq2h",
+  "credits": 25
+ }
+}

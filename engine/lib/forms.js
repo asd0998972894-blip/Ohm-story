@@ -69,6 +69,7 @@ export function glowSprite(color, size = 1) {
 const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
+  poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -310,7 +311,7 @@ export function phoenixKit(scene, fighter, { side = 1 } = {}) {
   return { set, group: g, bird };
 }
 
-export function wolfKit(fighter, { side = -1, pos = null, fur = 0x7d838f, belly = 0xc9cdd6, eyes = 0x7ad8ff } = {}) {
+export function wolfKit(fighter, { side = -1, pos = null, fur = 0x7d838f, belly = 0xc9cdd6, eyes = 0x7ad8ff, size = 1.05 } = {}) {
   const g = new THREE.Group(); fighter.root.add(g); g.position.set(...(pos || [side * 2.7, 0, 1.2]));
   const mF = std(fur, { rough: 0.9 }), mB = std(belly, { rough: 0.9 }), mE = std(0x041018, { emissive: eyes, ei: 2.5 }), mN = std(0x111114, { rough: 0.4 });
   const body = new THREE.Group(); body.position.y = 1.55; g.add(body);
@@ -329,14 +330,113 @@ export function wolfKit(fighter, { side = -1, pos = null, fur = 0x7d838f, belly 
   g.scale.setScalar(1e-4);
   // k: appear; howl: 0..1 head-up howl amount
   function set(k, t, { howl = 0, run = 0 } = {}) {
-    showScaled(g, k, 1.05);
+    showScaled(g, k, size);
     legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 15 + (i % 2 === (i < 2 ? 0 : 1) ? 0 : Math.PI)) * 0.75 * run; });
     body.position.y = 1.55 + Math.sin(t * 2.2) * 0.03;
     head.rotation.x = -howl * 0.9 + Math.sin(t * 1.4) * 0.04; head.rotation.y = side * -0.25 * (1 - howl);
     tail.rotation.set(0.45, Math.sin(t * 6) * 0.35, 0);
   }
   set(0, 0);
-  return { set, group: g, head };
+  return { set, group: g, head, body };
+}
+
+// dog: the wolf's little cousin (shiba colours, brown eyes, red collar, curly tail tip, tongue out)
+export function dogKit(fighter, { side = -1, pos = null, fur = 0xd98a3c, belly = 0xfff0d6, collar = 0xc8262a, size = 0.8 } = {}) {
+  const dog = wolfKit(fighter, { side, pos, fur, belly, eyes: 0x140a04, size });
+  const mC = std(collar, { rough: 0.45 }), mG = std(0xffc94a, { metal: 0.7, rough: 0.3 }), mT = std(0xff6f86, { rough: 0.5 });
+  dog.body.add(at(rbox(1.2, 0.2, 0.9, mC, 0.08), 0, 0.5, 0.85, 0.35));
+  dog.body.add(at(rbox(0.22, 0.24, 0.1, mG, 0.05), 0, 0.12, 1.24));
+  dog.head.add(at(rbox(0.22, 0.05, 0.4, mT, 0.02), 0.08, -0.32, 0.8, 0.35));
+  return dog;
+}
+
+// frog: a round blocky frog with bulging eyes and a long tongue. set(k, t, { hop, tongue, aim })
+//   hop 0..1 crouch -> stretched legs; tongue = length in world units (straight ahead of the frog)
+export function frogKit(fighter, { pos = [2.6, 0, 1.2], skin = 0x4fc23a, belly = 0xe6f5a8, size = 1 } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g); g.position.set(...pos);
+  const mS = std(skin, { rough: 0.55 }), mD = std(0x2f8f2a, { rough: 0.6 }), mB = std(belly, { rough: 0.7 }), mW = std(0xffffff, { rough: 0.3 }), mK = std(0x111111, { rough: 0.2 }), mT = std(0xff5f7a, { rough: 0.35, emissive: 0xff3050, ei: 0.25 });
+  const body = new THREE.Group(); body.position.y = 0.85; g.add(body);
+  body.add(rbox(1.7, 1.15, 1.6, mS, 0.38));
+  body.add(at(rbox(1.35, 0.6, 0.3, mB, 0.14), 0, -0.26, 0.72));
+  body.add(at(rbox(1.5, 0.07, 0.12, mD, 0.03), 0, 0.08, 0.8));                                   // mouth line
+  for (const s of [-1, 1]) {
+    body.add(at(rbox(0.56, 0.56, 0.5, mS, 0.2), s * 0.5, 0.68, 0.4));
+    body.add(at(rbox(0.42, 0.42, 0.14, mW, 0.12), s * 0.5, 0.72, 0.64));
+    body.add(at(rbox(0.2, 0.26, 0.08, mK, 0.05), s * 0.47, 0.71, 0.72));
+    body.add(at(rbox(0.3, 0.07, 0.3, mD, 0.03), s * 0.45, 0.6, -0.5));                            // back spots
+  }
+  const legs = [];
+  for (const s of [-1, 1]) {
+    const back = new THREE.Group(); back.position.set(s * 0.85, -0.25, -0.35); body.add(back);
+    back.add(at(rbox(0.5, 0.55, 1.05, mS, 0.2), s * 0.12, 0, 0)); back.add(at(rbox(0.7, 0.2, 0.75, mD, 0.08), s * 0.2, -0.45, 0.35)); legs.push(back);
+    body.add(at(rbox(0.32, 0.75, 0.32, mS, 0.1), s * 0.6, -0.45, 0.55)); body.add(at(rbox(0.5, 0.15, 0.5, mD, 0.06), s * 0.62, -0.77, 0.68));
+  }
+  const tongue = new THREE.Group(); tongue.position.set(0, 0.02, 0.8); body.add(tongue);
+  const strip = rbox(0.24, 0.1, 1, mT, 0.04); strip.position.z = 0.5; const tip = rbox(0.46, 0.3, 0.42, mT, 0.12); tongue.add(strip, tip);
+  g.scale.setScalar(1e-4);
+  function set(k, t, { hop = 0, tongue: len = 0 } = {}) {
+    showScaled(g, k, size);
+    const br = Math.sin(t * 5) * 0.03;
+    body.scale.set(1 + br - hop * 0.08, 1 - br + hop * 0.18, 1 + br);
+    body.position.y = 0.85 + hop * 0.2; for (const l of legs) l.rotation.x = hop * 1.1;
+    tongue.visible = len > 0.02; strip.scale.z = Math.max(0.01, len); strip.position.z = len / 2; tip.position.z = len;
+  }
+  set(0, 0);
+  return { set, group: g, body };
+}
+
+// ---------------------------------------------------------------- race: VAMPIRE (cape with a red lining, tall collar, fangs, bat wings)
+export function vampireKit(fighter, { outer = 0x17121f, lining = 0xa3101c, glow = 0xff2030 } = {}) {
+  const J = fighter.joints, parts = [];
+  const mO = std(outer, { rough: 0.6 }), mL = std(lining, { rough: 0.5, emissive: 0x500008, ei: 0.5 }), mW = std(0xffffff, { rough: 0.25 }), mG = std(0x200004, { emissive: glow, ei: 1.8 }), mGold = std(0xe0b04a, { metal: 0.8, rough: 0.3 });
+  const mMem = std(0x3a0a18, { rough: 0.5, side: THREE.DoubleSide, emissive: glow, ei: 0.18 });
+  // collar: three tall panels behind and beside the head
+  const col = new THREE.Group(); col.position.set(0, 2.0, -0.25); J.torso.add(col); parts.push({ obj: col, base: 1 });
+  const panel = (w, h, x, z, ry, tilt) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; const a = at(rbox(w, h, 0.1, mO, 0.04), 0, h / 2, -0.06), b = at(rbox(w * 0.92, h * 0.94, 0.06, mL, 0.03), 0, h / 2, 0.03); const t = new THREE.Group(); t.rotation.x = tilt; t.add(a, b); g.add(t); col.add(g); };
+  panel(1.9, 1.15, 0, -0.62, 0, -0.18); panel(1.15, 1.25, 1.12, -0.18, -1.15, -0.2); panel(1.15, 1.25, -1.12, -0.18, 1.15, -0.2);
+  // brooch
+  const br = new THREE.Group(); br.position.set(0, 1.82, 0.6); J.torso.add(br); parts.push({ obj: br, base: 1 });
+  br.add(rbox(0.42, 0.42, 0.12, mGold, 0.08)); br.add(at(rbox(0.24, 0.24, 0.14, mG, 0.06), 0, 0, 0.03));
+  // fangs
+  for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.2, 5), mW); f.position.set(s * 0.13, 0.13, 0.79); f.rotation.x = Math.PI; J.head.add(f); parts.push({ obj: f, base: 1 }); }
+  // cape: hinged rows that sway and lift when he moves (set(..., { lift }))
+  const cape = new THREE.Group(); cape.position.set(0, 2.02, -0.62); J.torso.add(cape); parts.push({ obj: cape, base: 1 });
+  const rows = []; let parent = cape;
+  for (let i = 0; i < 6; i++) {
+    const row = new THREE.Group(); row.position.y = i ? -0.68 : 0; parent.add(row);
+    const w = 2.35 + i * 0.2;
+    row.add(at(rbox(w, 0.74, 0.1, mO, 0.04), 0, -0.34, -0.05)); row.add(at(rbox(w * 0.96, 0.72, 0.06, mL, 0.02), 0, -0.34, 0.04));
+    if (i === 5) for (let k = 0; k < 5; k++) row.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.3, 0.42, 4), mO), (k - 2) * w / 5.2, -0.85, -0.04, Math.PI, Math.PI / 4));
+    rows.push(row); parent = row;
+  }
+  // small bat wings above the shoulders
+  const wings = [-1, 1].map((s) => {
+    const p = new THREE.Group(); p.position.set(s * 0.6, 1.9, -0.8); J.torso.add(p);
+    const pts = [[0, 0], [0.8, 0.9], [2.3, 1.35], [2.0, 0.55], [1.55, 0.75], [1.3, 0.05], [0.85, 0.3], [0.5, -0.3]];
+    const w = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x * s, y)))), mMem); w.castShadow = true; p.add(w);
+    const spar = (x0, y0, x1, y1, th) => { const dx = (x1 - x0) * s, dy = y1 - y0; const b = rbox(Math.hypot(dx, dy), th, th, mO, th / 2.2); b.position.set((x0 + x1) * s / 2, (y0 + y1) / 2, 0.02); b.rotation.z = Math.atan2(dy, dx); p.add(b); };
+    spar(0, 0, 0.8, 0.9, 0.14); spar(0.8, 0.9, 2.3, 1.35, 0.1); spar(0.8, 0.9, 1.55, 0.75, 0.07); spar(0.8, 0.9, 0.85, 0.3, 0.07);
+    parts.push({ obj: p, base: 1.15 }); return { p, s };
+  });
+  function set(k, t, { lift = 0 } = {}) {
+    for (const p of parts) showScaled(p.obj, k, p.base);
+    rows.forEach((r, i) => { r.rotation.x = (i === 0 ? 0.1 + lift * 0.75 : 0.02 + lift * 0.1) + Math.sin(t * 2.6 - i * 0.7) * (0.025 + lift * 0.09); r.rotation.y = Math.sin(t * 1.7 - i * 0.5) * 0.03; });
+    for (const { p, s } of wings) p.rotation.set(0.1, s * (0.35 + Math.sin(t * 4.5) * 0.22), s * 0.05);
+  }
+  set(0, 0);
+  return { set };
+}
+
+// ---------------------------------------------------------------- a banana peel lying open (thrown on the floor)
+export function bananaPeel() {
+  const g = new THREE.Group(), yel = std(0xf4cf34, { rough: 0.55 }), inner = std(0xfff4c0, { rough: 0.7 }), brown = std(0x4a3014);
+  g.add(rbox(0.5, 0.35, 0.5, yel, 0.14));
+  for (let i = 0; i < 4; i++) {
+    const flap = new THREE.Group(); flap.rotation.y = (i / 4) * Math.PI * 2 + 0.4; g.add(flap);
+    flap.add(at(rbox(0.32, 0.08, 0.9, yel, 0.03), 0, 0, 0.55, -0.12)); flap.add(at(rbox(0.24, 0.02, 0.8, inner, 0.008), 0, 0.05, 0.55, -0.12));
+  }
+  g.add(at(rbox(0.14, 0.3, 0.14, brown, 0.05), 0, 0.3, 0)); g.scale.setScalar(1.3);
+  return g;
 }
 
 // ---------------------------------------------------------------- a glowing orb that travels on an arc (power swap)
