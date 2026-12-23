@@ -36,6 +36,13 @@ export function createPost(stage, { bloom = 0.55, samples = 4 } = {}) {
     void main(){ vec4 c = texture(tC, vUv); float r = rad * mix(1.0, clamp(c.a * 1.2, 0.0, 1.0), byAlpha); vec4 s = c;
       for (int i = 0; i < 18; i++) s += texture(tC, vUv + T[i] * r * px); o = s / 19.0; }`,
     { tC: { value: null }, px: { value: new THREE.Vector2(1 / hw, 1 / hh) }, rad: { value: 9 }, byAlpha: { value: 1 } });
+  // second, small pass: fills the gaps between the 18 samples so a blurred lamp is one soft disc, not a ring of dots
+  const far2 = new THREE.WebGLRenderTarget(hw, hh, HF), near2 = new THREE.WebGLRenderTarget(hw, hh, HF);
+  const mFill = mat(`uniform sampler2D tC; uniform vec2 px; uniform float rad; uniform float byAlpha; out vec4 o;
+    void main(){ vec4 c = texture(tC, vUv); float r = rad * mix(1.0, clamp(c.a * 1.2, 0.0, 1.0), byAlpha); vec4 s = c * 1.5; vec2 a = r * 0.27 * px, d = a * 0.7071;
+      s += texture(tC, vUv + vec2(a.x, 0.0)) + texture(tC, vUv - vec2(a.x, 0.0)) + texture(tC, vUv + vec2(0.0, a.y)) + texture(tC, vUv - vec2(0.0, a.y));
+      s += texture(tC, vUv + d) + texture(tC, vUv - d) + texture(tC, vUv + vec2(d.x, -d.y)) + texture(tC, vUv + vec2(-d.x, d.y)); o = s / 9.5; }`,
+    { tC: { value: null }, px: mBlur.uniforms.px, rad: mBlur.uniforms.rad, byAlpha: { value: 1 } });
   const mBD = mat(`uniform sampler2D tC; uniform vec2 px; out vec4 o; void main(){ vec3 c = texture(tC, vUv).rgb * 4.0;
       c += texture(tC, vUv + px * vec2(1.0, 1.0)).rgb + texture(tC, vUv + px * vec2(-1.0, 1.0)).rgb + texture(tC, vUv + px * vec2(1.0, -1.0)).rgb + texture(tC, vUv - px).rgb; o = vec4(c / 8.0, 1.0); }`,
     { tC: { value: null }, px: { value: new THREE.Vector2() } });
@@ -45,7 +52,7 @@ export function createPost(stage, { bloom = 0.55, samples = 4 } = {}) {
       o = vec4(texture(tD, vUv).rgb + c / 6.0 * k, 1.0); }`,
     { tC: { value: null }, tD: { value: null }, px: { value: new THREE.Vector2() }, k: { value: 1 } });
   const u = {
-    tC: { value: main.texture }, tDepth: { value: main.depthTexture }, tF: { value: far.texture }, tN: { value: near.texture }, tB: { value: levels[0].u.texture },
+    tC: { value: main.texture }, tDepth: { value: main.depthTexture }, tF: { value: far2.texture }, tN: { value: near2.texture }, tB: { value: levels[0].u.texture },
     nf, dofP, bloom: { value: bloom }, exposure: { value: 1 }, contrast: { value: 1.12 }, sat: { value: 1.12 }, lift: { value: new THREE.Vector3(0.012, 0.012, 0.03) },
     tint: { value: new THREE.Vector3(1, 1, 1) }, vig: { value: 0.42 }, flash: { value: new THREE.Vector4(1, 1, 1, 0) }, fade: { value: 1 }, seed: { value: 0 },
     shock: { value: new THREE.Vector4(0.5, 0.5, 0, 0) }, chroma: { value: 0 }, zoom: { value: new THREE.Vector3(0.5, 0.5, 0) }, aspect: { value: W / H }, res: { value: new THREE.Vector2(W, H) },
@@ -87,6 +94,8 @@ export function createPost(stage, { bloom = 0.55, samples = 4 } = {}) {
     if (dofP.value.y > 0) {
       mBlur.uniforms.tC.value = down.textures[1]; mBlur.uniforms.byAlpha.value = 1; pass(mBlur, far);
       mBlur.uniforms.tC.value = down.textures[2]; mBlur.uniforms.byAlpha.value = 0; pass(mBlur, near);
+      mFill.uniforms.tC.value = far.texture; mFill.uniforms.byAlpha.value = 1; pass(mFill, far2);
+      mFill.uniforms.tC.value = near.texture; mFill.uniforms.byAlpha.value = 0; pass(mFill, near2);
     }
     let src = down.textures[0], sw = hw, sh = hh;
     for (const L of levels) { mBD.uniforms.tC.value = src; mBD.uniforms.px.value.set(1 / sw, 1 / sh); pass(mBD, L.d); src = L.d.texture; sw = L.w; sh = L.h; }
