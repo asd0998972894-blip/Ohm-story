@@ -9,7 +9,8 @@
  *     skid : [[ID, t0, t1]]           row of dust and a furrow under a body that slides on the ground
  *     dims : [[t0, t1, alpha, colour, fadeIn, fadeOut]]   darkens the stage only, never the fighters
  *     says : [[t0, t1, ID, 'TEXT', { size, dx, dy, shout }]]                  words above the head, in the speaker's colour
- *     titles: [[t0, t1, ID, 'SKILL NAME', { dy, max, tall, gap, hold }]]      giant torn letters behind the fighters
+ *     titles: [[t0, t1, ID, 'SKILL NAME', { dy, dx, max, tall, wide, hgt, gap, hold }]]   giant torn letters behind the fighters
+ *                (dx, dy = middle in screen pixels, wide = share of the picture width, hgt = height of the letters in pixels)
  *                                     gap = room between the words for a body; hold = seconds the stage stays dark after the letters are gone
  *   X.follow([IDs], { z, y })   camera that follows the middle of the fighters
  */
@@ -161,9 +162,9 @@
     pass((s) => { c.lineWidth = sz * 0.3; c.strokeStyle = 'rgba(255,255,255,0.95)'; c.strokeText(s, 0, 0); }); pass((s) => { c.lineWidth = sz * 0.17; c.strokeStyle = bad ? '#e0102e' : k.edge; c.strokeText(s, 0, 0); }); pass((s) => { c.fillStyle = bad ? '#0b0004' : k.color === '#FFFFFF' ? '#fff' : k.color; c.fillText(s, 0, 0); }); c.restore(); };
   // giant skill name: fills the width, torn into strips that shake, settle, then fly apart
   const title = (D, q) => { const [t0, t1, id, str, o = {}] = q, t = D.lt; if (t < t0 || t > t1) return; const c = D.c, k = X.CAST[id], a = t - t0, inn = pr(a, 0, 0.1, 'out5'), out = pr(t, t1 - 0.2, t1, 'in2'), fr = Math.floor(D.t * 24), b = clear(buf(1)), gap = (o.gap || 0) + 'px';
-    b.font = `italic 900 300px ${FONT}`; const s0 = Math.min(o.max || 400, 300 * (W * 0.92 - (o.gap || 0) * (str.split(' ').length - 1)) / b.measureText(str).width), tall = o.tall || clamp(480 / s0, 1.35, 2.3), sz = s0 * (1 + 0.7 * (1 - inn));
-    if (D.G) { c.save(); c.setTransform(0.25, 0, -0.03, 0.25 * tall, W / 8, (H / 2 + (o.dy || 0)) / 4); c.font = `italic 900 ${sz}px ${FONT}`; c.wordSpacing = gap; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = sz * 0.1; c.lineJoin = 'round'; c.globalAlpha = 0.85 * (1 - out); c.strokeStyle = c.fillStyle = rgba(k.halo, 1); c.strokeText(str, 0, sz * 0.04); c.fillText(str, 0, sz * 0.04); c.restore(); return; }
-    b.setTransform(1, 0, -0.12, tall, W / 2, H / 2 + (o.dy || 0)); b.font = `italic 900 ${sz}px ${FONT}`; b.wordSpacing = gap; b.textAlign = 'center'; b.textBaseline = 'middle'; b.fillStyle = '#fff'; b.fillText(str, 0, sz * 0.04); b.wordSpacing = '0px';
+    b.font = `italic 900 300px ${FONT}`; const s0 = Math.min(o.max || 400, 300 * (W * (o.wide || 0.92) - (o.gap || 0) * (str.split(' ').length - 1)) / b.measureText(str).width), tall = o.tall || (o.hgt ? clamp(o.hgt / (0.72 * s0), 0.8, 2.8) : clamp(480 / s0, 1.35, 2.3)), xc = W / 2 + (o.dx || 0), sz = s0 * (1 + 0.7 * (1 - inn));
+    if (D.G) { c.save(); c.setTransform(0.25, 0, -0.03, 0.25 * tall, xc / 4, (H / 2 + (o.dy || 0)) / 4); c.font = `italic 900 ${sz}px ${FONT}`; c.wordSpacing = gap; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = sz * 0.1; c.lineJoin = 'round'; c.globalAlpha = 0.85 * (1 - out); c.strokeStyle = c.fillStyle = rgba(k.halo, 1); c.strokeText(str, 0, sz * 0.04); c.fillText(str, 0, sz * 0.04); c.restore(); return; }
+    b.setTransform(1, 0, -0.12, tall, xc, H / 2 + (o.dy || 0)); b.font = `italic 900 ${sz}px ${FONT}`; b.wordSpacing = gap; b.textAlign = 'center'; b.textBaseline = 'middle'; b.fillStyle = '#fff'; b.fillText(str, 0, sz * 0.04); b.wordSpacing = '0px';
     const tint = (cl) => { const d = clear(buf(2)); d.drawImage(b.canvas, 0, 0); d.globalCompositeOperation = 'source-in'; d.fillStyle = cl; d.fillRect(0, 0, W, H); d.globalCompositeOperation = 'source-over'; return d.canvas; };
     const y0 = H / 2 + (o.dy || 0) - sz * tall * 0.62, hh = sz * tall * 1.24, n = 22, sh = lerp(150, 7, pr(a, 0.04, 0.3, 'out')); c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = Math.min(1, a / 0.03);
     const layer = (img, dx, dy, m, only) => { let y = y0; for (let i = 0; i < n && y < y0 + hh; i++) { const e = hh / n * (0.45 + 1.1 * h(i, 11)), off = hs(fr, i) * sh * m * (h(fr, i + 50) < 0.55 ? 0.25 : 1) + (i % 2 ? 1 : -1) * out * (900 + 1300 * h(i, 13)); if (!only || h(fr, i + 90) < only) c.drawImage(img, 0, Math.max(0, y), W, e + 1, off + dx, Math.max(0, y) + dy, W, e + 1); y += e; } };
