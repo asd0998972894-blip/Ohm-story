@@ -74,7 +74,7 @@
    */
   X.scene = (sc) => {
     sc.actors = sc.actors || {}; sc.hits = (sc.hits || []).slice().sort((a, b) => a[0] - b[0]); sc.sfx = sc.sfx || [];
-    sc.stops = sc.stops || sc.hits.filter((h) => !(h[5] && h[5].nostop)).map((h) => [h[0], h[5] && h[5].stop !== undefined ? h[5].stop : [0, 0.03, 0.05, 0.085, 0.12][h[1]]]).filter((s) => s[1] > 0);
+    sc.stops = sc.stops || sc.hits.filter((h) => !(h[5] && h[5].nostop)).map((h) => [h[0], h[5] && h[5].stop !== undefined ? h[5].stop : [0, 0.03, 0.05, 0.085, 0.12][h[1]], (h[5] && h[5].rate) || 0]).filter((s) => s[1] > 0);   // rate 0..1: how fast time runs during the stop (0 = frozen, 0.2 = slow motion)
     const raw = {};
     for (const id in sc.actors) {
       const A = sc.actors[id]; A.id = id; A.ch = X.CAST[A.as || id]; A.s = A.scale || A.ch.scale || 1;
@@ -101,7 +101,7 @@
     sc.J = (id, lt) => { const A = sc.actors[id]; return X.joints(A, sc.warp(lt)); };
     sc.warp = (lt) => {
       let tw = lt;
-      for (const [ts, d] of sc.stops) { if (lt <= ts || lt >= ts + 2 * d) continue; tw = lt < ts + d ? ts : ts + 2 * (lt - ts - d); }
+      for (const [ts, d, r = 0] of sc.stops) { if (lt <= ts || lt >= ts + 2 * d) continue; tw = lt < ts + d ? ts + r * (lt - ts) : ts + r * d + (2 - r) * (lt - ts - d); }
       return tw;
     };
     sc.hits = sc.hits.map((q) => { if (typeof q[2] !== 'string') return q; const [id, j] = q[2].split('.'), A = sc.actors[id], w = X.joints(A, q[0]), p = w[j], o = q[5] || {}; return [q[0], q[1], p[0] + (o.dx || 0), p[1] + (q[3] || 0), q[4] || id, o]; });
