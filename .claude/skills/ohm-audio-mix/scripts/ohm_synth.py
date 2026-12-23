@@ -359,6 +359,27 @@ def growl(dur=0.8):
     return norm(lowpass(x, 700) * adsr(len(x), 0.05, 0.1, 0.8, 0.2), 0.7)
 
 
+def bark(n=2, f0=420):
+    """Small dog: n short yaps (fast pitch drop + a little growl noise)."""
+    d = 0.13; out = np.zeros(int((n * 0.2 + 0.3) * SR), dtype=np.float32)
+    for i in range(n):
+        f = glide(f0 * (1.5 if i % 2 else 1.35), f0 * 0.7, d)
+        x = lowpass(saw(f, d) + 0.5 * square(f, d), 2200) + bandpass(noise(d), 1300, 1.0) * 0.5
+        place(out, x * adsr(int(d * SR), 0.008, 0.03, 0.8, 0.05), i * 0.2)
+    return norm(reverb(out, 0.6, 0.12)[: len(out)], 0.8)
+
+
+def croak(n=2):
+    """Frog: n low rattling 'ribbit' pulses, the second half of each one higher."""
+    d = 0.3; out = np.zeros(int((n * 0.38 + 0.2) * SR), dtype=np.float32)
+    for i in range(n):
+        tt = t_(d); f = 150 + 130 * np.clip((tt - 0.12) / 0.08, 0, 1)
+        am = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 38 * tt))
+        x = bandpass(saw(f, d), 700, 0.9) * lowpass(am.astype(np.float32), 300)
+        place(out, x * adsr(int(d * SR), 0.01, 0.05, 0.85, 0.06), i * 0.38)
+    return norm(out, 0.75)
+
+
 def crunch(n=3):
     out = np.zeros(int(0.5 * SR), dtype=np.float32)
     for i in range(n):
