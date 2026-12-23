@@ -120,7 +120,7 @@
       sfx: [[0, 'windred', 0.9], [0.2, 'chainrattle', 0.6], [1.2, 'eyeping', 0.9], [1.5, 'chainspread', 1], [2.9, 'fallin', 1]],
       stage: () => ({ dark: 1, doom: 1, vy: -170, pal: Object.assign({ add: 1 }, EP.PAL.doom) }),
       // long chains that reach out between the towers
-      back: (D, t) => { const w = D.sc.J('RAVEN', t), k = pr(t, 1.45, 2.3, 'out'), q = s(t), ox = 14 * Math.sin(t * 1.1), P = (p) => [ox + p[0] * q, yy(t) + p[1] * q]; if (k > 0) for (let i = 0; i < 6; i++) { const sg = i % 2 ? 1 : -1, r = Math.floor(i / 2), a0 = P(w.S), an = -Math.PI / 2 + sg * (0.55 + 0.5 * r), L = (900 + 160 * r) * q, Q = []; for (let j = 0; j <= 18; j++) { const u = j / 18, an2 = an + sg * 0.5 * u + 0.1 * Math.sin(t * 2.4 - u * 5 + i); Q.push([a0[0] + Math.cos(an2) * L * u, a0[1] + Math.sin(an2) * L * u]); } RV.chain(D, Q, 13 * q * 1.3, k, {}); } if (!D.G) U.soft(D.c, ox, yy(t) - 420 * q, 900 * q, 860 * q, '#ff3a24', 0.4); },
+      back: (D, t) => { const w = D.sc.J('RAVEN', t), k = pr(t, 1.45, 2.3, 'out'), q = s(t), ox = 14 * Math.sin(t * 1.1); if (k > 0) for (let i = 0; i < 6; i++) { const sg = i % 2 ? 1 : -1, r = Math.floor(i / 2), a0 = w.S, an = -Math.PI / 2 + sg * (0.55 + 0.5 * r), L = (900 + 160 * r) * q, Q = []; for (let j = 0; j <= 18; j++) { const u = j / 18, an2 = an + sg * 0.5 * u + 0.1 * Math.sin(t * 2.4 - u * 5 + i); Q.push([a0[0] + Math.cos(an2) * L * u, a0[1] + Math.sin(an2) * L * u]); } RV.chain(D, Q, 13 * q * 1.3, k, {}); } if (!D.G) U.soft(D.c, ox, yy(t) - 420 * q, 900 * q, 860 * q, '#ff3a24', 0.4); },
       over: (D, t) => { F.flash(D, 0.55 * (1 - pr(t, 0, 0.2)), '#1a0006'); if (t > 2.9) F.radial(D, W / 2, H * 0.4, 0.8 * pr(t, 2.9, 3.6), '#1a0006', 1); } });
   }
 
@@ -132,7 +132,7 @@
       hits: [[0.02, 4, 0, 0, 'RAVEN', { dir: -90, nostop: true, heavy: false }]], quakes: [[0, 0.7, 40], [0.7, 1.5, 9]],
       sfx: [[0, 'ravenland', 1.3], [0.05, 'quake', 0.9], [0.1, 'crowdrun', 0.6], [1.15, 'chainrattle', 0.7], [1.92, 'eyeping', 1.1]],
       stage: (t) => EP.city({ doom: 1, traffic: 0, dmg: 0.12 + 0.1 * pr(t, 0, 0.3), float: 0.8, folk: FK(t), craters: [[0, 430, pr(t, 0, 0.12, 'out'), 0.9 - 0.4 * pr(t, 0.6, 2.4)]], cars: (q) => X.city.cars(0, { drive: 41.4 }).map((p) => Object.assign(p, { o: { brake: 1 } })), quake: [1.4 * env(t, 0, 1.4, 0.05, 1)] }),
-      back: (D, t) => EP.nova(D, 0, -40, t, 620, { dur: 0.8, flat: 0.55, seed: 9 }), front: (D, t) => { EP.surgeAt(D, 0, t - 0.03, 2500, 400, { dur: 0.95 }); F.debris(D, 0, 0, t, 34, 1.7, 7); },
+      back: (D, t) => EP.nova(D, 0, -40, t, 620, { dur: 0.8, flat: 0.55, seed: 9 }), front: (D, t) => { EP.surgeAt(D, 0, t - 0.03, 2500, 400, { dur: 0.95 }); F.debris(D, 0, 0, t, 34, 1700, 7); },
       over: (D, t) => { EP.flash(D, t, 0, 0.18, 0.9, '#ffe0d4'); if (t < 0.45) F.radial(D, W / 2, H * 0.7, 1 - t / 0.45, '#1a0006', 1); } });
   }
 })(typeof window !== 'undefined' ? window : globalThis);

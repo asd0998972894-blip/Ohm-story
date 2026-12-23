@@ -85,7 +85,7 @@
   const clear = (c) => { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none'; c.clearRect(0, 0, W, H); return c; };
   X.buf = (i) => clear(buf(i));
   X.view = (c, cam) => { const z = cam.z, co = Math.cos(cam.r || 0) * z, si = Math.sin(cam.r || 0) * z; c.setTransform(co, si, -si, co, W / 2 - co * cam.x + si * cam.y, H / 2 - si * cam.x - co * cam.y); };
-  const shown = (D, lt = D.lt) => (D.sc.order || Object.keys(D.sc.actors)).filter((id) => { const A = D.sc.actors[id], a = typeof A.alpha === 'function' ? A.alpha(lt) : A.alpha === undefined ? 1 : A.alpha; return a > 0.3 && (!A.show || (lt >= A.show[0] && lt < A.show[1])); });
+  const shown = (D, lt = D.lt) => ((typeof D.sc.order === 'function' ? D.sc.order(lt) : D.sc.order) || Object.keys(D.sc.actors)).filter((id) => { const A = D.sc.actors[id], a = typeof A.alpha === 'function' ? A.alpha(lt) : A.alpha === undefined ? 1 : A.alpha; return a > 0.3 && (!A.show || (lt >= A.show[0] && lt < A.show[1])); });
   // the bodies of `ids` in one flat colour. o: { lt, behind }  → canvas (screen size)
   X.mask = (D, ids, color, o = {}) => {
     const c = clear(buf(0)), lt = o.lt === undefined ? D.lt : o.lt, tw = o.tw === undefined ? D.sc.warp(lt) : o.tw; X.view(c, D.cam);
