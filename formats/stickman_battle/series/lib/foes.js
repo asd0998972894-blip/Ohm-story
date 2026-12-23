@@ -7,7 +7,7 @@
  *   X5 acid     floats, a wheel of daggers turns behind him, three eyes
  *   X6 bone     four arms, bull horns, chains with spiked weights
  * Actor options: rear: true = seen from behind (no eyes, coat in front of the body); aura 0 = only a dark outline, 1 = lit;
- *   eye: 0..1; X1 only: sword: { a, x, y, k, hot } (angle, place of the hands, length), bow: 0..1 (head down), swirl: 0..1, wind. Load after cast.js. */
+ *   eye: 0..1; X1 only: sword: { a, x, y, k, hot } (angle, place of the hands, length), swirl: 0..1, wind. X1 and X3: bow: 0..1 (head down). Load after cast.js. */
 (function (G) {
   'use strict';
   const X = G.Series, S = G.Stickman, R = G.StickRig, F = X.fx, { clamp, lerp, noise1, rgba, mixc, h, hs, TAU } = X, INK = '#060407';
@@ -64,7 +64,7 @@
   const robe = (W, t) => coat(W, t, { top: 62, bot: 150, y: -12, rag: 26, n: 11, seed: 8 });
   foe('X3', '#17C98E', '#033a28', {
     scale: 1.3, back: (D, A, st, W, lit) => { if (A.rear) scythe(D, A.ch, lit, W.hR[0] + 10, D.t); else put(D, A.ch, lit, robe(W, D.t), 6); },
-    front: (D, A, st, W, lit, lt) => { put(D, A.ch, lit, poly([[W.S[0] - 70, W.S[1] + 10], [W.S[0] + 70, W.S[1] + 10], [W.P[0] + 96, -60], [W.P[0] + 30, -20], [W.P[0], -70], [W.P[0] - 30, -20], [W.P[0] - 96, -60]]), 5); put(D, A.ch, lit, hood(W, 62, 0.96)); if (!D.G) { const c = D.c; c.beginPath(); c.ellipse(W.H[0], W.H[1] + 8, 44, 58, 0, 0, TAU); c.fillStyle = '#000'; c.fill(); } lights(D, A.ch, EY(A, lt), [[W.H[0] - 15, W.H[1], 7, 9, 0], [W.H[0] + 15, W.H[1], 7, 9, 0]]); scythe(D, A.ch, lit, W.hR[0] + 10, D.t); },
+    front: (D, A, st, W, lit, lt) => { put(D, A.ch, lit, poly([[W.S[0] - 70, W.S[1] + 10], [W.S[0] + 70, W.S[1] + 10], [W.P[0] + 96, -60], [W.P[0] + 30, -20], [W.P[0], -70], [W.P[0] - 30, -20], [W.P[0] - 96, -60]]), 5); const bw = val(A.bow, lt, 0), dy = 46 * bw; put(D, A.ch, lit, hood(W, 62 + 34 * bw, 0.96, dy)); if (!D.G) { const c = D.c; c.beginPath(); c.ellipse(W.H[0] + 6 * bw, W.H[1] + 8 + dy + 30 * bw, 44 - 6 * bw, 58 - 36 * bw, 0, 0, TAU); c.fillStyle = '#000'; c.fill(); if (A.bow) { c.lineWidth = 3; c.strokeStyle = rgba(A.ch.color, 0.35 * lit); c.stroke(); } } lights(D, A.ch, EY(A, lt), [[W.H[0] - 15 + 6 * bw, W.H[1] + dy + 34 * bw, 7, 9 - 5 * bw, 0], [W.H[0] + 15 + 6 * bw, W.H[1] + dy + 34 * bw, 7, 9 - 5 * bw, 0]]); scythe(D, A.ch, lit, W.hR[0] + 10, D.t); },
     rear: (D, A, st, W, lit) => { put(D, A.ch, lit, robe(W, D.t), 6); put(D, A.ch, lit, hood(W, -62, 0.96)); if (!D.G) line(D, A.ch.color, 4, [[W.S[0], W.S[1] + 20], [W.S[0] + 4, -200], [W.S[0] - 8, -40]], 0.45 * lit); },
     sharp: (D, A, st, W, au) => { for (let i = 0; i < 7; i++) { const u = (D.t * 0.45 + h(i, 1)) % 1; F.flame(D, W.C[0] + 170 * hs(i, 2), -40 - 420 * u, 120 * Math.sin(Math.PI * u) * Math.min(1, au), 34, 'X3', i); } },
   });
