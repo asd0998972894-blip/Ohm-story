@@ -27,6 +27,15 @@ STONE = [57.6, 58.5, 58.82, 59.75, 60.05, 60.95, 61.2]                       # s
 TEAR = [68.55, 68.6, 68.75, 68.85, 69.05, 69.2, 69.42, 69.62, 70.4, 70.72, 71.15]   # houses, as in s6a.js
 
 
+def soft(x):
+    """A sound that starts or stops in the middle of a wave makes a tick: give only those a very short fade."""
+    n, a, r, pk = x.shape[1], int(0.003 * SR), int(0.006 * SR), np.max(np.abs(x)) + 1e-9
+    if n <= a + r: return x
+    if np.max(np.abs(x[:, :2])) > 0.01 * pk: x = x.copy(); x[:, :a] *= 0.5 - 0.5 * np.cos(np.pi * np.arange(a) / a)
+    if np.max(np.abs(x[:, -2:])) > 0.003 * pk: x = x.copy(); x[:, -r:] *= 0.5 + 0.5 * np.cos(np.pi * np.arange(r) / r)
+    return x
+
+
 class Bus:
     """Stereo track with its own reverb send."""
     def __init__(self):
@@ -35,6 +44,7 @@ class Bus:
     def add(self, x, t, g=1.0, pan=0.0, rv=0.18):
         if x.ndim == 1:
             a = (pan + 1) * np.pi / 4; x = np.stack([x * np.cos(a), x * np.sin(a)]) * 1.19
+        x = soft(x)
         i = int(round(t * SR)); s = max(0, -i); i = max(0, i); j = min(N, i + x.shape[1] - s)
         if j > i:
             self.d[:, i:j] += x[:, s:s + j - i] * g; self.w[:, i:j] += x[:, s:s + j - i] * (g * rv)
@@ -65,9 +75,20 @@ def speech(x):
     return S.lowpass(S.highpass(x, 300), 4000)
 
 
+def mend(x):
+    """Trimming the silence leaves one empty sample near both ends of a line (a faint tick): draw the wave through it again."""
+    x = x.copy(); d = np.abs(np.diff(x, 2)); n = len(x)
+    for a, b in ((int(0.005 * SR), int(0.06 * SR)), (n - int(0.09 * SR), n - int(0.02 * SR))):
+        for _ in range(2):
+            k = a + int(np.argmax(d[a:b])); around = np.sort(np.concatenate([d[k - 48:k - 6], d[k + 6:k + 48]])); c = k + 1
+            if d[k] < 0.004 or d[k] < 4 * around[int(0.8 * len(around))]: break
+            q = np.r_[c - 14:c - 5, c + 6:c + 15]; f = np.polyfit((q - c) / 14, x[q], 5); x[c - 5:c + 6] = np.polyval(f, np.arange(-5, 6) / 14); d = np.abs(np.diff(x, 2))
+    return x
+
+
 def narration(C):
     out = np.zeros(N, np.float32)
-    lines = [S.read(AUD / 'vo_proc' / f"{c['id']}.wav") for c in C]; lv = [level(x) for x in lines]; mid = np.median(lv)
+    lines = [mend(S.read(AUD / 'vo_proc' / f"{c['id']}.wav")) for c in C]; lv = [level(x) for x in lines]; mid = np.median(lv)
     for c, x, l in zip(C, lines, lv): S.place(out, x * db(np.clip(0.6 * (mid - l), -1.5, 3.0)), c['t'])
     # only the few sharpest peaks are held at 0.6 (look-ahead 4 ms), so the whole mix can reach -14 LUFS without distortion
     h = 192; pk = np.max(np.abs(np.pad(out, (h, h))[np.arange(0, N + 2 * h - h, h)[:, None] + np.arange(h)[None, :]].reshape(-1, h)), axis=1); need = np.minimum(1, 0.6 / np.maximum(pk, 1e-6))
