@@ -26,7 +26,7 @@ B = None                                                                        
 
 
 # ================================================================ the band
-def P(x, t, g=1.0, pan=0.0): B.put(x, t, g, pan)
+def P(x, t, g=1.0, pan=0.0): x = F.tail(x, 0.012); B.put(F.head(x, 0.0015) if x.shape[-1] > 0.3 * SR else x, t, g, pan)
 def cut(t, L=0.025, keep=0.0): B.cut(t - L, L, keep)                                          # everything so far ends just before t
 def gt(t, m, d, g, mute=False): P(M.gtr(m, r2(d), 0, mute), t, g, -0.75); P(M.gtr(m, r2(d), 1, mute), t, g, 0.75)
 def pn(t, m, g, d=2.6, pan=0.0): P(E.piano(m, d), t, g, pan); P(E.piano(m + 12, d), t, g * 0.28, pan)

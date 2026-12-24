@@ -18,7 +18,22 @@ ROOT = Path(__file__).resolve().parents[3]
 _sp = importlib.util.spec_from_file_location('band', ROOT / 'episodes/2026-12-23_stickman_series_ep3/audio/band.py')
 band = importlib.util.module_from_spec(_sp); sys.modules['band'] = band; _sp.loader.exec_module(band)
 A, E, S, SR, rg = band.A, band.E, band.S, band.SR, band.rg
-mixd, boom, sub, swish, beam, crackle, reverse, drop = A.mixd, A.boom, A.sub, A.swish, A.beam, A.crackle, A.reverse, A.drop
+boom, sub, swish, beam, crackle, reverse, drop = A.boom, A.sub, A.swish, A.beam, A.crackle, A.reverse, A.drop
+
+
+def tail(x, sec=0.05):
+    """The last moment of a sound goes down to zero: a tail that just stops is heard as a click."""
+    x = np.array(x, dtype=np.float32); n = min(x.shape[-1] // 7, int(sec * SR))
+    if n > 1: x[..., -n:] *= np.cos(np.linspace(0, np.pi / 2, n, dtype=np.float32)) ** 2
+    return x
+
+
+def head(x, sec=0.001):
+    """... and it does not begin with a step either (one millisecond: the blow stays hard)."""
+    n = int(sec * SR); x[..., :n] *= np.linspace(0, 1, n, dtype=np.float32); return x
+
+
+mixd = lambda d, *parts: tail(A.mixd(d, *((tail(x), t, g) for x, t, g in parts)), 0.012)
 nz, env, hump, ramp, burst, swell, wind, energy, debris, metal, flap = (getattr(A, k) for k in 'nz env hump ramp burst swell wind energy debris metal flap'.split())
 blank = lambda sec: np.zeros(int(sec * SR), dtype=np.float32)
 EV, AUD, SEC = [], None, 0.0
@@ -137,10 +152,10 @@ R.update({
     'domehit': (1.1, 3, 0, lambda v: mixd(1.7, (boom(1.5, 1.0), 0, 1), (fist(70 + v, 0.7), 0, 0.5), (S.bell((740, 830, 659)[v], 1.4), 0, 0.35), (metal(420 + 40 * v, 0.9, 440 + v), 0, 0.25), (S.shimmer(0.8, 2800, 20, 443 + v), 0.02, 0.3))),
     'glass': (0.6, 3, 0, lambda v: mixd(1.4, (A.shards(30, 1.3, 446 + v, 2000 + 200 * v), 0, 0.8), (S.crunch(3), 0, 0.5), (S.whoosh(0.4, 500, 5200), 0, 0.4))),
     'wave': (1.05, 3, 0, lambda v: mixd(1.9, (boom(1.8, 1.3), 0, 1), (S.whoosh(1.1, 2800, 120, 0.8), 0, 0.9), (E.distort(energy(1.1, 450 + v, 42, 0.4), 2), 0, 0.45), (debris(10, 1.4, 453 + v), 0.1, 0.25))),
-    'slow': (0.62, 1, 0, lambda v: mixd(1.2, (drop(640, 48, 0.9), 0, 0.5), (S.whoosh(0.9, 4200, 140, 0.9), 0, 0.8), (sub(1.1, 80, 28), 0.05, 0.6))),
+    'slow': (0.62, 1, 0, lambda v: mixd(1.2, (S.lowpass(drop(640, 48, 0.9), 2200), 0, 0.5), (S.whoosh(0.9, 4200, 140, 0.9), 0, 0.8), (sub(1.1, 80, 28), 0.05, 0.6))),
     'title': (0.66, 5, 0, lambda v: mixd(0.8, (swish(0.24, 700, 6400), 0, 0.8), (fist(80 + v, 0.75, 0.7), 0.05, 0.8), (metal((880, 988, 1175, 1319, 1480)[v], 0.6, 456 + v), 0.05, 0.22), (burst(0.05, 3200, 0.8, 0.01), 0.05, 0.6))),
     'dark': (0.85, 1, 0, lambda v: mixd(2.6, (S.gong(2.4), 0, 0.7), (boom(2.2, 0.9), 0, 0.8), (S.whoosh(1.8, 1800, 110, 0.9), 0, 0.7))),
-    'coreoff': (0.75, 1, 0, lambda v: mixd(1.3, (drop(240, 34, 1.1), 0, 0.8), (S.whoosh(0.8, 1600, 120), 0, 0.5), (sub(1.1, 70, 26), 0, 0.6))),
+    'coreoff': (0.75, 1, 0, lambda v: mixd(1.3, (S.lowpass(drop(240, 34, 1.1), 1600), 0, 0.8), (S.whoosh(0.8, 1600, 120), 0, 0.5), (sub(1.1, 70, 26), 0, 0.6))),
     'flicker': (0.8, 1, 0, lambda v: mixd(1.1, (evil(0.42, 460, 47) * hump(0.42), 0, 0.8), (E.heart(), 0.05, 0.9), (crackle(9, 0.4), 0, 0.3))),
     'cloak': (0.95, 1, 0, lambda v: mixd(2.2, (S.roar(1.6), 0, 0.6), (crackle(60, 1.8), 0, 0.4), (fist(90, 0.6), 0, 0.9), (boom(2.0, 1.0), 0, 0.9), (flap(9, 0.9), 0.05, 0.5), (links(28, 1.0, 461, 1300), 0.2, 0.55), (metal(140, 1.4, 462), 0.2, 0.3))),
     'gate': (0.95, 2, 0, lambda v: mixd(2.8, (boom(2.4, 1.1), 0, 1), (S.gong(2.4), 0, 0.5), (S.whoosh(1.3, 150, 2600, 0.9), 0, 0.7), (evil(2.0, 463 + v, 46) * env(2.0, 0.8), 0, 0.6))),
@@ -171,7 +186,7 @@ def bed(ev=None):
     """All sounds of the picture on one stereo bus. Before a huge blow the tails of everything older are pushed down: it lands in a clean space."""
     B, cache, cnt, last = A.Bus(), {}, {}, {}
     def get(k, f):
-        if k not in cache: S._rng = rg(sum(map(ord, str(k)))); cache[k] = np.asarray(f(), dtype=np.float32)
+        if k not in cache: S._rng = rg(sum(map(ord, str(k)))); cache[k] = head(tail(f(), 0.012))
         return cache[k]
     ev = EV if ev is None else ev; miss = {e['sfx'] for e in ev} - set(R) - set(T) - {'strike', 'slide', 'silence', 'flame', 'light'}; many = {}
     if miss: raise SystemExit(f'no recipe for: {sorted(miss)}')
