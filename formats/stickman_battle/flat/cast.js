@@ -26,7 +26,7 @@
   const strip = (c, R, wf, col, o = {}) => { const P = soft(R), n = P.length - 1, A = [], Z = [], e = P[n], q = P[Math.max(0, n - 7)], el = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1, ux = (e[0] - q[0]) / el, uy = (e[1] - q[1]) / el;
     for (let i = 0; i <= n; i++) { const a = P[Math.max(0, i - 1)], b = P[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, k = clamp((i - n + 5) / 4, 0, 1), dx = lerp((b[0] - a[0]) / l, ux, k), dy = lerp((b[1] - a[1]) / l, uy, k), m = Math.hypot(dx, dy) || 1, w = wf(i / n); A.push([P[i][0] - dy / m * w, P[i][1] + dx / m * w]); Z.push([P[i][0] + dy / m * w, P[i][1] - dx / m * w]); }
     if (o.torn) { let sl = 0; for (let i = 1; i < R.length; i++) sl += Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1]); sl = sl / (R.length - 1) * 0.9; const dx = ux * sl, dy = uy * sl, m = (a, b, u) => [lerp(a[0], b[0], u) - dx * 0.9, lerp(a[1], b[1], u) - dy * 0.9], X = [[A[n][0] + dx, A[n][1] + dy], m(A[n], Z[n], 0.3), [e[0] + dx * 0.7, e[1] + dy * 0.7], m(A[n], Z[n], 0.72), [Z[n][0] + dx * 1.2, Z[n][1] + dy * 1.2]]; poly(c, A.concat(X, Z.reverse())); } else poly(c, A.concat(Z.reverse())); c.fillStyle = col; c.fill(); };
-  Q.draw = { poly, line, fill, bone, headF, chestF, chest, spike, spikes, locks, slim, strip };
+  Q.draw = { poly, line, fill, bone, headF, chestF, chest, spike, spikes, locks, slim, strip, bands: (...a) => bands(...a) };
 
   // ================================================================ the body
   const limb = (c, a, m, b, w, col) => line(c, [a, m, b], w, col);
@@ -38,7 +38,10 @@
   Q.body = { leg, arm, torso, headC, eyes };
 
   // one complete figure at joints J. d = drawing (hair and cloth), sh = shift of the cloth (motion blur)
-  Q.figure = (c, A, J, d, sh) => { const ch = A.ch, col = ch.body, g = sh || [0, 0], R = A.ropes.map((r) => (sh ? r[d].map((p) => [p[0] + g[0], p[1] + g[1]]) : r[d])), I = { A, J, d, R, s: J.s, f: J.f };
+  // before the change of form (A.turn): the plain stick figure with bands in his own colour
+  const bands = (c, p, q, L, w, col) => { const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1; c.lineCap = 'butt'; c.strokeStyle = col; for (const [a, b] of L) { c.beginPath(); c.moveTo(p[0] + dx * a, p[1] + dy * a); c.lineTo(p[0] + dx * b, p[1] + dy * b); c.lineWidth = w; c.stroke(); } };
+  Q.plain = (c, A, J) => { const ch = A.ch, s = J.s, col = ch.body; for (const q of ['L', 'R']) { if (q === 'R') { torso(c, J, col); { const a = J.P, b = J.C; bands(c, a, b, [[0.38, 0.54]], (B.TW + 4) * s, ch.col); } headC(c, J, col); eyes(c, J, A.o.eye || ch.eye || '#fff', ch.eyeO); } if (q === 'L') arm(c, J, 'L', col); leg(c, J, q, col); bands(c, J['k' + q], J['a' + q], [[0.66, 0.8]], (B.LW + 4) * s, ch.col); if (q === 'R') arm(c, J, 'R', col); bands(c, J['e' + q], J['h' + q], [[0.5, 0.64], [0.72, 0.8]], (B.LW * 0.94 + 4) * s, ch.col); } };
+  Q.figure = (c, A, J, d, sh) => { if (d < A.turn) return Q.plain(c, A, J); const ch = A.ch, col = ch.body, g = sh || [0, 0], R = A.ropes.map((r) => (sh ? r[d].map((p) => [p[0] + g[0], p[1] + g[1]]) : r[d])), I = { A, J, d, R, s: J.s, f: J.f };
     if (ch.behind) ch.behind(c, I); arm(c, J, 'L', ch.farBody || col); if (ch.arm) ch.arm(c, I, 'L'); leg(c, J, 'L', ch.farBody || col); if (ch.leg) ch.leg(c, I, 'L');
     torso(c, J, col); if (ch.hairBack) ch.hairBack(c, I); headC(c, J, col); if (ch.head) ch.head(c, I); if (ch.eye) eyes(c, J, A.o.eye || ch.eye, ch.eyeO); leg(c, J, 'R', col); if (ch.leg) ch.leg(c, I, 'R'); if (ch.chest) ch.chest(c, I); arm(c, J, 'R', col); if (ch.arm) ch.arm(c, I, 'R'); if (ch.front) ch.front(c, I); };
 
@@ -104,8 +107,8 @@
   const chain = (c, P, w, col, dark, tip) => { const L = [0]; for (let i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); const T = L[L.length - 1], at = (g) => { let i = 1; while (i < L.length - 1 && L[i] < g) i++; const u = clamp((g - L[i - 1]) / Math.max(1e-6, L[i] - L[i - 1]), 0, 1), a = P[i - 1], b = P[i]; return [lerp(a[0], b[0], u), lerp(a[1], b[1], u), Math.atan2(b[1] - a[1], b[0] - a[0])]; }; c.lineCap = 'round';
     const st = w * 1.6, n = Math.floor(T / st); for (const ps of [0, 1]) for (let i = 0; i < n; i++) { if (i % 2 !== ps) continue; const p = at((i + 0.5) * st); c.save(); c.translate(p[0], p[1]); c.rotate(p[2]); c.beginPath(); if (ps) { c.moveTo(-w * 0.75, 0); c.lineTo(w * 0.75, 0); c.lineWidth = w * 0.6; c.strokeStyle = dark; } else { c.ellipse(0, 0, w, w * 0.6, 0, 0, TAU); c.lineWidth = w * 0.52; c.strokeStyle = col; } c.stroke(); c.restore(); }
     if (tip !== 0) { const p = at(T), q = w * 1.05; c.save(); c.translate(p[0], p[1]); c.rotate(p[2]); poly(c, [[-q, 0], [-q * 0.4, -q * 1.4], [q * 0.3, -q * 0.9], [q * 4.6, 0], [q * 0.3, q * 0.9], [-q * 0.4, q * 1.4]]); c.fillStyle = dark; c.fill(); c.lineWidth = w * 0.4; c.strokeStyle = col; c.stroke(); c.restore(); } };
-  Q.draw.chain = chain;
-  const homeOf = (ang, len, bend, sd) => (J, i, u, t) => { const a = (ang + bend * u + 9 * Math.sin(t * 1.5 - u * 2.6 + sd)) * RAD, s = J.s; return [J.S[0] - J.f * (18 + Math.cos(a) * len * u) * s, J.S[1] + 26 * s - Math.sin(a) * len * u * s]; };
+  Object.assign(Q.draw, { chain, cuff, scarf, back, away, wide, tail, plate });
+  const homeOf = Q.draw.homeOf = (ang, len, bend, sd) => (J, i, u, t) => { const a = (ang + bend * u + 9 * Math.sin(t * 1.5 - u * 2.6 + sd)) * RAD, s = J.s; return [J.S[0] - J.f * (18 + Math.cos(a) * len * u) * s, J.S[1] + 26 * s - Math.sin(a) * len * u * s]; };
   CAST.RAVEN = { s: 1.13, body: RV.body, eye: '#ff3038', eyeO: { k: 1.12, x: 20 }, col: RV.col, lit: RV.lit, dark: RV.dark, trace: { h: RV.col },
     ropes: [[74, 330, -34, 1], [40, 350, -30, 2.2], [8, 340, 18, 3.4], [-22, 300, 26, 4.6]].map(([a, l, b, sd]) => ({ n: 10, len: l, at: back(-20, 24), dir: (J) => (J.f > 0 ? 180 + a : -a), stiff: 0.15, g: 0.35, drag: 0.9, wave: 1.1, seed: sd * 3, home: homeOf(a, l, b, sd), pull: 0.022 })),
     behind: (c, I) => I.R.forEach((r, i) => chain(c, r, 9.5 * I.s, i % 2 ? '#a3202b' : RV.col, RV.dark, 1)),

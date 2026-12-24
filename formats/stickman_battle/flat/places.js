@@ -61,5 +61,6 @@
       c.restore(); c.drawImage(A.vig.canvas, 0, 0, W, H);
     },
   };
+  Q.scenery = { A, lay, floorY, mixc, mk, val };      // for the other places (city.js, worlds.js)
   Q.PLACES.colonnade = COL; void sc0; function sc0() { return hs(0) + noise1(0); }
 })(typeof window !== 'undefined' ? window : globalThis);

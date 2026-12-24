@@ -83,19 +83,19 @@
 
   // ------------------------------------------------------------------ a fighter
   class Actor {
-    constructor(sc, id, o) { this.sc = sc; this.id = id; this.ch = Q.CAST[o.as || id]; this.s = o.s || this.ch.s || 1; this.keys = []; this.o = o; this.show = o.show || [0, 1e9]; this.last = { x: o.x || 0, f: o.f || 1 }; if (o.pose) this.to(o.d || 0, o.pose, { x: o.x || 0, f: o.f || 1, y: o.y || 0 }); }
+    constructor(sc, id, o) { this.sc = sc; this.id = id; this.ch = Q.CAST[o.as || id]; this.s = o.s || this.ch.s || 1; this.keys = []; this.o = o; this.show = o.show || [0, 1e9]; this.f0 = o.f || 1; if (o.pose) this.to(o.d || 0, o.pose, { x: o.x || 0, f: o.f || 1, y: o.y || 0 }); }
     to(d, name, o = {}) {
       const base = typeof name === 'string' ? Q.POSES[name] : name; if (!base) throw new Error(this.id + ': no pose ' + name);
       const p = Object.assign({}, base); if (o.add) for (const k in o.add) p[k] = (p[k] || 0) + o.add[k]; if (o.set) Object.assign(p, o.set); if (o.sw) { const t = p.R; p.R = p.L; p.L = t; } if (o.lw) { const t = p.r; p.r = p.l; p.l = t; }
       if (o.R !== undefined) p.R = o.R; if (o.L !== undefined) p.L = o.L;
-      const L = this.last, f = o.f === undefined ? L.f : o.f, t = Math.round((this.sc.base + d) * 1000) / 1000, prev = this.keys[this.keys.length - 1];
+      const t = Math.round((this.sc.base + d) * 1000) / 1000, prev = this.keys[this.keys.length - 1];
       if (prev && t <= prev.d) throw new Error(`${this.id}: key ${name} at ${t} is not after ${prev.name} at ${prev.d}`);
-      const k = { d: t, name: typeof name === 'string' ? name : 'own', p, o, f, x: o.x !== undefined ? o.x : null, m: o.m || 0, y: o.y || 0, rot: o.rot, e: o.e || 'k' };
-      this.keys.push(k); this.last = { f, x: 0 }; return this;
+      const k = { d: t, name: typeof name === 'string' ? name : 'own', p, o, f: 0, x: o.x !== undefined ? o.x : null, m: o.m || 0, y: o.y || 0, rot: o.rot, e: o.e || 'k' };
+      this.keys.push(k); return this;
     }
     // running and walking, one key per half step: n steps, arms and legs change sides. m = way per step
     run(d, n, m = 250, o = {}) { const w = o.w || 0, q = o.q || 2; for (let i = 0; i < n; i++) { this.to(d + i * 2 * q, 'runA', Object.assign({ m: m / 2, sw: (i + w) % 2, lw: (i + w) % 2, e: 'l' }, o.a)); this.to(d + (i * 2 + 1) * q, 'runB', Object.assign({ m: m / 2, sw: (i + w) % 2, lw: (i + w) % 2, e: 'l' }, o.b)); } return this; }
-    walk(d, n, q = 5, m, o = {}) { const w = o.w || 0; m = m || 224 * this.s; for (let i = 0; i < n; i++) { this.to(d + i * 2 * q, 'stepA', Object.assign({ m: m / 2, sw: (i + w) % 2, e: 'l' }, o.a)); this.to(d + (i * 2 + 1) * q, 'stepB', Object.assign({ m: m / 2, sw: (i + w) % 2, e: 'l' }, o.b)); } return this; }
+    walk(d, n, q = 5, m, o = {}) { const w = o.w || 0; m = m || 224 * this.s; for (let i = 0; i < n; i++) { this.to(d + i * 2 * q, o.A || 'stepA', Object.assign({ m: m / 2, sw: (i + w) % 2, e: 'l' }, o.a)); this.to(d + (i * 2 + 1) * q, o.B || 'stepB', Object.assign({ m: m / 2, sw: (i + w) % 2, e: 'l' }, o.b)); } return this; }
     // same pose a little later, sinking: nothing ever stands still
     keep(d, o = {}) { const k = this.keys[this.keys.length - 1]; return this.to(d, k.p, Object.assign({ e: 's', y: k.y, rot: k.rot, add: { h: -5, a: 1.5, n: 1 } }, o)); }
   }
@@ -106,7 +106,9 @@
 
   // first pass: where the body is (needs the others only through `hit`)
   function solveBody(A, i) {
-    const k = A.keys[i], prev = A.keys[i - 1], p = k.p, s = A.s, f = k.f;
+    const k = A.keys[i], prev = A.keys[i - 1], p = k.p, s = A.s, near = (id) => { const K = A.sc.actors[id].keys; let j = 0; while (j < K.length - 1 && K[j + 1].d <= k.d && K[j + 1].st) j++; return K[j]; };      // where somebody else is just now (his last solved key)
+    k.f = k.o.f !== undefined ? k.o.f : prev ? prev.f : A.f0; if (k.o.face) { const T = near(k.o.face), dx = (T.st ? T.x : A.sc.actors[k.o.face].keys[0].x || 0) - (prev ? prev.x : k.x || 0); if (Math.abs(dx) > 30) k.f = dx > 0 ? 1 : -1; } const f = k.f;
+    if (k.o.near) { const T = near(k.o.near.to); k.x = T.x - f * k.o.near.gap; }
     if (k.x === null) k.x = prev ? prev.x + f * k.m : 0;
     k.rotW = k.rot === undefined ? (prev ? Math.round(prev.rotW / 360) * 360 : 0) : (prev ? Math.round((prev.rotW - (prev.rot || 0) * prev.f) / 360) * 360 : 0) + f * k.rot;
     place(A, k, prev);
@@ -217,7 +219,7 @@
     sc.stop = (d, n) => { sc.stops.push([sc.base + d, n]); return sc; };
     sc.make(sc); sc.stops.sort((a, b) => a[0] - b[0]);
     // resolve bodies in the order of time, whoever needs somebody else last
-    const L = []; for (const id in sc.actors) sc.actors[id].keys.forEach((k, i) => L.push([k.d, k.o.hit || k.o.pin ? 1 : 0, id, i])); L.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const L = []; for (const id in sc.actors) sc.actors[id].keys.forEach((k, i) => L.push([k.d, k.o.hit || k.o.pin ? 2 : k.o.near ? 1 : 0, id, i])); L.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     for (const [, , id, i] of L) solveBody(sc.actors[id], i);
     for (let r = 0; r < 2; r++) for (const [, , id, i] of L) { const A = sc.actors[id], k = A.keys[i]; if (r === 0 && k.late) k.late0 = Object.assign({}, k.late); if (r === 1 && k.late0) k.late = k.late0; solveHands(A, k); }
     // drawing → time of the fight. During a stop the bodies only creep
@@ -228,7 +230,7 @@
     for (const id in sc.actors) { const A = sc.actors[id], F = warp.map((t) => A.at(t)); sc.J[id] = F; A.F = F;
       // hair and loose pieces swing late
       let sx = 0, vx = 0, sy = 0, vy = 0; A.sway = F.map((J, d) => { const p = F[Math.max(0, d - 1)], ax = clamp((p.H[0] - J.H[0]) / 60, -2, 2), ay = clamp((p.H[1] - J.H[1]) / 60, -2, 2); vx = vx * 0.55 + (ax - sx) * 0.5; sx += vx; vy = vy * 0.55 + (ay - sy) * 0.5; sy += vy; return [sx, sy]; });
-      A.ropes = (A.ch.ropes || []).map((R) => simRope(A, R, F)); }
+      A.ropes = (A.ch.ropes || []).map((R) => simRope(A, R, F)); A.turn = A.o.awake === undefined ? -1 : sc.real(A.o.awake); A.shedD = A.o.shed === undefined ? -1 : sc.real(A.o.shed); }
     for (const id in sc.actors) lashRopes(sc.actors[id], sc);
     for (const e of sc.events) { e.r = sc.real(e.d); if (e.at && typeof e.at === 'string') { const [id, jn] = e.at.split('.'); e.p = sc.actors[id].jt(e.d, jn).slice(); } else if (e.at) e.p = e.at.slice(); if (e.p) { e.p[0] += e.dx || 0; e.p[1] += e.dy || 0; if (e.y !== undefined) e.p[1] = e.y; } }
     sc.events.sort((a, b) => a.d - b.d); bakeCam(sc); Q.scenes.push(sc); let t = 0; for (const q of Q.scenes) { q.d0 = t; t += q.len; } Q.LEN = t; return sc;
@@ -239,12 +241,12 @@
   function bakeCam(sc) {
     const C = sc.cams.sort((a, b) => a.d - b.d); let x = null, y = 0, z = 0, r = 0, fl = 0.77, vx = 0; const out = [];
     for (let d = 0; d < sc.len; d++) {
-      const t = sc.warp[d]; let i = 0; while (i < C.length - 1 && C[i + 1].d <= t) i++; const c = C[i] || {}, on = c.on || Object.keys(sc.actors); let a = 1e9, b = -1e9, top = 0, wx = 0, wn = 0;
+      const t = sc.warp[d]; let i = 0; while (i < C.length - 1 && C[i + 1].d <= t) i++; const c = C[i] || {}; if (c.path) { const p = c.path(t); x = p.x; z = p.z; fl = p.fl; r = p.r || 0; vx = 0; out.push({ x, y: -(fl - 0.5) * H / z, z, r: r + 0.0022 * noise1(d / 34, 4), fl }); continue; } const on = c.on || Object.keys(sc.actors); let a = 1e9, b = -1e9, top = 0, wx = 0, wn = 0;
       for (const id of on) { const J = sc.J[id][d], w = (c.w && c.w[id]) || 1; a = Math.min(a, J.C[0]); b = Math.max(b, J.C[0]); top = Math.min(top, J.H[1]); wx += J.C[0] * w; wn += w; }
-      let tz = c.z || 0.68; const need = b - a + 620; if (c.fit !== 0) tz = Math.min(tz, W / need); const tx = wx / wn + (c.dx || 0), tfl = c.fl === undefined ? clamp(0.77 + (tz - 0.68) * 0.25, 0.7, 0.84) : c.fl;
+      let tz = c.z || 0.68; const need = b - a + 620; if (c.fit !== 0 && c.x === undefined) tz = Math.min(tz, W / need); const tx = c.x !== undefined ? c.x : wx / wn + (c.dx || 0), tfl = c.fl === undefined ? clamp(0.77 + (tz - 0.68) * 0.25, 0.7, 0.84) : c.fl;
       const k = c.k || 0.14, kz = c.kz || 0.09; if (x === null || (c.cut && Math.abs(c.d - t) < 0.5)) { x = tx; z = tz; r = c.r || 0; fl = tfl; vx = 0; } else { vx = vx * 0.55 + (tx - x) * k * 0.45; x += vx; z += (tz - z) * kz; r += ((c.r || 0) - r) * 0.08; fl += (tfl - fl) * 0.08; }
       // keep a high jump in the picture
-      const topPx = fl * H + top * z; if (topPx < 60) fl += (60 - topPx) / H * 0.35;
+      const topPx = fl * H + top * z; if (topPx < 60 && !c.lock) fl += (60 - topPx) / H * 0.35;
       out.push({ x, y: -(fl - 0.5) * H / z, z, r: r + 0.0022 * noise1(d / 34, 4), fl });
     }
     // jolts
@@ -255,16 +257,24 @@
   Q.setCam = setCam; Q.toScreen = (m, x, y) => { const co = Math.cos(m.r) * m.z, si = Math.sin(m.r) * m.z, dx = x - m.x, dy = y - m.y; return [W / 2 + co * dx - si * dy, H / 2 + si * dx + co * dy]; };
 
   // ------------------------------------------------------------------ frame
-  let main, layer, mid, acc; Q.init = (cv) => { cv.width = W; cv.height = H; main = cv.getContext('2d', { alpha: false }); const mk = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; return k.getContext('2d'); }; layer = mk(); mid = mk(); acc = mk(); for (const k in Q.PLACES) if (Q.PLACES[k].build) Q.PLACES[k].build(); };
-  Q.render = (g) => { // g = drawing number in the whole episode
-    g = clamp(Math.floor(g + 1e-6), 0, Q.LEN - 1); let sc = Q.scenes[0]; for (const s of Q.scenes) if (s.d0 <= g) sc = s; const d = g - sc.d0, cam = sc.C[d], t = sc.warp[d], c = main, D = { c, sc, d, t, cam, layer, mid, acc };
+  let main, layer, mid, acc, tinted; const mkc = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; return k.getContext('2d'); };
+  Q.init = (cv) => { cv.width = W; cv.height = H; main = cv.getContext('2d', { alpha: false }); layer = mkc(); mid = mkc(); acc = mkc(); tinted = mkc(); for (const k in Q.PLACES) if (Q.PLACES[k].build) Q.PLACES[k].build(); };
+  const deep = (m, q) => { const z = 1 / (1 / m.z + q); return Object.assign({}, m, { z, y: m.y * m.z / z }); };      // the camera for somebody who stands q further back
+  // drawing d of a scene, painted into c (always 1920 x 1080). inner = a picture inside the picture: no fades
+  Q.paint = (c, sc, d, inner) => {
+    const cam = sc.C[d], t = sc.warp[d], D = { c, sc, d, t, cam, layer, mid, acc };
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none';
-    const P = Q.PLACES[sc.place]; D.box = Object.values(sc.J).map((F) => F[d]); P.back(D, sc.look || {}); Q.fx.under(D);
+    const P = Q.PLACES[sc.place]; D.box = Object.values(sc.actors).map((A) => (t >= A.show[0] && t < A.show[1] && !A.o.q ? A.F[d] : null)); P.back(D, sc.look || {}); Q.fx.under(D);
     const order = (typeof sc.order === 'function' ? sc.order(t) : sc.order) || Object.keys(sc.actors);
-    for (const id of order) { const A = sc.actors[id]; if (!A || t < A.show[0] || t >= A.show[1]) continue; setCam(c, cam); Q.drawActor(D, A); }
+    for (const id of order) { const A = sc.actors[id]; if (typeof id === 'function') { setCam(c, cam); id(D); continue; } if (!A || t < A.show[0] || t >= A.show[1]) continue; const m = A.o.q ? deep(cam, A.o.q) : cam, ti = A.o.tint && A.o.tint(t);
+      if (ti && ti[1] > 0.01) { const k = tinted; k.setTransform(1, 0, 0, 1, 0, 0); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over'; k.clearRect(0, 0, W, H); setCam(k, m); Q.drawActor(Object.assign({}, D, { c: k, cam: m }), A); k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'source-atop'; k.globalAlpha = Math.min(1, ti[1]); k.fillStyle = ti[0]; k.fillRect(0, 0, W, H); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over'; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(k.canvas, 0, 0); }
+      else { setCam(c, m); Q.drawActor(m === cam ? D : Object.assign({}, D, { cam: m }), A); } }
     setCam(c, cam); Q.fx.over(D); c.setTransform(1, 0, 0, 1, 0, 0); P.front(D, sc.look || {}); Q.fx.screen(D); if (sc.over) sc.over(D);
+    if (sc.fade && !inner) { const [a = 0, b = 0, col = '#000000'] = sc.fade, k = Math.max(a ? 1 - (d + 0.5) / a : 0, b ? 1 - (sc.len - d - 0.5) / b : 0); if (k > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = Math.min(1, k); c.fillStyle = col; c.fillRect(0, 0, W, H); } }
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; return D;
   };
+  Q.sceneAt = (g) => { g = clamp(Math.floor(g + 1e-6), 0, Q.LEN - 1); let sc = Q.scenes[0]; for (const s of Q.scenes) if (s.d0 <= g) sc = s; return [sc, g - sc.d0]; };
+  Q.render = (g) => { const [sc, d] = Q.sceneAt(g); return Q.paint(main, sc, d); };      // g = drawing number in the whole episode
   // everything that makes a sound, in seconds: contacts, steps, slides, and the air in front of every blow. pan -1 .. 1 = where on the screen
   Q.events = () => { const o = []; for (const s of Q.scenes) { if (!s.puffs) Q.fxPrep(s);
       const put = (r, x, q) => { const c = s.C[clamp(Math.round(r), 0, s.len - 1)]; o.push(Object.assign({ t: +((s.d0 + r) / FPS).toFixed(4), pan: +clamp((x - c.x) * c.z / (W / 2), -1.6, 1.6).toFixed(2) }, q)); };
