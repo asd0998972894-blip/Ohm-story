@@ -6,13 +6,15 @@ description: Karaoke subtitles for OHM STORY episodes (required in every episode
 # OHM STORY karaoke subtitles
 
 The user's rule (2026-12-23): **every OHM STORY episode has subtitles, karaoke style, at most 3 words at a time.**
+The limit is **only for the text on screen** (user, 2026-12-24): the narration itself flows in long sentences (`ohm_sound_style.md`, section 2.1).
+Never shorten or split the script or the voice to suit the subtitles.
 Look (keep it the same in every episode): Loma Bold, words not said yet are white, said words are yellow, dark navy outline,
 centre of the text at y = 1490 of 1920 (low, but above the buttons and caption of YouTube Shorts / TikTok).
 
 ## Steps
 1. Narration must be ready: `audio/vo_proc/<id>.wav` (rebuild with `ohm_vo_prep.py`, see `ohm-voice`) and
    `engine/episodes/<ep>/vo_cues.js` with `CUES = [{ id, t, text }]`, `t` on the **final** timeline.
-2. Write `episodes/<ep>/subs.txt`, one line per narration line. Space = next word, `|` = next group:
+2. Write `episodes/<ep>/subs.txt`, one line per narration passage or line (long is fine). Space = next word, `|` = next group:
    ```
    h1: ทั้ง เมือง | หยุด นิ่ง... | เหลือ โอม | คน เดียว ที่ | ขยับ ได้!
    b2: - สาม! สอง! หนึ่ง!
@@ -37,4 +39,5 @@ centre of the text at y = 1490 of 1920 (low, but above the buttons and caption o
 `thai_align.py` turns each word into rough speech sounds and lines them up with the recording, starting from
 `ohm_voice_model.npz`, a small model of the channel's locked voice. Checked against joins whose true time is known: median error 15 ms.
 On lines it had never heard it gives nearly the same times as a model trained on them (median 5 ms apart, 9 of 10 words within 20 ms).
+Long passages work too: 7 passages of 10-18 s with almost no stops, 310 words, median 2 ms from the times found line by line, 9 of 10 words within 23 ms.
 A new word that is read wrongly can be added to `SPECIAL` in `thai_align.py`.
