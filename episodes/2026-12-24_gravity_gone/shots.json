@@ -1,0 +1,1129 @@
+{
+ "title": "วันที่แรงโน้มถ่วงหาย",
+ "duration": 125.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "id": "s1a",
+   "scene": 1,
+   "file": "engine/episodes/gravity_gone/s1.js",
+   "start": 0,
+   "end": 2.2,
+   "duration": 2.2,
+   "framing": "มุมต่ำจากหลังโอม เงยขึ้นหาฟ้า",
+   "camera": "ถอยหลังและยกขึ้น เปิดให้เห็นทั้งถนน",
+   "action": "รถ คน และของลอยขึ้นรอบตัวโอม",
+   "light": "เช้าสดใส",
+   "narration": [
+    "h1"
+   ]
+  },
+  {
+   "shot": 2,
+   "id": "s1b",
+   "scene": 1,
+   "file": "engine/episodes/gravity_gone/s1.js",
+   "start": 2.2,
+   "end": 3.9,
+   "duration": 1.7,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้าแล้วช้าลง",
+   "action": "โอมก้มดูเท้าตัวเองที่ยังติดพื้น แล้วเงยมามองคนดู",
+   "light": "เช้าสดใส",
+   "narration": []
+  },
+  {
+   "shot": 3,
+   "id": "s2a",
+   "scene": 2,
+   "file": "engine/episodes/gravity_gone/s2.js",
+   "start": 3.9,
+   "end": 6.45,
+   "duration": 2.55,
+   "framing": "กว้างมาก เห็นต้นไม้ทั้งต้น",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมเดินเข้าไปหาต้นไม้",
+   "light": "เย็น สีส้มทอง แสงทองออกมาจากโพรง",
+   "narration": [
+    "a1"
+   ]
+  },
+  {
+   "shot": 4,
+   "id": "s2b",
+   "scene": 2,
+   "file": "engine/episodes/gravity_gone/s2.js",
+   "start": 6.45,
+   "end": 8.12,
+   "duration": 1.67,
+   "framing": "มองออกมาจากในโพรง",
+   "camera": "เลื่อนเข้าต่ำ ๆ",
+   "action": "โอมเห็นแสงแวบ แล้วย่อตัวลงดู",
+   "light": "เย็น สีส้มทอง แสงทองออกมาจากโพรง",
+   "narration": [
+    "a2"
+   ]
+  },
+  {
+   "shot": 5,
+   "id": "s2c",
+   "scene": 2,
+   "file": "engine/episodes/gravity_gone/s2.js",
+   "start": 8.12,
+   "end": 9.62,
+   "duration": 1.5,
+   "framing": "ใกล้มากที่หินรูปหัวใจ",
+   "camera": "เลื่อนเข้า",
+   "action": "หินเต้นเป็นแสง มือโอมเอื้อมเข้ามา",
+   "light": "เย็น สีส้มทอง แสงทองออกมาจากโพรง",
+   "narration": []
+  },
+  {
+   "shot": 6,
+   "id": "s2d",
+   "scene": 2,
+   "file": "engine/episodes/gravity_gone/s2.js",
+   "start": 9.62,
+   "end": 12.15,
+   "duration": 2.53,
+   "framing": "เต็มตัว",
+   "camera": "เลื่อนเข้า แล้วทรุดตามตอนมือตก",
+   "action": "โอมชูหินด้วยมือเดียว แล้วน้ำหนักหินดึงตัวทรุดลง",
+   "light": "เย็น สีส้มทอง แสงทองออกมาจากโพรง",
+   "narration": [
+    "a3"
+   ]
+  },
+  {
+   "shot": 7,
+   "id": "s2e",
+   "scene": 2,
+   "file": "engine/episodes/gravity_gone/s2.js",
+   "start": 12.15,
+   "end": 13.72,
+   "duration": 1.57,
+   "framing": "ใกล้หน้าและหิน",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมมองหินแล้วยิ้มชอบใจ",
+   "light": "เย็น สีส้มทอง แสงทองออกมาจากโพรง",
+   "narration": [
+    "a4"
+   ]
+  },
+  {
+   "shot": 8,
+   "id": "s2f",
+   "scene": 2,
+   "file": "engine/episodes/gravity_gone/s2.js",
+   "start": 13.72,
+   "end": 15.0,
+   "duration": 1.28,
+   "framing": "ครึ่งตัว มุมต่ำ",
+   "camera": "เลื่อนเข้า สั่นตอนหินลงกระเป๋า",
+   "action": "โอมใส่หินลงกระเป๋า ตัวเอียงเพราะหนัก",
+   "light": "เย็น สีส้มทอง แสงทองออกมาจากโพรง",
+   "narration": []
+  },
+  {
+   "shot": 9,
+   "id": "s2g",
+   "scene": 2,
+   "file": "engine/episodes/gravity_gone/s2.js",
+   "start": 15.0,
+   "end": 18.3,
+   "duration": 3.3,
+   "framing": "มองออกมาจากในโพรง",
+   "camera": "เลื่อนตามออกไป",
+   "action": "โอมเดินจากไป ใบไม้กับก้อนกรวดข้างหลังเริ่มลอย โอมไม่เห็น",
+   "light": "เย็น สีส้มทอง แสงทองออกมาจากโพรง",
+   "narration": [
+    "a5"
+   ]
+  },
+  {
+   "shot": 10,
+   "id": "s3a",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 18.3,
+   "end": 21.45,
+   "duration": 3.15,
+   "framing": "ครึ่งตัวแล้วเข้าใกล้",
+   "camera": "เลื่อนเข้าโค้ง ๆ",
+   "action": "ลุงยกแก้ว แล้วกาแฟลอยออกจากแก้ว",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "b1"
+   ]
+  },
+  {
+   "shot": 11,
+   "id": "s3b",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 21.45,
+   "end": 23.68,
+   "duration": 2.23,
+   "framing": "มุมต่ำมาก",
+   "camera": "นิ่งรอ แล้วเงยตามขึ้นไป",
+   "action": "ลุงเงยหน้ามองกาแฟ แล้วตัวเองก็ลอยขึ้น",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "b2"
+   ]
+  },
+  {
+   "shot": 12,
+   "id": "s3c",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 23.68,
+   "end": 24.58,
+   "duration": 0.9,
+   "framing": "มุมต่ำ หน้ารถ",
+   "camera": "เงยตามรถ",
+   "action": "รถแดงลอยขึ้นจากถนน",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "b3"
+   ]
+  },
+  {
+   "shot": 13,
+   "id": "s3d",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 24.58,
+   "end": 25.36,
+   "duration": 0.78,
+   "framing": "มุมต่ำ เอียง",
+   "camera": "เลื่อนตาม",
+   "action": "คนอ่านหนังสือพิมพ์ลอยทั้งที่ยังอ่านอยู่",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 14,
+   "id": "s3e",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 25.36,
+   "end": 26.75,
+   "duration": 1.39,
+   "framing": "กว้าง",
+   "camera": "เครนขึ้นสูง",
+   "action": "ทั้งถนนลอย เหลือโอมยืนอยู่คนเดียว",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 15,
+   "id": "s3f",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 26.75,
+   "end": 30.08,
+   "duration": 3.33,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "แมวส้มหลับลอยผ่านหน้าโอม โอมมองตาม",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "b4"
+   ]
+  },
+  {
+   "shot": 16,
+   "id": "s3g",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 30.08,
+   "end": 31.02,
+   "duration": 0.94,
+   "framing": "ใกล้ขึ้น",
+   "camera": "เลื่อนเข้าแล้วก้มลง",
+   "action": "โอมก้มมองเท้าตัวเอง",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "b5"
+   ]
+  },
+  {
+   "shot": 17,
+   "id": "s3h",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 31.02,
+   "end": 31.95,
+   "duration": 0.93,
+   "framing": "ใกล้รองเท้า",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมเคาะรองเท้ากับพื้น",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 18,
+   "id": "s3i",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 31.95,
+   "end": 33.4,
+   "duration": 1.45,
+   "framing": "เต็มตัว มุมต่ำ",
+   "camera": "ขยับตาม แล้วสั่นตอนตก",
+   "action": "โอมลองกระโดด แล้วตกลงมาดังตุ้บ",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 19,
+   "id": "s3j",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 33.4,
+   "end": 35.08,
+   "duration": 1.68,
+   "framing": "เงยขึ้นฟ้า",
+   "camera": "เงยขึ้นแล้วซูมตาม",
+   "action": "รถเล็กลงเรื่อย ๆ แล้ววับหายไปหลังเมฆ",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "b6"
+   ]
+  },
+  {
+   "shot": 20,
+   "id": "s3k",
+   "scene": 3,
+   "file": "engine/episodes/gravity_gone/s3.js",
+   "start": 35.08,
+   "end": 36.7,
+   "duration": 1.62,
+   "framing": "ใกล้หน้าโอม มุมสูง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมกลืนน้ำลาย",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 21,
+   "id": "s4a",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 36.7,
+   "end": 38.35,
+   "duration": 1.65,
+   "framing": "มุมต่ำ เงยหาเสาไฟ",
+   "camera": "เลื่อนเข้าและยกขึ้น",
+   "action": "น้องห้อยหัวเกาะเสาไฟ ว่าวแดงดึงขึ้น",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "c1"
+   ]
+  },
+  {
+   "shot": 22,
+   "id": "s4b",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 38.35,
+   "end": 39.5,
+   "duration": 1.15,
+   "framing": "ใกล้มือน้อง",
+   "camera": "เลื่อนเข้า สะดุ้งตอนมือลื่น",
+   "action": "มือน้องลื่นสองที",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 23,
+   "id": "s4c",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 39.5,
+   "end": 40.22,
+   "duration": 0.72,
+   "framing": "เต็มตัว มุมต่ำ",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมเห็นแล้วออกวิ่ง",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 24,
+   "id": "s4d",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 40.22,
+   "end": 41.66,
+   "duration": 1.44,
+   "framing": "จากหลังโอม",
+   "camera": "ตามขึ้น สั่นตอนเหยียบรถ",
+   "action": "โอมกระโดดขึ้นฝากระโปรงรถ แล้วขึ้นหลังคารถอีกคัน",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "c2"
+   ]
+  },
+  {
+   "shot": 25,
+   "id": "s4e",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 41.66,
+   "end": 42.5,
+   "duration": 0.84,
+   "framing": "กว้าง เห็นระยะห่าง",
+   "camera": "เลื่อนขึ้นตาม",
+   "action": "โอมย่อตัวแล้วพุ่งออกไป",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "c3"
+   ]
+  },
+  {
+   "shot": 26,
+   "id": "s4f",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 42.5,
+   "end": 43.27,
+   "duration": 0.77,
+   "framing": "ใกล้มือสองมือ",
+   "camera": "เลื่อนเข้า สั่นตอนคว้าได้",
+   "action": "มือน้องหลุดจากเสา โอมคว้าไว้ทัน",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 27,
+   "id": "s4g",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 43.27,
+   "end": 44.42,
+   "duration": 1.15,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "ก้มตามลงมา สั่นแรงตอนถึงพื้น",
+   "action": "น้ำหนักโอมพาทั้งคู่ลงพื้น",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 28,
+   "id": "s4h",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 44.42,
+   "end": 46.98,
+   "duration": 2.56,
+   "framing": "เต็มตัวสองคน",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมปล่อยมือ น้องลอย จับมือ น้องลงพื้น ลองซ้ำอีกที",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "c4"
+   ]
+  },
+  {
+   "shot": 29,
+   "id": "s4i",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 46.98,
+   "end": 48.72,
+   "duration": 1.74,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมมองมือตัวเอง คิด แล้วก้มมองกระเป๋า",
+   "light": "เช้าสว่าง",
+   "narration": [
+    "c5"
+   ]
+  },
+  {
+   "shot": 30,
+   "id": "s4j",
+   "scene": 4,
+   "file": "engine/episodes/gravity_gone/s4.js",
+   "start": 48.72,
+   "end": 50.2,
+   "duration": 1.48,
+   "framing": "ใกล้กระเป๋ากางเกง",
+   "camera": "เลื่อนลงไปหา",
+   "action": "แสงรูปหัวใจเต้นอยู่ในกระเป๋า",
+   "light": "เช้าสว่าง",
+   "narration": []
+  },
+  {
+   "shot": 31,
+   "id": "s5a",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 50.2,
+   "end": 51.6,
+   "duration": 1.4,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมล้วงกระเป๋า ดึงไม่ค่อยออก",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": [
+    "d1"
+   ]
+  },
+  {
+   "shot": 32,
+   "id": "s5b",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 51.6,
+   "end": 53.22,
+   "duration": 1.62,
+   "framing": "ใกล้ โอมกับน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมถือหินที่สว่างกว่าเมื่อวาน",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": []
+  },
+  {
+   "shot": 33,
+   "id": "s5c",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 53.22,
+   "end": 54.93,
+   "duration": 1.71,
+   "framing": "ต่ำติดพื้น",
+   "camera": "เลื่อนลงต่ำ",
+   "action": "โอมวางหินลงบนถนน",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": [
+    "d2"
+   ]
+  },
+  {
+   "shot": 34,
+   "id": "s5d",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 54.93,
+   "end": 55.88,
+   "duration": 0.95,
+   "framing": "ใกล้เท้ากับหิน",
+   "camera": "ยกขึ้นตามเท้า",
+   "action": "เท้าโอมลอยขึ้นจากพื้น",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": []
+  },
+  {
+   "shot": 35,
+   "id": "s5e",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 55.88,
+   "end": 57.18,
+   "duration": 1.3,
+   "framing": "เต็มตัว",
+   "camera": "ถอยแล้วก้มลง สั่นตอนตก",
+   "action": "โอมลอยเคว้ง ตะกายกลับลงมาคว้าหิน แล้วตกพุงกระแทก",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": []
+  },
+  {
+   "shot": 36,
+   "id": "s5f",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 57.18,
+   "end": 59.48,
+   "duration": 2.3,
+   "framing": "ระดับพื้น",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมกับน้องนอนจ้องหินที่เต้น",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": [
+    "d3"
+   ]
+  },
+  {
+   "shot": 37,
+   "id": "s5g",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 59.48,
+   "end": 61.42,
+   "duration": 1.94,
+   "framing": "ใกล้หินกับหน้าโอม",
+   "camera": "เลื่อนเข้า สั่นขึ้นเรื่อย ๆ",
+   "action": "หินเต้นแรงขึ้น แสงแรงขึ้น",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": [
+    "d4"
+   ]
+  },
+  {
+   "shot": 38,
+   "id": "s5h",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 61.42,
+   "end": 62.24,
+   "duration": 0.82,
+   "framing": "มุมเงย",
+   "camera": "เลื่อนเข้า สั่นตอนเปลือกแตก",
+   "action": "เปลือกหินแตก เห็นหัวใจทองข้างใน",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": []
+  },
+  {
+   "shot": 39,
+   "id": "s5hh",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 62.24,
+   "end": 63.08,
+   "duration": 0.84,
+   "framing": "สูงและกว้าง",
+   "camera": "พุ่งถอยขึ้นฟ้า",
+   "action": "รอยแตกเรืองแสงวิ่งไปทั่วถนน",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": []
+  },
+  {
+   "shot": 40,
+   "id": "s5i",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 63.08,
+   "end": 64.52,
+   "duration": 1.44,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมมองคนดูหน้านิ่ง",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": [
+    "d5"
+   ]
+  },
+  {
+   "shot": 41,
+   "id": "s5j",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 64.52,
+   "end": 66.1,
+   "duration": 1.58,
+   "framing": "เต็มตัวสองคน",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "น้องกอดอกมองโอม แล้วเริ่มลอย โอมคว้าขาไว้",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": []
+  },
+  {
+   "shot": 42,
+   "id": "s5k",
+   "scene": 5,
+   "file": "engine/episodes/gravity_gone/s5.js",
+   "start": 66.1,
+   "end": 67.1,
+   "duration": 1.0,
+   "framing": "จากหลังสองคน มองบ้าน",
+   "camera": "เงยตามบ้าน สั่น",
+   "action": "บ้านทั้งหลังหลุดจากพื้น",
+   "light": "แสงทองจากหินส่องหน้าโอม ท้องฟ้าเริ่มครึ้ม",
+   "narration": []
+  },
+  {
+   "shot": 43,
+   "id": "s6aa",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6a.js",
+   "start": 67.1,
+   "end": 68.26,
+   "duration": 1.16,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมมองหิน แล้วจับมือน้อง",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": [
+    "e1"
+   ]
+  },
+  {
+   "shot": 44,
+   "id": "s6ab",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6a.js",
+   "start": 68.26,
+   "end": 69.2,
+   "duration": 0.94,
+   "framing": "มุมต่ำ ถอยนำหน้า",
+   "camera": "กล้องวิ่งถอยหลัง สั่น",
+   "action": "โอมวิ่ง จูงน้องที่ลอยอยู่กับว่าว",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": []
+  },
+  {
+   "shot": 45,
+   "id": "s6ac",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6a.js",
+   "start": 69.2,
+   "end": 70.3,
+   "duration": 1.1,
+   "framing": "สูงและกว้าง",
+   "camera": "ถอยขึ้นสูง",
+   "action": "บ้านสองข้างทางหลุดขึ้นฟ้าทีละหลัง",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": [
+    "e2"
+   ]
+  },
+  {
+   "shot": 46,
+   "id": "s6ad",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6a.js",
+   "start": 70.3,
+   "end": 71.4,
+   "duration": 1.1,
+   "framing": "มุมต่ำด้านข้าง",
+   "camera": "หมุนตาม สั่นแรง",
+   "action": "บ้านหลังใหญ่หลุดขึ้นข้างโอม",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": []
+  },
+  {
+   "shot": 47,
+   "id": "s6bd",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6b.js",
+   "start": 71.4,
+   "end": 72.42,
+   "duration": 1.02,
+   "framing": "กว้าง เห็นเนินทั้งลูก",
+   "camera": "ลอยขึ้นตาม",
+   "action": "วิ่งขึ้นเนินไปหาต้นไม้",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": []
+  },
+  {
+   "shot": 48,
+   "id": "s6be",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6b.js",
+   "start": 72.42,
+   "end": 73.95,
+   "duration": 1.53,
+   "framing": "มองออกมาจากในโพรง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมวิ่งมาถึงแล้วเบรกตรงขอบโพรง",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": [
+    "e3"
+   ]
+  },
+  {
+   "shot": 49,
+   "id": "s6bf",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6b.js",
+   "start": 73.95,
+   "end": 75.5,
+   "duration": 1.55,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนตามสายตา",
+   "action": "โอมมองหิน มองเท้า มองฟ้า แล้วเข้าใจปัญหา",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": []
+  },
+  {
+   "shot": 50,
+   "id": "s6bg",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6b.js",
+   "start": 75.5,
+   "end": 78.38,
+   "duration": 2.88,
+   "framing": "เต็มตัวสองคน",
+   "camera": "เงยตามขึ้น",
+   "action": "ภาพในหัว: โอมใส ๆ ปล่อยหิน แล้วลอยหายขึ้นฟ้า",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": [
+    "e4"
+   ]
+  },
+  {
+   "shot": 51,
+   "id": "s6bh",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6b.js",
+   "start": 78.38,
+   "end": 80.5,
+   "duration": 2.12,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมมองเชือกว่าวในมือ มองน้อง แล้วยิ้ม",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": [
+    "e5"
+   ]
+  },
+  {
+   "shot": 52,
+   "id": "s6bi",
+   "scene": 6,
+   "file": "engine/episodes/gravity_gone/s6b.js",
+   "start": 80.5,
+   "end": 82.1,
+   "duration": 1.6,
+   "framing": "ใกล้น้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมผูกเชือกรอบเอวน้อง แล้วลูบหัว",
+   "light": "ฟ้าม่วงครึ้ม แสงทองจากโพรง",
+   "narration": []
+  },
+  {
+   "shot": 53,
+   "id": "s7a",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 82.1,
+   "end": 83.9,
+   "duration": 1.8,
+   "framing": "มองออกมาจากในโพรง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมยื่นหินเหนือโพรง แล้วยิ้มให้น้อง",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": [
+    "f1"
+   ]
+  },
+  {
+   "shot": 54,
+   "id": "s7b",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 83.9,
+   "end": 85.3,
+   "duration": 1.4,
+   "framing": "ใกล้มือกับหิน",
+   "camera": "ขยับช้า ๆ",
+   "action": "โอมปล่อยมือ",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": []
+  },
+  {
+   "shot": 55,
+   "id": "s7c",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 85.3,
+   "end": 86.66,
+   "duration": 1.36,
+   "framing": "มองตรงลงไปในโพรง",
+   "camera": "เลื่อนลงและหมุนช้า ๆ",
+   "action": "หินร่วงลงไปจนเป็นจุดแสง",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": [
+    "f2"
+   ]
+  },
+  {
+   "shot": 56,
+   "id": "s7d",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 86.66,
+   "end": 88.4,
+   "duration": 1.74,
+   "framing": "เต็มตัวสองคน",
+   "camera": "เงยตามขึ้น",
+   "action": "เท้าโอมลอยขึ้น โอมโบกมือลาน้อง",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": []
+  },
+  {
+   "shot": 57,
+   "id": "s7e",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 88.4,
+   "end": 89.92,
+   "duration": 1.52,
+   "framing": "มุมเงยจากพื้น",
+   "camera": "เงยตาม",
+   "action": "โอมเล็กลงเรื่อย ๆ",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": [
+    "f3"
+   ]
+  },
+  {
+   "shot": 58,
+   "id": "s7f",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 89.92,
+   "end": 91.05,
+   "duration": 1.13,
+   "framing": "มองลงมาจากข้างบน",
+   "camera": "ลอยขึ้นไปด้วยกัน",
+   "action": "เห็นยอดไม้กับเมืองไกลลงไป",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": []
+  },
+  {
+   "shot": 59,
+   "id": "s7g",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 91.05,
+   "end": 93.1,
+   "duration": 2.05,
+   "framing": "เต็มตัว ใต้เมฆ",
+   "camera": "ลอยตามแล้วช้าลง",
+   "action": "โอมเอื้อมคว้าของที่ลอยผ่านแต่หลุด แล้วเอามือลง",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": []
+  },
+  {
+   "shot": 60,
+   "id": "s7h",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 93.1,
+   "end": 94.45,
+   "duration": 1.35,
+   "framing": "เต็มตัวน้อง",
+   "camera": "เงยตามว่าว",
+   "action": "น้องที่ผูกอยู่กับราก เหวี่ยงแล้วปล่อยว่าว",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": [
+    "f4"
+   ]
+  },
+  {
+   "shot": 61,
+   "id": "s7i",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 94.45,
+   "end": 95.6,
+   "duration": 1.15,
+   "framing": "มองตรงลงมาจากฟ้า",
+   "camera": "ลอยนิ่ง ๆ โยกเล็กน้อย",
+   "action": "ว่าวพุ่งขึ้นมาหากล้อง",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": []
+  },
+  {
+   "shot": 62,
+   "id": "s7j",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 95.6,
+   "end": 96.88,
+   "duration": 1.28,
+   "framing": "ครึ่งตัว",
+   "camera": "โคจรช้า ๆ",
+   "action": "ว่าวบินวน เชือกพันขาโอม",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": [
+    "f5"
+   ]
+  },
+  {
+   "shot": 63,
+   "id": "s7k",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 96.88,
+   "end": 98.4,
+   "duration": 1.52,
+   "framing": "เต็มตัว",
+   "camera": "สั่นตอนเชือกตึง แล้วเลื่อนเข้า",
+   "action": "เชือกตึง โอมหยุดลอย แล้วยิ้ม",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": []
+  },
+  {
+   "shot": 64,
+   "id": "s7l",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 98.4,
+   "end": 99.95,
+   "duration": 1.55,
+   "framing": "เต็มตัวน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องสาวเชือกดึงโอมลงมาสุดแรง",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": [
+    "f6"
+   ]
+  },
+  {
+   "shot": 65,
+   "id": "s7m",
+   "scene": 7,
+   "file": "engine/episodes/gravity_gone/s7.js",
+   "start": 99.95,
+   "end": 101.5,
+   "duration": 1.55,
+   "framing": "กว้าง เห็นทั้งต้นไม้และเมืองลอย",
+   "camera": "เครนขึ้น",
+   "action": "คลื่นแสงทองวิ่งออกจากโพรง",
+   "light": "ม่วงทองเย็น ๆ เห็นเมืองลอยข้างล่าง",
+   "narration": []
+  },
+  {
+   "shot": 66,
+   "id": "s8a",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 101.5,
+   "end": 103.7,
+   "duration": 2.2,
+   "framing": "ใต้ดิน หินเข้าที่",
+   "camera": "เลื่อนเข้า สั่นตามจังหวะหัวใจ",
+   "action": "หัวใจของโลกเต้นอีกครั้ง",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": [
+    "g1"
+   ]
+  },
+  {
+   "shot": 67,
+   "id": "s8b",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 103.7,
+   "end": 105.95,
+   "duration": 2.25,
+   "framing": "กว้าง ถนนทั้งเส้น",
+   "camera": "เครนลงมาพร้อมของ",
+   "action": "คลื่นทองวิ่งผ่านถนน รถและคนค่อย ๆ ลงพื้น",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": [
+    "g2"
+   ]
+  },
+  {
+   "shot": 68,
+   "id": "s8c",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 105.95,
+   "end": 107.65,
+   "duration": 1.7,
+   "framing": "ใกล้ลุงกับแก้ว",
+   "camera": "เลื่อนเข้า",
+   "action": "กาแฟหยดกลับลงแก้ว ขนนกลอยผ่าน",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": []
+  },
+  {
+   "shot": 69,
+   "id": "s8d",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 107.65,
+   "end": 110.95,
+   "duration": 3.3,
+   "framing": "ครึ่งตัวสองคน",
+   "camera": "เลื่อนเข้า",
+   "action": "แมวที่ยังหลับลอยลงมานอนบนหัวโอม",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": [
+    "g3"
+   ]
+  },
+  {
+   "shot": 70,
+   "id": "s8e",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 110.95,
+   "end": 114.6,
+   "duration": 3.65,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมยกมือสัญญา ส่ายหัว แล้วพยักหน้า แมวยังอยู่บนหัว",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": [
+    "g4"
+   ]
+  },
+  {
+   "shot": 71,
+   "id": "s8f",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 114.6,
+   "end": 117.75,
+   "duration": 3.15,
+   "framing": "เต็มตัวสองคน",
+   "camera": "เลื่อนเข้าแล้วก้มลง",
+   "action": "วันต่อมา น้องวิ่งมาอวดลูกไฟกลม ๆ",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": [
+    "g5"
+   ]
+  },
+  {
+   "shot": 72,
+   "id": "s8g",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 117.75,
+   "end": 119.4,
+   "duration": 1.65,
+   "framing": "มุมต่ำ เห็นพระอาทิตย์",
+   "camera": "ขยับช้า ๆ",
+   "action": "พระอาทิตย์กะพริบแล้วดับเหมือนหลอดไฟ",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": [
+    "g6"
+   ]
+  },
+  {
+   "shot": 73,
+   "id": "s8h",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 119.4,
+   "end": 123.4,
+   "duration": 4.0,
+   "framing": "ครึ่งตัวสองคน ในความมืด",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมค่อย ๆ หันมามองคนดู ไฟถนนทยอยติด",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": [
+    "g7"
+   ]
+  },
+  {
+   "shot": 74,
+   "id": "s8i",
+   "scene": 8,
+   "file": "engine/episodes/gravity_gone/s8.js",
+   "start": 123.4,
+   "end": 125.4,
+   "duration": 2.0,
+   "framing": "ใกล้ขึ้น",
+   "camera": "โคจรเข้า",
+   "action": "โอมชี้มาที่คนดู น้องหัวเราะ",
+   "light": "ทองอุ่น → เช้าสดใส → มืดฉับพลัน เหลือแสงลูกไฟกับดาว",
+   "narration": [
+    "g8"
+   ]
+  }
+ ]
+}

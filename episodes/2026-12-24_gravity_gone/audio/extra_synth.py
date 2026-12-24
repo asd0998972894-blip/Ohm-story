@@ -52,9 +52,9 @@ def heart(big=1.0, dur=0.75, warm=0.6):
     return S.norm(S.soft_clip((y + warm * w).astype(np.float32), 1.4 + 0.5 * big), 0.92) * env(len(t), 0.002, 0.12)
 
 
-def power_down(dur=0.95):
+def power_down(dur=1.5):
     """The sun switches off like a big lamp: clunk, then the hum sinks away."""
-    t = T(dur); f = 40 + 560 * np.exp(-t / 0.17); hum = np.sin(TAU * np.cumsum(f) / SR) * np.exp(-t / 0.30) + 0.35 * S.lowpass(Y.blsaw(f * 0.5, dur), 900) * np.exp(-t / 0.24)
+    t = T(dur); f = 44 + 560 * np.exp(-t / 0.36); hum = (np.sin(TAU * np.cumsum(f) / SR) + 0.35 * S.lowpass(Y.blsaw(f * 0.5, dur), 900)) * np.exp(-t / 0.60) * np.clip(t / 0.03, 0, 1)
     out = np.zeros(len(t), np.float32); S.place(out, hum.astype(np.float32), 0.0, 0.75); S.place(out, Y.clunk(1.25, 0.5), 0.0, 0.8); S.place(out, S.bandpass(S.noise(0.05), 2600, 1.0) * S.env_exp(int(0.05 * SR), 0.008), 0, 0.5)
     return S.norm(out, 0.9) * env(len(t), 0.001, 0.25)
 
