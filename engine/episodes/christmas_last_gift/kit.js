@@ -71,3 +71,6 @@ export function carryGift(A, gift, { x = 1.02, up = 0.05, d = 1.42, yaw = 0.28, 
 // bell clipped to Ohm's chest strap (always the same place, so it reads as "his" bell)
 export function wearBell(A, bell, { swing = 0 } = {}) { const J = A.joints; J.torso.updateWorldMatrix(true, false); const p = V(-0.60, 1.10, 0.68).applyMatrix4(J.torso.matrixWorld), q = new THREE.Quaternion(); J.torso.getWorldQuaternion(q); bell.root.position.copy(p); bell.root.quaternion.copy(q); bell.ring(swing, -swing * 1.5); }
 export { createBell, createGift, createFawn, createSanta, rng };
+
+// integral of a smooth switch-on between a and b (used to move the air when the wind changes, without jumps)
+export const area = (t, a, b) => { const u = clamp01((t - a) / (b - a)); return (b - a) * (u * u * u - u * u * u * u / 2) + Math.max(0, t - b); };

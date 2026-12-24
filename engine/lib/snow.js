@@ -84,7 +84,7 @@ export function snowfall(scene, { count = 2600, box = [64, 40, 64], size = 0.16,
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: U,
     vertexShader: `attribute vec4 aA, aB; uniform float t, size, streak, amt, nearK; uniform vec3 box, off, vel, cam; uniform vec4 gold; varying vec2 vQ; varying float vA, vG;
       void main(){ vQ = position.xy; vec3 p = aA.xyz * box + off * aB.z; p += vec3(sin(t * 0.9 + aB.y), 0.0, cos(t * 0.7 + aB.y * 1.7)) * 0.55; p = mod(p - cam + box * 0.5, box) - box * 0.5; vec3 wp = cam + p;
-        vec4 mv = viewMatrix * vec4(wp, 1.0); float d = -mv.z; vec2 dir = (viewMatrix * vec4(vel, 0.0)).xy; float L = length(dir); dir = L > 0.001 ? dir / L : vec2(0.0, 1.0); vec2 nrm = vec2(-dir.y, dir.x); float s = size * aB.x;
+        vec4 mv = viewMatrix * vec4(wp, 1.0); float d = -mv.z; vec2 dir = (viewMatrix * vec4(vel, 0.0)).xy; float L = length(dir); dir = L > 0.001 ? dir / L : vec2(0.0, 1.0); vec2 nrm = vec2(dir.y, -dir.x); float s = size * aB.x;
         mv.xy += nrm * position.x * s + dir * position.y * (s + streak * L * 0.022 * (0.5 + aB.w)); gl_Position = projectionMatrix * mv; vec3 e = abs(p) / (box * 0.5); float edge = 1.0 - smoothstep(0.8, 1.0, max(e.x, max(e.y, e.z)));
         vA = edge * smoothstep(nearK * 0.6, nearK * 1.6, d) * step(aA.w, amt); vG = gold.w * (1.0 - smoothstep(gold.w - 5.0, gold.w, distance(wp, gold.xyz))) / max(gold.w, 0.001); if (vA <= 0.0) gl_Position = vec4(2.0, 2.0, 2.0, 1.0); }`,
     fragmentShader: `uniform vec3 col, goldC; uniform float op; varying vec2 vQ; varying float vA, vG; void main(){ float d = length(vQ); if (d > 1.0) discard; float k = smoothstep(1.0, 0.25, d); gl_FragColor = vec4(mix(col, goldC, clamp(vG, 0.0, 1.0)), k * vA * op); }` });
