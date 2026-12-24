@@ -428,3 +428,41 @@ def fanfare():
     place(out, brass([60, 64, 67, 72], 1.6), 0.42, 0.9)
     place(out, impact(1.0, 0.4), 0.42, 0.5)
     return norm(reverb(out, 1.3, 0.25)[: int(2.6 * SR)], 0.9)
+
+
+def ice_hit(dur=1.2, seed=11):
+    """Ice: a short frosty crack followed by glassy high tinkles."""
+    r = np.random.default_rng(seed); out = np.zeros(int(dur * SR), dtype=np.float32)
+    for i in range(4):
+        place(out, highpass(noise(0.05), 2500) * env_exp(int(0.05 * SR), 0.008), i * 0.035, 0.9 - 0.15 * i)
+    for _ in range(26):
+        f = 2200 + r.random() * 4200; d = 0.12 + r.random() * 0.25
+        place(out, (sine(f, d) + 0.4 * sine(f * 1.51, d)) * env_exp(int(d * SR), d / 5), 0.02 + (r.random() ** 1.8) * dur * 0.6, 0.12 + 0.2 * r.random())
+    return norm(reverb(out, 0.9, 0.25)[: len(out)], 0.75)
+
+
+def ice_shatter(dur=1.6):
+    """A big block of ice bursting: low crack + a shower of glass."""
+    out = np.zeros(int(dur * SR), dtype=np.float32)
+    place(out, impact(0.9, 0.6), 0, 0.7)
+    for i, g in enumerate((0.9, 0.7, 0.5)):
+        place(out, ice_hit(1.1, 20 + i), 0.02 + i * 0.13, g)
+    return norm(out, 0.85)
+
+
+def flame_sword(dur=0.9):
+    """Sword swing: metal 'shing', fast whoosh and a burst of fire."""
+    out = np.zeros(int(dur * SR), dtype=np.float32)
+    for f, a in ((2350, 0.35), (3520, 0.25), (5170, 0.15)):
+        place(out, sine(f, 0.5) * env_exp(int(0.5 * SR), 0.09), 0.0, a)
+    place(out, whoosh(0.3, 700, 5000, 1.2), 0.0, 0.8); place(out, roar(dur - 0.1), 0.1, 0.65)
+    return norm(out, 0.85)
+
+
+def bear_roar(dur=1.1):
+    """Bear: deep rough growl that opens up, like a mouth."""
+    tt = t_(dur); f = 95 + 45 * np.sin(np.pi * np.clip(tt / dur, 0, 1)) + 6 * np.sin(2 * np.pi * 9 * tt)
+    x = (saw(f, dur) + 0.6 * saw(f * 0.5, dur)) * (0.65 + 0.35 * np.sin(2 * np.pi * 27 * tt))
+    x = x + bandpass(noise(dur), 500, 0.8) * 0.6
+    x = bandpass(x, 420, 0.7) + lowpass(x, 260) * 0.7
+    return norm(reverb(soft_clip(x * adsr(len(x), 0.08, 0.1, 0.9, 0.3), 2.2), 1.1, 0.2)[: len(x)], 0.85)
