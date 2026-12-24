@@ -22,6 +22,7 @@
  *     add/set  change numbers of the pose, e.g. add: { h: -20, a: 5 }, set: { R: [90, 1] }       sw  swap the arms
  *     hit      { by: 'hL', to: 'RAVEN.H', dx, dy }   the whole body is moved so that this joint touches that joint of the other one
  *     R, L     '@BLUE.hR' (hand on that point) · { block: 'BLUE.hR', at: 0.5 } (forearm meets that point)
+ *     near     { to: 'RAVEN', gap, u, back, max }   origin that far in front of him (u = only that part of the way, back = at most that far backwards)     face: 'RAVEN'  looks at him
  *     pin      { j: 'aR', to: 'RAVEN.hR', dx, dy }   the whole body hangs on that point (carried, thrown)
  *     slide    feet drag over the floor instead of stepping
  *  a.lash(d, i, { to, up, n })   rope i of the fighter shoots out, reaches `to` at drawing d and comes back after n drawings
@@ -36,7 +37,7 @@
   const pw = (u, k) => 1 - Math.pow(1 - u, k), sm = (u) => u * u * (3 - 2 * u);
   // body: lengths of the approved characters, only the lines are thicker (as in the owner's reference clip)
   const B = { HR: 64, NECK: 12, T1: 96, T2: 92, UA: 116, FA: 112, TH: 150, SH: 148, AH: 27, LW: 54, TW: 58, HAND: 24 };
-  const Q = (G.Flat = { W, H, FPS, TAU, RAD, B, clamp, lerp, h, hs, noise1, wrap, pw, sm, CAST: {}, POSES: {}, PLACES: {}, scenes: [] });
+  const Q = (G.Flat = { W, H, FPS, TAU, RAD, B, clamp, lerp, h, hs, noise1, wrap, pw, sm, CAST: {}, POSES: {}, PLACES: {}, scenes: [], hidden: [] });
   Q.pose = (name, hh, a, c, n, R, L, r, l, hx = 0) => { Q.POSES[name] = { h: hh, a, c, n, R, L, r, l, hx }; };
 
   // ------------------------------------------------------------------ two-bone limbs. All angles in degrees, 0 = down, 90 = forward
@@ -107,8 +108,8 @@
   // first pass: where the body is (needs the others only through `hit`)
   function solveBody(A, i) {
     const k = A.keys[i], prev = A.keys[i - 1], p = k.p, s = A.s, near = (id) => { const K = A.sc.actors[id].keys; let j = 0; while (j < K.length - 1 && K[j + 1].d <= k.d && K[j + 1].st) j++; return K[j]; };      // where somebody else is just now (his last solved key)
-    k.f = k.o.f !== undefined ? k.o.f : prev ? prev.f : A.f0; if (k.o.face) { const T = near(k.o.face), dx = (T.st ? T.x : A.sc.actors[k.o.face].keys[0].x || 0) - (prev ? prev.x : k.x || 0); if (Math.abs(dx) > 30) k.f = dx > 0 ? 1 : -1; } const f = k.f;
-    if (k.o.near) { const T = near(k.o.near.to); k.x = T.x - f * k.o.near.gap; }
+    k.f = k.o.f !== undefined ? k.o.f : prev ? prev.f : A.f0; if (k.o.face) { const T = near(k.o.face), dx = (T.st ? T.x : A.sc.actors[k.o.face].keys[0].x || 0) - (prev ? prev.x : k.x || 0); if (Math.abs(dx) > 30) k.f = dx > 0 ? 1 : -1; } if (k.o.turn) k.f = -(prev ? prev.f : A.f0); const f0 = k.f; if (k.o.away) k.f = -k.f; const f = k.f;
+    if (k.o.near) { const N = k.o.near, T = near(N.to), px = prev ? prev.x : k.x || 0; let x = (T.st ? T.x : px) - f0 * N.gap; if (N.apart && (x - px) * f0 > 0) x = px; if (N.back !== undefined && (x - px) * f0 < -N.back) x = px - f0 * N.back; if (N.max && Math.abs(x - px) > N.max) x = px + Math.sign(x - px) * N.max; k.x = px + (x - px) * (N.u === undefined ? 1 : N.u) + f0 * (k.o.m || 0); }
     if (k.x === null) k.x = prev ? prev.x + f * k.m : 0;
     k.rotW = k.rot === undefined ? (prev ? Math.round(prev.rotW / 360) * 360 : 0) : (prev ? Math.round((prev.rotW - (prev.rot || 0) * prev.f) / 360) * 360 : 0) + f * k.rot;
     place(A, k, prev);
@@ -232,8 +233,8 @@
       let sx = 0, vx = 0, sy = 0, vy = 0; A.sway = F.map((J, d) => { const p = F[Math.max(0, d - 1)], ax = clamp((p.H[0] - J.H[0]) / 60, -2, 2), ay = clamp((p.H[1] - J.H[1]) / 60, -2, 2); vx = vx * 0.55 + (ax - sx) * 0.5; sx += vx; vy = vy * 0.55 + (ay - sy) * 0.5; sy += vy; return [sx, sy]; });
       A.ropes = (A.ch.ropes || []).map((R) => simRope(A, R, F)); A.turn = A.o.awake === undefined ? -1 : sc.real(A.o.awake); A.shedD = A.o.shed === undefined ? -1 : sc.real(A.o.shed); }
     for (const id in sc.actors) lashRopes(sc.actors[id], sc);
-    for (const e of sc.events) { e.r = sc.real(e.d); if (e.at && typeof e.at === 'string') { const [id, jn] = e.at.split('.'); e.p = sc.actors[id].jt(e.d, jn).slice(); } else if (e.at) e.p = e.at.slice(); if (e.p) { e.p[0] += e.dx || 0; e.p[1] += e.dy || 0; if (e.y !== undefined) e.p[1] = e.y; } }
-    sc.events.sort((a, b) => a.d - b.d); bakeCam(sc); Q.scenes.push(sc); let t = 0; for (const q of Q.scenes) { q.d0 = t; t += q.len; } Q.LEN = t; return sc;
+    for (const e of sc.events) { e.r = sc.real(e.d); if (e.at && typeof e.at === 'string') { const [id, jn] = e.at.split('.'); e.p = sc.actors[id].jt(e.d, jn).slice(); } else if (e.at) e.p = e.at.slice(); if (e.p) { e.p[0] += e.dx || 0; e.p[1] += e.dy || 0; if (e.y !== undefined) e.p[1] = e.y; } if (e.dirOf && sc.actors[e.dirOf].state(e.d).f < 0) e.dir = 180 - (e.dir || 0); }
+    sc.events.sort((a, b) => a.d - b.d); bakeCam(sc); (sc.hidden ? Q.hidden : Q.scenes).push(sc); let t = 0; for (const q of Q.scenes) { const a = q.from || 0, z = q.to || q.len; q.d0 = t - a; q.g0 = t; q.g1 = t + z - a; t = q.g1; } Q.LEN = t; return sc;
   };
 
   // ------------------------------------------------------------------ camera: follows the fighters like a hand-held dolly, one take
@@ -241,7 +242,7 @@
   function bakeCam(sc) {
     const C = sc.cams.sort((a, b) => a.d - b.d); let x = null, y = 0, z = 0, r = 0, fl = 0.77, vx = 0; const out = [];
     for (let d = 0; d < sc.len; d++) {
-      const t = sc.warp[d]; let i = 0; while (i < C.length - 1 && C[i + 1].d <= t) i++; const c = C[i] || {}; if (c.path) { const p = c.path(t); x = p.x; z = p.z; fl = p.fl; r = p.r || 0; vx = 0; out.push({ x, y: -(fl - 0.5) * H / z, z, r: r + 0.0022 * noise1(d / 34, 4), fl }); continue; } const on = c.on || Object.keys(sc.actors); let a = 1e9, b = -1e9, top = 0, wx = 0, wn = 0;
+      const t = sc.warp[d]; let i = 0; while (i < C.length - 1 && C[i + 1].d <= t) i++; const c = C[i] || {}; if (c.path) { if (!c.p0) c.p0 = { x: x || 0, z: z || 0.6, fl, r }; const p = c.path(t, c.p0); x = p.x; z = p.z; fl = p.fl; r = p.r || 0; vx = 0; out.push({ x, y: -(fl - 0.5) * H / z, z, r: r + 0.0022 * noise1(d / 34, 4), fl }); continue; } const on = c.on || Object.keys(sc.actors); let a = 1e9, b = -1e9, top = 0, wx = 0, wn = 0;
       for (const id of on) { const J = sc.J[id][d], w = (c.w && c.w[id]) || 1; a = Math.min(a, J.C[0]); b = Math.max(b, J.C[0]); top = Math.min(top, J.H[1]); wx += J.C[0] * w; wn += w; }
       let tz = c.z || 0.68; const need = b - a + 620; if (c.fit !== 0 && c.x === undefined) tz = Math.min(tz, W / need); const tx = c.x !== undefined ? c.x : wx / wn + (c.dx || 0), tfl = c.fl === undefined ? clamp(0.77 + (tz - 0.68) * 0.25, 0.7, 0.84) : c.fl;
       const k = c.k || 0.14, kz = c.kz || 0.09; if (x === null || (c.cut && Math.abs(c.d - t) < 0.5)) { x = tx; z = tz; r = c.r || 0; fl = tfl; vx = 0; } else { vx = vx * 0.55 + (tx - x) * k * 0.45; x += vx; z += (tz - z) * kz; r += ((c.r || 0) - r) * 0.08; fl += (tfl - fl) * 0.08; }
@@ -266,18 +267,18 @@
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none';
     const P = Q.PLACES[sc.place]; D.box = Object.values(sc.actors).map((A) => (t >= A.show[0] && t < A.show[1] && !A.o.q ? A.F[d] : null)); P.back(D, sc.look || {}); Q.fx.under(D);
     const order = (typeof sc.order === 'function' ? sc.order(t) : sc.order) || Object.keys(sc.actors);
-    for (const id of order) { const A = sc.actors[id]; if (typeof id === 'function') { setCam(c, cam); id(D); continue; } if (!A || t < A.show[0] || t >= A.show[1]) continue; const m = A.o.q ? deep(cam, A.o.q) : cam, ti = A.o.tint && A.o.tint(t);
+    for (const id of order) { const A = sc.actors[id]; if (typeof id === 'function') { setCam(c, cam); id(D); continue; } if (!A || t < A.show[0] || t >= A.show[1]) continue; const m = A.o.q ? deep(cam, A.o.q) : cam, ti = A.o.tint && A.o.tint(t), cl = A.o.clip && A.o.clip(t); if (cl) { c.save(); setCam(c, m); c.beginPath(); c.rect(cl[0] > 0 ? -1e5 : cl[1], -1e5, cl[0] > 0 ? 1e5 + cl[1] : 2e5, 2e5); c.clip(); }
       if (ti && ti[1] > 0.01) { const k = tinted; k.setTransform(1, 0, 0, 1, 0, 0); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over'; k.clearRect(0, 0, W, H); setCam(k, m); Q.drawActor(Object.assign({}, D, { c: k, cam: m }), A); k.setTransform(1, 0, 0, 1, 0, 0); k.globalCompositeOperation = 'source-atop'; k.globalAlpha = Math.min(1, ti[1]); k.fillStyle = ti[0]; k.fillRect(0, 0, W, H); k.globalAlpha = 1; k.globalCompositeOperation = 'source-over'; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(k.canvas, 0, 0); }
-      else { setCam(c, m); Q.drawActor(m === cam ? D : Object.assign({}, D, { cam: m }), A); } }
+      else { setCam(c, m); Q.drawActor(m === cam ? D : Object.assign({}, D, { cam: m }), A); } if (cl) c.restore(); }
     setCam(c, cam); Q.fx.over(D); c.setTransform(1, 0, 0, 1, 0, 0); P.front(D, sc.look || {}); Q.fx.screen(D); if (sc.over) sc.over(D);
-    if (sc.fade && !inner) { const [a = 0, b = 0, col = '#000000'] = sc.fade, k = Math.max(a ? 1 - (d + 0.5) / a : 0, b ? 1 - (sc.len - d - 0.5) / b : 0); if (k > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = Math.min(1, k); c.fillStyle = col; c.fillRect(0, 0, W, H); } }
+    if (sc.fade && !inner) { const [a = 0, b = 0, col = '#000000'] = sc.fade, d1 = d - (sc.from || 0), n1 = (sc.to || sc.len) - (sc.from || 0), k = Math.max(a ? 1 - (d1 + 0.5) / a : 0, b ? 1 - (n1 - d1 - 0.5) / b : 0); if (k > 0) { c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = Math.min(1, k); c.fillStyle = col; c.fillRect(0, 0, W, H); } }
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; return D;
   };
-  Q.sceneAt = (g) => { g = clamp(Math.floor(g + 1e-6), 0, Q.LEN - 1); let sc = Q.scenes[0]; for (const s of Q.scenes) if (s.d0 <= g) sc = s; return [sc, g - sc.d0]; };
+  Q.sceneAt = (g) => { g = clamp(Math.floor(g + 1e-6), 0, Q.LEN - 1); let sc = Q.scenes[0]; for (const s of Q.scenes) if (s.g0 <= g) sc = s; return [sc, g - sc.d0]; };
   Q.render = (g) => { const [sc, d] = Q.sceneAt(g); return Q.paint(main, sc, d); };      // g = drawing number in the whole episode
   // everything that makes a sound, in seconds: contacts, steps, slides, and the air in front of every blow. pan -1 .. 1 = where on the screen
   Q.events = () => { const o = []; for (const s of Q.scenes) { if (!s.puffs) Q.fxPrep(s);
-      const put = (r, x, q) => { const c = s.C[clamp(Math.round(r), 0, s.len - 1)]; o.push(Object.assign({ t: +((s.d0 + r) / FPS).toFixed(4), pan: +clamp((x - c.x) * c.z / (W / 2), -1.6, 1.6).toFixed(2) }, q)); };
+      const put = (r, x, q) => { if (r < (s.from || 0) || r >= (s.to || s.len)) return; const c = s.C[clamp(Math.round(r), 0, s.len - 1)]; o.push(Object.assign({ t: +((s.d0 + r) / FPS).toFixed(4), pan: +clamp((x - c.x) * c.z / (W / 2), -1.6, 1.6).toFixed(2) }, q)); };
       for (const e of s.events) if (e.sfx) put(e.r, e.p ? e.p[0] : s.C[e.r].x, { sfx: e.sfx, p: e.pow || 1, n: e.n });
       for (const a of s.auto) put(a.d, a.x, { sfx: a.type, p: +a.p.toFixed(2), n: a.n, id: a.id });
       for (const id in s.actors) { const A = s.actors[id]; for (const k of A.keys) if ((k.e === 'x' || k.e === 'xk') && k.d >= A.show[0] && k.d < A.show[1]) { const j = k.e === 'xk' ? 'a' : 'h', v = Math.max(...['R', 'L'].map((q) => { const m = A.jt(k.d, j + q), n = A.jt(k.d - 1, j + q); return Math.hypot(m[0] - n[0], m[1] - n[1]); })); put(s.real(k.d), k.st.X, { sfx: 'strike', p: +clamp(v / 260, 0.4, 1.5).toFixed(2), kick: k.e === 'xk' ? 1 : 0, id }); } }

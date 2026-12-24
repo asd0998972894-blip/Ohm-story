@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>STICKMAN ANIME BATTLE EP.3 — THE FIRST INVASION</title><style>body{margin:0;background:#111}canvas{display:block;max-width:100%}</style></head><body><canvas></canvas>
+<script>
+// ?s=3,4 loads only these scenes (for quick checks)
+const F = '../../formats/stickman_battle/flat/', only = new URLSearchParams(location.search).get('s'), L = (only ? only.split(',') : [1, 2, 3, 4, 5, 6, 7, 8]).map((n) => `scenes/s${n}.js`);
+for (const f of ['core', 'poses', 'cast', 'heroes', 'foes', 'fx', 'places', 'city', 'worlds', 'powers', 'moves'].map((n) => F + n + '.js').concat(L)) document.write(`<script src="${f}"><\/script>`);
+</script>
+<script>
+Flat.init(document.querySelector('canvas'));
+// open the file in a browser to play it: Space = stop / go, arrows = one drawing
+if (location.protocol === 'file:' && !navigator.webdriver) { let d = 0, on = true, t0 = performance.now(); onkeydown = (e) => { if (e.key === ' ') on = !on; if (e.key === 'ArrowRight') { on = false; Flat.render(++d); } if (e.key === 'ArrowLeft') { on = false; Flat.render(--d); } t0 = performance.now() - d / Flat.FPS * 1000; }; (function f() { if (on) { d = Math.floor((performance.now() - t0) / 1000 * Flat.FPS) % Flat.LEN; Flat.render(d); } requestAnimationFrame(f); })(); }
+</script></body></html>
