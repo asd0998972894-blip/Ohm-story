@@ -7,9 +7,10 @@
 | เพลงทั้งเรื่อง (เปลี่ยนอารมณ์ตามฉาก มีทำนอง "เพื่อน" ของตอนนี้เอง) | `audio/music.wav` (สร้างใหม่ได้) | **แต่งและสังเคราะห์เองด้วยโค้ด** `audio/build_audio.py` + `audio/xmas_synth.py` + เครื่องดนตรีของตอนก่อน (`story_synth.py`) + `ohm_synth.py` ของช่อง (numpy ล้วน ไม่มี sample ไม่มีโมเดล AI) ไม่ได้ใช้ทำนองเพลงคริสต์มาสที่มีอยู่แล้ว | ✅ เป็นของช่องเอง |
 | เสียงเอฟเฟกต์ทั้งหมด (เลื่อนตก หิมะ พายุ กระดิ่ง ลูกกวาง กระดาษ เตาผิง ประตู ฯลฯ) | `audio/sfx_bed.wav` (สร้างใหม่ได้) | สังเคราะห์เองด้วยโค้ดชุดเดียวกัน | ✅ เป็นของช่องเอง |
 | ภาพทั้งหมด: โอม ซานต้า ลูกกวาง เลื่อน หมู่บ้านหิมะ บ้าน ห้อง จดหมาย | `engine/episodes/christmas_last_gift/` และ `engine/lib/` | สร้างเองด้วยโค้ด three.js (ใบอนุญาต MIT) ไม่ใช้ภาพหรือโมเดลจากที่อื่น | ✅ |
+| ปก | `thumbnail/cover.jpg` | ภาพพื้นหลังเรนเดอร์เองจาก `engine/episodes/christmas_last_gift/cover.js` ใส่ข้อความด้วย HTML ฟอนต์ Loma และอีโมจิ Noto Color Emoji (Google) | ✅ อีโมจิใช้ใบอนุญาต OFL |
 | ตัวหนังสือในภาพและซับ | `subs.txt`, `subs.ass`, ป้าย จดหมาย ตู้จดหมาย ข้อความบนฟ้า | ข้อความจากบทของตอนนี้ จับเวลาคำด้วยโค้ดของช่อง (`ohm-subs`) ฟอนต์ Loma (NECTEC) | ✅ ฟอนต์ใช้ใบอนุญาต GPL-2+ with Font exception ใช้ในวิดีโอเชิงพาณิชย์ได้ |
 
 - ไม่ได้ใช้ MusicGen หรือโมเดลสร้างเพลง ภาพ หรือวิดีโอใด ๆ
 - เสียงลูกกวางเป็นเสียงสังเคราะห์ ไม่ใช่เสียงสัตว์หรือคนจริง
 - สร้างเสียงใหม่ทั้งชุด: `python3 episodes/2026-12-24_christmas_last_gift/audio/build_audio.py`
-- เรนเดอร์ภาพใหม่ทั้งเรื่อง: `cd engine/episodes/christmas_last_gift && ./render_parts.sh ../../../episodes/2026-12-24_christmas_last_gift/renders/parts 3` แล้วต่อไฟล์ใน `parts/` ตามลำดับ s1, s2, s3, s4, s4b, s5, s5b, s6 ด้วย FFmpeg (concat) เป็น `renders/edit.mp4` ฝังซับด้วย `ohm_subs.py` เป็น `renders/edit_subs.mp4` แล้ว export ด้วย `ohm_export.py --crf 24`
+- เรนเดอร์ภาพใหม่ทั้งเรื่อง: `cd engine/episodes/christmas_last_gift && ./render_parts.sh ../../../episodes/2026-12-24_christmas_last_gift/renders/parts 3` แล้วต่อไฟล์ใน `parts/` ตามลำดับ s1, s2, s3, s4, s4b, s5, s5b, s6 ด้วย FFmpeg (concat) เป็น `renders/edit.mp4` ฝังซับด้วย `make_subs.py` ของตอนนี้ เป็น `renders/edit_subs.mp4` แล้ว export ด้วย `ohm_export.py --crf 24`

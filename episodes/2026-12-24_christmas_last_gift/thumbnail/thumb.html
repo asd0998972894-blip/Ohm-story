@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover of the Christmas episode (1080x1920). Background: plate.jpg, rendered by engine/episodes/christmas_last_gift/cover.js.
+     All words stay between y = 240 and y = 1680, the part that TikTok shows in the profile grid. Screenshot with: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #0d1030; font-family: "Loma", "Noto Color Emoji", sans-serif; font-weight: bold; }
+  .plate { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; filter: contrast(1.06) saturate(1.1); }
+  .sky { position: absolute; left: 0; top: 0; width: 1080px; height: 640px; background: linear-gradient(rgba(10,10,48,0.75) 0%, rgba(10,10,48,0.5) 55%, rgba(10,10,48,0) 100%); }
+  .foot { position: absolute; left: 0; bottom: 0; width: 1080px; height: 460px; background: linear-gradient(rgba(10,8,40,0) 0%, rgba(10,8,40,0.75) 100%); }
+  .t1, .t2 { position: absolute; left: 0; width: 1080px; text-align: center; paint-order: stroke fill; line-height: 1.15; white-space: nowrap; transform: rotate(-3deg); }
+  .t1 { top: 232px; font-size: 200px; color: #ffe14a; -webkit-text-stroke: 30px #3a0a10; text-shadow: 0 14px 0 #3a0a10, 0 22px 44px rgba(0,0,0,0.6); }
+  .t2 { top: 452px; font-size: 100px; color: #ffffff; -webkit-text-stroke: 22px #14103a; text-shadow: 0 10px 0 #14103a; }
+  .t2 b { color: #ff5a4a; }
+  .hook { position: absolute; left: 540px; top: 1594px; transform: translate(-50%, -50%) rotate(-3deg); font-size: 100px; line-height: 1.2; color: #fff; background: rgba(214,30,42,0.97);
+          border: 9px solid #fff; border-radius: 40px; padding: 0 48px 22px; white-space: nowrap; box-shadow: 0 14px 40px rgba(0,0,0,0.55); }
+</style></head>
+<body>
+  <img class="plate" src="plate.jpg"><div class="sky"></div><div class="foot"></div>
+  <div class="t1">ซานต้าตก!</div>
+  <div class="t2">เหลือของขวัญ<b>ชิ้นเดียว</b></div>
+  <div class="hook">ส่งให้ใคร?! 🎁</div>
+</body></html>
