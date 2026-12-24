@@ -35,10 +35,11 @@
     // one soft cloud of smoke
     C.puff = mk(256, 256); { const g = C.puff.createRadialGradient(128, 128, 10, 128, 128, 126); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.5, 'rgba(255,255,255,0.52)'); g.addColorStop(1, 'rgba(255,255,255,0)'); C.puff.fillStyle = g; C.puff.fillRect(0, 0, 256, 256); }
     C.dark = mk(256, 256); C.dark.drawImage(C.puff.canvas, 0, 0); C.dark.globalCompositeOperation = 'source-in'; C.dark.fillStyle = '#23262f'; C.dark.fillRect(0, 0, 256, 256);
+    C.ash = mk(256, 256); C.ash.drawImage(C.puff.canvas, 0, 0); C.ash.globalCompositeOperation = 'source-in'; C.ash.fillStyle = '#6d5a63'; C.ash.fillRect(0, 0, 256, 256);
     // long soft clouds
     C.cloud = mk(2048, 420); C.cloud.filter = 'blur(26px)'; for (let i = 0; i < 40; i++) { C.cloud.fillStyle = `rgba(255,255,255,${0.1 + 0.16 * h(i, 3)})`; C.cloud.beginPath(); C.cloud.ellipse(200 + 1650 * h(i, 1), 90 + 250 * h(i, 2), 130 + 210 * h(i, 4), 22 + 34 * h(i, 5), 0, 0, TAU); C.cloud.fill(); }
   };
-  Q.puff = (c, x, y, r, al, dark) => { if (al <= 0.004) return; const g = c.globalAlpha; c.globalAlpha = g * Math.min(1, al); c.drawImage((dark ? C.dark : C.puff).canvas, x - r, y - r, r * 2, r * 2); c.globalAlpha = g; };
+  Q.puff = (c, x, y, r, al, dark) => { if (al <= 0.004) return; const g = c.globalAlpha; c.globalAlpha = g * Math.min(1, al); c.drawImage((dark === 2 ? C.ash : dark ? C.dark : C.puff).canvas, x - r, y - r, r * 2, r * 2); c.globalAlpha = g; };
   const skyOf = (L, d) => { const f = (k) => val(L[k], d, 0), m = (i) => mx(mx(mx(['#646b7b', '#a3a9b6'][i], ['#8f98aa', '#d0d5dd'][i], f('day')), ['#48272f', '#9d747b'][i], f('red')), ['#191d2b', '#474e61'][i], f('dusk')); return [m(0), m(1)]; };
   const turn = (c, m) => { c.translate(W / 2, H / 2); c.rotate(m.r); c.translate(-W / 2, -H / 2); };
   const row = (c, m, q, pic, k, fy, w0, h0, al = 1) => { if (al <= 0.01) return; const l = lay(m, q), w = w0 * l.z * k, hh = h0 * l.z * k; c.save(); c.globalAlpha *= al; for (let x = ((l.x(0) % w) + w) % w - w; x < W + 100; x += w) c.drawImage(pic.canvas, x, fy - hh + 2, w, hh); c.restore(); };
