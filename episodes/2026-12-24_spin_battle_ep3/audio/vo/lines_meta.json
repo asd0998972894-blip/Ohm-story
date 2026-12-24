@@ -1,0 +1,170 @@
+{
+ "h1": {
+  "text": "[excited] คนดูขอท้าสู้... จัดให้!",
+  "dur": 2.77,
+  "gen": "DObdYpdU9p1SgqN1yXGS",
+  "credits": 16
+ },
+ "r1b": {
+  "text": "[surprised] เรดได้... ก็อบลิน?",
+  "dur": 2.35,
+  "gen": "k26qTBT0BqgYv3mhErY5",
+  "credits": 15
+ },
+ "r1c": {
+  "text": "[excited] ส่วนอาร์ตฟูล... มนุษย์หมาป่า!",
+  "dur": 2.85,
+  "gen": "hlGD6mc58b8B5O3LuigL",
+  "credits": 19
+ },
+ "r1d": {
+  "text": "เลือดเริ่มสองร้อยเท่ากัน... แล้วปรับตามเผ่า!",
+  "dur": 3.71,
+  "gen": "QPDoGI4SgYCWWp64DE54",
+  "credits": 21
+ },
+ "r2b": {
+  "text": "[excited] เรดได้... น้ำแข็ง!",
+  "dur": 2.27,
+  "gen": "0OcjplrGHJwTbnlcsAdo",
+  "credits": 14
+ },
+ "r2d": {
+  "text": "[nervous] เดี๋ยวนะ... น้ำแข็งชนะน้ำนี่หว่า",
+  "dur": 3.4,
+  "gen": "z6I0Lzc3cTyEpvvLLG9C",
+  "credits": 20
+ },
+ "r3c": {
+  "text": "[shouting] ส่วนอาร์ตฟูล... ดาบเพลิง!",
+  "dur": 2.59,
+  "gen": "bKMsE5NWBfRtnjT1cyE1",
+  "credits": 17
+ },
+ "r3d": {
+  "text": "[mischievously] ไฟละลายน้ำแข็ง... พลิกเลย!",
+  "dur": 2.85,
+  "gen": "XdeupDIhoXAcRO7G7cFH",
+  "credits": 20
+ },
+ "r4c": {
+  "text": "[excited] ส่วนอาร์ตฟูล... หมี!",
+  "dur": 2.43,
+  "gen": "Pjw6JbZvmiwmuc1hfQpS",
+  "credits": 15
+ },
+ "r5b": {
+  "text": "[excited] อาร์ตฟูลได้... กระโดดทุบพื้น!",
+  "dur": 2.77,
+  "gen": "BLn6Aj0b724pUPBaTBPa",
+  "credits": 19
+ },
+ "r5c": {
+  "text": "[excited] เรดยังไม่มีของแรร์... การันตี!",
+  "dur": 2.85,
+  "gen": "tqZ8oVyY7WHijlD9B5FU",
+  "credits": 19
+ },
+ "f1": {
+  "text": "[excited] เรดเร็วกว่า... ได้ตีก่อน!",
+  "dur": 2.51,
+  "gen": "XFuV0XiJrfw3zlRGr5lE",
+  "credits": 17
+ },
+ "f2": {
+  "text": "[laughs] แต่กล้วยฟาด... ได้แค่สี่!",
+  "dur": 3.47,
+  "gen": "8sfmIebd0p8l0KNSiFrS",
+  "credits": 16
+ },
+ "f3": {
+  "text": "[shouting] ดาบเพลิงสวน... สามสิบสาม!",
+  "dur": 2.59,
+  "gen": "Vs35f431UhsUmqudiUUZ",
+  "credits": 17
+ },
+ "f4": {
+  "text": "[nervous] เรดปล่อยน้ำแข็ง... แพ้ทางเต็มๆ!",
+  "dur": 3.87,
+  "gen": "s8ubui1ejlgiiV2aHLyC",
+  "credits": 20
+ },
+ "f5": {
+  "text": "หมากัดซ้ำอีก!",
+  "dur": 1.8,
+  "gen": "CV2Wox4wYVNTgLBglOXq",
+  "credits": 6
+ },
+ "f6": {
+  "text": "[surprised] อาร์ตฟูลยิงน้ำ... ก็อบลินหลบได้!",
+  "dur": 2.85,
+  "gen": "X9oVtKaU6cEWh27Z3eHN",
+  "credits": 21
+ },
+ "f9": {
+  "text": "[excited] ลุกได้ ยิงน้ำอีกที... โดนแล้ว!",
+  "dur": 3.32,
+  "gen": "WNGKCtK3qnBDwpMhCGne",
+  "credits": 19
+ },
+ "f10": {
+  "text": "[shouting] ดาบเพลิงอีกดาบ... สามสิบสี่!",
+  "dur": 2.69,
+  "gen": "78IbSrW90V3UYA76z8VL",
+  "credits": 19
+ },
+ "f13": {
+  "text": "[nervous] โดนไปห้าสิบสอง... เลือดหายวูบ!",
+  "dur": 3.4,
+  "gen": "DBbMJeXvDhaScgiBcotC",
+  "credits": 19
+ },
+ "f14": {
+  "text": "[shouting] อาร์ตฟูลเอาคืน... กระโดดทุบพื้น!",
+  "dur": 3.0,
+  "gen": "xXCeWVFdnLepzs662ex3",
+  "credits": 21
+ },
+ "f16": {
+  "text": "[nervous] เรดเหลือเลือดแค่... เจ็ด!",
+  "dur": 2.93,
+  "gen": "FCwnYDor6VOVH25LLX46",
+  "credits": 17
+ },
+ "f17": {
+  "text": "[dramatically] ดาบเพลิงดาบสุดท้าย... จบเกม!",
+  "dur": 3.08,
+  "gen": "gkkNhYdRDBubTbDo64RY",
+  "credits": 21
+ },
+ "w1": {
+  "text": "[excited] อาร์ตฟูลชนะ!",
+  "dur": 1.57,
+  "gen": "idVbp3o6wgEDNcyoHkg9",
+  "credits": 11
+ },
+ "f11": {
+  "text": "[excited] แล้วหมีก็... ตบเต็มแรง!",
+  "dur": 2.59,
+  "gen": "o1QZCKMJ44OdXdYbyVm1",
+  "credits": 16
+ },
+ "f12": {
+  "text": "[dramatically] เรดเข้าตาจน... ระเบิดพลังน้ำแข็ง!",
+  "dur": 3.47,
+  "gen": "puOdylfjb7ZZ975v7rxf",
+  "credits": 23
+ },
+ "f15": {
+  "text": "[laughs] เรดมึน... เสียเทิร์นเลย!",
+  "dur": 3.4,
+  "gen": "YIbky8GwKzJURRN0sCn4",
+  "credits": 16
+ },
+ "w2": {
+  "text": "[excited] น้ำแพ้น้ำแข็ง... แต่ดาบเพลิงละลายหมด!",
+  "dur": 3.32,
+  "gen": "plV9vVYUE2OXOcDVyoIc",
+  "credits": 23
+ }
+}
