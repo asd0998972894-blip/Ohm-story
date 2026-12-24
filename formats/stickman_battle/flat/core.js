@@ -59,7 +59,8 @@
     for (const q of ['R', 'L']) { const k = J['k' + q], g = -B.LW / 2 * s; if (k[1] > g + 26 * s && J['a' + q][1] < g + 12 * s) { const dy = g - J.P[1], r = B.TH * s; if (Math.abs(dy) < r) J['k' + q] = [J.P[0] + (k[0] >= J.P[0] ? 1 : -1) * Math.sqrt(r * r - dy * dy), g]; } }
     let low = 0; const rd = { P: B.TW / 2, C: B.TW / 2, S: B.TW / 2, H: B.HR, kR: B.LW / 2, kL: B.LW / 2, aR: B.AH, aL: B.AH };
     for (const k in rd) low = Math.max(low, J[k][1] + rd[k] * s);
-    J.sunk = low; if (low > 0) for (const k in J) if (Array.isArray(J[k])) J[k][1] -= low;
+    J.sunk = low; if (low > 0) { const stay = {}; for (const q of ['R', 'L']) if (st['g' + q] && J['a' + q][1] > -B.AH * s - 12) stay[q] = [J['a' + q][0], Math.min(J['a' + q][1], -B.AH * s)]; for (const k in J) if (Array.isArray(J[k])) J[k][1] -= low;      // the body is lifted out of the floor, feet that stand on it stay where they are
+      for (const q in stay) { const w = stay[q], r = ik((w[0] - J.P[0]) * st.f, w[1] - J.P[1], B.TH * s, B.SH * s, -1); J['k' + q] = dn(J.P, st.f * r[0], B.TH * s); J['a' + q] = dn(J['k' + q], st.f * r[1], B.SH * s); if (J['k' + q][1] > -B.LW / 2 * s) { const g = -B.LW / 2 * s, dy = g - J.P[1], t = B.TH * s; if (Math.abs(dy) < t) J['k' + q] = [J.P[0] + (J['k' + q][0] >= J.P[0] ? 1 : -1) * Math.sqrt(t * t - dy * dy), g]; } } }
     const fl = -B.LW / 2 * s; for (const q of ['R', 'L']) { const e = J['e' + q], w = J['h' + q]; if (w[1] <= fl && e[1] <= fl) continue; const x = w[0], y = Math.min(w[1], fl), dx = x - J.A[0], dy = y - J.A[1]; let best = null; for (const sd of [1, -1]) { const r = ik(dx, dy, B.UA * s, B.FA * s, sd), E = dn(J.A, r[0], B.UA * s), O = Math.hypot(E[0] - e[0], E[1] - e[1]) + (E[1] > fl ? 1e4 + E[1] : 0); if (!best || O < best[0]) best = [O, E, dn(E, r[1], B.FA * s)]; } J['e' + q] = best[1]; J['h' + q] = best[2]; }
     for (const q of ['R', 'L']) { const g = st['g' + q], a = J['a' + q], k = J['k' + q], sh = Math.atan2(a[0] - k[0], a[1] - k[1]); const flat = clamp(1 - (-(a[1] + B.AH * s)) / (40 * s), 0, 1) * (g ? 1 : 0.6), ang = st.f * 90, air = sh / RAD + st.f * 62, d = air + wrap(ang - air) * flat; let ox = Math.sin(d * RAD), oy = Math.cos(d * RAD); const lim = (-a[1] - B.AH * s) / (24 * s); if (oy > lim && lim > -1) { oy = clamp(lim, -1, 1); ox = (ox < 0 ? -1 : 1) * Math.sqrt(1 - oy * oy); } J['o' + q] = [ox, oy]; }      // the tip of the foot stays above the floor
     return J;
@@ -110,7 +111,7 @@
     k.rotW = k.rot === undefined ? (prev ? Math.round(prev.rotW / 360) * 360 : 0) : (prev ? Math.round((prev.rotW - (prev.rot || 0) * prev.f) / 360) * 360 : 0) + f * k.rot;
     place(A, k, prev);
     if (k.o.hit) { const q = Object.assign({}, k.o.hit), [id, jn] = q.to.split('.'), T = A.sc.actors[id]; need(T, k, A); if ('ak'.includes(q.by[0])) q.by = q.by[0] + (k.foot.R.g && !k.foot.L.g ? 'L' : k.foot.L.g && !k.foot.R.g ? 'R' : q.by[1]); k.by = q.by; const tg = T.jt(k.d, jn), me = joints(k.st, s)[q.by]; if (!tg) throw new Error('no joint ' + q.to); const gap = (q.gap === undefined ? (jn === 'H' ? B.HR * T.s : B.TW / 2 * T.s) + (q.by[0] === 'a' ? 26 : 24) * s * 0.7 : q.gap); const want = [tg[0] - f * gap + (q.dx || 0) * f, tg[1] + (q.dy || 0)];
-      k.x += want[0] - me[0]; place(A, k, prev, { by: q.by, y: want[1], x: want[0] }); k.aim = want; k.hitAt = [tg[0] - f * gap * 0.75, tg[1] + (q.dy || 0)]; }
+      k.x += want[0] - me[0]; place(A, k, prev, { by: q.by, y: want[1], x: want[0] }); for (let n = 0; n < 5 && 'ah'.includes(q.by[0]); n++) { const e = want[0] - joints(k.st, s)[q.by][0]; if (Math.abs(e) < 3) break; k.x += e; k.swap = undefined; place(A, k, prev, { by: q.by, y: want[1], x: want[0] }); } k.aim = want; k.hitAt = [tg[0] - f * gap * 0.75, tg[1] + (q.dy || 0)]; }
     if (k.o.pin) { const q = k.o.pin, [id, jn] = q.to.split('.'); need(A.sc.actors[id], k, A); const tg = A.sc.actors[id].jt(k.d, jn), me = joints(k.st, s)[q.j]; k.x += tg[0] + (q.dx || 0) - me[0]; k.y -= tg[1] + (q.dy || 0) - me[1]; place(A, k, prev); }
   }
   const need = (T, k, A) => { const K = T.keys; let i = 0; while (i < K.length - 1 && K[i + 1].d <= k.d) i++; if (!K[i].st || (K[i].d < k.d && K[i + 1] && !K[i + 1].st)) throw new Error(`${T.id} needs a key at ${k.d} (base ${A.sc.base}): ${A.id} touches there (${k.name})`); };
@@ -158,16 +159,18 @@
     const K = this.keys; let i = 0; while (i < K.length - 1 && K[i + 1].d <= d) i++; const a = K[i], b = K[i + 1]; if (!b || d <= a.d) return a.st; if (b.e === 'cut') return a.st;
     const u = (d - a.d) / (b.d - a.d), E = EASE[b.e] || EASE.k, A = a.st, C = b.st, o = {}, via = b.o.via || {}, s = this.s, ye = YE[b.e] || E[0];
     o.f = u < (b.o.turnAt || 0.5) ? A.f : C.f; o.rot = lerp(A.rot, C.rot, b.o.rotE ? EASE[b.o.rotE][0](u) : (b.e === 'u' || b.e === 'n' || b.e === 'l' ? u : E[1](u)));
-    o.X = lerp(A.X, C.X, E[0](u)); o.Y = lerp(A.Y, C.Y, ye(u)) - (b.o.arc ? 4 * b.o.arc * u * (1 - u) : 0);
-    for (const [q, j] of [['a1', 1], ['a2', 1], ['a3', 2]]) o[q] = A[q] + (C[q] - A[q]) * E[j](u);
+    const br = breath(a, b, u); o.X = lerp(A.X, C.X, E[0](u)); o.Y = lerp(A.Y, C.Y, ye(u)) - (b.o.arc ? 4 * b.o.arc * u * (1 - u) : 0) - br * 9 * s;
+    for (const [q, j, w] of [['a1', 1, -0.8], ['a2', 1, -3], ['a3', 2, 1.5]]) o[q] = A[q] + (C[q] - A[q]) * E[j](u) + o.f * w * br;
     for (const q of ['R', 'L']) {
-      o['u' + q] = A['u' + q] + turnTo(A['u' + q], C['u' + q], via[q]) * E[3](u); o['v' + q] = lerp(A['v' + q], C['v' + q], E[4](u));
+      o['u' + q] = A['u' + q] + turnTo(A['u' + q], C['u' + q], via[q]) * E[3](u); o['v' + q] = lerp(A['v' + q], C['v' + q], E[4](u)) + o.f * 5 * br; o['u' + q] += o.f * (q === 'R' ? -4 : -2.5) * br;
       const fa = a.foot[q], fb = b.foot[q], g = A['g' + q] && C['g' + q]; o['g' + q] = g || (u < 0.5 ? A['g' + q] : C['g' + q]);
-      if (g && !o.rot) { const su = E[5](u), D = Math.abs(fb.x - fa.x), x = lerp(fa.x, fb.x, su), lift = b.o.slide || D < 2 ? 0 : Math.sin(Math.PI * su) * Math.min(70 * s, 12 + D * 0.3), r = ik((x - o.X) * o.f, fa.y - lift - o.Y, B.TH * s, B.SH * s, -1); o['t' + q] = o.f * r[0]; o['w' + q] = wrap(o.f * (r[1] - r[0])); o['m' + q] = D > 2 && !b.o.slide; }
+      if (g && Math.abs(wrap(o.rot)) < 0.5) { const su = E[5](u), D = Math.abs(fb.x - fa.x), x = lerp(fa.x, fb.x, su), lift = b.o.slide || D < 2 ? 0 : Math.sin(Math.PI * su) * Math.min(70 * s, 12 + D * 0.3), r = ik((x - o.X) * o.f, fa.y - lift - o.Y, B.TH * s, B.SH * s, -1); o['t' + q] = o.f * r[0]; o['w' + q] = wrap(o.f * (r[1] - r[0])); o['m' + q] = D > 2 && !b.o.slide; }
       else { o['t' + q] = A['t' + q] + turnTo(A['t' + q], C['t' + q], via['l' + q]) * E[5](u); o['w' + q] = lerp(A['w' + q], C['w' + q], E[6](u)); }
     }
     return o;
   };
+  // breathing: every slow movement on the feet (9 drawings or more) carries one breath. Nothing at the keys themselves
+  const breath = (a, b, u) => (b && b.d - a.d >= 9 && !'unlcut'.includes(b.e) && a.y < 30 && b.y < 30 ? Math.pow(Math.sin(Math.PI * u), 2) * clamp((b.d - a.d - 5) / 14, 0, 1) : 0);
   // one joint at a time. 'aK' / 'kK' = foot / knee of the leg that is in the air (the kicking leg), 'bR' / 'tR' = middle / tip of the blade on that arm
   Actor.prototype.jt = function (d, n) { const J = this.at(d); if (n[0] === 'b' || n[0] === 't') return this.ch.tipOf(J, n[1], n[0] === 't' ? 1 : 0.5); if (n[1] !== 'K') return J[n]; const K = this.keys; let i = 0; while (i < K.length - 1 && K[i + 1].d <= d + 1e-6) i++; const one = (k) => k && k.foot && k.foot.R.g !== k.foot.L.g, k = one(K[i]) ? K[i] : one(K[i + 1]) ? K[i + 1] : K[i]; return J[n[0] + (k.foot.R.g && !k.foot.L.g ? 'L' : 'R')]; };
   Actor.prototype.seg = function (t) { const K = this.keys; let i = 0; while (i < K.length - 1 && K[i].d < t - 1e-6) i++; return K[i]; };
@@ -252,9 +255,9 @@
   Q.setCam = setCam; Q.toScreen = (m, x, y) => { const co = Math.cos(m.r) * m.z, si = Math.sin(m.r) * m.z, dx = x - m.x, dy = y - m.y; return [W / 2 + co * dx - si * dy, H / 2 + si * dx + co * dy]; };
 
   // ------------------------------------------------------------------ frame
-  let main, layer, acc; Q.init = (cv) => { cv.width = W; cv.height = H; main = cv.getContext('2d', { alpha: false }); const mk = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; return k.getContext('2d'); }; layer = mk(); acc = mk(); for (const k in Q.PLACES) if (Q.PLACES[k].build) Q.PLACES[k].build(); };
+  let main, layer, mid, acc; Q.init = (cv) => { cv.width = W; cv.height = H; main = cv.getContext('2d', { alpha: false }); const mk = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; return k.getContext('2d'); }; layer = mk(); mid = mk(); acc = mk(); for (const k in Q.PLACES) if (Q.PLACES[k].build) Q.PLACES[k].build(); };
   Q.render = (g) => { // g = drawing number in the whole episode
-    g = clamp(Math.floor(g + 1e-6), 0, Q.LEN - 1); let sc = Q.scenes[0]; for (const s of Q.scenes) if (s.d0 <= g) sc = s; const d = g - sc.d0, cam = sc.C[d], t = sc.warp[d], c = main, D = { c, sc, d, t, cam, layer, acc };
+    g = clamp(Math.floor(g + 1e-6), 0, Q.LEN - 1); let sc = Q.scenes[0]; for (const s of Q.scenes) if (s.d0 <= g) sc = s; const d = g - sc.d0, cam = sc.C[d], t = sc.warp[d], c = main, D = { c, sc, d, t, cam, layer, mid, acc };
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.filter = 'none';
     const P = Q.PLACES[sc.place]; D.box = Object.values(sc.J).map((F) => F[d]); P.back(D, sc.look || {}); Q.fx.under(D);
     const order = (typeof sc.order === 'function' ? sc.order(t) : sc.order) || Object.keys(sc.actors);

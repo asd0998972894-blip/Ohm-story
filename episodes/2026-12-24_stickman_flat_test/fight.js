@@ -4,7 +4,7 @@
   'use strict';
   const BC = '#2f7df0', GC = '#27b84a', RC = '#d02a38';
   Flat.scene({
-    id: 'test', len: 604, place: 'colonnade', order: ['GREEN', 'RAVEN', 'BLUE'],
+    id: 'test', len: 600, place: 'colonnade', order: ['GREEN', 'RAVEN', 'BLUE'],
     make: (s) => {
       const b = s.actor('BLUE', { x: -560, f: 1, pose: 'stand' }), r = s.actor('RAVEN', { x: 470, f: -1, pose: 'standTall' }), g = s.actor('GREEN', { x: 3560, f: -1, pose: 'runB', d: 217, show: [218, 1e9] });
       // a blow that lands / a blow that is blocked / a blow into the air
@@ -47,7 +47,7 @@
       r.to(7, 'dashLow', { x: 560, e: 'l' }); b.to(8, 'guard2', { m: -20, add: { h: -20 } }); r.to(9, 'wOver', { x: 470, add: { h: -20 } });
       b.to(12, 'cross2', { m: -6, R: { block: 'RAVEN.hL', at: 0.8 }, L: { block: 'RAVEN.hL', at: 0.7 } }); r.to(12, 'over', { e: 'x', add: { h: 40, a: -14 }, hit: { by: 'hL', to: 'BLUE.H', gap: 40, dy: -92 } });
       block(12, 'RAVEN.hL', -90, 1.45, { shake: 14, sfx: 'clash' }); s.fx(12, 'dust', { at: [70, 0], pow: 1.2 }); s.stop(12, 2);
-      b.to(17, 'cross2', { m: -12, add: { h: -46, a: 6 }, set: { l: [-52, 0.8] }, e: 's' }); r.to(17, 'over', { m: 6, add: { h: 14, a: 4 }, e: 's' });
+      b.to(17, 'cross2', { m: -12, add: { h: -46, a: 6 }, set: { l: '-.93' }, e: 's' }); r.to(17, 'over', { m: 6, add: { h: 14, a: 4 }, e: 's' });
       r.to(19, 'wPalms', { m: 90, add: { h: 30 } }); b.to(20, 'cross2', { m: -4, add: { h: -30 }, e: 's' });
       b.to(22, 'hGut', { m: -20, y: 26, e: 'q' }); r.to(22, 'knee', { e: 'xk', add: { a: 8 }, hit: { by: 'kR', to: 'BLUE.C' } }); land(22, 'BLUE.C', -118, 1.15, RC, { shake: 14, sfx: 'heavy' }); s.stop(22, 2);
       b.to(26, 'hBow', { m: -50, y: 150 }); r.to(25, 'grab', { m: 20, R: [80, 0.9], L: [60, 0.6] });
