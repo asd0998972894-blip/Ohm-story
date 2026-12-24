@@ -111,7 +111,11 @@ export function letterCanvas(W = 1200, H = 1560) {
 export function createLetter({ width = 1.5, height = 1.95 } = {}) {
   const root = new THREE.Group(), map = texOf(letterCanvas()), front = new THREE.MeshStandardMaterial({ map, roughness: 0.9, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: 0.12 }), back = new THREE.MeshStandardMaterial({ color: 0xeedcae, roughness: 0.95 });
   const half = (top) => { const g = new THREE.Group(), geo = new THREE.PlaneGeometry(width, height / 2, 10, 6), uv = geo.attributes.uv, p = geo.attributes.position; for (let i = 0; i < uv.count; i++) { uv.setY(i, uv.getY(i) / 2 + (top ? 0.5 : 0)); p.setZ(i, 0.025 * Math.sin(p.getX(i) / width * PI * 1.3 + 0.4)); } geo.translate(0, (top ? 1 : -1) * height / 4, 0); geo.computeVertexNormals(); mesh(geo, front, g); const b = geo.clone(); b.setIndex([...geo.index.array].reduce((a, v, i, l) => { if (i % 3 === 0) a.push(l[i], l[i + 2], l[i + 1]); return a; }, [])); b.computeVertexNormals(); mesh(b, back, g, 0, 0, -0.012); root.add(g); return g; };
-  const a = half(true), b = half(false); return { root, top: a, bottom: b, width, height, material: front, unfold(k) { a.rotation.x = (1 - k) * 3.0; a.position.z = (1 - k) * 0.02; b.rotation.x = 0; } };
+  const a = half(true), b = half(false);
+  // what the outside says while it is folded: "ถึงซานต้า" in red crayon, a star and a stain
+  const oc = canvas(1024, 666), og = oc.getContext('2d'); { crayonText(og, 'ถึงซานต้า', 512, 400, 250, '#c8322c', { seed: 5 }); og.strokeStyle = '#e0b030'; og.lineWidth = 17; og.lineJoin = 'round'; for (const [sx, sy, q] of [[150, 130, 62], [884, 540, 74], [838, 118, 40]]) { og.beginPath(); for (let i = 0; i < 11; i++) { const w = i / 10 * 6.283 - 1.57, k = i % 2 ? q * 0.42 : q; og.lineTo(sx + Math.cos(w) * k, sy + Math.sin(w) * k); } og.stroke(); } const st = og.createRadialGradient(250, 560, 40, 250, 560, 120); st.addColorStop(0, 'rgba(150,100,40,0.05)'); st.addColorStop(0.86, 'rgba(140,90,30,0.28)'); st.addColorStop(1, 'rgba(140,90,30,0)'); og.fillStyle = st; og.fillRect(100, 420, 300, 246); }
+  const outside = mesh(new THREE.PlaneGeometry(width * 0.98, height * 0.49), new THREE.MeshStandardMaterial({ map: texOf(oc), transparent: true, roughness: 0.9 }), a, 0, height / 4, -0.045, PI); outside.castShadow = false;
+  return { root, top: a, bottom: b, outside, width, height, material: front, unfold(k) { a.rotation.x = (1 - k) * 3.0; a.position.z = (1 - k) * 0.02; b.rotation.x = 0; } };
 }
 
 // ---------- gold dust ----------

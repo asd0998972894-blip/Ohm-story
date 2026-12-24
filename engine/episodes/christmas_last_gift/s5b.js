@@ -1,0 +1,75 @@
+// Scene 5, inside (64.8 - 79.4 s): the last gift holds one old letter. Ohm wrote it to Santa as a child, and the wish came true.
+import * as K from './kit.js';
+import { SCENES, at, hit } from './vo_cues.js';
+import { cosyRoom } from '../../lib/christmas_home.js';
+import { createLetter, goldSwirl, halo } from '../../lib/christmas.js';
+import { fawnLie, fawnBlend, fawnStand } from '../../lib/christmas_cast.js';
+const { THREE, T, V, PI, E, num, ramp, clamp01, pick } = K;
+const T0 = 64.8, LIFT = 65.22, IN = hit('d4') - 0.04, TAKE = 67.0, READ = 68.2, MEM = 69.72, LET = 71.62, WORD = hit('d6'), SAD = 74.72, NUZ = 75.55, HUG = 76.36, BOW = 76.7;
+const kneel = { hipsY: -1.2, hipL: [-0.06, 0, 0.07], kneeL: [1.62, 0, 0], footL: [0.5, 0, 0], hipR: [-0.06, 0, -0.07], kneeR: [1.62, 0, 0], footR: [0.5, 0, 0], torso: [0.1, 0, 0] };
+const OH = { x: -0.35, z: 2.2 }, GF = { x: -0.35, y: 0.12, z: 3.78 }, WX = 2.6;
+const letterQ = (tilt, yaw = PI) => new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt, yaw, 0, 'YXZ'));
+export default {
+  duration: 14.6, mood: 'warm', bloom: 0.4,
+  setup(ctx) {
+    const { scene, stage } = ctx, LT = K.light(ctx, 'room', { half: 13 }), post = K.look(ctx, { tint: [1.04, 0.99, 0.93], bloom: 0.42 }), R = cosyRoom(scene), sh = K.shadowsFor(scene, 4, 0.14); scene.background = new THREE.Color(0x1c0f0c);
+    const ohm = K.ohmActor(ctx, sh, 0), kid = K.ohmActor(ctx, sh, 2), gift = K.createGift({}), bell = K.createBell({ scale: 0.8 }), fawn = K.createFawn(), letter = createLetter({}), note = createLetter({}), small = new THREE.Group(); scene.add(gift.root, bell.root, fawn.root, letter.root, small); bell.root.remove(bell.light); gift.brush(1.5); kid.root.scale.setScalar(0.62); small.add(note.root); note.unfold(1); note.root.scale.setScalar(0.62);
+    const crayon = new THREE.Group(); { const m = new THREE.MeshStandardMaterial({ color: 0x2f55c8, roughness: 0.6 }), a = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.42, 8), m), b = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.12, 8), m); a.position.y = 0.3; b.position.y = 0.05; b.rotation.x = PI; crayon.add(a, b); scene.add(crayon); }
+    const sw = goldSwirl(scene, { count: 150, radius: 1.0, height: 3.0, size: 0.16, seed: 5 }), sw2 = goldSwirl(scene, { count: 200, radius: 1.0, height: 1.5, size: 0.2, speed: 4.5, seed: 9 }), inGlow = halo(scene, { color: 0xffb850, size: 4.2, intensity: 0.8 }), dust = goldSwirl(scene, { count: 220, radius: 8, height: 9, size: 0.07, speed: 0.10, seed: 21, intensity: 1.7, color: 0xffd9a0 });
+    const sun = new THREE.DirectionalLight(0xffb468, 0); sun.position.set(6.8, 12.5, -16); sun.target.position.set(0, 1, 3); scene.add(sun, sun.target);
+    // only the arms are left when we look through Ohm's own eyes
+    const J = ohm.joints, hide = [...J.torso.children.filter((c) => c !== J.shoulderL && c !== J.shoulderR), ...[J.hipL, J.hipR]];
+    return { LT, post, R, sh, ohm, kid, gift, bell, fawn, letter, note, small, crayon, sw, sw2, inGlow, dust, sun, hide, fl: K.faceLight(scene, { color: 0xffd0a0 }), gl: K.faceLight(scene, { color: 0xffb450 }) };
+  },
+  update(t, { camera, actions: A, stage, lights, scene }, S) {
+    const g = T0 + t, px = stage.height, cut = pick([[0, 'o'], [IN, 'w'], [READ, 'u'], [MEM, 'k'], [LET, 'c'], [SAD, 's'], [HUG, 'h']], g), I = A.idle(g, 0.8), pov = cut === 'w' || cut === 'c', mem = cut === 'k', dawn = cut === 'h' ? ramp(g, 76.45, 78.3) : 0; T.tick(t); S.R.update(g, { sun: dawn, fireK: mem ? 0.5 : pov ? 0.22 : 1 - 0.35 * dawn });
+    S.R.sofa.visible = !mem; S.R.desk.visible = mem; S.ohm.root.visible = S.bell.root.visible = S.fawn.root.visible = S.gift.root.visible = S.letter.root.visible = !mem; S.kid.root.visible = S.small.visible = S.crayon.visible = mem; for (const o of S.hide) o.visible = !pov; S.bell.root.visible = !mem && !pov; for (const i of [0, 1, 2]) S.sh.set(i, 0, -999, 1);
+    const fl = 0.93 + 0.05 * Math.sin(g * 11) + 0.03 * Math.sin(g * 23);
+    if (!mem) {
+      // ---------- Ohm ----------
+      let op = kneel, ex = 'neutral', blink = true, shut = false; const gy = GF.y;
+      if (cut === 'o') { const lk = ramp(g, 65.6, 65.95); op = { ...kneel, torso: [0.42 - 0.2 * lk, 0, 0], head: [-0.12 + 0.2 * lk, 0, 0.05 * lk] }; ex = g < 65.62 ? 'neutral' : 'surprised'; blink = g < 65.4; }
+      if (cut === 'w') op = { ...kneel, torso: [0.5, 0, 0] };
+      if (cut === 'u') { op = { ...kneel, torso: [0.08, 0, 0], head: [num([[READ, 0.30], [69.0, 0.26], [69.2, 0.18]], g), 0, num([[69.05, 0], [69.3, 0.05]], g)] }; ex = g < 69.02 ? 'neutral' : 'surprised'; blink = g < 68.8; }
+      if (cut === 'c') op = { ...kneel, torso: [0.16, 0, 0] };
+      if (cut === 's') { const tn = ramp(g, NUZ + 0.08, NUZ + 0.32); op = { ...kneel, torso: [0.14 - 0.06 * tn, 0.1 * tn, 0], head: [num([[SAD, 0.2], [NUZ, 0.26]], g) * (1 - tn) + 0.02 * tn, 0.42 * tn, 0.03 + 0.09 * tn] }; ex = g < NUZ + 0.1 ? 'sad' : g < 76.06 ? 'surprised' : 'happy'; blink = g < 75.2; }
+      if (cut === 'h') { const hg = ramp(g, HUG, 76.9); op = { ...kneel, hipL: [-1.5, 0, 0.1], kneeL: [1.5, 0, 0], footL: [0, 0, 0], torso: [0.05, 0.16, -0.06 * hg], head: [0.05, 0.22, -0.20 * hg] }; ex = 'happy'; shut = g > 76.86 && g < 78.55; }
+      const oy = 0.1; S.ohm.place(g, OH.x, OH.z, cut === 'h' ? 0.12 : 0, A.addPose(op, I), ex, { y: oy, blink }); if (shut) S.ohm.setExpression('happy', true); S.sh.set(0, OH.x, OH.z - 0.2, pov ? 0.01 : 4.2, 0, 0.16); K.wearBell(S.ohm, S.bell, { swing: 0.05 * Math.sin(g * 3) }); S.bell.glow(cut === 'h' ? 0.22 : 0.05, g);
+      // ---------- gift and lid ----------
+      const u1 = ramp(g, LIFT, 65.75), u2 = ramp(g, 65.78, 66.35), side = cut === 'h' || cut === 's'; S.gift.root.position.set(side ? -2.0 : GF.x, gy, side ? 4.3 : GF.z); S.gift.root.rotation.set(0, side ? 0.45 : pov ? 0 : 0.02 * Math.sin(g * 30) * ramp(g, 65.0, 65.1) * (1 - ramp(g, LIFT, LIFT + 0.1)), 0); S.gift.lid.visible = cut === 'o'; S.gift.lid.position.set(-2.4 * u2, S.gift.height + 1.35 * u1 - 0.9 * u2, 0.25 * u2); S.gift.lid.rotation.set(-0.10 * u1, 0, 0.12 * u1 + 0.35 * u2); S.gift.root.updateMatrixWorld(true);
+      if (cut === 'o') { const LM = S.gift.lid.matrixWorld, s = S.gift.size / 2 + 0.36, on = ramp(g, 64.75, 65.02); S.ohm.reach('L', V(s, 0.12, -0.2).applyMatrix4(LM), { k: on * (1 - ramp(g, 65.85, 66.05)), pole: [0.9, -0.5, -0.6] }); S.ohm.reach('R', V(-s, 0.12, -0.2).applyMatrix4(LM), { k: on, pole: [0.9, -0.5, -0.6] }); }
+      const open = cut === 'o' ? ramp(g, LIFT + 0.1, 65.8) : cut === 'w' ? 1 : 0; S.sw.set(g, V(GF.x, 0.5, GF.z), open * (cut === 'w' ? 0.5 : 0.9), px); S.inGlow.position.set(GF.x, 1.25, GF.z); S.inGlow.visible = cut === 'o' && open > 0.01; S.inGlow.material.opacity = 0.75 * open; S.gl.set(cut === 'w' ? V(GF.x, 2.2, GF.z - 0.5) : V(GF.x, 1.5, GF.z + 0.9), cut === 'w' ? 0.7 : 4.2 * open);
+      // ---------- the letter ----------
+      const L = S.letter, H = L.height;
+      if (cut === 'o') L.root.visible = false;
+      if (cut === 'w') { const k = ramp(g, TAKE + 0.28, 68.1), q = letterQ(-PI / 2).slerp(letterQ(-0.95), k); L.unfold(0.02 + 0.03 * k); L.root.scale.setScalar(0.96); L.root.quaternion.copy(q); L.root.position.set(GF.x, 0.32, GF.z).lerp(V(GF.x, 2.55, GF.z - 0.55), k).add(V(0, H / 4 * 0.96, 0).applyQuaternion(q)); L.root.updateMatrixWorld(true); const on = ramp(g, TAKE - 0.15, TAKE + 0.25), q1 = V(0.70, -H * 0.36, 0.06).applyMatrix4(L.root.matrixWorld), q0 = V(-1.5, 2.2, 3.0); S.ohm.reach('R', q0.lerp(q1, on), { pole: [1, -0.4, -0.3] }); const q2 = V(-0.70, -H * 0.36, 0.06).applyMatrix4(L.root.matrixWorld), q3 = V(0.8, 2.2, 3.0); S.ohm.reach('L', q3.lerp(q2, on), { pole: [1, -0.4, -0.3] }); }
+      if (cut === 'u') { const k = E.io(clamp01((g - 68.42) / 0.58)); L.unfold(k); L.root.scale.setScalar(1); L.root.quaternion.copy(letterQ(-0.42 + 0.02 * Math.sin(g * 2))); L.root.position.copy(S.ohm.at('torso', 0, 0.98, 1.34)); L.root.updateMatrixWorld(true); S.ohm.reach('L', V(-0.86, -0.42, 0).applyMatrix4(L.root.matrixWorld), { pole: [0.9, -1, -0.4] }); S.ohm.reach('R', V(0.86, -0.42 + 0.7 * Math.sin(PI * clamp01(k)), 0.05).applyMatrix4(L.root.matrixWorld), { pole: [0.9, -1, -0.4] }); }
+      if (cut === 'c') { L.unfold(1); L.root.scale.setScalar(1); L.root.quaternion.copy(letterQ(-0.78)); L.root.position.set(GF.x, 2.5 + 0.02 * Math.sin(g * 1.7), 3.75); L.root.updateMatrixWorld(true); S.ohm.reach('L', V(-0.93, -0.5, 0.0).applyMatrix4(L.root.matrixWorld), { pole: [1, -0.6, -0.3] }); S.ohm.reach('R', V(0.93, -0.5, 0.0).applyMatrix4(L.root.matrixWorld), { pole: [1, -0.6, -0.3] }); }
+      if (cut === 's') { L.unfold(1); L.root.scale.setScalar(1); L.root.quaternion.copy(letterQ(-0.5)); L.root.position.copy(S.ohm.at('torso', -0.1, 0.42, 1.36)); L.root.updateMatrixWorld(true); S.ohm.reach('L', V(-0.86, -0.3, 0).applyMatrix4(L.root.matrixWorld), { pole: [0.9, -1, -0.4] }); S.ohm.reach('R', V(0.86, -0.3, 0).applyMatrix4(L.root.matrixWorld), { pole: [0.9, -1, -0.4] }); }
+      if (cut === 'h') { L.unfold(1); L.root.scale.setScalar(1); L.root.rotation.set(-0.22, 0.42, 0); L.root.position.set(-0.72, 1.08, 5.6); }
+      // ---------- the fawn ----------
+      const near = cut === 's' ? ramp(g, 75.05, NUZ) : cut === 'h' ? 1 : 0, rub = cut === 's' ? ramp(g, NUZ - 0.1, NUZ + 0.1) * Math.sin((g - NUZ) * 9) * 0.10 : cut === 'h' ? 0.05 * Math.sin(g * 2.6) : 0; S.fawn.root.visible = !pov;
+      if (cut === 'o' || cut === 'u') { S.fawn.root.position.set(cut === 'u' ? 3.9 : 2.35, 0.1, cut === 'u' ? 1.6 : 2.7); S.fawn.root.rotation.set(0, -0.75, 0); S.fawn.pose({ ...fawnLie(g, { up: 1.05, curl: -0.16 + 0.03 * Math.sin(g) }), ears: [0.1 + 0.3 * ramp(g, 65.6, 65.8), 0.1 + 0.3 * ramp(g, 65.6, 65.8)] }); S.fawn.lid(g % 2.9 < 0.1 ? 1 : 0, 1); S.sh.set(1, 2.35, 2.7, 4.2, 0, 0.16); }
+      else if (!pov) { const fx = 3.15 - 0.95 * near, fz = 2.0; S.fawn.root.position.set(fx, 0.1, fz); S.fawn.root.rotation.set(0, -1.12, 0); const fp = fawnStand(g, { look: [0.1 + rub, 0.1] }); fp.neck[0] += 0.16 * near; fp.head[0] += -0.12 * near; fp.head[2] += (cut === 'h' ? 0.16 : 0.10) * near + rub; fp.ears = [0.2 + 0.25 * near, 0.2 + 0.25 * near]; fp.tail = 0.35 * Math.sin(g * 13) * near; S.fawn.pose(fp); S.fawn.lid(cut === 's' ? (g > NUZ + 0.02 && g < 76.05 ? 1 : 0) : g > 76.95 && g < 78.6 ? 1 : 0, 1); S.sh.set(1, fx, fz, 4.2, 0, 0.16); }
+      S.fawn.smile(1); S.fawn.brows(0); S.fawn.glow(cut === 'h' ? 0.12 : 0.06); const bk = cut === 'h' ? clamp01((g - BOW) / 0.3) : 0; S.fawn.bow.visible = bk > 0; if (bk > 0) S.fawn.bow.scale.setScalar(Math.max(0.01, E.back(bk))); S.fawn.root.updateMatrixWorld(true);
+      if (cut === 'h') S.ohm.reach('L', V(-0.05, 0.25, -0.62).applyMatrix4(S.fawn.neck.matrixWorld).add(V(0, 0.05 * Math.sin(g * 4), 0)), { k: ramp(g, HUG - 0.1, 76.8), pole: [0.9, -0.3, -0.5] });
+      S.sw2.set(g, V(0, -0.55, 0.1).applyMatrix4(S.fawn.neck.matrixWorld), cut === 'h' ? ramp(g, HUG + 0.02, 76.6) * (1 - ramp(g, 77.0, 78.2)) : 0, px); S.fl.set({ o: V(1.2, 4.6, 8), w: V(-1, 4, 5), u: V(0.6, 3.6, 6.2), c: V(-1.4, 4.6, 2.2), s: V(1.0, 4.4, 7), h: V(1.6, 5, 9) }[cut], fl * { o: 7, w: 0.8, u: 8, c: 0.9, s: 8, h: 11 }[cut]);
+    } else {
+      // ---------- the memory: little Ohm writes to Santa ----------
+      const up = ramp(g, 70.86, 71.06), wr = 1 - up, s = 0.62, p = { hipsY: 0, hipL: [-1.5, 0, 0.12], hipR: [-1.5, 0, -0.12], kneeL: [1.5, 0, 0], kneeR: [1.5, 0, 0], torso: [0.26 - 0.2 * up, 0.04 * Math.sin(g * 3), 0], head: [0.14 * wr - 0.10 * up, 0.10 * Math.sin(g * 2.2) * wr + 0.12 * up, 0.12 * wr + 0.10 * up] }; S.kid.place(g, WX - 0.1, -4.75, 0, A.addPose(p, I), 'happy', { y: 0.1, blink: false }); S.sh.set(2, 0, -999, 1);
+      S.small.position.set(WX - 0.42, 2.505, -3.34); S.small.rotation.set(-PI / 2, 0, 0); S.small.rotation.set(-PI / 2, 0, PI + 0.08); S.small.updateMatrixWorld(true); const a = g * 17, tip = V(-0.25 + 0.34 * ((g * 0.55) % 1) + 0.03 * Math.sin(a), 0.16 + 0.04 * Math.sin(a * 1.3), 0.02).applyMatrix4(S.small.matrixWorld); const hp = tip.clone().add(V(-0.16, 0.36, -0.28)).lerp(V(WX - 1.05, 3.5, -3.7), up); S.kid.reach('R', hp, { pole: [1, -0.5, -0.4] }); S.kid.reach('L', V(WX + 0.5, 2.66, -3.72), { pole: [1, -0.5, -0.4] }); const hd = S.kid.hand('R'); S.crayon.position.copy(hd).add(V(0.13 * wr, -0.34 * wr + 0.2 * up, 0.24 * wr + 0.05)); S.crayon.rotation.set(0.35 * wr, 0, -0.45 * wr + 0.3 * up);
+      S.sw.set(g, V(0, -99, 0), 0, px); S.sw2.set(g, null, 0, px); S.inGlow.visible = false; S.gl.set(V(WX + 1.3, 3.75, -2.75), 4.6 * fl); S.fl.set(V(WX - 0.8, 4.6, 0.6), 7);
+    }
+    S.dust.set(g, V(0.6, 0.2, 3), cut === 'h' ? 0.75 * dawn : 0.12, px);
+    // ---------- light ----------
+    S.sun.intensity = 3.2 * dawn; lights.hemi.intensity = mem ? 0.5 : pov ? 0.42 : 0.85 + 0.4 * dawn; lights.key.intensity = mem ? 0.75 : pov ? 0.62 : 1.5 + 0.5 * dawn; lights.fill.intensity = pov ? 0.2 : 0.5; S.LT.focus(mem ? WX : 0.4, 0, mem ? -3 : 2.5, cut === 'h' ? 13 : 8);
+    // ---------- camera ----------
+    const LP = S.letter.root.position, n = V(0, 0, 1).applyQuaternion(S.letter.root.quaternion), upv = V(0, 1, 0).applyQuaternion(S.letter.root.quaternion), eye = (d, y) => { const l = LP.clone().addScaledVector(upv, y), p = l.clone().addScaledVector(n, d); return { p: [p.x, p.y, p.z], l: [l.x, l.y, l.z] }; };
+    const C = { o: [[T0, { p: [0.9, 3.7, 14.0], l: [0.25, 2.75, 3], f: 40 }], [IN, { p: [0.65, 3.5, 12.6], l: [0.15, 2.8, 3], f: 38 }]], w: [[IN, { p: [-0.35, 5.1, 2.55], l: [-0.35, 0.3, 3.72], f: 42 }], [TAKE + 0.25, { p: [-0.35, 4.8, 2.6], l: [-0.35, 0.3, 3.70], f: 41 }], [READ, { p: [-0.35, 5.0, 1.9], l: [-0.35, 1.5, 3.3], f: 42 }]],
+      u: [[READ, { p: [0.75, 4.0, 9.6], l: [-0.22, 3.25, 2.6], f: 36 }], [MEM, { p: [0.55, 4.05, 8.9], l: [-0.25, 3.35, 2.6], f: 34 }]], k: [[MEM, { p: [WX + 1.5, 4.25, 4.0], l: [WX - 0.05, 3.35, -3.9], f: 36 }], [LET, { p: [WX + 1.0, 4.1, 2.7], l: [WX - 0.08, 3.45, -3.9], f: 35 }]],
+      c: [[LET, { ...eye(3.25, 0.05), f: 50 }], [73.3, { ...eye(3.02, 0.08), f: 50 }], [73.74, { ...eye(2.66, -0.04), f: 50 }, E.out], [SAD, { ...eye(2.60, -0.09), f: 50 }]], s: [[SAD, { p: [0.55, 4.2, 9.3], l: [0.02, 3.6, 2.4], f: 36 }], [HUG, { p: [0.45, 4.15, 8.7], l: [0.06, 3.62, 2.4], f: 35 }]],
+      h: [[HUG, { p: [0.9, 4.0, 11.4], l: [0.3, 3.15, 2.2], f: 37 }], [79.4, { p: [1.5, 4.7, 17.2], l: [0.75, 4.2, 0], f: 42 }, E.io]] }[cut];
+    K.rig(camera, C, g, { shake: 0.012 }); const foc = { o: [10.5, 0.55], w: [num([[TAKE + 0.2, 4.6], [READ, 2.6]], g), 0.5], u: [6.9, 0.85], k: [7.6, 0.7], c: [3, 0.0], s: [6.4, 0.9], h: [num([[HUG, 9.5], [79.4, 15.2]], g), 0.35] }[cut]; S.post.dof(foc[0], foc[1], 9, 0.1);
+    const P = S.post.u; P.vig.value = mem ? 0.85 : cut === 'c' ? 0.42 + 0.3 * ramp(g, 73.3, 73.8) : 0.42; P.sat.value = mem ? 1.02 : 1.14; P.exposure.value = mem ? 1.16 : 1.1 + 0.08 * dawn; P.tint.value.set(mem ? 1.1 : 1.04, mem ? 0.98 : 0.99, mem ? 0.8 : 0.94); S.post.bloom = mem ? 0.5 : pov ? 0.2 : 0.42; S.post.flash(cut === 'k' ? 0.85 * K.decay(g, MEM, 5.5) : cut === 'c' ? 0.55 * K.decay(g, LET, 6) : 0, [1, 0.94, 0.8]); P.zoom.value.set(0.5, 0.5, 0);
+  },
+};
