@@ -189,14 +189,15 @@
   /* o: { n, len, at: (J) => [x, y], dir: (J) => angle it leaves the body (deg, 0 = right, 90 = down), stiff 0..1, g gravity, drag 0..1, wave, home: (J, i, u, t) => [x, y] } */
   function simRope(A, R, frames) {
     const n = R.n || 9, sg = (R.len * A.s) / (n - 1), out = [], sub = 4; let p = null, q = null, a0 = null;
+    const dead = A.o.out ? frames.findIndex((_, d) => A.o.out(A.sc.warp[d]) > 0.5) : -1;      // his light is out: floating chains fall down
     for (let d = 0; d < frames.length; d++) {
       const J = frames[d], a1 = R.at(J), an = (R.dir ? R.dir(J) : 90) * RAD;
       if (!p || (a0 && Math.hypot(a1[0] - a0[0], a1[1] - a0[1]) > 900)) { p = []; for (let i = 0; i < n; i++) p.push([a1[0] + Math.cos(an) * sg * i, Math.min(-8, a1[1] + Math.sin(an) * sg * i)]); q = p.map((v) => v.slice()); a0 = a1; }
       for (let k = 1; k <= sub; k++) {
         const u = k / sub, ax = lerp(a0[0], a1[0], u), ay = lerp(a0[1], a1[1], u), t = (d + u) / FPS;
-        for (let i = 1; i < n; i++) { const v = i / (n - 1), dr = R.drag === undefined ? 0.93 : R.drag, vx = (p[i][0] - q[i][0]) * dr, vy = (p[i][1] - q[i][1]) * dr; q[i] = p[i].slice(); const wv = (R.wave || 0) * (0.3 + v);
-          let fx = noise1(t * 1.6 + v * 1.3, R.seed || 1) * wv, fy = (R.g === undefined ? 1.5 : R.g) + noise1(t * 1.9 + v * 1.7 + 9, (R.seed || 1) + 3) * wv * 0.7;
-          if (R.home) { const hm = R.home(J, i, v, t), kh = R.pull || 0.03; fx += (hm[0] - p[i][0]) * kh; fy += (hm[1] - p[i][1]) * kh; }
+        for (let i = 1; i < n; i++) { const v = i / (n - 1), dr = R.drag === undefined ? 0.93 : R.drag, vx = (p[i][0] - q[i][0]) * dr, vy = (p[i][1] - q[i][1]) * dr; q[i] = p[i].slice(); const slack = dead >= 0 && d >= dead, wv = (R.wave || 0) * (0.3 + v) * (slack ? 0.1 : 1);
+          let fx = noise1(t * 1.6 + v * 1.3, R.seed || 1) * wv, fy = (slack ? 1.5 : R.g === undefined ? 1.5 : R.g) + noise1(t * 1.9 + v * 1.7 + 9, (R.seed || 1) + 3) * wv * 0.7;
+          if (R.home && !slack) { const hm = R.home(J, i, v, t), kh = R.pull || 0.03; fx += (hm[0] - p[i][0]) * kh; fy += (hm[1] - p[i][1]) * kh; }
           p[i][0] += vx + fx; p[i][1] += vy + fy; }
         p[0][0] = ax; p[0][1] = ay;
         if (R.stiff) { const x1 = ax + Math.cos(an) * sg, y1 = ay + Math.sin(an) * sg; p[1][0] = lerp(p[1][0], x1, R.stiff); p[1][1] = lerp(p[1][1], y1, R.stiff); }
@@ -233,7 +234,7 @@
       let sx = 0, vx = 0, sy = 0, vy = 0; A.sway = F.map((J, d) => { const p = F[Math.max(0, d - 1)], ax = clamp((p.H[0] - J.H[0]) / 60, -2, 2), ay = clamp((p.H[1] - J.H[1]) / 60, -2, 2); vx = vx * 0.55 + (ax - sx) * 0.5; sx += vx; vy = vy * 0.55 + (ay - sy) * 0.5; sy += vy; return [sx, sy]; });
       A.ropes = (A.ch.ropes || []).map((R) => simRope(A, R, F)); A.turn = A.o.awake === undefined ? -1 : sc.real(A.o.awake); A.shedD = A.o.shed === undefined ? -1 : sc.real(A.o.shed); }
     for (const id in sc.actors) lashRopes(sc.actors[id], sc);
-    for (const e of sc.events) { e.r = sc.real(e.d); if (e.at && typeof e.at === 'string') { const [id, jn] = e.at.split('.'); e.p = sc.actors[id].jt(e.d, jn).slice(); } else if (e.at) e.p = e.at.slice(); if (e.p) { e.p[0] += e.dx || 0; e.p[1] += e.dy || 0; if (e.y !== undefined) e.p[1] = e.y; } if (e.dirOf && sc.actors[e.dirOf].state(e.d).f < 0) e.dir = 180 - (e.dir || 0); }
+    for (const e of sc.events) { e.r = sc.real(e.d); const who = typeof e.at === 'string' ? e.at : typeof e.id === 'string' ? e.id : ''; e.q = (sc.actors[who.split('.')[0]] || { o: {} }).o.q || 0; if (e.at && typeof e.at === 'string') { const [id, jn] = e.at.split('.'); e.p = sc.actors[id].jt(e.d, jn).slice(); } else if (e.at) e.p = e.at.slice(); if (e.p) { e.p[0] += e.dx || 0; e.p[1] += e.dy || 0; if (e.y !== undefined) e.p[1] = e.y; } if (e.dirOf && sc.actors[e.dirOf].state(e.d).f < 0) e.dir = 180 - (e.dir || 0); }
     sc.events.sort((a, b) => a.d - b.d); bakeCam(sc); (sc.hidden ? Q.hidden : Q.scenes).push(sc); let t = 0; for (const q of Q.scenes) { const a = q.from || 0, z = q.to || q.len; q.d0 = t - a; q.g0 = t; q.g1 = t + z - a; t = q.g1; } Q.LEN = t; return sc;
   };
 
@@ -261,6 +262,7 @@
   let main, layer, mid, acc, tinted; const mkc = () => { const k = document.createElement('canvas'); k.width = W; k.height = H; return k.getContext('2d'); };
   Q.init = (cv) => { cv.width = W; cv.height = H; main = cv.getContext('2d', { alpha: false }); layer = mkc(); mid = mkc(); acc = mkc(); tinted = mkc(); for (const k in Q.PLACES) if (Q.PLACES[k].build) Q.PLACES[k].build(); };
   const deep = (m, q) => { const z = 1 / (1 / m.z + q); return Object.assign({}, m, { z, y: m.y * m.z / z }); };      // the camera for somebody who stands q further back
+  Q.deep = deep;
   // drawing d of a scene, painted into c (always 1920 x 1080). inner = a picture inside the picture: no fades
   Q.paint = (c, sc, d, inner) => {
     const cam = sc.C[d], t = sc.warp[d], D = { c, sc, d, t, cam, layer, mid, acc };
@@ -279,7 +281,7 @@
   // everything that makes a sound, in seconds: contacts, steps, slides, and the air in front of every blow. pan -1 .. 1 = where on the screen
   Q.events = () => { const o = []; for (const s of Q.scenes) { if (!s.puffs) Q.fxPrep(s);
       const put = (r, x, q) => { if (r < (s.from || 0) || r >= (s.to || s.len)) return; const c = s.C[clamp(Math.round(r), 0, s.len - 1)]; o.push(Object.assign({ t: +((s.d0 + r) / FPS).toFixed(4), pan: +clamp((x - c.x) * c.z / (W / 2), -1.6, 1.6).toFixed(2) }, q)); };
-      for (const e of s.events) if (e.sfx) put(e.r, e.p ? e.p[0] : s.C[e.r].x, { sfx: e.sfx, p: e.pow || 1, n: e.n });
+      for (const e of s.events) if (e.sfx) put(e.r, e.p ? (e.q ? s.C[e.r].x + (e.p[0] - s.C[e.r].x) / (1 + e.q * s.C[e.r].z) : e.p[0]) : s.C[e.r].x, { sfx: e.sfx, p: e.pow || 1, n: e.n });
       for (const a of s.auto) put(a.d, a.x, { sfx: a.type, p: +a.p.toFixed(2), n: a.n, id: a.id });
       for (const id in s.actors) { const A = s.actors[id]; for (const k of A.keys) if ((k.e === 'x' || k.e === 'xk') && k.d >= A.show[0] && k.d < A.show[1]) { const j = k.e === 'xk' ? 'a' : 'h', v = Math.max(...['R', 'L'].map((q) => { const m = A.jt(k.d, j + q), n = A.jt(k.d - 1, j + q); return Math.hypot(m[0] - n[0], m[1] - n[1]); })); put(s.real(k.d), k.st.X, { sfx: 'strike', p: +clamp(v / 260, 0.4, 1.5).toFixed(2), kick: k.e === 'xk' ? 1 : 0, id }); } }
     } return o.sort((a, b) => a.t - b.t); };

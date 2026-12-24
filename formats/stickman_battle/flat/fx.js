@@ -67,7 +67,7 @@
         if (drag > 24) { if (sl === 0) sc.auto.push((ev = { d, type: 'slide', p: 0, n: 0, id, x: F[d].C[0] })); ev.n = d - ev.d + 1; ev.p = Math.max(ev.p, clamp(drag / 80, 0.3, 1.2)); sl = 4; } else if (sl > 0) sl--; } }
   };
   const puffs = (D) => { const { c, d, sc } = D; for (const p of sc.puffs) { const a = d - p.r; if (a < 0 || a > 13) continue; const u = a / 13, r = (13 + 17 * h(p.k, 1)) * p.s * (0.6 + 1.1 * pw(u, 2)); puff(c, p.x + p.v * 5 * pw(u, 2) + 10 * hs(p.k, 2), -r * 0.6 - 30 * u * h(p.k, 3), r, 0.4 * (1 - u) * (1 - u)); } };
-  const run = (D, part) => { const { c, d, sc } = D; sc.events.forEach((e, i) => { const t = T[e.type]; if (!t || !t[part]) return; const a = d - e.r; if (a < 0 || a >= (e.n || t.n)) return; e.i = i; c.save(); t[part](c, e, a, D); c.restore(); }); };
+  const run = (D, part) => { const { c, d, sc } = D; sc.events.forEach((e, i) => { const t = T[e.type]; if (!t || !t[part]) return; const a = d - e.r; if (a < 0 || a >= (e.n || t.n)) return; e.i = i; c.save(); let K = D; if (e.q && part !== 'screen') { K = Object.assign({}, D, { cam: Q.deep(D.cam, e.q), base: D.cam, q: e.q }); setCam(c, K.cam); } t[part](c, e, a, K); c.restore(); }); };
   Q.fx = {
     under(D) { if (!D.sc.puffs) Q.fxPrep(D.sc); setCam(D.c, D.cam); run(D, 'under'); },
     over(D) { puffs(D); run(D, 'over'); },
