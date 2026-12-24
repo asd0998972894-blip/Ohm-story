@@ -1,0 +1,739 @@
+{
+ "title": "ของขวัญชิ้นสุดท้าย",
+ "duration": 92.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "id": "s1a",
+   "scene": 1,
+   "file": "engine/episodes/christmas_last_gift/s1.js",
+   "start": 0,
+   "end": 2.58,
+   "duration": 2.58,
+   "framing": "ข้ามไหล่โอม เห็นพระจันทร์กับหมู่บ้าน",
+   "camera": "เงยหาฟ้าแล้วก้มตามเลื่อนลงมา สั่นตอนกระแทก",
+   "action": "เลื่อนของซานต้าร่วงจากหน้าพระจันทร์ กระแทกพื้น ไถหิมะเข้ามา โอมสะดุ้งถอย",
+   "light": "น้ำเงินเย็น พระจันทร์ดวงใหญ่ ตัดกับหน้าต่างไฟเหลือง",
+   "narration": [
+    "h1"
+   ]
+  },
+  {
+   "shot": 2,
+   "id": "s1b",
+   "scene": 1,
+   "file": "engine/episodes/christmas_last_gift/s1.js",
+   "start": 2.58,
+   "end": 4.2,
+   "duration": 1.62,
+   "framing": "กองหิมะอยู่หน้า โอมอยู่หลัง",
+   "camera": "เลื่อนเข้าหา",
+   "action": "ซานต้าโผล่พรวดจากหิมะ ตาหมุนติ้ว โอมอ้าปากค้าง",
+   "light": "น้ำเงินเย็น พระจันทร์ดวงใหญ่ ตัดกับหน้าต่างไฟเหลือง",
+   "narration": []
+  },
+  {
+   "shot": 3,
+   "id": "s2a",
+   "scene": 2,
+   "file": "engine/episodes/christmas_last_gift/s2.js",
+   "start": 4.2,
+   "end": 7.42,
+   "duration": 3.22,
+   "framing": "สองคนเต็มตัวหน้าบ้าน",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมวิ่งมาประคอง ซานต้าพยายามลุกแล้วล้มก้นจ้ำหิมะ",
+   "light": "ไฟเหลืองอุ่น มีแสงชมพูก่อนเช้าหลังภูเขา",
+   "narration": [
+    "a1"
+   ]
+  },
+  {
+   "shot": 4,
+   "id": "s2b",
+   "scene": 2,
+   "file": "engine/episodes/christmas_last_gift/s2.js",
+   "start": 7.42,
+   "end": 10.02,
+   "duration": 2.6,
+   "framing": "ครึ่งตัวซานต้ากับถุงของขวัญ",
+   "camera": "เลื่อนเข้าหากล่อง",
+   "action": "ซานต้าล้วงถุง หยิบกล่องแดงกล่องสุดท้าย ป้ายชื่อมีหิมะเกาะเต็ม",
+   "light": "ไฟเหลืองอุ่น มีแสงชมพูก่อนเช้าหลังภูเขา",
+   "narration": [
+    "a2"
+   ]
+  },
+  {
+   "shot": 5,
+   "id": "s2c",
+   "scene": 2,
+   "file": "engine/episodes/christmas_last_gift/s2.js",
+   "start": 10.02,
+   "end": 11.42,
+   "duration": 1.4,
+   "framing": "สองคนครึ่งตัว",
+   "camera": "เลื่อนเข้าหา",
+   "action": "ซานต้ายื่นกล่อง โอมรับมากอด",
+   "light": "ไฟเหลืองอุ่น มีแสงชมพูก่อนเช้าหลังภูเขา",
+   "narration": [
+    "a3"
+   ]
+  },
+  {
+   "shot": 6,
+   "id": "s2d",
+   "scene": 2,
+   "file": "engine/episodes/christmas_last_gift/s2.js",
+   "start": 11.42,
+   "end": 12.76,
+   "duration": 1.34,
+   "framing": "มุมสูง เห็นทั้งหมู่บ้าน",
+   "camera": "ยกขึ้นหาภูเขา",
+   "action": "แสงชมพูหลังภูเขาเริ่มสว่าง บอกว่าเวลาใกล้หมด",
+   "light": "ไฟเหลืองอุ่น มีแสงชมพูก่อนเช้าหลังภูเขา",
+   "narration": []
+  },
+  {
+   "shot": 7,
+   "id": "s2e",
+   "scene": 2,
+   "file": "engine/episodes/christmas_last_gift/s2.js",
+   "start": 12.76,
+   "end": 14.62,
+   "duration": 1.86,
+   "framing": "ใกล้ มือกับกระดิ่งทอง",
+   "camera": "เลื่อนเข้าหา",
+   "action": "ซานต้าหย่อนกระดิ่งลงบนมือโอม",
+   "light": "ไฟเหลืองอุ่น มีแสงชมพูก่อนเช้าหลังภูเขา",
+   "narration": [
+    "a4"
+   ]
+  },
+  {
+   "shot": 8,
+   "id": "s2f",
+   "scene": 2,
+   "file": "engine/episodes/christmas_last_gift/s2.js",
+   "start": 14.62,
+   "end": 16.62,
+   "duration": 2.0,
+   "framing": "หน้าซานต้าใกล้",
+   "camera": "เลื่อนเข้าหา",
+   "action": "ซานต้าป้องปากกระซิบ แล้วขยิบตา",
+   "light": "ไฟเหลืองอุ่น มีแสงชมพูก่อนเช้าหลังภูเขา",
+   "narration": []
+  },
+  {
+   "shot": 9,
+   "id": "s2g",
+   "scene": 2,
+   "file": "engine/episodes/christmas_last_gift/s2.js",
+   "start": 16.62,
+   "end": 19.2,
+   "duration": 2.58,
+   "framing": "โอมครึ่งตัว",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมเขย่ากระดิ่ง ไม่มีเสียง เอามาแนบหูแล้วเขย่าอีกที",
+   "light": "ไฟเหลืองอุ่น มีแสงชมพูก่อนเช้าหลังภูเขา",
+   "narration": [
+    "a5"
+   ]
+  },
+  {
+   "shot": 10,
+   "id": "s2h",
+   "scene": 2,
+   "file": "engine/episodes/christmas_last_gift/s2.js",
+   "start": 19.2,
+   "end": 21.9,
+   "duration": 2.7,
+   "framing": "หน้าโอมใกล้ มองคนดู",
+   "camera": "เลื่อนเข้าแล้วถอยออก",
+   "action": "โอมทำหน้านิ่งใส่คนดู แล้วห้อยกระดิ่งไว้กับเสื้อ",
+   "light": "ไฟเหลืองอุ่น มีแสงชมพูก่อนเช้าหลังภูเขา",
+   "narration": [
+    "a6"
+   ]
+  },
+  {
+   "shot": 11,
+   "id": "s3a",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 21.9,
+   "end": 25.45,
+   "duration": 3.55,
+   "framing": "เต็มตัว หมู่บ้านอยู่ข้างหลัง",
+   "camera": "รับหน้าโอม เลนส์ค่อย ๆ แคบลง",
+   "action": "โอมกอดกล่องเดินขึ้นเขา แล้วพายุหิมะซัดเข้ามา",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": [
+    "b1"
+   ]
+  },
+  {
+   "shot": 12,
+   "id": "s3b",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 25.45,
+   "end": 27.36,
+   "duration": 1.91,
+   "framing": "หน้าโอมใกล้",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมยกแขนบังหน้า ฝ่าหิมะที่พัดเป็นเส้น",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": [
+    "b2"
+   ]
+  },
+  {
+   "shot": 13,
+   "id": "s3c",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 27.36,
+   "end": 28.76,
+   "duration": 1.4,
+   "framing": "ข้างหลังโอม",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมมองหาทาง ฟ้าหลังเขาสว่างขึ้นทุกที",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": []
+  },
+  {
+   "shot": 14,
+   "id": "s3d",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 28.76,
+   "end": 29.72,
+   "duration": 0.96,
+   "framing": "หน้าโอมใกล้",
+   "camera": "เลื่อนออก",
+   "action": "โอมหยุดเดิน หันไปเห็นบางอย่าง ตาโต",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": [
+    "b3"
+   ]
+  },
+  {
+   "shot": 15,
+   "id": "s3e",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 29.72,
+   "end": 31.32,
+   "duration": 1.6,
+   "framing": "กองหิมะ",
+   "camera": "เลื่อนเข้าต่ำ",
+   "action": "กองหิมะขยับสองที แล้วหัวลูกกวางโผล่",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": []
+  },
+  {
+   "shot": 16,
+   "id": "s3f",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 31.32,
+   "end": 34.46,
+   "duration": 3.14,
+   "framing": "หน้าลูกกวางใกล้",
+   "camera": "เลื่อนเข้าช้ามาก",
+   "action": "ลูกกวางตัวสั่น หิมะเต็มหัว ตาค่อย ๆ ปิด",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": [
+    "b4"
+   ]
+  },
+  {
+   "shot": 17,
+   "id": "s3g",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 34.46,
+   "end": 37.56,
+   "duration": 3.1,
+   "framing": "โอมครึ่งตัว มุมจากลูกกวาง",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมมองกล่อง มองทาง มองลูกกวาง แล้วลังเล",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": [
+    "b5"
+   ]
+  },
+  {
+   "shot": 18,
+   "id": "s3h",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 37.56,
+   "end": 38.66,
+   "duration": 1.1,
+   "framing": "เต็มตัว",
+   "camera": "ลดต่ำตามมือ",
+   "action": "โอมวางกล่องของขวัญลงบนหิมะ",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": [
+    "b6"
+   ]
+  },
+  {
+   "shot": 19,
+   "id": "s3i",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 38.66,
+   "end": 40.98,
+   "duration": 2.32,
+   "framing": "โอมคุกเข่าข้างลูกกวาง",
+   "camera": "เลื่อนเข้าต่ำ",
+   "action": "โอมใช้สองมือขุดหิมะ แล้วกอดลูกกวางไว้",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": []
+  },
+  {
+   "shot": 20,
+   "id": "s3j",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 40.98,
+   "end": 42.16,
+   "duration": 1.18,
+   "framing": "ใกล้ กระดิ่งกับหน้าโอม",
+   "camera": "เลื่อนเข้าหากระดิ่ง",
+   "action": "กระดิ่งเรืองแสงเอง โอมตกใจ",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": [
+    "b7"
+   ]
+  },
+  {
+   "shot": 21,
+   "id": "s3k",
+   "scene": 3,
+   "file": "engine/episodes/christmas_last_gift/s3.js",
+   "start": 42.16,
+   "end": 44.4,
+   "duration": 2.24,
+   "framing": "สองตัวเต็มตัว",
+   "camera": "ถอยออก",
+   "action": "กระดิ่งดัง คลื่นแสงทองไล่พายุ ลูกกวางกลับมามีสี",
+   "light": "พระจันทร์ใส → พายุสีเทา → แสงทองจากกระดิ่ง",
+   "narration": []
+  },
+  {
+   "shot": 22,
+   "id": "s4a",
+   "scene": 4,
+   "file": "engine/episodes/christmas_last_gift/s4.js",
+   "start": 44.4,
+   "end": 46.02,
+   "duration": 1.62,
+   "framing": "โอมครึ่งตัวกับกระดิ่ง",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมยกกระดิ่งขึ้นดู คราวนี้มันดัง ตาโตแล้วยิ้ม",
+   "light": "ละอองทองกับพระจันทร์ดวงใหญ่",
+   "narration": [
+    "c1"
+   ]
+  },
+  {
+   "shot": 23,
+   "id": "s4b",
+   "scene": 4,
+   "file": "engine/episodes/christmas_last_gift/s4.js",
+   "start": 46.02,
+   "end": 48.0,
+   "duration": 1.98,
+   "framing": "โอมกับลูกกวางใกล้",
+   "camera": "เลื่อนเข้าหา",
+   "action": "ลูกกวางเงยหน้าหาโอม หลับตาพริ้ม โอมยิ้ม",
+   "light": "ละอองทองกับพระจันทร์ดวงใหญ่",
+   "narration": []
+  },
+  {
+   "shot": 24,
+   "id": "s4c",
+   "scene": 4,
+   "file": "engine/episodes/christmas_last_gift/s4.js",
+   "start": 48.0,
+   "end": 49.35,
+   "duration": 1.35,
+   "framing": "เต็มตัว มุมต่ำ",
+   "camera": "เงยตามขึ้นไป",
+   "action": "ลูกกวางลุกยืน แล้วตัวลอย ละอองทองใต้เท้า โอมอ้าปากค้าง",
+   "light": "ละอองทองกับพระจันทร์ดวงใหญ่",
+   "narration": [
+    "c2"
+   ]
+  },
+  {
+   "shot": 25,
+   "id": "s4d",
+   "scene": 4,
+   "file": "engine/episodes/christmas_last_gift/s4.js",
+   "start": 49.35,
+   "end": 50.58,
+   "duration": 1.23,
+   "framing": "โอมขี่ลูกกวาง",
+   "camera": "ถอยแล้วเงยตาม",
+   "action": "ลูกกวางวิ่งบนอากาศ โอมทรงตัวแล้วกอดกล่อง",
+   "light": "ละอองทองกับพระจันทร์ดวงใหญ่",
+   "narration": []
+  },
+  {
+   "shot": 26,
+   "id": "s4e",
+   "scene": 4,
+   "file": "engine/episodes/christmas_last_gift/s4.js",
+   "start": 50.58,
+   "end": 51.5,
+   "duration": 0.92,
+   "framing": "มุมสูงมองลงพื้น",
+   "camera": "พุ่งขึ้นนำหน้า",
+   "action": "ทั้งคู่พุ่งขึ้นมาหากล้อง",
+   "light": "ละอองทองกับพระจันทร์ดวงใหญ่",
+   "narration": [
+    "c3"
+   ]
+  },
+  {
+   "shot": 27,
+   "id": "s4f",
+   "scene": 4,
+   "file": "engine/episodes/christmas_last_gift/s4b.js",
+   "start": 51.5,
+   "end": 52.45,
+   "duration": 0.95,
+   "framing": "เหนือทะเลเมฆ",
+   "camera": "เงยตาม",
+   "action": "พุ่งทะลุเมฆออกมา ทิ้งหางละอองทอง",
+   "light": "ละอองทองกับพระจันทร์ดวงใหญ่",
+   "narration": []
+  },
+  {
+   "shot": 28,
+   "id": "s4g",
+   "scene": 4,
+   "file": "engine/episodes/christmas_last_gift/s4b.js",
+   "start": 52.45,
+   "end": 54.35,
+   "duration": 1.9,
+   "framing": "ด้านข้าง หน้าพระจันทร์",
+   "camera": "บินขนานไปด้วย",
+   "action": "ลูกกวางวิ่งบนฟ้า โอมยิ้มมองวิว",
+   "light": "ละอองทองกับพระจันทร์ดวงใหญ่",
+   "narration": []
+  },
+  {
+   "shot": 29,
+   "id": "s4h",
+   "scene": 4,
+   "file": "engine/episodes/christmas_last_gift/s4b.js",
+   "start": 54.35,
+   "end": 56.4,
+   "duration": 2.05,
+   "framing": "ข้างหลัง มองลงหมู่บ้าน",
+   "camera": "ตามหลังลงไป",
+   "action": "บินเฉี่ยวหลังคาบ้าน ตรงไปบ้านหลังสุดท้ายที่มีแสง",
+   "light": "ละอองทองกับพระจันทร์ดวงใหญ่",
+   "narration": []
+  },
+  {
+   "shot": 30,
+   "id": "s5a",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5.js",
+   "start": 56.4,
+   "end": 57.98,
+   "duration": 1.58,
+   "framing": "หน้ารั้ว มุมต่ำ",
+   "camera": "ก้มตามแล้วสั่นตอนลงพื้น",
+   "action": "ร่อนลงมา ไถหิมะหยุดหน้ากล้อง",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": [
+    "d1"
+   ]
+  },
+  {
+   "shot": 31,
+   "id": "s5b",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5.js",
+   "start": 57.98,
+   "end": 59.35,
+   "duration": 1.37,
+   "framing": "ข้ามไหล่ เห็นบ้านทั้งหลัง",
+   "camera": "เลื่อนเข้าหาบ้าน",
+   "action": "โอมกับลูกกวางมองบ้านที่ติดไฟประดับ",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": []
+  },
+  {
+   "shot": 32,
+   "id": "s5c",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5.js",
+   "start": 59.35,
+   "end": 60.4,
+   "duration": 1.05,
+   "framing": "หน้าโอมใกล้",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมเอียงคอสงสัย แล้วตาโต",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": [
+    "d2"
+   ]
+  },
+  {
+   "shot": 33,
+   "id": "s5d",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5.js",
+   "start": 60.4,
+   "end": 62.05,
+   "duration": 1.65,
+   "framing": "ตู้จดหมาย \"OHM\" เต็มจอ",
+   "camera": "ถอยพรวดออกมา",
+   "action": "โอมมองตู้ แล้วหันมามองคนดูหน้านิ่ง",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": []
+  },
+  {
+   "shot": 34,
+   "id": "s5e",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5.js",
+   "start": 62.05,
+   "end": 64.04,
+   "duration": 1.99,
+   "framing": "ป้ายบนกล่องใกล้",
+   "camera": "เลื่อนเข้าหา",
+   "action": "มือปัดหิมะออก เห็นคำว่า \"ถึงโอม\"",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": [
+    "d3"
+   ]
+  },
+  {
+   "shot": 35,
+   "id": "s5f",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5.js",
+   "start": 64.04,
+   "end": 64.8,
+   "duration": 0.76,
+   "framing": "โอมครึ่งตัวกับกล่อง",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมเงยหน้าตกใจ ลูกกวางชะโงกดู",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": []
+  },
+  {
+   "shot": 36,
+   "id": "s5g",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5b.js",
+   "start": 64.8,
+   "end": 66.53,
+   "duration": 1.73,
+   "framing": "ในบ้าน หน้าเตาผิง",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมเปิดฝากล่อง แสงทองลอยออกมา",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": [
+    "d4"
+   ]
+  },
+  {
+   "shot": 37,
+   "id": "s5h",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5b.js",
+   "start": 66.53,
+   "end": 68.2,
+   "duration": 1.67,
+   "framing": "มุมมองโอม ก้มดูในกล่อง",
+   "camera": "ก้มตามจดหมาย",
+   "action": "มีจดหมายใบเดียว สองมือหยิบขึ้นมา",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": []
+  },
+  {
+   "shot": 38,
+   "id": "s5i",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5b.js",
+   "start": 68.2,
+   "end": 69.72,
+   "duration": 1.52,
+   "framing": "หน้าโอมใกล้",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมคลี่จดหมายออกอ่าน แล้วตาโต",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": [
+    "d5"
+   ]
+  },
+  {
+   "shot": 39,
+   "id": "s5j",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5b.js",
+   "start": 69.72,
+   "end": 71.62,
+   "duration": 1.9,
+   "framing": "ความทรงจำ โต๊ะริมหน้าต่าง ภาพฟุ้ง",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมตอนเด็กใช้สีเทียนเขียนจดหมาย แล้วเงยหน้ายิ้ม",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": []
+  },
+  {
+   "shot": 40,
+   "id": "s5k",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5b.js",
+   "start": 71.62,
+   "end": 74.72,
+   "duration": 3.1,
+   "framing": "มุมมองโอม จดหมายเต็มจอ",
+   "camera": "พุ่งเข้าตรงคำว่า \"เพื่อนสักคน\"",
+   "action": "จดหมายลายมือเด็ก มีรูปโอมกับที่ว่างของเพื่อน",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": [
+    "d6"
+   ]
+  },
+  {
+   "shot": 41,
+   "id": "s5l",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5b.js",
+   "start": 74.72,
+   "end": 76.36,
+   "duration": 1.64,
+   "framing": "หน้าโอมใกล้",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมหน้าเศร้า ลูกกวางยื่นหน้ามาซบ โอมยิ้มออก",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": [
+    "d7"
+   ]
+  },
+  {
+   "shot": 42,
+   "id": "s5m",
+   "scene": 5,
+   "file": "engine/episodes/christmas_last_gift/s5b.js",
+   "start": 76.36,
+   "end": 79.4,
+   "duration": 3.04,
+   "framing": "สองตัวหน้าหน้าต่าง",
+   "camera": "ถอยออกช้า ๆ",
+   "action": "โอมกอดลูกกวาง โบแดงผุดที่คอ แดดแรกส่องเข้ามา",
+   "light": "ไฟประดับ → เตาผิง → แดดแรกของวัน",
+   "narration": []
+  },
+  {
+   "shot": 43,
+   "id": "s6a",
+   "scene": 6,
+   "file": "engine/episodes/christmas_last_gift/s6.js",
+   "start": 79.4,
+   "end": 81.56,
+   "duration": 2.16,
+   "framing": "ประตูบ้าน",
+   "camera": "เลื่อนเข้าหา",
+   "action": "ประตูเปิด โอมกับลูกกวางเดินออกมา แล้วหันไปตกใจ",
+   "light": "เช้าสีชมพูอมทอง",
+   "narration": [
+    "e1"
+   ]
+  },
+  {
+   "shot": 44,
+   "id": "s6b",
+   "scene": 6,
+   "file": "engine/episodes/christmas_last_gift/s6.js",
+   "start": 81.56,
+   "end": 83.36,
+   "duration": 1.8,
+   "framing": "ซานต้าเต็มตัว ข้างเลื่อน",
+   "camera": "เลื่อนเข้าหา",
+   "action": "ซานต้าเต้นสลับขา ขาไม่ได้เจ็บเลย",
+   "light": "เช้าสีชมพูอมทอง",
+   "narration": []
+  },
+  {
+   "shot": 45,
+   "id": "s6c",
+   "scene": 6,
+   "file": "engine/episodes/christmas_last_gift/s6.js",
+   "start": 83.36,
+   "end": 84.94,
+   "duration": 1.58,
+   "framing": "ซานต้าครึ่งตัว",
+   "camera": "เลื่อนเข้าหา",
+   "action": "ซานต้าค้าง รีบทำเป็นเจ็บขา แล้วขยิบตาจุ๊ปาก",
+   "light": "เช้าสีชมพูอมทอง",
+   "narration": []
+  },
+  {
+   "shot": 46,
+   "id": "s6d",
+   "scene": 6,
+   "file": "engine/episodes/christmas_last_gift/s6.js",
+   "start": 84.94,
+   "end": 86.72,
+   "duration": 1.78,
+   "framing": "ข้ามไหล่ เห็นฟ้ากว้าง",
+   "camera": "เงยขึ้นหาฟ้า",
+   "action": "เลื่อนบินผ่าน เขียนคำว่า \"สุขสันต์วันคริสต์มาส!\" บนฟ้า โอมโบกมือ",
+   "light": "เช้าสีชมพูอมทอง",
+   "narration": [
+    "e2"
+   ]
+  },
+  {
+   "shot": 47,
+   "id": "s6e",
+   "scene": 6,
+   "file": "engine/episodes/christmas_last_gift/s6.js",
+   "start": 86.72,
+   "end": 89.62,
+   "duration": 2.9,
+   "framing": "โอมกับลูกกวาง มองคนดู",
+   "camera": "เลื่อนเข้าหา",
+   "action": "โอมผายมือถามคนดู แล้วทำท่าคิด",
+   "light": "เช้าสีชมพูอมทอง",
+   "narration": [
+    "e3"
+   ]
+  },
+  {
+   "shot": 48,
+   "id": "s6f",
+   "scene": 6,
+   "file": "engine/episodes/christmas_last_gift/s6.js",
+   "start": 89.62,
+   "end": 92.4,
+   "duration": 2.78,
+   "framing": "เต็มตัวหน้าบ้าน",
+   "camera": "ถอยออก",
+   "action": "โอมโบกมือลา ลูกกวางกระโดดดีใจ กระดิ่งดังปิดเรื่อง",
+   "light": "เช้าสีชมพูอมทอง",
+   "narration": [
+    "e4"
+   ]
+  }
+ ]
+}

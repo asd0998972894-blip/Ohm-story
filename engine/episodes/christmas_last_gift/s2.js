@@ -15,7 +15,7 @@ export default {
   setup(ctx) {
     const W = createSquare(ctx), { scene } = ctx; W.park(); const gift = K.createGift({}), bell = K.createBell({ scale: 0.95 }); scene.add(gift.root, bell.root); W.sack.position.set(SACK[0], -0.1, SACK[1]); W.sack.rotation.set(0.14, -0.5, 0.05); W.piles.hole.visible = false; W.piles.side.visible = false;
     const thud = snowBurst(scene, [[FALL, SA.x, 0.5, SA.z - 0.6, 0.55]], { count: 40, size: 0.4, seed: 5 }), puff = powder(scene, burstPuffs(FALL, [SA.x, 0.4, SA.z], { n: 12, r: 1.7, speed: 6, life: 1.0, a: 0.42, seed: 8 }), { color: 0xc9d5fa });
-    bell.root.remove(bell.light); const fl = K.faceLight(scene), gGlow = halo(scene, { color: 0xffb050, size: 9, intensity: 0.3 }), sw = goldSwirl(scene, { count: 90, radius: 1.7, height: 2.6, size: 0.16 }), wink = halo(scene, { color: 0xfff2c0, size: 2.2, intensity: 2 });
+    bell.root.remove(bell.light); const fl = K.faceLight(scene), gGlow = halo(scene, { color: 0xffb050, size: 9, intensity: 0.3 }), sw = goldSwirl(scene, { count: 90, radius: 1.7, height: 2.6, size: 0.16 }), wink = halo(scene, { color: 0xffe9a0, size: 1, intensity: 1.1 });
     return { ...W, fl, gift, bell, thud, puff, gGlow, sw, wink };
   },
   update(t, { camera, actions: A, stage }, S) {
@@ -63,7 +63,7 @@ export default {
     if (target) { S.ohm.reach('R', target, { pole: [0.8, -0.9, -0.3] }); const h = S.ohm.hand('R'); S.bell.root.position.copy(h).add(V(0.12, -0.38, 0.34)); S.bell.ring(ring, -ring * 1.2); }
     else if (cut === 'g' || cut === 'h') { K.wearBell(S.ohm, S.bell, { swing: ring }); bellScale = 0.8; if (g < CLIP + 0.5) S.ohm.reach('R', V(ox - 0.75, 3.85, oz + 1.15).lerp(V(ox - 1.7, 2.6, oz + 0.9), ramp(g, CLIP + 0.12, CLIP + 0.5)), { k: 1 - ramp(g, CLIP + 0.12, CLIP + 0.5), pole: [0.8, -0.9, -0.3] }); }
     if (cut < 'e') S.bell.root.position.set(0, -20, 0); S.bell.root.scale.setScalar(bellScale);
-    const gk = cut === 'b' ? ramp(g, PULL, PULL + 0.5) : cut === 'c' ? 0.6 : 0; S.gGlow.position.copy(G.position).add(V(0, 0.7, -0.6)); S.gGlow.material.opacity = gk; S.gGlow.visible = gk > 0.01; S.sw.set(g, G.position, gk * 0.9, px); const wk = K.HOP(g, 16.1, 1, 0.5); S.wink.visible = cut === 'f' && wk > 0; if (S.wink.visible) { S.wink.position.copy(S.santa.at('head', 0.42, 0.86, 0.95)); S.wink.scale.setScalar(2.4 * wk); }
+    const gk = cut === 'b' ? ramp(g, PULL, PULL + 0.5) : cut === 'c' ? 0.6 : 0; S.gGlow.position.copy(G.position).add(V(0, 0.7, -0.6)); S.gGlow.material.opacity = gk; S.gGlow.visible = gk > 0.01; S.sw.set(g, G.position, gk * 0.9, px); const wk = K.HOP(g, 16.21, 1, 0.4); S.wink.visible = cut === 'f' && wk > 0; if (S.wink.visible) { S.wink.position.copy(S.santa.at('head', 0.98, 1.0, 1.1)); S.wink.scale.setScalar(1.15 * wk); }
     // ---- camera ----
     const hitK = 0.13 * K.decay(g, FALL, 7), C = { a: [[4.2, { p: [-0.9, 3.9, 13.0], l: [-0.95, 3.1, -4.6], f: 37 }], [6.1, { p: [-0.6, 3.6, 10.8], l: [-0.75, 3.0, -4.6], f: 37 }], [7.42, { p: [-0.5, 3.4, 10.2], l: [-0.6, 2.75, -4.6], f: 37 }]],
       b: [[7.42, { p: [2.2, 4.2, 6.6], l: [1.5, 2.5, -4.4], f: 37 }], [8.7, { p: [2.0, 4.0, 6.0], l: [1.45, 2.5, -4.4], f: 37 }], [9.35, { p: [0.9, 3.9, 5.0], l: [0.72, 2.75, -3.6], f: 37 }], [10.02, { p: [0.8, 3.8, 4.4], l: [0.7, 2.75, -3.2], f: 37 }]],
