@@ -1,6 +1,6 @@
 {
  "title": "คืนเคานต์ดาวน์ที่เวลาหยุดเดิน",
- "duration": 120.6,
+ "duration": 128.6,
  "fps": 30,
  "size": [
   1080,
@@ -761,11 +761,59 @@
   },
   {
    "shot": 50,
+   "id": "s7w_a",
+   "scene": 7,
+   "file": "engine/episodes/countdown_time_stop/s7w.js",
+   "start": 97.2,
+   "end": 99.24,
+   "duration": 2.04,
+   "framing": "ครึ่งตัวโอม แล้วถอยเป็นเต็มตัว",
+   "camera": "เลื่อนเข้า แล้วถอยเร็วตอนคำว่า \"แข็งแรง\"",
+   "action": "โอมพนมมือไหว้ ก้มหัว แล้วเบ่งกล้ามทั้งสองแขน",
+   "light": "สว่าง หลากสี",
+   "narration": [
+    "w1"
+   ]
+  },
+  {
+   "shot": 51,
+   "id": "s7w_b",
+   "scene": 7,
+   "file": "engine/episodes/countdown_time_stop/s7w.js",
+   "start": 99.24,
+   "end": 101.58,
+   "duration": 2.34,
+   "framing": "มุมต่ำ เห็นหอและท้องฟ้า",
+   "camera": "เลื่อนเข้าช้า ๆ สั่นเบา ๆ ตอนกระโดด",
+   "action": "แม่น้ำเหรียญทองไหลลงมาจากฟ้า วนรอบโอม แล้วตกเป็นฝน โอมกระโดด",
+   "light": "สว่าง หลากสี",
+   "narration": [
+    "w2"
+   ]
+  },
+  {
+   "shot": 52,
+   "id": "s7w_c",
+   "scene": 7,
+   "file": "engine/episodes/countdown_time_stop/s7w.js",
+   "start": 101.58,
+   "end": 105.2,
+   "duration": 3.62,
+   "framing": "เต็มตัวโอมกับเพื่อน ๆ มุมต่ำจากด้านข้าง",
+   "camera": "หมุนรอบโอมตอนทุกอย่างค้าง",
+   "action": "ทุกคนกระโดดพร้อมกัน แล้วเวลาดี ๆ ค้างกลางอากาศในแสงทอง มีวงแหวนนาฬิกาทองเป็นรัศมีอยู่หลังโอม ก่อนเวลาเดินต่อ",
+   "light": "สว่าง หลากสี แล้วเป็นสีทองอุ่นตอนเวลาค้าง",
+   "narration": [
+    "w3"
+   ]
+  },
+  {
+   "shot": 53,
    "id": "s7d",
    "scene": 7,
    "file": "engine/episodes/countdown_time_stop/s7.js",
-   "start": 97.2,
-   "end": 99.35,
+   "start": 105.2,
+   "end": 107.35,
    "duration": 2.15,
    "framing": "ครึ่งตัวน้อง",
    "camera": "เลื่อนเข้า",
@@ -776,12 +824,12 @@
    ]
   },
   {
-   "shot": 51,
+   "shot": 54,
    "id": "s7e",
    "scene": 7,
    "file": "engine/episodes/countdown_time_stop/s7.js",
-   "start": 99.35,
-   "end": 101.9,
+   "start": 107.35,
+   "end": 109.9,
    "duration": 2.55,
    "framing": "สองคนในเฟรม",
    "camera": "เลื่อนเข้าช้า ๆ",
@@ -790,12 +838,12 @@
    "narration": []
   },
   {
-   "shot": 52,
+   "shot": 55,
    "id": "s8a",
    "scene": 8,
    "file": "engine/episodes/countdown_time_stop/s8.js",
-   "start": 101.9,
-   "end": 105.7,
+   "start": 109.9,
+   "end": 113.7,
    "duration": 3.8,
    "framing": "เต็มตัวข้างเสาไฟ",
    "camera": "เลื่อนข้างตาม",
@@ -806,12 +854,12 @@
    ]
   },
   {
-   "shot": 53,
+   "shot": 56,
    "id": "s8b",
    "scene": 8,
    "file": "engine/episodes/countdown_time_stop/s8.js",
-   "start": 105.7,
-   "end": 108.6,
+   "start": 113.7,
+   "end": 116.6,
    "duration": 2.9,
    "framing": "ใกล้สร้อยบนตะขอ",
    "camera": "เลื่อนเข้าแล้วถอยตามมือ",
@@ -822,12 +870,12 @@
    ]
   },
   {
-   "shot": 54,
+   "shot": 57,
    "id": "s8c",
    "scene": 8,
    "file": "engine/episodes/countdown_time_stop/s8.js",
-   "start": 108.6,
-   "end": 111.4,
+   "start": 116.6,
+   "end": 119.4,
    "duration": 2.8,
    "framing": "ใกล้มือ แล้วขึ้นไปที่หน้า",
    "camera": "เงยขึ้น",
@@ -838,12 +886,12 @@
    ]
   },
   {
-   "shot": 55,
+   "shot": 58,
    "id": "s8d",
    "scene": 8,
    "file": "engine/episodes/countdown_time_stop/s8.js",
-   "start": 111.4,
-   "end": 112.62,
+   "start": 119.4,
+   "end": 120.62,
    "duration": 1.22,
    "framing": "มองข้ามลาน",
    "camera": "เลื่อนเข้า",
@@ -854,12 +902,12 @@
    ]
   },
   {
-   "shot": 56,
+   "shot": 59,
    "id": "s8e",
    "scene": 8,
    "file": "engine/episodes/countdown_time_stop/s8.js",
-   "start": 112.62,
-   "end": 115.2,
+   "start": 120.62,
+   "end": 123.2,
    "duration": 2.58,
    "framing": "ใกล้หน้าลุง",
    "camera": "เลื่อนเข้าแล้วถอย",
@@ -868,12 +916,12 @@
    "narration": []
   },
   {
-   "shot": 57,
+   "shot": 60,
    "id": "s8f",
    "scene": 8,
    "file": "engine/episodes/countdown_time_stop/s8.js",
-   "start": 115.2,
-   "end": 120.6,
+   "start": 123.2,
+   "end": 128.6,
    "duration": 5.4,
    "framing": "ครึ่งตัว มองกล้อง",
    "camera": "เลื่อนเข้า แล้วถอยขึ้นตอนเวลาหยุด",

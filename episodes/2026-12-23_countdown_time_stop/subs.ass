@@ -14,7 +14,7 @@ Style: karaoke,Loma,132,&H0030D6FF,&H00FFFFFF,&H00260E14,&H80000000,-1,0,0,0,100
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.27,0:00:00.82,glow,h1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ทั้งเมือง
-Dialogue: 1,0:00:00.27,0:00:00.82,karaoke,h1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf27}ทั้ง{\kf28}เมือง
+Dialogue: 1,0:00:00.27,0:00:00.82,karaoke,h1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf23}ทั้ง{\kf32}เมือง
 Dialogue: 0,0:00:00.82,0:00:01.67,glow,h1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}หยุดนิ่ง...
 Dialogue: 1,0:00:00.82,0:00:01.67,karaoke,h1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf20}หยุด{\kf45}นิ่ง{\kf12}...
 Dialogue: 0,0:00:01.67,0:00:02.09,glow,h1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เหลือโอม
@@ -26,7 +26,7 @@ Dialogue: 1,0:00:02.51,0:00:03.60,karaoke,h1,0,0,0,,{\an5\pos(540,1490)\fscx86\f
 Dialogue: 0,0:00:04.22,0:00:04.64,glow,a1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ย้อนไป
 Dialogue: 1,0:00:04.22,0:00:04.64,karaoke,a1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf26}ย้อน{\kf13}ไป
 Dialogue: 0,0:00:04.64,0:00:05.13,glow,a1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}สิบนาที
-Dialogue: 1,0:00:04.64,0:00:05.13,karaoke,a1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k5}{\kf19}สิบ{\kf33}นาที
+Dialogue: 1,0:00:04.64,0:00:05.13,karaoke,a1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k5}{\kf20}สิบ{\kf32}นาที
 Dialogue: 0,0:00:05.13,0:00:06.17,glow,a1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ก่อนหน้านั้น...
 Dialogue: 1,0:00:05.13,0:00:06.17,karaoke,a1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf25}ก่อน{\kf16}หน้า{\kf31}นั้น{\kf24}...
 Dialogue: 0,0:00:06.17,0:00:07.39,glow,a2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}คืนเคานต์ดาวน์
@@ -59,16 +59,16 @@ Dialogue: 0,0:00:17.62,0:00:18.26,glow,a6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy
 Dialogue: 1,0:00:17.62,0:00:18.26,karaoke,a6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf40}เดิน{\kf16}...
 Dialogue: 0,0:00:18.26,0:00:19.27,glow,a6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ถอยหลัง?
 Dialogue: 1,0:00:18.26,0:00:19.27,karaoke,a6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k7}{\kf26}ถอย{\kf33}หลัง?
-Dialogue: 0,0:00:19.27,0:00:20.48,glow,a7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ของเสียชัด ๆ
-Dialogue: 1,0:00:19.27,0:00:20.48,karaoke,a7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf47}ของ{\kf26}เสีย{\kf48}ชัด ๆ
-Dialogue: 0,0:00:20.48,0:00:21.36,glow,a7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เลยนี่หว่า
-Dialogue: 1,0:00:20.48,0:00:21.36,karaoke,a7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf12}เลย{\kf8}นี่{\kf30}หว่า
+Dialogue: 0,0:00:19.27,0:00:20.47,glow,a7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ของเสียชัด ๆ
+Dialogue: 1,0:00:19.27,0:00:20.47,karaoke,a7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf47}ของ{\kf26}เสีย{\kf47}ชัด ๆ
+Dialogue: 0,0:00:20.47,0:00:21.36,glow,a7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เลยนี่หว่า
+Dialogue: 1,0:00:20.47,0:00:21.36,karaoke,a7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf13}เลย{\kf8}นี่{\kf30}หว่า
 Dialogue: 0,0:00:21.82,0:00:22.24,glow,b1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}แล้วก็
 Dialogue: 1,0:00:21.82,0:00:22.24,karaoke,b1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf30}แล้ว{\kf9}ก็
 Dialogue: 0,0:00:22.24,0:00:23.15,glow,b1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ถึงเวลา...
 Dialogue: 1,0:00:22.24,0:00:23.15,karaoke,b1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k5}{\kf23}ถึง{\kf46}เวลา{\kf17}...
 Dialogue: 0,0:00:23.15,0:00:24.36,glow,b1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}นับถอยหลัง!
-Dialogue: 1,0:00:23.15,0:00:24.36,karaoke,b1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf24}นับ{\kf21}ถอย{\kf38}หลัง!
+Dialogue: 1,0:00:23.15,0:00:24.36,karaoke,b1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf24}นับ{\kf20}ถอย{\kf39}หลัง!
 Dialogue: 0,0:00:28.32,0:00:29.30,glow,b3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เดี๋ยวนะ...
 Dialogue: 1,0:00:28.32,0:00:29.30,karaoke,b3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf22}เดี๋ยว{\kf12}นะ{\kf30}...
 Dialogue: 0,0:00:29.30,0:00:30.57,glow,b3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ทำไมเงียบจัง
@@ -84,13 +84,13 @@ Dialogue: 1,0:00:32.72,0:00:33.80,karaoke,b5,0,0,0,,{\an5\pos(540,1490)\fscx86\f
 Dialogue: 0,0:00:33.80,0:00:35.07,glow,b5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}แข็งเป็นหุ่น!
 Dialogue: 1,0:00:33.80,0:00:35.07,karaoke,b5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf24}แข็ง{\kf11}เป็น{\kf35}หุ่น!
 Dialogue: 0,0:00:35.07,0:00:35.58,glow,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ไอติมที่
-Dialogue: 1,0:00:35.07,0:00:35.58,karaoke,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf37}ไอติม{\kf14}ที่
+Dialogue: 1,0:00:35.07,0:00:35.58,karaoke,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf38}ไอติม{\kf13}ที่
 Dialogue: 0,0:00:35.58,0:00:36.92,glow,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}กำลังหล่น...
 Dialogue: 1,0:00:35.58,0:00:36.92,karaoke,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf34}กำลัง{\kf34}หล่น{\kf30}...
 Dialogue: 0,0:00:36.92,0:00:37.62,glow,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ก็ลอยค้าง
 Dialogue: 1,0:00:36.92,0:00:37.62,karaoke,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k7}{\kf11}ก็{\kf25}ลอย{\kf35}ค้าง
 Dialogue: 0,0:00:37.62,0:00:38.47,glow,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}อยู่อย่างนั้น
-Dialogue: 1,0:00:37.62,0:00:38.47,karaoke,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf8}อยู่{\kf12}อย่าง{\kf29}นั้น
+Dialogue: 1,0:00:37.62,0:00:38.47,karaoke,b6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf8}อยู่{\kf13}อย่าง{\kf28}นั้น
 Dialogue: 0,0:00:38.47,0:00:39.68,glow,b7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}โอมเลย...
 Dialogue: 1,0:00:38.47,0:00:39.68,karaoke,b7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf42}โอม{\kf75}เลย{\kf1}...
 Dialogue: 0,0:00:39.68,0:00:40.28,glow,b7,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ขอชิม
@@ -100,15 +100,15 @@ Dialogue: 1,0:00:40.28,0:00:41.22,karaoke,b7,0,0,0,,{\an5\pos(540,1490)\fscx86\f
 Dialogue: 0,0:00:42.52,0:00:43.57,glow,c1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}แต่แล้ว...
 Dialogue: 1,0:00:42.52,0:00:43.57,karaoke,c1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf16}แต่{\kf48}แล้ว{\kf30}...
 Dialogue: 0,0:00:43.57,0:00:43.99,glow,c1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}มีอะไร
-Dialogue: 1,0:00:43.57,0:00:43.99,karaoke,c1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf19}มี{\kf18}อะไร
+Dialogue: 1,0:00:43.57,0:00:43.99,karaoke,c1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k7}{\kf20}มี{\kf18}อะไร
 Dialogue: 0,0:00:43.99,0:00:45.12,glow,c1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}บางอย่างขยับ
-Dialogue: 1,0:00:43.99,0:00:45.12,karaoke,c1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k3}{\kf16}บาง{\kf18}อย่าง{\kf40}ขยับ
+Dialogue: 1,0:00:43.99,0:00:45.12,karaoke,c1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k3}{\kf16}บาง{\kf18}อย่าง{\kf38}ขยับ
 Dialogue: 0,0:00:45.12,0:00:46.18,glow,c2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}มันคือ...
 Dialogue: 1,0:00:45.12,0:00:46.18,karaoke,c2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf28}มัน{\kf40}คือ{\kf30}...
 Dialogue: 0,0:00:46.18,0:00:47.92,glow,c2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ปีศาจกินเวลา!
 Dialogue: 1,0:00:46.18,0:00:47.92,karaoke,c2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf52}ปีศาจ{\kf12}กิน{\kf42}เวลา!
 Dialogue: 0,0:00:47.92,0:00:49.25,glow,c3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}มันดูดเวลา...
-Dialogue: 1,0:00:47.92,0:00:49.25,karaoke,c3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf19}มัน{\kf21}ดูด{\kf44}เวลา{\kf30}...
+Dialogue: 1,0:00:47.92,0:00:49.25,karaoke,c3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf19}มัน{\kf21}ดูด{\kf45}เวลา{\kf30}...
 Dialogue: 0,0:00:49.25,0:00:49.76,glow,c3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ออกจากตัว
 Dialogue: 1,0:00:49.25,0:00:49.76,karaoke,c3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf13}ออก{\kf14}จาก{\k10}{\kf14}ตัว
 Dialogue: 0,0:00:49.76,0:00:50.67,glow,c3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ทุกคน
@@ -118,7 +118,7 @@ Dialogue: 1,0:00:50.67,0:00:51.45,karaoke,c4,0,0,0,,{\an5\pos(540,1490)\fscx86\f
 Dialogue: 0,0:00:51.45,0:00:52.39,glow,c4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}จนหมด...
 Dialogue: 1,0:00:51.45,0:00:52.39,karaoke,c4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf19}จน{\kf28}หมด{\kf30}...
 Dialogue: 0,0:00:52.39,0:00:52.97,glow,c4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}จะไม่ตื่น
-Dialogue: 1,0:00:52.39,0:00:52.97,karaoke,c4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf8}จะ{\kf25}ไม่{\kf25}ตื่น
+Dialogue: 1,0:00:52.39,0:00:52.97,karaoke,c4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf8}จะ{\kf24}ไม่{\kf26}ตื่น
 Dialogue: 0,0:00:52.97,0:00:54.02,glow,c4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}อีกเลย
 Dialogue: 1,0:00:52.97,0:00:54.02,karaoke,c4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf13}อีก{\kf45}เลย
 Dialogue: 0,0:00:54.02,0:00:55.23,glow,c5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}แล้วมัน...
@@ -137,10 +137,10 @@ Dialogue: 0,0:00:59.32,0:00:59.75,glow,d1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy
 Dialogue: 1,0:00:59.32,0:00:59.75,karaoke,d1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf18}ขึ้น{\kf10}ไป{\kf15}บน
 Dialogue: 0,0:00:59.75,0:01:00.90,glow,d1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}หอนาฬิกา!
 Dialogue: 1,0:00:59.75,0:01:00.90,karaoke,d1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf22}หอ{\kf55}นาฬิกา!
-Dialogue: 0,0:01:02.62,0:01:03.56,glow,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ถ้าเข็มนาฬิกา
-Dialogue: 1,0:01:02.62,0:01:03.56,karaoke,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf20}ถ้า{\k8}{\kf22}เข็ม{\kf44}นาฬิกา
-Dialogue: 0,0:01:03.56,0:01:04.70,glow,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ไม่เดินต่อ...
-Dialogue: 1,0:01:03.56,0:01:04.70,karaoke,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf14}ไม่{\kf24}เดิน{\kf31}ต่อ{\kf30}...
+Dialogue: 0,0:01:02.62,0:01:03.57,glow,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ถ้าเข็มนาฬิกา
+Dialogue: 1,0:01:02.62,0:01:03.57,karaoke,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf20}ถ้า{\k8}{\kf22}เข็ม{\kf44}นาฬิกา
+Dialogue: 0,0:01:03.57,0:01:04.70,glow,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ไม่เดินต่อ...
+Dialogue: 1,0:01:03.57,0:01:04.70,karaoke,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k7}{\kf14}ไม่{\kf24}เดิน{\kf31}ต่อ{\kf30}...
 Dialogue: 0,0:01:04.70,0:01:05.23,glow,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ปีใหม่จะ
 Dialogue: 1,0:01:04.70,0:01:05.23,karaoke,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf18}ปี{\kf24}ใหม่{\kf11}จะ
 Dialogue: 0,0:01:05.23,0:01:05.68,glow,d2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ไม่มีวัน
@@ -172,13 +172,13 @@ Dialogue: 1,0:01:16.27,0:01:16.83,karaoke,e4,0,0,0,,{\an5\pos(540,1490)\fscx86\f
 Dialogue: 0,0:01:16.83,0:01:17.54,glow,e4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เข้ามา...
 Dialogue: 1,0:01:16.83,0:01:17.54,karaoke,e4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf11}เข้า{\kf28}มา{\kf24}...
 Dialogue: 0,0:01:17.54,0:01:18.02,glow,e4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ไม่มีเวลา
-Dialogue: 1,0:01:17.54,0:01:18.02,karaoke,e4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf13}ไม่{\kf10}มี{\kf25}เวลา
+Dialogue: 1,0:01:17.54,0:01:18.02,karaoke,e4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf12}ไม่{\kf12}มี{\kf24}เวลา
 Dialogue: 0,0:01:18.02,0:01:18.82,glow,e4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}แล้ว!
 Dialogue: 1,0:01:18.02,0:01:18.82,karaoke,e4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf34}แล้ว!
 Dialogue: 0,0:01:18.82,0:01:19.65,glow,e5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}งั้นก็...
 Dialogue: 1,0:01:18.82,0:01:19.65,karaoke,e5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf34}งั้น{\kf38}ก็{\kf3}...
 Dialogue: 0,0:01:19.65,0:01:20.76,glow,e5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ไม่ต้องถอด!
-Dialogue: 1,0:01:19.65,0:01:20.76,karaoke,e5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf17}ไม่{\kf16}ต้อง{\kf40}ถอด!
+Dialogue: 1,0:01:19.65,0:01:20.76,karaoke,e5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf17}ไม่{\kf17}ต้อง{\kf39}ถอด!
 Dialogue: 0,0:01:21.92,0:01:22.80,glow,e6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}นาฬิกาที่เดิน
 Dialogue: 1,0:01:21.92,0:01:22.80,karaoke,e6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf54}นาฬิกา{\kf12}ที่{\kf22}เดิน
 Dialogue: 0,0:01:22.80,0:01:23.94,glow,e6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ถอยหลัง...
@@ -195,57 +195,79 @@ Dialogue: 0,0:01:28.12,0:01:28.74,glow,e8,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy
 Dialogue: 1,0:01:28.12,0:01:28.74,karaoke,e8,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf40}ปีศาจ{\kf22}โดน
 Dialogue: 0,0:01:28.74,0:01:29.36,glow,e8,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ดูดกลับ...
 Dialogue: 1,0:01:28.74,0:01:29.36,karaoke,e8,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf20}ดูด{\kf30}กลับ{\kf4}...
-Dialogue: 0,0:01:29.36,0:01:30.40,glow,e8,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เต็ม ๆ!
-Dialogue: 1,0:01:29.36,0:01:30.40,karaoke,e8,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf66}เต็ม ๆ!
+Dialogue: 0,0:01:29.36,0:01:30.42,glow,e8,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เต็ม ๆ!
+Dialogue: 1,0:01:29.36,0:01:30.42,karaoke,e8,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf68}เต็ม ๆ!
 Dialogue: 0,0:01:31.72,0:01:32.78,glow,f1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}แล้วเวลา...
 Dialogue: 1,0:01:31.72,0:01:32.78,karaoke,f1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf28}แล้ว{\kf46}เวลา{\kf24}...
 Dialogue: 0,0:01:32.78,0:01:34.32,glow,f1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ก็เดินต่อ!
-Dialogue: 1,0:01:32.78,0:01:34.32,karaoke,f1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf6}ก็{\kf30}เดิน{\kf37}ต่อ!
-Dialogue: 0,0:01:34.32,0:01:36.16,glow,f2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}สวัสดีปีใหม่!
-Dialogue: 1,0:01:34.32,0:01:36.16,karaoke,f2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf64}สวัสดี{\kf22}ปี{\kf60}ใหม่!
-Dialogue: 0,0:01:38.02,0:01:38.56,glow,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ส่วนน้อง
-Dialogue: 1,0:01:38.02,0:01:38.56,karaoke,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf34}ส่วน{\kf20}น้อง
-Dialogue: 0,0:01:38.56,0:01:39.74,glow,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}คนนั้น...
-Dialogue: 1,0:01:38.56,0:01:39.74,karaoke,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf17}คน{\kf37}นั้น{\kf30}...
-Dialogue: 0,0:01:39.74,0:01:40.38,glow,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ไอติมหายไป
-Dialogue: 1,0:01:39.74,0:01:40.38,karaoke,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf33}ไอติม{\kf23}หาย{\kf8}ไป
-Dialogue: 0,0:01:40.38,0:01:41.42,glow,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ครึ่งลูก
-Dialogue: 1,0:01:40.38,0:01:41.42,karaoke,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf30}ครึ่ง{\kf36}ลูก
-Dialogue: 0,0:01:42.32,0:01:42.96,glow,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}โอมรีบกลับ
-Dialogue: 1,0:01:42.32,0:01:42.96,karaoke,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf27}โอม{\kf20}รีบ{\kf17}กลับ
-Dialogue: 0,0:01:42.96,0:01:44.34,glow,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ไปหาลุง...
-Dialogue: 1,0:01:42.96,0:01:44.34,karaoke,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf10}ไป{\kf18}หา{\kf44}ลุง{\kf30}...
-Dialogue: 0,0:01:44.34,0:01:44.94,glow,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}แต่ลุงหาย
-Dialogue: 1,0:01:44.34,0:01:44.94,karaoke,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf6}แต่{\kf24}ลุง{\kf30}หาย
-Dialogue: 0,0:01:44.94,0:01:45.87,glow,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ไปแล้ว
-Dialogue: 1,0:01:44.94,0:01:45.87,karaoke,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf8}ไป{\kf33}แล้ว
-Dialogue: 0,0:01:45.87,0:01:47.18,glow,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เหลือไว้แค่...
-Dialogue: 1,0:01:45.87,0:01:47.18,karaoke,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf21}เหลือ{\kf18}ไว้{\kf68}แค่{\kf16}...
-Dialogue: 0,0:01:47.18,0:01:47.91,glow,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}สร้อยเก่า ๆ
-Dialogue: 1,0:01:47.18,0:01:47.91,karaoke,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf29}สร้อย{\kf44}เก่า ๆ
-Dialogue: 0,0:01:47.91,0:01:48.87,glow,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เส้นหนึ่ง
-Dialogue: 1,0:01:47.91,0:01:48.87,karaoke,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf19}เส้น{\kf30}หนึ่ง
-Dialogue: 0,0:01:48.87,0:01:49.82,glow,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เดี๋ยวนะ...
-Dialogue: 1,0:01:48.87,0:01:49.82,karaoke,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf29}เดี๋ยว{\kf17}นะ{\kf30}...
-Dialogue: 0,0:01:49.82,0:01:50.24,glow,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}นี่มันสร้อย
-Dialogue: 1,0:01:49.82,0:01:50.24,karaoke,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf11}นี่{\kf11}มัน{\kf20}สร้อย
-Dialogue: 0,0:01:50.24,0:01:50.66,glow,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ของโอม
-Dialogue: 1,0:01:50.24,0:01:50.66,karaoke,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf12}ของ{\kf26}โอม
-Dialogue: 0,0:01:50.66,0:01:51.62,glow,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}นี่หว่า
-Dialogue: 1,0:01:50.66,0:01:51.62,karaoke,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k4}{\kf8}นี่{\kf30}หว่า
-Dialogue: 0,0:01:51.62,0:01:52.66,glow,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ลุงคนนั้น...
-Dialogue: 1,0:01:51.62,0:01:52.66,karaoke,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf29}ลุง{\kf15}คน{\kf30}นั้น{\kf22}...
-Dialogue: 0,0:01:52.66,0:01:53.14,glow,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}คือโอม
-Dialogue: 1,0:01:52.66,0:01:53.14,karaoke,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf13}คือ{\kf35}โอม
-Dialogue: 0,0:01:53.14,0:01:54.18,glow,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ในอนาคต!
-Dialogue: 1,0:01:53.14,0:01:54.18,karaoke,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf12}ใน{\kf54}อนาคต!
-Dialogue: 0,0:01:55.32,0:01:55.74,glow,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ถ้าหยุด
-Dialogue: 1,0:01:55.32,0:01:55.74,karaoke,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf18}ถ้า{\kf21}หยุด
-Dialogue: 0,0:01:55.74,0:01:56.79,glow,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เวลาได้...
-Dialogue: 1,0:01:55.74,0:01:56.79,karaoke,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k5}{\kf29}เวลา{\kf52}ได้{\kf19}...
-Dialogue: 0,0:01:56.79,0:01:57.25,glow,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}จะทำอะไร
-Dialogue: 1,0:01:56.79,0:01:57.25,karaoke,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k7}{\kf8}จะ{\kf22}ทำ{\kf17}อะไร
-Dialogue: 0,0:01:57.25,0:01:58.07,glow,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เป็นอย่างแรก?
-Dialogue: 1,0:01:57.25,0:01:58.07,karaoke,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf11}เป็น{\kf19}อย่าง{\kf26}แรก?
-Dialogue: 0,0:01:58.07,0:01:59.48,glow,g6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}คอมเมนต์มาเลย!
-Dialogue: 1,0:01:58.07,0:01:59.48,karaoke,g6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf39}คอมเมนต์{\kf10}มา{\kf54}เลย!
+Dialogue: 1,0:01:32.78,0:01:34.32,karaoke,f1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf6}ก็{\kf30}เดิน{\kf38}ต่อ!
+Dialogue: 0,0:01:34.32,0:01:36.27,glow,f2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}สวัสดีปีใหม่!
+Dialogue: 1,0:01:34.32,0:01:36.27,karaoke,f2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf64}สวัสดี{\kf22}ปี{\kf59}ใหม่!
+Dialogue: 0,0:01:36.27,0:01:37.30,glow,w1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ปีใหม่นี้...
+Dialogue: 1,0:01:36.27,0:01:37.30,karaoke,w1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf17}ปี{\kf20}ใหม่{\kf43}นี้{\kf15}...
+Dialogue: 0,0:01:37.30,0:01:37.67,glow,w1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ขอให้
+Dialogue: 1,0:01:37.30,0:01:37.67,karaoke,w1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf20}ขอ{\kf10}ให้
+Dialogue: 0,0:01:37.67,0:01:38.38,glow,w1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ทุกคนสุขภาพ
+Dialogue: 1,0:01:37.67,0:01:38.38,karaoke,w1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k1}{\kf13}ทุก{\kf22}คน{\kf43}สุขภาพ
+Dialogue: 0,0:01:38.38,0:01:39.22,glow,w1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}แข็งแรง!
+Dialogue: 1,0:01:38.38,0:01:39.22,karaoke,w1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf66}แข็งแรง!
+Dialogue: 0,0:01:39.22,0:01:39.74,glow,w2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เงินทอง
+Dialogue: 1,0:01:39.22,0:01:39.74,karaoke,w2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf26}เงิน{\kf26}ทอง
+Dialogue: 0,0:01:39.74,0:01:40.54,glow,w2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ไหลมา...
+Dialogue: 1,0:01:39.74,0:01:40.54,karaoke,w2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf24}ไหล{\kf36}มา{\kf12}...
+Dialogue: 0,0:01:40.54,0:01:41.57,glow,w2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ไม่มีหยุด!
+Dialogue: 1,0:01:40.54,0:01:41.57,karaoke,w2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf28}ไม่{\kf24}มี{\kf28}หยุด!
+Dialogue: 0,0:01:41.57,0:01:42.94,glow,w3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ส่วนเวลาดี ๆ...
+Dialogue: 1,0:01:41.57,0:01:42.94,karaoke,w3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf33}ส่วน{\kf25}เวลา{\kf53}ดี ๆ{\kf18}...
+Dialogue: 0,0:01:42.94,0:01:43.63,glow,w3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ขอให้หยุด
+Dialogue: 1,0:01:42.94,0:01:43.63,karaoke,w3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf27}ขอ{\kf7}ให้{\kf35}หยุด
+Dialogue: 0,0:01:43.63,0:01:44.05,glow,w3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}อยู่กับเรา
+Dialogue: 1,0:01:43.63,0:01:44.05,karaoke,w3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf9}อยู่{\kf14}กับ{\kf15}เรา
+Dialogue: 0,0:01:44.05,0:01:45.00,glow,w3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}นาน ๆ!
+Dialogue: 1,0:01:44.05,0:01:45.00,karaoke,w3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k4}{\kf61}นาน ๆ!
+Dialogue: 0,0:01:46.02,0:01:46.56,glow,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ส่วนน้อง
+Dialogue: 1,0:01:46.02,0:01:46.56,karaoke,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf34}ส่วน{\kf20}น้อง
+Dialogue: 0,0:01:46.56,0:01:47.74,glow,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}คนนั้น...
+Dialogue: 1,0:01:46.56,0:01:47.74,karaoke,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf18}คน{\kf36}นั้น{\kf30}...
+Dialogue: 0,0:01:47.74,0:01:48.38,glow,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ไอติมหายไป
+Dialogue: 1,0:01:47.74,0:01:48.38,karaoke,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf32}ไอติม{\kf24}หาย{\kf8}ไป
+Dialogue: 0,0:01:48.38,0:01:49.42,glow,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ครึ่งลูก
+Dialogue: 1,0:01:48.38,0:01:49.42,karaoke,f3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf30}ครึ่ง{\kf36}ลูก
+Dialogue: 0,0:01:50.32,0:01:50.96,glow,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}โอมรีบกลับ
+Dialogue: 1,0:01:50.32,0:01:50.96,karaoke,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf27}โอม{\kf20}รีบ{\kf17}กลับ
+Dialogue: 0,0:01:50.96,0:01:52.34,glow,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ไปหาลุง...
+Dialogue: 1,0:01:50.96,0:01:52.34,karaoke,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf10}ไป{\kf18}หา{\kf44}ลุง{\kf30}...
+Dialogue: 0,0:01:52.34,0:01:52.94,glow,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}แต่ลุงหาย
+Dialogue: 1,0:01:52.34,0:01:52.94,karaoke,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf6}แต่{\kf24}ลุง{\kf30}หาย
+Dialogue: 0,0:01:52.94,0:01:53.87,glow,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ไปแล้ว
+Dialogue: 1,0:01:52.94,0:01:53.87,karaoke,g1,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf8}ไป{\kf33}แล้ว
+Dialogue: 0,0:01:53.87,0:01:55.18,glow,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เหลือไว้แค่...
+Dialogue: 1,0:01:53.87,0:01:55.18,karaoke,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf21}เหลือ{\kf18}ไว้{\kf68}แค่{\kf16}...
+Dialogue: 0,0:01:55.18,0:01:55.91,glow,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}สร้อยเก่า ๆ
+Dialogue: 1,0:01:55.18,0:01:55.91,karaoke,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf29}สร้อย{\kf44}เก่า ๆ
+Dialogue: 0,0:01:55.91,0:01:56.87,glow,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เส้นหนึ่ง
+Dialogue: 1,0:01:55.91,0:01:56.87,karaoke,g2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf19}เส้น{\kf30}หนึ่ง
+Dialogue: 0,0:01:56.87,0:01:57.82,glow,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}เดี๋ยวนะ...
+Dialogue: 1,0:01:56.87,0:01:57.82,karaoke,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf29}เดี๋ยว{\kf17}นะ{\kf30}...
+Dialogue: 0,0:01:57.82,0:01:58.24,glow,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}นี่มันสร้อย
+Dialogue: 1,0:01:57.82,0:01:58.24,karaoke,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf11}นี่{\kf11}มัน{\kf20}สร้อย
+Dialogue: 0,0:01:58.24,0:01:58.66,glow,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ของโอม
+Dialogue: 1,0:01:58.24,0:01:58.66,karaoke,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf12}ของ{\kf26}โอม
+Dialogue: 0,0:01:58.66,0:01:59.62,glow,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}นี่หว่า
+Dialogue: 1,0:01:58.66,0:01:59.62,karaoke,g3,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k4}{\kf8}นี่{\kf30}หว่า
+Dialogue: 0,0:01:59.62,0:02:00.66,glow,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ลุงคนนั้น...
+Dialogue: 1,0:01:59.62,0:02:00.66,karaoke,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf30}ลุง{\kf14}คน{\kf30}นั้น{\kf22}...
+Dialogue: 0,0:02:00.66,0:02:01.14,glow,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}คือโอม
+Dialogue: 1,0:02:00.66,0:02:01.14,karaoke,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf13}คือ{\kf35}โอม
+Dialogue: 0,0:02:01.14,0:02:02.18,glow,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}ในอนาคต!
+Dialogue: 1,0:02:01.14,0:02:02.18,karaoke,g4,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf11}ใน{\kf55}อนาคต!
+Dialogue: 0,0:02:03.32,0:02:03.74,glow,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ถ้าหยุด
+Dialogue: 1,0:02:03.32,0:02:03.74,karaoke,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf18}ถ้า{\kf21}หยุด
+Dialogue: 0,0:02:03.74,0:02:04.79,glow,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เวลาได้...
+Dialogue: 1,0:02:03.74,0:02:04.79,karaoke,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k5}{\kf29}เวลา{\kf52}ได้{\kf19}...
+Dialogue: 0,0:02:04.79,0:02:05.25,glow,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}จะทำอะไร
+Dialogue: 1,0:02:04.79,0:02:05.25,karaoke,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k7}{\kf8}จะ{\kf22}ทำ{\kf17}อะไร
+Dialogue: 0,0:02:05.25,0:02:06.07,glow,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}เป็นอย่างแรก?
+Dialogue: 1,0:02:05.25,0:02:06.07,karaoke,g5,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf11}เป็น{\kf19}อย่าง{\kf26}แรก?
+Dialogue: 0,0:02:06.07,0:02:07.48,glow,g6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)\blur12}คอมเมนต์มาเลย!
+Dialogue: 1,0:02:06.07,0:02:07.48,karaoke,g6,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,90)}{\k8}{\kf39}คอมเมนต์{\kf10}มา{\kf54}เลย!

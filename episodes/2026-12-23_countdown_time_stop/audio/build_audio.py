@@ -4,7 +4,9 @@
 
 Inputs : audio/vo_proc/<id>.wav (channel voice, trimmed, x1.12) + engine/episodes/countdown_time_stop/vo_cues.js
 Outputs: audio/narration.wav, audio/music.wav, audio/sfx_bed.wav, audio/mix.wav
-All times are seconds on the final timeline and mirror the scene files s1.js ... s8.js; change them together.
+Times are seconds and mirror the scene files s1.js ... s8.js; change them together. The New Year wishes (scene s7w.js) were
+put in later: 8 s at 97.2. The older parts are still written on the clock from before that, and `late` moves everything after
+97.2 to its place on the final timeline. The functions wish_music and wish_sfx are written on the final timeline.
 """
 import json, subprocess, sys, time
 from concurrent.futures import ProcessPoolExecutor
@@ -17,22 +19,30 @@ sys.path.insert(0, str(AUD))
 import story_synth as Y  # noqa: E402
 from story_synth import S, SR, db, T  # noqa: E402
 
-TOTAL = 120.6
+WISH_AT, WISH, END = 97.2, 8.0, 120.6                     # where the wishes went in, how long they are, the end of the clip before that
+HOLD, FREE = 103.36, 104.8                                # inside the wishes (final timeline): the good moment hangs in the air, then time runs on
+TOTAL = END + WISH
 N = int(TOTAL * SR)
+
+
+def late(t):
+    return t + WISH if t >= WISH_AT - 1e-6 else t
+
+
 DIGITS = [24.6, 25.31, 26.06]
 JUMP, STOP, BITE, REVEAL, SNAP, RUN = 26.42, 26.8, 40.32, 46.27, 55.28, 57.12
 GLASS, PUNCH, SEAL, TWELVE, VANISH, TAP = 76.1, 80.42, 90.42, 92.86, 114.42, 119.72
 
 
 class Bus:
-    """Stereo track with its own reverb send."""
-    def __init__(self):
-        self.d = np.zeros((2, N), np.float32); self.w = np.zeros((2, N), np.float32)
+    """Stereo track with its own reverb send. shift: times are from before the wishes went in (see `late`)."""
+    def __init__(self, shift=True):
+        self.shift = shift; self.d = np.zeros((2, N), np.float32); self.w = np.zeros((2, N), np.float32)
 
     def add(self, x, t, g=1.0, pan=0.0, rv=0.18):
         if x.ndim == 1:
             a = (pan + 1) * np.pi / 4; x = np.stack([x * np.cos(a), x * np.sin(a)]) * 1.19
-        i = int(round(t * SR)); s = max(0, -i); i = max(0, i); j = min(N, i + x.shape[1] - s)
+        i = int(round((late(t) if self.shift else t) * SR)); s = max(0, -i); i = max(0, i); j = min(N, i + x.shape[1] - s)
         if j > i:
             self.d[:, i:j] += x[:, s:s + j - i] * g; self.w[:, i:j] += x[:, s:s + j - i] * (g * rv)
 
@@ -64,8 +74,8 @@ def speech(x):
 
 def narration(C):
     out = np.zeros(N, np.float32)
-    lines = [S.read(AUD / 'vo_proc' / f"{c['id']}.wav") for c in C]; lv = [level(x) for x in lines]; mid = np.median(lv)
-    for c, x, l in zip(C, lines, lv): S.place(out, x * db(np.clip(0.6 * (mid - l), -1.5, 3.0)), c['t'])
+    lines = [S.read(AUD / 'vo_proc' / f"{c['id']}.wav") for c in C]; lv = [level(x) for x in lines]; mid = np.median([l for c, l in zip(C, lv) if c['id'][0] != 'w'])      # the wishes follow the level of the story
+    for c, x, l in zip(C, lines, lv): S.place(out, x * db(np.clip(mid - l, -0.5, 3.5) + 1.0 if c['id'][0] == 'w' else np.clip(0.6 * (mid - l), -1.5, 3.0)), c['t'])
     # only the few sharpest peaks are held at 0.6 (look-ahead 4 ms), so the whole mix can reach -14 LUFS without distortion
     h = 192; pk = np.max(np.abs(np.pad(out, (h, h))[np.arange(0, N + 2 * h - h, h)[:, None] + np.arange(h)[None, :]].reshape(-1, h)), axis=1); need = np.minimum(1, 0.6 / np.maximum(pk, 1e-6))
     need = np.minimum(np.minimum(need, np.roll(need, 1)), np.roll(need, -1)); g = need.copy()
@@ -80,10 +90,11 @@ def music():
     # ---- 1. the frozen town: cold ring, low drone (no beat: time stands still)
     A(Y.glass([81, 88, 95], 3.9, 0.05, 0.6, 0.55), 0, 1, rv=0.5); A(Y.drone(33, 3.9, 0.05, 0.6), 0, 0.8); [A(Y.box(n, 2.0, 0.35), t, 1, p, 0.6) for n, t, p in ((93, 0.9, -0.4), (88, 1.9, 0.4), (95, 2.75, 0.1))]
     # ---- 2a. the festive square: oom-pah, sleigh bells, glockenspiel, C - F G
-    def party(t0, t1, big):
+    def party(t0, t1, big, A=A, first=0):
         bars = {0: [(36, [60, 64, 67])] * 2, 1: [(41, [60, 65, 69]), (43, [59, 62, 67])], 2: [(45, [60, 64, 69]), (41, [60, 65, 69])], 3: [(43, [59, 62, 67]), (43, [59, 65, 67])]}
         tune = [88, 91, 96, 91, 93, 91, 88, 86, 89, 93, 96, 93, 95, 91, 86, 91, 88, 93, 96, 100, 98, 96, 93, 89, 91, 95, 98, 95, 91, 89, 86, 83]
         for i, t in grid(t0, t1, 0.25):
+            if i < first: continue
             bar, s = (i // 8) % 4, i % 8; root, ch = bars[bar][s // 4]
             if s % 4 == 0: A(Y.pizz(root, 0.5, 0.95), t, 0.75); A(S.bass(root, 0.22, 420), t, 0.26)
             if s % 4 == 2: A(Y.pizz(root + 7 if root < 43 else root - 5, 0.4, 0.8), t, 0.55); [A(Y.reed(n, 0.16, 0.5), t, 0.34, p, 0.2) for n, p in zip(ch, (-0.5, 0, 0.5))]
@@ -92,7 +103,7 @@ def music():
             if big: A(Y.box(tune[(bar * 8 + s) % 32] - 12, 0.6, 0.5), t, 0.5, 0.25, 0.3)
             if big and s % 2 == 0: A(K, t, 0.62, rv=0.03)
             if big and s % 4 == 2: A(C, t, 0.42, 0.1, 0.2)
-        for i, t in grid(t0, t1, 1.0): A(Y.strings(bars[(i // 2) % 4][i % 2][1], min(1.25, t1 - t + 0.2), 1700, 0.10, 0.25), t, 0.34 if big else 0.24)
+        for i, t in grid(t0, t1, 1.0): i * 4 >= first and A(Y.strings(bars[(i // 2) % 4][i % 2][1], min(1.25, t1 - t + 0.2), 1700, 0.10, 0.25), t, 0.34 if big else 0.24)
     party(4.9, 8.9, False)
     # ---- 2b. the stranger: the same bells in minor, a slow clock
     for ch, t, d in (([57, 60, 64, 71], 8.9, 2.3), ([53, 57, 60, 65], 10.9, 1.9)): A(Y.strings(ch, d, 950, 0.35, 0.5), t, 0.55, rv=0.35)
@@ -188,16 +199,30 @@ def music():
     A(Y.strings([53, 60, 64, 69, 76], 1.5, 2600, 0.10, 0.3), 112.7, 0.72, rv=0.4); A(Y.strings([55, 62, 67, 71, 79], 1.5, 2800, 0.15, 0.5), 114.0, 0.66, rv=0.4); A(Y.choir([64, 69, 72], 2.4, 'o', 0.3, 0.7), 112.7, 0.6, rv=0.5)
     for n, t in ((81, 112.75), (88, 113.15), (86, 113.55), (83, 113.95), (84, 114.35), (91, 115.0)): A(Y.box(n, 2.0, 0.6), t, 0.62, 0.25, 0.55)
     for i, t in grid(101.9, TAP, 0.5): A(Y.tick(i % 2 == 0), t, 0.055, -0.35, 0.3)
-    x = m.out(2.2, 5200)
+    x = m.out(2.2, 5200) + wish_music(party)
     # ---- the music stops dead on shocks and jokes, and each part gets its own loudness (dB RMS, before the -14 dB mix level)
-    cut = [(0, 1), (19.18, 1), (19.22, 0), (20.5, 0), (20.55, 1), (STOP, 1), (STOP + 0.03, 0), (28.2, 0), (28.6, 1), (40.08, 1), (40.14, 0), (40.8, 0), (40.84, 1), (41.3, 1), (41.6, 0.3), (42.2, 1), (55.95, 1), (56.3, 0.12), (56.62, 1), (75.03, 1), (75.09, 0), (75.2, 1), (PUNCH, 1), (PUNCH + 0.03, 0), (81.95, 0), (82.0, 1), (99.32, 1), (99.38, 0), (99.9, 0), (99.94, 1), (101.6, 0.6), (101.88, 1), (TAP, 1), (TAP + 0.03, 0), (TOTAL, 0)]
+    cut = [(0, 1), (19.18, 1), (19.22, 0), (20.5, 0), (20.55, 1), (STOP, 1), (STOP + 0.03, 0), (28.2, 0), (28.6, 1), (40.08, 1), (40.14, 0), (40.8, 0), (40.84, 1), (41.3, 1), (41.6, 0.3), (42.2, 1), (55.95, 1), (56.3, 0.12), (56.62, 1), (75.03, 1), (75.09, 0), (75.2, 1), (PUNCH, 1), (PUNCH + 0.03, 0), (81.95, 0), (82.0, 1), (99.32, 1), (99.38, 0), (99.9, 0), (99.94, 1), (101.6, 0.6), (101.88, 1), (TAP, 1), (TAP + 0.03, 0), (END, 0)]
+    cut = [(late(t), v) for t, v in cut]
     tt = np.arange(N) / SR; x *= np.interp(tt, *zip(*cut)).astype(np.float32)
     parts = [(0, 4.1, -25), (4.9, 8.9, -19), (8.9, 12.4, -21), (12.4, 17.0, -21), (17.0, 21.6, -21.5), (21.6, 24.6, -18.5), (24.6, 26.8, -16), (28.6, 34.9, -25), (34.9, 41.3, -20), (41.9, 45.0, -21), (45.0, 47.9, -17), (47.9, 54.0, -19), (54.0, 56.6, -21), (56.65, 63.4, -16.5), (63.4, 72.8, -20.5), (72.8, 76.1, -21), (76.1, 78.4, -18), (78.4, 80.42, -17.5), (82.0, 84.0, -21), (84.0, 86.0, -18.5), (86.0, 91.2, -15.5), (91.2, 92.86, -20), (92.86, 97.2, -16), (97.2, 101.9, -21), (101.9, 109.9, -20.5), (109.9, 112.7, -20), (112.7, 115.2, -17.5), (115.2, 119.72, -19.5)]
+    parts = sorted([(late(a), b if b <= WISH_AT + 1e-6 else late(b), w) for a, b, w in parts] + [(WISH_AT, HOLD, -17), (HOLD, WISH_AT + WISH, -18.5)])
     pts = [];
     for a, b, want in parts:
         seg = x[:, int(a * SR):int(b * SR)]; r = np.sqrt(np.mean(seg ** 2)) + 1e-9; g = db(want) / r; pts += [(a + 0.02, g), (b - 0.02, g)]
     x *= np.exp(np.interp(tt, [p[0] for p in pts], [np.log(p[1]) for p in pts])).astype(np.float32)
     return np.where(np.abs(x) > 0.7, np.sign(x) * (0.7 + 0.28 * np.tanh((np.abs(x) - 0.7) / 0.28)), x).astype(np.float32)
+
+
+def wish_music(party):
+    """The wishes: the party plays on without a break, stops on the word "stop" and hangs on one warm chord (F, then C)."""
+    m = Bus(False); A = m.add
+    party(TWELVE, HOLD, True, A, 17); A(Y.strings([60, 64, 69], 1.05, 1700, 0.2, 0.25), 97.0, 0.34); [A(Y.crash(), t, g, 0.2) for t, g in ((98.86, 0.30), (100.86, 0.42))]
+    for i, n in enumerate((72, 76, 79, 84, 88, 91, 96, 100)): A(Y.box(n, 0.8, 0.5), 100.36 + i * 0.0625, 0.5, (i % 3 - 1) * 0.5, 0.45)
+    A(S.kick(), HOLD, 0.8, rv=0.1); A(Y.taiko(50, 1.3), HOLD, 0.55, rv=0.5); A(Y.crash(), HOLD, 0.28, -0.1, 0.5)
+    for ch, low, t, d, a, r in (([53, 60, 65, 69, 72, 79], [41, 53, 60], HOLD, 1.25, 0.05, 0.4), ([55, 60, 64, 67, 72, 76], [36, 48, 55], HOLD + 1, 1.05, 0.22, 0.45)):
+        A(Y.strings(ch, d, 3000, a, r), t, 0.9, rv=0.5); A(Y.choir(ch[2:5], d, 'a', a + 0.08, r), t, 0.75, rv=0.55); A(Y.horns(low, d, 1600, a, r), t, 0.5, rv=0.4)
+    for i, n in enumerate((77, 81, 84, 89, 91, 93, 96, 101, 84, 88, 91, 96)): A(Y.box(n, 1.8, 0.55), HOLD + i * 0.125, 0.62, 0.6 * np.sin(i * 0.9), 0.55)
+    return m.out(2.2, 5200)
 
 
 # ================================================================ sound effects
@@ -208,8 +233,8 @@ def sfx(C, vo):
     # crowd and air behind the scenes (quiet)
     M = Y.murmur(); L = M.shape[1] / SR
     def bed(x, t0, t1, g, fi=0.5, fo=0.5):
-        n = int((t1 - t0) * SR); y = np.tile(x, (1, n // x.shape[1] + 1))[:, :n] * Y.env(n, fi, fo); P(y, t0, g, rv=0.1)
-    bed(W, 0, 3.6, -21, 0.02, 0.4); bed(M, 5.6, 24.4, -29, 1.2, 0.6); bed(W, STOP + 0.1, 42.6, -20, 0.8, 0.8); bed(W, 42.0, 46.4, -19, 0.6, 0.5); bed(W, 53.8, 56.7, -22, 0.4, 0.3); bed(M, 95.8, 101.9, -27, 0.8, 0.5); bed(M, 101.9, TAP, -33, 0.6, 0.02); bed(W, TAP + 0.12, TOTAL, -21, 0.3, 0.02)
+        n = int((late(t1) - late(t0)) * SR); y = np.tile(x, (1, n // x.shape[1] + 1))[:, :n] * Y.env(n, fi, fo); P(y, t0, g, rv=0.1)
+    bed(W, 0, 3.6, -21, 0.02, 0.4); bed(M, 5.6, 24.4, -29, 1.2, 0.6); bed(W, STOP + 0.1, 42.6, -20, 0.8, 0.8); bed(W, 42.0, 46.4, -19, 0.6, 0.5); bed(W, 53.8, 56.7, -22, 0.4, 0.3); bed(M, 95.8, 101.9, -27, 0.8, 0.5); bed(M, 101.9, TAP, -33, 0.6, 0.02); bed(W, TAP + 0.12, END, -21, 0.3, 0.02)
     # 1. frozen town: only his steps, one touch of confetti, then everything winds back
     P(Y.freeze(2.6), 0.0, -13, rv=0.3); steps([0.31, 0.94, 1.57, 2.13], -15, rv=0.4); P(Y.sparkle(1.0, 2600, 26), 2.34, -15, -0.3, 0.4); P(S.ding(), 2.34, -17, -0.3, 0.4); P(Y.rewind(2.45, 12, 44, 6), 3.32, -9, rv=0.2); P(Y.bigtick(), 5.76, -10, rv=0.4)
     # 2. the watch
@@ -260,16 +285,36 @@ def sfx(C, vo):
     steps([101.95 + 0.27 * k for k in range(6)], -15); P(Y.jingle(12, 0.35), 107.72, -11, 0.1, 0.3); P(Y.jingle(8, 0.3, 44), 108.75, -14, 0, 0.3); P(Y.taiko(46, 1.2), 109.91, -11, 0, 0.35); P(Y.sparkle(1.2, 1500, 30, 27), 109.93, -19, 0, 0.5)
     P(S.whoosh(0.5, 300, 900, 1.2), 112.72, -16); P(S.magic_sweep(1.1), 113.6, -14, 0, 0.4); P(Y.sparkle(1.5, 1700, 60, 28), VANISH, -11, 0, 0.5); P(S.whoosh(0.6, 2600, 500, 1.3), VANISH - 0.05, -14, 0, 0.4)
     P(S.pop(), 118.22, -13); P(S.pop(620, 1300), 118.42, -14); P(Y.freeze(3.0), TAP, -2, rv=0.35)
-    y = b.out(2.0, 5600)
+    y = b.out(2.0, 5600) + wish_sfx()
     # give way to the voice (line by line, until it stands 13 dB above the effects in the speech band), except for the biggest hits
     t = np.arange(N) / SR; g = np.zeros(N, np.float32); sv, sy = speech(vo), speech(y.mean(0))
     for c in C:
         i, j = int(c['t'] * SR), int((c['t'] + c['d']) * SR); near = level(sv[i:j]) - (level(sy[i:j]) - 5); cut = -np.clip(max(5.5, 13 - near), 5.5, 16)
         g = np.minimum(g, cut * np.clip(np.minimum((t - c['t'] + 0.08) / 0.12, (c['t'] + c['d'] + 0.15 - t) / 0.25), 0, 1)).astype(np.float32)
     big = np.zeros(N, np.float32)
-    for h, d in ((DIGITS[0], 0.25), (DIGITS[1], 0.25), (DIGITS[2], 0.25), (STOP, 1.2), (REVEAL - 0.1, 0.12), (60.5, 0.4), (GLASS, 0.3), (PUNCH, 1.2), (TWELVE, 0.25), (SEAL, 0.5), (TAP, 0.9)): big = np.maximum(big, np.clip(np.minimum((t - h + 0.03) / 0.03, (h + d - t) / 0.4), 0, 1))
+    for h, d in ((DIGITS[0], 0.25), (DIGITS[1], 0.25), (DIGITS[2], 0.25), (STOP, 1.2), (REVEAL - 0.1, 0.12), (60.5, 0.4), (GLASS, 0.3), (PUNCH, 1.2), (TWELVE, 0.25), (SEAL, 0.5), (late(TAP), 0.9)): big = np.maximum(big, np.clip(np.minimum((t - h + 0.03) / 0.03, (h + d - t) / 0.4), 0, 1))
     y *= db(g * (1 - big))
     return np.where(np.abs(y) > 0.75, np.sign(y) * (0.75 + 0.23 * np.tanh((np.abs(y) - 0.75) / 0.23)), y).astype(np.float32)
+
+
+def wish_sfx():
+    """The wishes: palms together, a flex with a glint, a river and a rain of gold coins, a jump that hangs in the air."""
+    b = Bus(False); P = lambda x, t, g, pan=0.0, rv=0.12: b.add(x, t, db(g), pan, rv); st = [Y.step(h) for h in (0.7, 1.0, 0.85)]
+
+    def held(x, t):                                       # everything that belongs to the running world stops at HOLD
+        n = int((HOLD - t) * SR)
+        return x if x.shape[-1] <= n else x[..., :n] * np.clip((n - np.arange(n)) / (0.05 * SR), 0, 1).astype(np.float32)
+    P(S.whoosh(0.2, 300, 900, 1.2), 97.24, -22); P(Y.box(84, 1.5, 0.6), 97.46, -17, -0.1, 0.5); P(Y.box(91, 1.6, 0.5), 97.56, -18, 0.1, 0.5)
+    P(S.whoosh(0.34, 300, 2200, 1.2), 98.24, -16); P(Y.taiko(70, 0.5), 98.5, -9); P(S.pop(420, 980, 0.1), 98.5, -15); P(S.ding(), 98.54, -13, 0.5, 0.4); P(Y.sparkle(0.6, 2600, 16, 41), 98.54, -18, 0.5, 0.4)
+    P(held(Y.coins(4.2, 26, 1.0, 71), 99.2), 99.2, -13, 0, 0.25); P(held(Y.coins(2.9, 44, 0.35, 72), 100.5), 100.5, -11, 0, 0.2); P(Y.coins(1.0, 22, 0.2, 73), 104.86, -16, 0, 0.2)
+    P(S.whoosh(0.9, 400, 2600, 1.2), 99.95, -15, 0.3); P(Y.sparkle(0.9, 2000, 34, 42), 100.72, -15, 0, 0.4); P(S.ding(), 100.72, -15, 0, 0.4)
+    for t, g, p in ((101.30, -12, 0), (102.60, -11, 0), (102.65, -15, -0.4), (102.71, -15, 0.4)): P(st[1], t, g, p)
+    for t, d, n, k, g in ((100.55, 2.6, 26, 61, -11), (102.55, 2.4, 30, 62, -9)): P(held(Y.cheer(d, n, k), t), t, g, 0, 0.15)
+    P(Y.cheer(2.4, 26, 63, 0.10), 104.8, -14, 0, 0.15)
+    for k, (t, p, g) in enumerate(((97.5, 0.6, -14), (98.15, -0.5, -15), (98.85, 0.4, -14), (99.5, -0.6, -14), (100.15, 0.5, -13), (100.75, -0.3, -11), (101.35, 0.7, -13), (101.9, -0.6, -13), (102.45, 0.4, -12), (102.95, -0.4, -11), (103.12, 0.5, -11), (104.92, -0.4, -14))): P(held(Y.firework(1.0, 80 + k), t) if t < HOLD else Y.firework(1.0, 80 + k), t, g, p, 0.25)
+    for t in (98.96, 102.0): P(Y.tower_bell(130.8, 5), t, -13, 0, 0.35)
+    P(S.magic_sweep(1.1), HOLD - 0.06, -13, 0, 0.45); P(Y.sparkle(1.4, 2300, 44, 43), HOLD, -14, 0, 0.5); P(S.whoosh(0.42, 500, 2600, 1.2), FREE - 0.1, -14, 0, 0.2)
+    return b.out(2.0, 5600)
 
 
 def main():

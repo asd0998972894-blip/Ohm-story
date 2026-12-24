@@ -43,12 +43,19 @@ def check(groups, hidden, cues):
     if bad: sys.exit('subs.txt needs fixing:\n  ' + '\n  '.join(bad))
 
 
-def timing(ep, groups, cues):
+def timing(ep, groups, cues, fixed={}):
     """seconds on the final timeline for every word: {id: [(start, end)]}"""
     lines = [Line([w for g in groups[c['id']] for w in g], load(ep / 'audio/vo_proc' / f"{c['id']}.wav"), c['id']) for c in cues]
     m = Model(lines, 1); saved = HERE / 'ohm_voice_model.npz'
     m = m.adapt(saved) if saved.exists() else m.train()
-    return {l.key: [(c['t'] + a, c['t'] + b) for _, a, b in m.words(l)] for l, c in zip(lines, cues)}
+    out = {}
+    for l, c in zip(lines, cues):
+        ws = [[a, b] for _, a, b in m.words(l)]
+        for i, s in fixed.get(l.key, {}).items():                       # a start time set by hand in subs.txt
+            ws[i][0] = s
+            if i: ws[i - 1][1] = min(ws[i - 1][1], s)
+        out[l.key] = [(c['t'] + a, c['t'] + b) for a, b in ws]
+    return out
 
 
 def events(groups, hidden, cues, tm):
@@ -119,8 +126,8 @@ def main():
     a = ap.parse_args()
     cues = json.loads(subprocess.check_output(['node', '-e', f"import({json.dumps(str(a.cues.resolve()))}).then(m=>console.log(JSON.stringify(m.CUES)))"]))
     if not isinstance(cues, list): sys.exit('CUES must be one list with times on the final timeline')
-    groups, hidden = read_subs(a.episode / 'subs.txt'); check(groups, hidden, cues)
-    ev = events(groups, hidden, cues, timing(a.episode, groups, cues)); (a.episode / 'subs.ass').write_text(ass(ev, a.size, a.y), encoding='utf8')
+    groups, hidden, fixed = read_subs(a.episode / 'subs.txt'); check(groups, hidden, cues)
+    ev = events(groups, hidden, cues, timing(a.episode, groups, cues, fixed)); (a.episode / 'subs.ass').write_text(ass(ev, a.size, a.y), encoding='utf8')
     f = ImageFont.truetype(FONT_FILE, 100); short = [(e['id'], ''.join(w for w, _, _ in e['words']), round(e['off'] - e['on'], 2)) for e in ev if e['off'] - e['on'] < 0.36]
     wide = max(ev, key=lambda e: f.getlength(''.join(w for w, _, _ in e['words'])))
     print(f"{a.episode / 'subs.ass'}: {len(ev)} groups, {sum(len(e['words']) for e in ev)} words, no group over {MAX_WORDS} words, text same as the script")

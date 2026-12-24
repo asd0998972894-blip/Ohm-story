@@ -318,6 +318,16 @@ def jingle(n=14, dur=0.55, seed=13):
     return S.norm(y, 0.7)
 
 
+def coins(dur=2.0, rate=30, grow=0.5, seed=71):
+    """Many gold coins (stereo): bright metal pings with a click, `rate` per second, coming in over the first `grow` part."""
+    r = np.random.default_rng(seed); out = np.zeros((2, int((dur + 0.5) * SR)), np.float32)
+    for _ in range(int(dur * rate)):
+        u = r.random(); d = 0.14 + 0.24 * r.random(); f = 1900 * 2 ** (r.random() * 1.1); q = T(d); x = sum(a * np.sin(TAU * f * k * q) * np.exp(-q / (d * c)) for k, a, c in ((1, 0.7, 0.30), (1.52, 1.0, 0.24), (2.31, 0.55, 0.16), (3.17, 0.3, 0.10)))
+        x[:96] += r.normal(0, 0.5, 96) * np.linspace(1, 0, 96); g = (0.25 + 0.75 * r.random() ** 2) * min(1, u / max(1e-3, grow) + 0.15); p = (r.random() * 1.8 + 0.1) * np.pi / 4
+        i = int(u * dur * SR); j = min(out.shape[1], i + len(x)); out[0, i:j] += x[:j - i] * g * np.cos(p); out[1, i:j] += x[:j - i] * g * np.sin(p)
+    return S.norm(np.stack([S.highpass(c, 900) for c in out]), 0.8)
+
+
 def whistle(notes, vel=0.8):
     """notes = [(midi, start, dur)...]: someone whistling, slides between notes."""
     end = max(s + d for _, s, d in notes) + 0.1; t = T(end); f = np.zeros(len(t)); a = np.zeros(len(t)); last = mtof(notes[0][0])

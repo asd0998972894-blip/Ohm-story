@@ -1,10 +1,14 @@
 // Narration cue table for "countdown time stop" (seconds on the final timeline).
 // t = when the line starts, d = its length after ohm_vo_prep.py, r = when the reveal word lands (seconds after t).
 // The picture is timed from this table, and audio/build_audio.py places every line from it.
-export const DURATION = 120.6;
+export const DURATION = 128.6;
+
+// The New Year wishes (scene file s7w.js) were added at 97.2 s and are 8.0 s long = 4 bars of the party music.
+// Everything after them runs WISH.len later than the clock inside its own scene file: shots d and e of s7.js, and all of s8.js.
+export const WISH = { at: 97.2, len: 8.0 };
 
 // scene start times (s1 = hook ... s8 = epilogue)
-export const SCENES = { s1: 0, s2: 4.1, s3: 21.6, s4: 41.8, s5: 57.4, s6: 66.8, s7: 91.2, s8: 101.9, end: DURATION };
+export const SCENES = { s1: 0, s2: 4.1, s3: 21.6, s4: 41.8, s5: 57.4, s6: 66.8, s7: 91.2, wish: 97.2, s7b: 105.2, s8: 109.9, end: DURATION };
 
 export const CUES = [
   // 1 hook
@@ -47,14 +51,18 @@ export const CUES = [
   // 7 happy new year
   { id: 'f1', t: 91.8, d: 1.95, r: 1.06, text: 'แล้วเวลา... ก็เดินต่อ!' },
   { id: 'f2', t: 94.4, d: 1.49, text: 'สวัสดีปีใหม่!' },
-  { id: 'f3', t: 97.3, d: 3.91, r: 2.12, text: 'ส่วนน้องคนนั้น... ไอติมหายไปครึ่งลูก' },
+  // New Year wishes to the viewer
+  { id: 'w1', t: 96.35, d: 2.80, text: 'ปีใหม่นี้... ขอให้ทุกคนสุขภาพแข็งแรง!' },
+  { id: 'w2', t: 99.30, d: 2.13, text: 'เงินทองไหลมา... ไม่มีหยุด!' },
+  { id: 'w3', t: 101.65, d: 3.08, text: 'ส่วนเวลาดี ๆ... ขอให้หยุดอยู่กับเรานาน ๆ!' },
+  { id: 'f3', t: 105.3, d: 3.91, r: 2.12, text: 'ส่วนน้องคนนั้น... ไอติมหายไปครึ่งลูก' },
   // 8 who was the old man
-  { id: 'g1', t: 102.4, d: 3.08, r: 2.03, text: 'โอมรีบกลับไปหาลุง... แต่ลุงหายไปแล้ว' },
-  { id: 'g2', t: 105.95, d: 2.54, r: 1.30, text: 'เหลือไว้แค่... สร้อยเก่า ๆ เส้นหนึ่ง' },
-  { id: 'g3', t: 108.95, d: 2.30, r: 0.96, text: 'เดี๋ยวนะ... นี่มันสร้อยของโอมนี่หว่า' },
-  { id: 'g4', t: 111.7, d: 2.18, r: 1.04, text: 'ลุงคนนั้น... คือโอมในอนาคต!' },
-  { id: 'g5', t: 115.4, d: 2.52, r: 1.47, text: 'ถ้าหยุดเวลาได้... จะทำอะไรเป็นอย่างแรก?' },
-  { id: 'g6', t: 118.15, d: 1.03, text: 'คอมเมนต์มาเลย!' },
+  { id: 'g1', t: 110.4, d: 3.08, r: 2.03, text: 'โอมรีบกลับไปหาลุง... แต่ลุงหายไปแล้ว' },
+  { id: 'g2', t: 113.95, d: 2.54, r: 1.30, text: 'เหลือไว้แค่... สร้อยเก่า ๆ เส้นหนึ่ง' },
+  { id: 'g3', t: 116.95, d: 2.30, r: 0.96, text: 'เดี๋ยวนะ... นี่มันสร้อยของโอมนี่หว่า' },
+  { id: 'g4', t: 119.7, d: 2.18, r: 1.04, text: 'ลุงคนนั้น... คือโอมในอนาคต!' },
+  { id: 'g5', t: 123.4, d: 2.52, r: 1.47, text: 'ถ้าหยุดเวลาได้... จะทำอะไรเป็นอย่างแรก?' },
+  { id: 'g6', t: 126.15, d: 1.03, text: 'คอมเมนต์มาเลย!' },
 ];
 const byId = Object.fromEntries(CUES.map((c) => [c.id, c]));
 // at('b2') = when a line starts; hit('b2') = when its reveal word lands

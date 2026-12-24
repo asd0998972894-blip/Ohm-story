@@ -265,12 +265,16 @@ class Model:
 
 
 def read_subs(path):
-    """subs.txt -> {id: [[word, ...] per group]}, and the ids that show no subtitles"""
-    d, hidden = {}, set()
+    """subs.txt -> {id: [[word, ...] per group]}, the ids that show no subtitles, and word starts set by hand (word@seconds in its line)"""
+    d, hidden, fixed = {}, set(), {}
     for ln in open(path, encoding='utf8'):
         ln = ln.strip()
         if not ln or ln[0] == '#': continue
         k, v = ln.split(':', 1); v = v.strip()
         if v.startswith('- '): hidden.add(k); v = v[2:]
-        d[k] = [g.split() for g in v.split('|')]
-    return d, hidden
+        d[k] = [g.split() for g in v.split('|')]; i = 0
+        for g in d[k]:
+            for j, w in enumerate(g):
+                if '@' in w: g[j], s = w.split('@'); fixed.setdefault(k, {})[i] = float(s)
+                i += 1
+    return d, hidden, fixed
