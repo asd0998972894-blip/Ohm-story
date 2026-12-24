@@ -233,8 +233,9 @@
     for (const id in sc.actors) { const A = sc.actors[id], F = warp.map((t) => A.at(t)); sc.J[id] = F; A.F = F;
       // hair and loose pieces swing late
       let sx = 0, vx = 0, sy = 0, vy = 0; A.sway = F.map((J, d) => { const p = F[Math.max(0, d - 1)], ax = clamp((p.H[0] - J.H[0]) / 60, -2, 2), ay = clamp((p.H[1] - J.H[1]) / 60, -2, 2); vx = vx * 0.55 + (ax - sx) * 0.5; sx += vx; vy = vy * 0.55 + (ay - sy) * 0.5; sy += vy; return [sx, sy]; });
-      A.ropes = (A.ch.ropes || []).map((R) => simRope(A, R, F)); A.turn = A.o.awake === undefined ? -1 : sc.real(A.o.awake); A.shedD = A.o.shed === undefined ? -1 : sc.real(A.o.shed); }
+      A.ropes = (A.ch.ropes || []).map((R) => simRope(A, R, F)); const at = (t) => (t === undefined ? -1 : t > warp[n - 1] + 0.99 ? 1e9 : sc.real(t)); A.turn = at(A.o.awake); A.shedD = at(A.o.shed); }
     for (const id in sc.actors) lashRopes(sc.actors[id], sc);
+    sc.events = sc.events.filter((e) => e.d <= warp[n - 1] + 0.99); // what begins after the end of the scene is not shown
     for (const e of sc.events) { e.r = sc.real(e.d); const who = typeof e.at === 'string' ? e.at : typeof e.id === 'string' ? e.id : ''; e.q = (sc.actors[who.split('.')[0]] || { o: {} }).o.q || 0; if (e.at && typeof e.at === 'string') { const [id, jn] = e.at.split('.'); e.p = sc.actors[id].jt(e.d, jn).slice(); } else if (e.at) e.p = e.at.slice(); if (e.p) { e.p[0] += e.dx || 0; e.p[1] += e.dy || 0; if (e.y !== undefined) e.p[1] = e.y; } if (e.dirOf && sc.actors[e.dirOf].state(e.d).f < 0) e.dir = 180 - (e.dir || 0); }
     sc.events.sort((a, b) => a.d - b.d); bakeCam(sc); (sc.hidden ? Q.hidden : Q.scenes).push(sc); let t = 0; for (const q of Q.scenes) { const a = q.from || 0, z = q.to || q.len; q.d0 = t - a; q.g0 = t; q.g1 = t + z - a; t = q.g1; } Q.LEN = t; return sc;
   };
