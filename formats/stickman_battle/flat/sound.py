@@ -6,7 +6,9 @@
 
 The band (instruments, motifs, room, limiter, mix) is the one of the series (EP.1-3). New here: dry, short, close fight sounds.
 The picture gives every sound its moment: contacts from s.fx(..., sfx), steps and slides from the feet, the air in front of a blow from the arm or leg.
-Event names: dash swing block hit heavy huge clash slam stomp thump grab jump blade chain power + step slide strike (automatic).
+Event names: dash swing block hit heavy huge clash slam stomp thump grab jump blade chain power + step slide strike (automatic);
+powers and places: shot boomS boom far bolt rock rockhit quake dome domehit wall glass wave light title slow dark cloak gate gateout brake crowd,
+and with the length of the picture's effect: ignite charge beam grav sun storm ribbon (a hero's name in the event gives him his own voice and note).
 """
 import importlib.util, json, sys
 from pathlib import Path
@@ -85,12 +87,84 @@ R = {
     'power': (0.62, 1, 0, lambda v: mixd(1.6, (swish(0.4, 220, 5200), 0, 0.6), (S.thud(0.4), 0, 0.6), (S.zap(0.5, 5), 0, 0.35), (S.roar(1.0), 0, 0.5))),
     'step': (0.2, 9, 0, lambda v: mixd(0.16, (S.sine(S.glide(130, 62, 0.09), 0.09) * env(0.09, 0.024), 0, 1), (burst(0.05, 1300 + 170 * v, 0.7, 0.011), 0, 0.6), (burst(0.07, 3600, 0.9, 0.012), 0.012, 0.15))),
 }
+
+
+# ================================================================ powers. Every hero has one note (E minor) and one voice; RAVEN's power is low, rough and always a little out of tune
+NOTE = dict(BLUE=64, RED=57, CYAN=76, PURPLE=62, VIOLET=59, GOLD=72, GREEN=67, PINK=71, WHITE=74, ORANGE=69, REAPER=70)
+ding = lambda m, d=1.0: S.bell(S.mtof(m), d)
+tone = lambda m, d, cut=1500, att=0.04: nz(S.lowpass(S.saw(S.mtof(m) * 0.997, d) + S.saw(S.mtof(m) * 1.003, d), cut) * S.adsr(int(d * SR), att, 0.2, 0.7, d * 0.4))
+
+
+def whirl(d, hz, lo, hi, seed=1):
+    """Something turns: air that passes hz times per second."""
+    w = lambda u: 0.5 - 0.5 * np.cos(2 * np.pi * hz * u + seed); return nz(S.sweep_filter(S.noise(d), lambda u: lo * (hi / lo) ** w(u), 1.1) * (0.3 + 0.7 * w(S.t_(d))))
+
+
+def murmur(d, seed=1, n=9):
+    """Frightened people: vowels without words."""
+    r = rg(seed); x = blank(d)
+    for _ in range(int(n * d)):
+        L = r.uniform(0.12, 0.35); f = r.uniform(130, 300); v = S.saw(S.glide(f, f * r.uniform(0.9, 1.25), L), L); a, b = r.choice(((730, 1090), (530, 1840), (570, 840), (440, 1020)))
+        S.place(x, (S.bandpass(v, a, 5) + 0.6 * S.bandpass(v, b, 7)) * np.hanning(int(L * SR)), r.uniform(0, d - L), r.uniform(0.2, 1))
+    return S.fade(nz(x), 0.1, 0.4)
+
+
+def runners(n, d, seed=1):
+    r = rg(seed); x = blank(d); [S.place(x, mixd(0.16, (S.thud(0.14), 0, 0.8), (burst(0.06, r.uniform(1400, 2600), 0.7, 0.015), 0, 0.6)), r.uniform(0, d - 0.17), r.uniform(0.3, 1)) for _ in range(n)]; return nz(x)
+
+
+VOICE = {
+    'BLUE': lambda d: mixd(d, (S.zap(d, 5), 0, 0.7), (tone(64, d, 2600), 0, 0.4)), 'RED': lambda d: mixd(d, (S.roar(d), 0, 0.7), (E.distort(tone(40, d, 900), 3), 0, 0.5)),
+    'CYAN': lambda d: mixd(d, *[(swish(0.18, 900, 7000), u, 0.5) for u in np.arange(0, max(0.1, d - 0.2), 0.1)], (S.zap(d, 11), 0, 0.3)), 'PURPLE': lambda d: mixd(d, (S.sine(S.glide(70, 140, d), d) * hump(d, 0.6), 0, 0.8), (debris(int(10 * d) + 2, d, 17), 0, 0.5), (tone(50, d, 1100), 0, 0.4)),
+    'VIOLET': lambda d: mixd(d, (links(int(26 * d), d, 19), 0, 0.8), (tone(47, d, 1300), 0, 0.45)), 'GOLD': lambda d: mixd(d, (S.sine(S.glide(120, 55, d), d) * hump(d, 0.5), 0, 0.9), (ding(88, d), 0, 0.3), (ding(83, d), 0.05, 0.25)),
+    'GREEN': lambda d: mixd(d, (metal(1480, d, 23), 0, 0.5), (swish(min(0.4, d), 1500, 8000), 0, 0.7), (swish(min(0.3, d), 2600, 900), min(0.2, d / 3), 0.5)), 'PINK': lambda d: mixd(d, (S.shimmer(d, 1800, int(34 * d), 27), 0, 0.5), (whirl(d, 3.2, 500, 3200, 5), 0, 0.7)),
+    'WHITE': lambda d: mixd(d, (ding(95, d), 0, 0.4), (ding(90, d), 0.04, 0.35), (S.shimmer(d, 3000, int(26 * d), 31), 0, 0.4)), 'ORANGE': lambda d: mixd(d, (S.roar(d), 0, 0.8), (crackle(int(40 * d), d), 0, 0.5), (swish(min(0.4, d), 300, 3600), 0, 0.4)),
+}
+evil = lambda d, seed=1, f=44: nz(mixd(d, (energy(d, seed, f, 0.35), 0, 0.8), (nz(S.sine(f, d) + 0.7 * S.sine(f * 1.06, d)), 0, 0.6)))
+R.update({
+    'shot': (0.42, 6, 0, lambda v: mixd(0.24, (drop(900 - 80 * v, 170, 0.17), 0, 0.45), (swish(0.2, 3600 - 200 * v, 600), 0, 0.8), (S.thud(0.12), 0, 0.4))),
+    'boomS': (0.46, 6, 0, lambda v: mixd(0.75, (boom(0.7, 0.42), 0, 1), (burst(0.18, 1200 + 160 * v, 0.6, 0.045), 0, 0.6), (crackle(7 + v, 0.6), 0.03, 0.35))),
+    'boom': (1.0, 4, 0, lambda v: mixd(1.8, (boom(1.6, 1.0), 0, 1), (fist(50 + v, 0.7), 0, 0.5), (S.roar(1.2), 0, 0.4), (S.whoosh(0.6, 3600, 180), 0, 0.4), (debris(10, 1.3, 400 + v, 1.3), 0.06, 0.25))),
+    'far': (0.95, 1, 0, lambda v: S.lowpass(mixd(3.4, (boom(3.0, 1.5), 0, 1.2), (S.lowpass(S.noise(3.2), 160) * env(3.2, 0.9), 0.05, 2.2), (S.whoosh(1.6, 900, 90, 0.8), 0.1, 0.5)), 900)),
+    'farS': (0.55, 3, 0, lambda v: S.lowpass(mixd(1.4, (boom(1.2, 0.8), 0, 1), (burst(0.3, 900 + 150 * v, 0.7, 0.07), 0, 0.4)), 1500)),
+    'ten': (1.75, 1, 0, lambda v: mixd(5.2, (boom(4.2, 1.9), 0, 1.4), (boom(2.4, 1.0), 0.12, 0.8), (S.roar(2.4), 0, 0.45), (S.whoosh(1.4, 5200, 160, 0.9), 0, 0.6), (nz(crackle(150, 3.6) * np.interp(S.t_(3.6), (0, 0.5, 3.6), (0, 1, 0))), 0.5, 0.4), (S.shimmer(3.4, 2300, 90, 402), 0.3, 0.35))),
+    'bolt': (0.8, 3, 0, lambda v: mixd(1.3, (S.highpass(S.noise(0.12), 1800) * env(0.12, 0.022), 0, 1), (S.zap(0.4, 60 + v), 0, 0.6), (boom(1.1, 0.7), 0.03, 0.7), (S.lowpass(S.noise(1.1), 420) * env(1.1, 0.3), 0.06, 0.8))),
+    'rock': (0.42, 4, 0, lambda v: mixd(0.95, (S.sine(S.glide(46, 104 + 8 * v, 0.9), 0.9) * hump(0.9), 0, 0.9), (debris(9, 0.8, 410 + v, 1.3), 0, 0.8), (S.whoosh(0.6, 160, 1300), 0, 0.4))),
+    'rockhit': (0.9, 4, 0, lambda v: mixd(1.2, (fist(60 + v, 0.75), 0, 0.8), (boom(0.9, 0.5), 0, 0.7), (S.crunch(3), 0, 0.5), (debris(14, 1.0, 420 + v, 1.2), 0.01, 0.8))),
+    'quake': (0.5, 3, 0, lambda v: mixd(1.5, (S.lowpass(S.noise(1.5), 130) * np.interp(S.t_(1.5), (0, 0.12, 1.5), (0.2, 1, 0)), 0, 2.4), (debris(9, 1.3, 430 + v), 0.05, 0.35), (S.thud(0.4), 0, 0.7))),
+    'dome': (0.75, 2, 0, lambda v: mixd(1.7, (ding(79, 1.5), 0, 0.4), (ding(86, 1.3), 0.04, 0.3), (S.whoosh(0.5, 260, 5200), 0, 0.7), (S.thud(0.4), 0, 0.8), (tone(55, 1.4, 2000), 0, 0.4))),
+    'wall': (0.85, 2, 0, lambda v: mixd(1.8, (ding(74, 1.6), 0, 0.4), (ding(81, 1.4), 0.04, 0.35), (ding(90, 1.1), 0.08, 0.2), (S.whoosh(0.45, 220, 5600), 0, 0.7), (knock(70 + v, 0.6), 0, 0.8), (boom(1.2, 0.6), 0, 0.5))),
+    'domehit': (1.1, 3, 0, lambda v: mixd(1.7, (boom(1.5, 1.0), 0, 1), (fist(70 + v, 0.7), 0, 0.5), (S.bell((740, 830, 659)[v], 1.4), 0, 0.35), (metal(420 + 40 * v, 0.9, 440 + v), 0, 0.25), (S.shimmer(0.8, 2800, 20, 443 + v), 0.02, 0.3))),
+    'glass': (0.6, 3, 0, lambda v: mixd(1.4, (A.shards(30, 1.3, 446 + v, 2000 + 200 * v), 0, 0.8), (S.crunch(3), 0, 0.5), (S.whoosh(0.4, 500, 5200), 0, 0.4))),
+    'wave': (1.05, 3, 0, lambda v: mixd(1.9, (boom(1.8, 1.3), 0, 1), (S.whoosh(1.1, 2800, 120, 0.8), 0, 0.9), (E.distort(energy(1.1, 450 + v, 42, 0.4), 2), 0, 0.45), (debris(10, 1.4, 453 + v), 0.1, 0.25))),
+    'slow': (0.62, 1, 0, lambda v: mixd(1.2, (drop(640, 48, 0.9), 0, 0.5), (S.whoosh(0.9, 4200, 140, 0.9), 0, 0.8), (sub(1.1, 80, 28), 0.05, 0.6))),
+    'title': (0.66, 5, 0, lambda v: mixd(0.8, (swish(0.24, 700, 6400), 0, 0.8), (fist(80 + v, 0.75, 0.7), 0.05, 0.8), (metal((880, 988, 1175, 1319, 1480)[v], 0.6, 456 + v), 0.05, 0.22), (burst(0.05, 3200, 0.8, 0.01), 0.05, 0.6))),
+    'dark': (0.85, 1, 0, lambda v: mixd(2.6, (S.gong(2.4), 0, 0.7), (boom(2.2, 0.9), 0, 0.8), (S.whoosh(1.8, 1800, 110, 0.9), 0, 0.7))),
+    'coreoff': (0.75, 1, 0, lambda v: mixd(1.3, (drop(240, 34, 1.1), 0, 0.8), (S.whoosh(0.8, 1600, 120), 0, 0.5), (sub(1.1, 70, 26), 0, 0.6))),
+    'flicker': (0.8, 1, 0, lambda v: mixd(1.1, (evil(0.42, 460, 47) * hump(0.42), 0, 0.8), (E.heart(), 0.05, 0.9), (crackle(9, 0.4), 0, 0.3))),
+    'cloak': (0.95, 1, 0, lambda v: mixd(2.2, (S.roar(1.6), 0, 0.6), (crackle(60, 1.8), 0, 0.4), (fist(90, 0.6), 0, 0.9), (boom(2.0, 1.0), 0, 0.9), (flap(9, 0.9), 0.05, 0.5), (links(28, 1.0, 461, 1300), 0.2, 0.55), (metal(140, 1.4, 462), 0.2, 0.3))),
+    'gate': (0.95, 2, 0, lambda v: mixd(2.8, (boom(2.4, 1.1), 0, 1), (S.gong(2.4), 0, 0.5), (S.whoosh(1.3, 150, 2600, 0.9), 0, 0.7), (evil(2.0, 463 + v, 46) * env(2.0, 0.8), 0, 0.6))),
+    'gateout': (0.8, 1, 0.4, lambda v: mixd(1.3, (reverse(S.whoosh(0.4, 250, 5200)), 0, 0.9), (sub(0.8, 120, 30), 0.38, 0.9), (S.zap(0.3, 34), 0.36, 0.3))),
+    'screenoff': (0.6, 1, 0, lambda v: mixd(0.7, (drop(1300, 70, 0.4), 0, 0.6), (S.square(1180, 0.05), 0, 0.12), (S.thud(0.3), 0, 0.7), (S.highpass(S.noise(0.3), 3000) * env(0.3, 0.05), 0, 0.4))),
+    'brake': (0.32, 3, 0, lambda v: mixd(0.9, (nz(S.bandpass(S.saw(S.glide(940 - 90 * v, 640, 0.6), 0.6) + 0.8 * S.saw(S.glide(1180 - 80 * v, 790, 0.6), 0.6) + S.noise(0.6), 1500, 1.4) * np.interp(S.t_(0.6), (0, 0.05, 0.4, 0.6), (0, 1, 0.8, 0))), 0, 0.8), (S.thud(0.3), 0.55, 0.6))),
+    'crowd': (0.4, 3, 0, lambda v: mixd(2.3, (runners(44 if v else 12, 2.2, 470 + v), 0, 0.7), (murmur(2.0, 473 + v, 15), 0, 0.6))),
+})
+# (level, sound(seconds, voice)) for as long as the effect is in the picture
+T = {
+    'ignite': (0.72, lambda d, w: (lambda L: mixd(L, (fist(95, 0.7), 0, 0.5), (boom(1.1, 0.6), 0, 0.55), (nz(VOICE.get(w, VOICE['BLUE'])(round(L - 0.2, 2))) * env(round(L - 0.2, 2), 0.5), 0, 0.9), (swish(0.4, 260, 5600), 0, 0.5), (ding(NOTE.get(w, 64) + 12, 1.0), 0.02, 0.22)))(1.4)),
+    'charge': (0.5, lambda d, w: S.fade(mixd(d, (energy(d, 480, 44, 0.45, 1.5) * ramp(d, 1.3), 0, 0.9), (swell(d, 160, 3600, 1.4), 0, 0.7), (S.rumble_rise(d), 0, 0.4)) if w in ('RAVEN', None) else mixd(d, (nz(VOICE[w](d)) * ramp(d, 1.0), 0, 0.8), (S.sine(S.glide(S.mtof(NOTE[w] - 12), S.mtof(NOTE[w] + 12), d), d) * ramp(d, 1.2), 0, 0.3), (swell(d, 300, 5600, 1.3), 0, 0.6)), 0.01, 0.02)),
+    'beam': (0.8, lambda d, w: mixd(d + 0.45, (S.fade(mixd(d + 0.4, (beam(d + 0.4, 52 if w == 'RAVEN' else 78), 0, 0.8), (energy(d + 0.4, 481, 47 if w == 'RAVEN' else 70, 0.4), 0, 0.6), (S.bandpass(S.noise(d + 0.4), 2500, 0.6), 0, 0.3)), 0.01, 0.35), 0, 1), (boom(min(1.6, d + 0.4), 1.0), 0, 0.9), (S.whoosh(0.5, 300, 6400), 0, 0.5))),
+    'grav': (0.55, lambda d, w: mixd(d + 0.5, (sub(min(1.4, d + 0.4), 130, 24), 0, 1.0), (S.fade(S.sine(46 * (1 + 0.04 * np.sin(2 * np.pi * 2.4 * S.t_(d + 0.4))), d + 0.4) * (0.6 + 0.4 * np.sin(2 * np.pi * 2.4 * S.t_(d + 0.4)) ** 2), 0.05, 0.4), 0, 0.9), (ding(76, 1.2), 0, 0.14), (S.shimmer(d + 0.3, 1300, int(12 * d) + 4, 482), 0, 0.2))),
+    'sun': (0.75, lambda d, w: S.fade(mixd(d, (S.roar(d), 0, 0.7), (S.lowpass(S.noise(d), 130) * ramp(d, 0.7), 0, 1.8), (S.whoosh(d, 1400, 110, 0.8), 0, 0.7), (E.distort(energy(d, 483, 38, 0.3), 2) * ramp(d, 0.6), 0, 0.5)), 0.02, 0.03)),
+    'storm': (0.62, lambda d, w: S.fade(mixd(d + 0.4, (whirl(d + 0.4, 4.8, 300, 3400, 6), 0, 1), (wind(d + 0.4, 260, 1700, 484), 0, 0.5), *[(metal(1500 + 240 * (i % 4), 0.4, 485 + i % 4), 0.25 * i, 0.12) for i in range(int(d / 0.25))]), 0.03, 0.4)),
+    'ribbon': (0.42, lambda d, w: S.fade(mixd(d + 0.3, (whirl(d + 0.3, 3.4, 600, 4400, 8), 0, 0.9), (S.shimmer(d + 0.2, 2200, int(20 * d) + 6, 489), 0, 0.4)), 0.02, 0.3)),
+}
 PUNCH = lambda v: air(0.17, 420 + 40 * v, 3300 + 220 * v, 0.82, 1.0)
 KICK = lambda v: air(0.25, 210 + 20 * v, 2100 + 160 * v, 0.84, 0.9)
 EDGE = lambda v: mixd(0.4, (air(0.2, 1500, 7600 + 300 * v, 0.8, 1.2), 0, 1), (metal(3050 + 210 * v, 0.24, 390 + v), 0.1, 0.07))
 BLADES = {'GREEN'}                                                                           # their blows cut the air
 HEAVY = {'RAVEN': 0.74}                                                                      # deeper steps and blows for the big ones
-DUCK = {'huge': 0.42, 'slam': 0.62, 'heavy': 0.78, 'clash': 0.72}                            # the music steps back for them
+DUCK = {'huge': 0.42, 'slam': 0.62, 'heavy': 0.78, 'clash': 0.72, 'boom': 0.72}                            # the music steps back for them
 
 
 def bed(ev=None):
@@ -99,7 +173,7 @@ def bed(ev=None):
     def get(k, f):
         if k not in cache: S._rng = rg(sum(map(ord, str(k)))); cache[k] = np.asarray(f(), dtype=np.float32)
         return cache[k]
-    ev = EV if ev is None else ev; miss = {e['sfx'] for e in ev} - set(R) - {'strike', 'slide', 'silence', 'flame'}
+    ev = EV if ev is None else ev; miss = {e['sfx'] for e in ev} - set(R) - set(T) - {'strike', 'slide', 'silence', 'flame', 'light'}; many = {}
     if miss: raise SystemExit(f'no recipe for: {sorted(miss)}')
     for e in ev:
         t, n, p, pan, v = e['t'], e['sfx'], e.get('p', 1), float(np.clip(0.62 * e['pan'], -0.85, 0.85)), cnt.get(e['sfx'], 0); cnt[n] = v + 1; who = e.get('id')
@@ -114,9 +188,13 @@ def bed(ev=None):
             d = round(min(1.1, 0.1 + e['n'] / 24), 2); last[('s', who)] = t + d - 0.1; B.put(get((n, d, round(p, 1), v % 3), lambda: scrape(d, p, v % 3)), t - 0.02, 0.12 * p, pan)
         elif n == 'step':
             low = HEAVY.get(who, 1); x = get((n, v % 9, low), lambda: nz(R['step'][3](v % 9)) if low == 1 else nz(np.interp(np.arange(0, int(0.16 * SR), low), np.arange(int(0.16 * SR)), R['step'][3](v % 9)).astype(np.float32))); B.put(x, t, R['step'][0] * (0.35 + 0.65 * p) * (1 if low == 1 else 1.35), pan)
+        elif n in T: d = round(max(0.3, (e.get('n') or 14) / 24), 2) + 1e-7; who = who if who in NOTE or who == 'RAVEN' else None; B.put(get((n, d, who), lambda: nz(T[n][1](d, who))), t, T[n][0] * (0.55 + 0.45 * p), pan * 0.6)
+        elif n == 'light': m = NOTE.get(who, (76, 79, 83, 86, 88)[v % 5]) + (12 if NOTE.get(who, 99) < 72 else 0); B.put(get((n, m), lambda: nz(mixd(1.6, (ding(m, 1.5), 0, 0.7), (ding(m + 7, 1.0), 0.03, 0.2), (S.shimmer(0.8, 2600, 12, 490), 0, 0.2)))), t, 0.34 * p, pan)
         elif n == 'flame': B.put(get((n, e['n']), lambda: flameloop(e['n'] / 24)), t, 0.4 * p, pan)
         else:
-            lv, takes, c, f = R[n]; B.put(get((n, v % takes), lambda: nz(f(v % takes))), t - c, lv * (0.55 + 0.45 * p), pan * (0.5 if n in ('huge', 'slam') else 1))
+            n = {'far': 'ten' if p >= 1.75 else 'farS' if p <= 1 else n, 'dark': 'flicker' if p <= 0.5 else 'coreoff' if p <= 0.7 else n, 'gateout': 'screenoff' if p <= 0.6 else n}.get(n, n); lv, takes, c, f = R[n]
+            if n in ('shot', 'boomS', 'quake', 'chain', 'blade', 'slam'): lv *= 0.62 if t - many.get(n, -9) < 0.07 else 1; many[n] = t      # many at once: not louder and louder
+            B.put(get((n, v % takes), lambda: nz(f(v % takes))), t - c, lv * (0.55 + 0.45 * p), pan * (0.5 if n in ('huge', 'slam') else 1))
     return B
 
 
@@ -155,8 +233,11 @@ def run(music, ambience=None, vol=(-4.0, -4.5), fade=0.3, black=()):
 
 def build_and_mix(build):
     import subprocess
-    kinds = [k for k in ('music', 'sfx') if len(sys.argv) < 2 or k in sys.argv[1:]]
-    for k in kinds: build(k)
+    from multiprocessing import get_context
+    jobs = [get_context('fork').Process(target=build, args=(k,)) for k in ('music', 'sfx') if len(sys.argv) < 2 or k in sys.argv[1:]]      # "mix": only the mix of what is there
+    for j in jobs: j.start()
+    for j in jobs: j.join()
+    if any(j.exitcode for j in jobs): raise SystemExit('sound could not be built')
     master(); S.write(AUD / 'silence.wav', np.zeros(int(round((SEC - 1.5) * SR)), dtype=np.float32))      # ohm_mix adds a 1.5 s tail
     rel = lambda f: (AUD / f).resolve().relative_to(ROOT)
     (AUD / 'music_cues.csv').write_text(f'# start,end,file,volume_db (self-made with ohm_synth.py)\n0,{SEC},{rel("music.wav")},{VOL["music"]}\n'); (AUD / 'sfx.csv').write_text(f'# time,file,volume_db\n0,{rel("sfx_bed.wav")},{VOL["sfx_bed"]}\n')

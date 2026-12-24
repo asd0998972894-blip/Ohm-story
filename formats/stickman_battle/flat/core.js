@@ -159,7 +159,7 @@
   const turnTo = (a, b, dir) => { let d = wrap(b - a); if (dir > 0 && d < 0) d += 360; if (dir < 0 && d > 0) d -= 360; return d; };
   // state between two keys
   Actor.prototype.state = function (d) {
-    const K = this.keys; let i = 0; while (i < K.length - 1 && K[i + 1].d <= d) i++; const a = K[i], b = K[i + 1]; if (!b || d <= a.d) return a.st; if (b.e === 'cut') return a.st;
+    const K = this.keys; let i = 0; while (i < K.length - 1 && K[i + 1].d <= d) i++; const a = K[i]; let b = K[i + 1]; if ((!b || b.e === 'cut') && d > a.d && a.y < 30 && !DOWN.has(a.name)) b = Object.assign({}, a, { d: a.d + 920, e: 's', o: { slide: 1 } }); if (!b || d <= a.d) return a.st; if (b.e === 'cut') return a.st;      // after the last key: he goes on breathing
     const u = (d - a.d) / (b.d - a.d), E = EASE[b.e] || EASE.k, A = a.st, C = b.st, o = {}, via = b.o.via || {}, s = this.s, ye = YE[b.e] || E[0];
     o.f = u < (b.o.turnAt || 0.5) ? A.f : C.f; o.rot = lerp(A.rot, C.rot, b.o.rotE ? EASE[b.o.rotE][0](u) : (b.e === 'u' || b.e === 'n' || b.e === 'l' ? u : E[1](u)));
     const br = breath(a, b, u); o.X = lerp(A.X, C.X, E[0](u)); o.Y = lerp(A.Y, C.Y, ye(u)) - (b.o.arc ? 4 * b.o.arc * u * (1 - u) : 0) - br * 9 * s;
@@ -172,8 +172,9 @@
     }
     return o;
   };
-  // breathing: every slow movement on the feet (9 drawings or more) carries one breath. Nothing at the keys themselves
-  const breath = (a, b, u) => (b && b.d - a.d >= 9 && !'unlcut'.includes(b.e) && a.y < 30 && b.y < 30 ? Math.pow(Math.sin(Math.PI * u), 2) * clamp((b.d - a.d - 5) / 14, 0, 1) : 0);
+  // breathing: every slow movement on the feet (9 drawings or more) carries one breath, a long one a breath every two seconds. Nothing at the keys themselves
+  const DOWN = new Set(['back', 'faceDown', 'slam', 'bounce', 'limp', 'held', 'tossed']);
+  const breath = (a, b, u) => (b && b.d - a.d >= 9 && !'unlcut'.includes(b.e) && a.y < 30 && b.y < 30 ? Math.pow(Math.sin(Math.PI * u * Math.max(1, Math.round((b.d - a.d) / 46))), 2) * clamp((b.d - a.d - 5) / 14, 0, 1) : 0);
   // one joint at a time. 'aK' / 'kK' = foot / knee of the leg that is in the air (the kicking leg), 'bR' / 'tR' = middle / tip of the blade on that arm
   Actor.prototype.jt = function (d, n) { const J = this.at(d); if (n[0] === 'b' || n[0] === 't') return this.ch.tipOf(J, n[1], n[0] === 't' ? 1 : 0.5); if (n[1] !== 'K') return J[n]; const K = this.keys; let i = 0; while (i < K.length - 1 && K[i + 1].d <= d + 1e-6) i++; const one = (k) => k && k.foot && k.foot.R.g !== k.foot.L.g, k = one(K[i]) ? K[i] : one(K[i + 1]) ? K[i + 1] : K[i]; return J[n[0] + (k.foot.R.g && !k.foot.L.g ? 'L' : 'R')]; };
   Actor.prototype.seg = function (t) { const K = this.keys; let i = 0; while (i < K.length - 1 && K[i].d < t - 1e-6) i++; return K[i]; };
@@ -280,8 +281,8 @@
   Q.render = (g) => { const [sc, d] = Q.sceneAt(g); return Q.paint(main, sc, d); };      // g = drawing number in the whole episode
   // everything that makes a sound, in seconds: contacts, steps, slides, and the air in front of every blow. pan -1 .. 1 = where on the screen
   Q.events = () => { const o = []; for (const s of Q.scenes) { if (!s.puffs) Q.fxPrep(s);
-      const put = (r, x, q) => { if (r < (s.from || 0) || r >= (s.to || s.len)) return; const c = s.C[clamp(Math.round(r), 0, s.len - 1)]; o.push(Object.assign({ t: +((s.d0 + r) / FPS).toFixed(4), pan: +clamp((x - c.x) * c.z / (W / 2), -1.6, 1.6).toFixed(2) }, q)); };
-      for (const e of s.events) if (e.sfx) put(e.r, e.p ? (e.q ? s.C[e.r].x + (e.p[0] - s.C[e.r].x) / (1 + e.q * s.C[e.r].z) : e.p[0]) : s.C[e.r].x, { sfx: e.sfx, p: e.pow || 1, n: e.n });
+      const put = (r, x, q) => { if (r < (s.from || 0) || r >= (s.to || s.len)) return; const c = s.C[clamp(Math.round(r), 0, s.len - 1)]; o.push(Object.assign({ t: +((s.d0 + r) / FPS).toFixed(4), pan: isFinite(x) ? +clamp((x - c.x) * c.z / (W / 2), -1.6, 1.6).toFixed(2) : 0 }, q)); };
+      for (const e of s.events) if (e.sfx) put(e.r, e.p ? (e.q ? s.C[e.r].x + (e.p[0] - s.C[e.r].x) / (1 + e.q * s.C[e.r].z) : e.p[0]) : s.C[e.r].x, { sfx: e.sfx, p: e.pow || 1, n: e.n, id: ((typeof e.at === 'string' && e.at) || (typeof e.from === 'string' && e.from) || e.id || '').split('.')[0] || undefined });
       for (const a of s.auto) put(a.d, a.x, { sfx: a.type, p: +a.p.toFixed(2), n: a.n, id: a.id });
       for (const id in s.actors) { const A = s.actors[id]; for (const k of A.keys) if ((k.e === 'x' || k.e === 'xk') && k.d >= A.show[0] && k.d < A.show[1]) { const j = k.e === 'xk' ? 'a' : 'h', v = Math.max(...['R', 'L'].map((q) => { const m = A.jt(k.d, j + q), n = A.jt(k.d - 1, j + q); return Math.hypot(m[0] - n[0], m[1] - n[1]); })); put(s.real(k.d), k.st.X, { sfx: 'strike', p: +clamp(v / 260, 0.4, 1.5).toFixed(2), kick: k.e === 'xk' ? 1 : 0, id }); } }
     } return o.sort((a, b) => a.t - b.t); };
