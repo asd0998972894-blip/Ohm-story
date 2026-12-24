@@ -1,0 +1,1101 @@
+{
+ "title": "แมวส้มครองเมือง",
+ "duration": 120.0,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "id": "s1a",
+   "scene": 1,
+   "file": "engine/episodes/orange_cat_king/s1.js",
+   "start": 0,
+   "end": 1.5,
+   "duration": 1.5,
+   "framing": "ใกล้หน้าแมวบนเบาะแดง",
+   "camera": "ถอยออก",
+   "action": "แมวยกอุ้งเท้าสั่ง กระดิ่งดังเป็นวงแสง",
+   "light": "กลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "s1"
+   ]
+  },
+  {
+   "shot": 2,
+   "id": "s1b",
+   "scene": 1,
+   "file": "engine/episodes/orange_cat_king/s1.js",
+   "start": 1.5,
+   "end": 2.72,
+   "duration": 1.22,
+   "framing": "กว้างมาก มุมสูง",
+   "camera": "ยกขึ้น",
+   "action": "ชาวเมืองทั้งลานก้มหัวเป็นคลื่น",
+   "light": "กลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "s1"
+   ]
+  },
+  {
+   "shot": 3,
+   "id": "s1c",
+   "scene": 1,
+   "file": "engine/episodes/orange_cat_king/s1.js",
+   "start": 2.72,
+   "end": 4.3,
+   "duration": 1.58,
+   "framing": "ครึ่งตัวโอม มองจากด้านบน",
+   "camera": "เลื่อนเข้าแล้วช้าลง",
+   "action": "โอมยืนอยู่คนเดียว มองซ้ายขวาแล้วยักไหล่",
+   "light": "กลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "s1"
+   ]
+  },
+  {
+   "shot": 4,
+   "id": "s2a",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2a.js",
+   "start": 4.3,
+   "end": 5.22,
+   "duration": 0.92,
+   "framing": "กว้าง เห็นน้ำพุ",
+   "camera": "ตามการกระโดด",
+   "action": "แมวกระโดดขึ้นเบาะ",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2a"
+   ]
+  },
+  {
+   "shot": 5,
+   "id": "s2b",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2a.js",
+   "start": 5.22,
+   "end": 6.45,
+   "duration": 1.23,
+   "framing": "ใกล้มากที่กระดิ่ง",
+   "camera": "เลื่อนเข้า",
+   "action": "กระดิ่งแกว่งและส่องแสง",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2a"
+   ]
+  },
+  {
+   "shot": 6,
+   "id": "s2c",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2b.js",
+   "start": 6.45,
+   "end": 8.5,
+   "duration": 2.05,
+   "framing": "ครึ่งตัวแมว",
+   "camera": "พุ่งเข้าตอนสั่ง",
+   "action": "แมวยกอุ้งเท้าสั่งเสียงดัง",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2a"
+   ]
+  },
+  {
+   "shot": 7,
+   "id": "s2d",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2b.js",
+   "start": 8.5,
+   "end": 9.72,
+   "duration": 1.22,
+   "framing": "จากหลังแมว เห็นคนทั้งลาน",
+   "camera": "ถอยและยกขึ้น",
+   "action": "ทุกคนโยนบอลขึ้นฟ้าคนละจังหวะ",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": []
+  },
+  {
+   "shot": 8,
+   "id": "s2e",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2b.js",
+   "start": 9.72,
+   "end": 11.0,
+   "duration": 1.28,
+   "framing": "โอมกับน้อง",
+   "camera": "ตามช้า ๆ",
+   "action": "โอมหลบบอล แล้วโดนบอลอีกลูกเด้งใส่หัว",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2b"
+   ]
+  },
+  {
+   "shot": 9,
+   "id": "s2f",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2b.js",
+   "start": 11.0,
+   "end": 12.72,
+   "duration": 1.72,
+   "framing": "ใกล้หน้าน้อง",
+   "camera": "ถอยออกตอนหูเด้ง",
+   "action": "หูแมวเด้งขึ้นบนหัวน้อง น้องเอามือจับ",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2b"
+   ]
+  },
+  {
+   "shot": 10,
+   "id": "s2g",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2b.js",
+   "start": 12.72,
+   "end": 13.95,
+   "duration": 1.23,
+   "framing": "โอมกับน้อง",
+   "camera": "เลื่อนช้า",
+   "action": "โอมตกใจ เอามือกุมหัว",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2b"
+   ]
+  },
+  {
+   "shot": 11,
+   "id": "s2h",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2b.js",
+   "start": 13.95,
+   "end": 14.92,
+   "duration": 0.97,
+   "framing": "มุมต่ำ เงยหาหอนาฬิกา",
+   "camera": "เงยขึ้นเร็วแล้วช้าลง",
+   "action": "กล้องพาไปที่หน้าปัดห้าทุ่ม",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2b"
+   ]
+  },
+  {
+   "shot": 12,
+   "id": "s2i",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2b.js",
+   "start": 14.92,
+   "end": 16.22,
+   "duration": 1.3,
+   "framing": "ใกล้ โอมคุกเข่าข้างน้อง",
+   "camera": "ถอยช้า",
+   "action": "น้องเอามือถูหน้าเหมือนแมว โอมจับไหล่",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2b"
+   ]
+  },
+  {
+   "shot": 13,
+   "id": "s2j",
+   "scene": 2,
+   "file": "engine/episodes/orange_cat_king/s2b.js",
+   "start": 16.22,
+   "end": 17.6,
+   "duration": 1.38,
+   "framing": "หน้าปัดนาฬิกา",
+   "camera": "เลื่อนเข้า",
+   "action": "เข็มวินาทีเดิน",
+   "light": "ไฟอุ่น แล้วเข้มลงตอนพูดถึงเที่ยงคืน",
+   "narration": [
+    "s2b"
+   ]
+  },
+  {
+   "shot": 14,
+   "id": "s3a",
+   "scene": 3,
+   "file": "engine/episodes/orange_cat_king/s3.js",
+   "start": 17.6,
+   "end": 19.05,
+   "duration": 1.45,
+   "framing": "ระดับพื้น ด้านหน้าแมว",
+   "camera": "ถอยนำหน้า",
+   "action": "แมวเดินกลางถนน กระดิ่งดัง",
+   "light": "ไฟจากในบ้านสาดออกถนน",
+   "narration": [
+    "s3"
+   ]
+  },
+  {
+   "shot": 15,
+   "id": "s3b",
+   "scene": 3,
+   "file": "engine/episodes/orange_cat_king/s3.js",
+   "start": 19.05,
+   "end": 20.5,
+   "duration": 1.45,
+   "framing": "ริมถนน",
+   "camera": "ไล่ตามแนวบ้าน",
+   "action": "ประตูบ้านเปิดผางไล่กันห้าหลัง",
+   "light": "ไฟจากในบ้านสาดออกถนน",
+   "narration": [
+    "s3"
+   ]
+  },
+  {
+   "shot": 16,
+   "id": "s3c",
+   "scene": 3,
+   "file": "engine/episodes/orange_cat_king/s3.js",
+   "start": 20.5,
+   "end": 22.45,
+   "duration": 1.95,
+   "framing": "กว้าง",
+   "camera": "ถอยช้า",
+   "action": "คนลากกระเป๋าเดินทางหมุนตัวกลับพร้อมหูแมวเด้ง",
+   "light": "ไฟจากในบ้านสาดออกถนน",
+   "narration": [
+    "s3"
+   ]
+  },
+  {
+   "shot": 17,
+   "id": "s3d",
+   "scene": 3,
+   "file": "engine/episodes/orange_cat_king/s3.js",
+   "start": 22.45,
+   "end": 24.05,
+   "duration": 1.6,
+   "framing": "กลุ่มชาวเมือง",
+   "camera": "เลื่อนเข้าแล้วพุ่งตอนร้องเหมียว",
+   "action": "ทุกคนทำท่าแมวแล้วร้องเหมียว",
+   "light": "ไฟจากในบ้านสาดออกถนน",
+   "narration": [
+    "s3"
+   ]
+  },
+  {
+   "shot": 18,
+   "id": "s3e",
+   "scene": 3,
+   "file": "engine/episodes/orange_cat_king/s3.js",
+   "start": 24.05,
+   "end": 26.0,
+   "duration": 1.95,
+   "framing": "ครึ่งตัวโอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมแคะหู ยักไหล่ แล้วปิ๊งไอเดีย",
+   "light": "ไฟจากในบ้านสาดออกถนน",
+   "narration": [
+    "s3"
+   ]
+  },
+  {
+   "shot": 19,
+   "id": "s4a",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4a.js",
+   "start": 26.0,
+   "end": 26.98,
+   "duration": 0.98,
+   "framing": "ใกล้จานปลา",
+   "camera": "เลื่อนลง",
+   "action": "โอมวางจานปลาทู",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4a"
+   ]
+  },
+  {
+   "shot": 20,
+   "id": "s4b",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4a.js",
+   "start": 26.98,
+   "end": 27.76,
+   "duration": 0.78,
+   "framing": "ใกล้หน้าแมว",
+   "camera": "เลื่อนเข้า",
+   "action": "แมวดมแล้วตาโต",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4a"
+   ]
+  },
+  {
+   "shot": 21,
+   "id": "s4c",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4a.js",
+   "start": 27.76,
+   "end": 29.62,
+   "duration": 1.86,
+   "framing": "แมวหน้า โอมหลัง",
+   "camera": "เลื่อนช้า",
+   "action": "แมวกิน โอมย่องมาข้างหลังแล้วกระโจน",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4a"
+   ]
+  },
+  {
+   "shot": 22,
+   "id": "s4d",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4a.js",
+   "start": 29.62,
+   "end": 30.72,
+   "duration": 1.1,
+   "framing": "มุมต่ำ",
+   "camera": "ค้างกลางอากาศ",
+   "action": "แมวกินหมดเงยหน้า โอมลอยอยู่ข้างหลัง",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4a"
+   ]
+  },
+  {
+   "shot": 23,
+   "id": "s4e",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4a.js",
+   "start": 30.72,
+   "end": 33.4,
+   "duration": 2.68,
+   "framing": "ลานน้ำพุ",
+   "camera": "สั่นตอนกระแทก",
+   "action": "แมวหลบ โอมหน้าทิ่ม ก้างปลาตกบนหัว แมวขึ้นนั่งบนหลังแล้วเลียอุ้งเท้า",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4a"
+   ]
+  },
+  {
+   "shot": 24,
+   "id": "s4f",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4a.js",
+   "start": 33.4,
+   "end": 34.48,
+   "duration": 1.08,
+   "framing": "ใกล้หน้าแมว",
+   "camera": "พุ่งเข้า",
+   "action": "แมวสั่ง",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4b"
+   ]
+  },
+  {
+   "shot": 25,
+   "id": "s4g",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4a.js",
+   "start": 34.48,
+   "end": 35.45,
+   "duration": 0.97,
+   "framing": "โอมกับฝูงคน",
+   "camera": "ถอย",
+   "action": "ชาวเมืองหันมาพร้อมกัน โอมวิ่งหนี",
+   "light": "ไฟถนน เงายาว",
+   "narration": []
+  },
+  {
+   "shot": 26,
+   "id": "s4h",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4b.js",
+   "start": 35.45,
+   "end": 37.1,
+   "duration": 1.65,
+   "framing": "เต็มตัวโอม",
+   "camera": "วิ่งถอยนำหน้า",
+   "action": "โอมวิ่งหนีทั้งเมือง",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4c"
+   ]
+  },
+  {
+   "shot": 27,
+   "id": "s4i",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4b.js",
+   "start": 37.1,
+   "end": 38.75,
+   "duration": 1.65,
+   "framing": "ชาวเมือง",
+   "camera": "วิ่งถอยนำหน้า",
+   "action": "คนวิ่งสองขาค่อย ๆ ลงไปวิ่งสี่ขา หางงอก",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4c"
+   ]
+  },
+  {
+   "shot": 28,
+   "id": "s4j",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4b.js",
+   "start": 38.75,
+   "end": 39.95,
+   "duration": 1.2,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องยืนสี่ขาขวางทาง ขู่ใส่โอม",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4c"
+   ]
+  },
+  {
+   "shot": 29,
+   "id": "s4k",
+   "scene": 4,
+   "file": "engine/episodes/orange_cat_king/s4b.js",
+   "start": 39.95,
+   "end": 41.35,
+   "duration": 1.4,
+   "framing": "ใกล้โอม",
+   "camera": "เลื่อนเข้าช้า",
+   "action": "โอมชักมือกลับ หน้าเศร้า",
+   "light": "ไฟถนน เงายาว",
+   "narration": [
+    "s4c"
+   ]
+  },
+  {
+   "shot": 30,
+   "id": "s5a",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5a.js",
+   "start": 41.35,
+   "end": 44.0,
+   "duration": 2.65,
+   "framing": "กว้างในบ้าน",
+   "camera": "เลื่อนตาม",
+   "action": "โอมวิ่งเข้ามาแล้วปิดประตู",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5a"
+   ]
+  },
+  {
+   "shot": 31,
+   "id": "s5b",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5a.js",
+   "start": 44.0,
+   "end": 45.62,
+   "duration": 1.62,
+   "framing": "ระดับพื้น",
+   "camera": "เลื่อนเข้า",
+   "action": "ลูกบอลแดงเก่ากลิ้งออกมาจากความมืด",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5a"
+   ]
+  },
+  {
+   "shot": 32,
+   "id": "s5c",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5a.js",
+   "start": 45.62,
+   "end": 47.32,
+   "duration": 1.7,
+   "framing": "ใกล้กรอบรูป",
+   "camera": "เลื่อนช้า",
+   "action": "โอมปัดฝุ่นออกจากรูป",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5a"
+   ]
+  },
+  {
+   "shot": 33,
+   "id": "s5d",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5a.js",
+   "start": 47.32,
+   "end": 48.36,
+   "duration": 1.04,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมจ้องรูป",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5a"
+   ]
+  },
+  {
+   "shot": 34,
+   "id": "s5e",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5a.js",
+   "start": 48.36,
+   "end": 49.5,
+   "duration": 1.14,
+   "framing": "เต็มรูป",
+   "camera": "พุ่งเข้า",
+   "action": "ฝุ่นหลุดหมด เห็นว่าเด็กคือโอม",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5a"
+   ]
+  },
+  {
+   "shot": 35,
+   "id": "s5f",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5a.js",
+   "start": 49.5,
+   "end": 50.6,
+   "duration": 1.1,
+   "framing": "โอมถือรูป",
+   "camera": "ถอยช้า",
+   "action": "โอมนิ่ง มองรูปในมือ",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": []
+  },
+  {
+   "shot": 36,
+   "id": "s5g",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5a.js",
+   "start": 50.6,
+   "end": 52.75,
+   "duration": 2.15,
+   "framing": "ในบ้าน สว่างสีทอง",
+   "camera": "เลื่อนช้า",
+   "action": "โอมตอนเด็กกลิ้งบอลกับลูกแมว",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5b"
+   ]
+  },
+  {
+   "shot": 37,
+   "id": "s5h",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5b.js",
+   "start": 52.75,
+   "end": 54.72,
+   "duration": 1.97,
+   "framing": "หน้าบ้าน",
+   "camera": "ตาม",
+   "action": "โอมตอนเด็กวิ่งหาแมวรอบบ้าน",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5b"
+   ]
+  },
+  {
+   "shot": 38,
+   "id": "s5i",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5b.js",
+   "start": 54.72,
+   "end": 56.7,
+   "duration": 1.98,
+   "framing": "บนรถขนของ",
+   "camera": "รถเคลื่อนออก",
+   "action": "โอมตอนเด็กป้องปากตะโกนแล้วโบกมือ",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5b"
+   ]
+  },
+  {
+   "shot": 39,
+   "id": "s5j",
+   "scene": 5,
+   "file": "engine/episodes/orange_cat_king/s5b.js",
+   "start": 56.7,
+   "end": 60.95,
+   "duration": 4.25,
+   "framing": "หน้าประตูบ้าน",
+   "camera": "ค้างแล้วเลื่อนเข้าช้ามาก",
+   "action": "ลูกแมวนั่งรอ วันเปลี่ยนเป็นคืนซ้ำ ๆ แมวโตขึ้น บ้านเก่าลง",
+   "light": "แสงจันทร์สีฟ้า อดีตเป็นสีทอง",
+   "narration": [
+    "s5b"
+   ]
+  },
+  {
+   "shot": 40,
+   "id": "s6a",
+   "scene": 6,
+   "file": "engine/episodes/orange_cat_king/s6a.js",
+   "start": 60.95,
+   "end": 63.4,
+   "duration": 2.45,
+   "framing": "โอมคุกเข่า",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมถือบอลแดง แล้วเงยหน้าขึ้น",
+   "light": "แสงจันทร์ สลับสีทอง",
+   "narration": [
+    "s6"
+   ]
+  },
+  {
+   "shot": 41,
+   "id": "s6b",
+   "scene": 6,
+   "file": "engine/episodes/orange_cat_king/s6b.js",
+   "start": 63.4,
+   "end": 64.72,
+   "duration": 1.32,
+   "framing": "จากหลังแมว",
+   "camera": "ถอย",
+   "action": "ทุกคนโยนบอล แมวมองหน้าทีละคน",
+   "light": "แสงจันทร์ สลับสีทอง",
+   "narration": [
+    "s6"
+   ]
+  },
+  {
+   "shot": 42,
+   "id": "s6c",
+   "scene": 6,
+   "file": "engine/episodes/orange_cat_king/s6b.js",
+   "start": 64.72,
+   "end": 66.4,
+   "duration": 1.68,
+   "framing": "ใกล้หน้าแมว",
+   "camera": "เลื่อนเข้า",
+   "action": "แมวไล่มองแล้วค่อย ๆ หูตก",
+   "light": "แสงจันทร์ สลับสีทอง",
+   "narration": [
+    "s6"
+   ]
+  },
+  {
+   "shot": 43,
+   "id": "s6d",
+   "scene": 6,
+   "file": "engine/episodes/orange_cat_king/s6c.js",
+   "start": 66.4,
+   "end": 69.4,
+   "duration": 3.0,
+   "framing": "หน้าบ้านร้าง",
+   "camera": "เลื่อนเข้าช้า",
+   "action": "แมวนั่งเฝ้าประตู ลุกมองคนเดินผ่าน แล้วหูตก",
+   "light": "แสงจันทร์ สลับสีทอง",
+   "narration": [
+    "s6"
+   ]
+  },
+  {
+   "shot": 44,
+   "id": "s6e",
+   "scene": 6,
+   "file": "engine/episodes/orange_cat_king/s6d.js",
+   "start": 69.4,
+   "end": 72.02,
+   "duration": 2.62,
+   "framing": "ใกล้มือกับคอลูกแมว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมตอนเด็กผูกกระดิ่งให้ลูกแมว",
+   "light": "แสงจันทร์ สลับสีทอง",
+   "narration": [
+    "s6"
+   ]
+  },
+  {
+   "shot": 45,
+   "id": "s6f",
+   "scene": 6,
+   "file": "engine/episodes/orange_cat_king/s6d.js",
+   "start": 72.02,
+   "end": 72.9,
+   "duration": 0.88,
+   "framing": "โอม",
+   "camera": "ตาม",
+   "action": "โอมลุกแล้ววิ่งออกไปพร้อมบอล",
+   "light": "แสงจันทร์ สลับสีทอง",
+   "narration": [
+    "s6"
+   ]
+  },
+  {
+   "shot": 46,
+   "id": "s7a",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7a.js",
+   "start": 72.9,
+   "end": 74.28,
+   "duration": 1.38,
+   "framing": "หน้าปัดนาฬิกา",
+   "camera": "พุ่งเข้า",
+   "action": "เหลือไม่ถึงหนึ่งนาที",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7a"
+   ]
+  },
+  {
+   "shot": 47,
+   "id": "s7b",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7a.js",
+   "start": 74.28,
+   "end": 75.32,
+   "duration": 1.04,
+   "framing": "มุมต่ำ ด้านหน้าโอม",
+   "camera": "สั่นเล็กน้อย",
+   "action": "โอมวิ่งมา ทรุดเข่า แล้วกลิ้งบอล",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7a"
+   ]
+  },
+  {
+   "shot": 48,
+   "id": "s7c",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7a.js",
+   "start": 75.32,
+   "end": 76.75,
+   "duration": 1.43,
+   "framing": "ใกล้แมวกับบอล",
+   "camera": "เลื่อนเข้า",
+   "action": "บอลหยุดที่เท้าแมว แมวตาโต",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7a"
+   ]
+  },
+  {
+   "shot": 49,
+   "id": "s7d",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7a.js",
+   "start": 76.75,
+   "end": 78.98,
+   "duration": 2.23,
+   "framing": "ใกล้หน้าแมว",
+   "camera": "เลื่อนเข้าช้า",
+   "action": "แมวเงยหน้าพูด",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7a"
+   ]
+  },
+  {
+   "shot": 50,
+   "id": "s7e",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7a.js",
+   "start": 78.98,
+   "end": 80.43,
+   "duration": 1.45,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนช้า",
+   "action": "โอมหน้าเศร้า",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": []
+  },
+  {
+   "shot": 51,
+   "id": "s7f",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7b.js",
+   "start": 80.43,
+   "end": 81.8,
+   "duration": 1.37,
+   "framing": "ด้านข้าง เห็นน้องด้านหลัง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมเอื้อมมือไปที่กระดิ่ง แล้วหันมองน้อง",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7b"
+   ]
+  },
+  {
+   "shot": 52,
+   "id": "s7g",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7b.js",
+   "start": 81.8,
+   "end": 83.72,
+   "duration": 1.92,
+   "framing": "ใกล้หน้าแมว",
+   "camera": "เลื่อนเข้า",
+   "action": "มือโอมสั่นแล้วชักกลับ",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7b"
+   ]
+  },
+  {
+   "shot": 53,
+   "id": "s7h",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7b.js",
+   "start": 83.72,
+   "end": 85.3,
+   "duration": 1.58,
+   "framing": "ด้านข้าง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมกอดแมว",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7b"
+   ]
+  },
+  {
+   "shot": 54,
+   "id": "s7i",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7b.js",
+   "start": 85.3,
+   "end": 88.72,
+   "duration": 3.42,
+   "framing": "ข้ามไหล่โอม เห็นหน้าแมว",
+   "camera": "เลื่อนเข้าช้า",
+   "action": "แมวพูด น้ำตาหยดหนึ่ง",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7b"
+   ]
+  },
+  {
+   "shot": 55,
+   "id": "s7j",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7b.js",
+   "start": 88.72,
+   "end": 90.62,
+   "duration": 1.9,
+   "framing": "ใกล้กระดิ่ง",
+   "camera": "เลื่อนช้า",
+   "action": "โอมถอดกระดิ่งออก",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": [
+    "s7c"
+   ]
+  },
+  {
+   "shot": 56,
+   "id": "s7k",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7b.js",
+   "start": 90.62,
+   "end": 91.66,
+   "duration": 1.04,
+   "framing": "หน้าปัดนาฬิกา",
+   "camera": "เลื่อนเข้า",
+   "action": "เข็มชี้เที่ยงคืน",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": []
+  },
+  {
+   "shot": 57,
+   "id": "s7l",
+   "scene": 7,
+   "file": "engine/episodes/orange_cat_king/s7b.js",
+   "start": 91.66,
+   "end": 93.4,
+   "duration": 1.74,
+   "framing": "กว้าง มุมสูง",
+   "camera": "ยกและถอย",
+   "action": "คลื่นแสงทองแผ่ไปทั้งเมือง",
+   "light": "แสงทองจากกระดิ่ง รอบข้างมืด",
+   "narration": []
+  },
+  {
+   "shot": 58,
+   "id": "s8a",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8a.js",
+   "start": 93.4,
+   "end": 95.1,
+   "duration": 1.7,
+   "framing": "กลุ่มชาวเมือง",
+   "camera": "เลื่อนช้า",
+   "action": "หูแมวหายไปทีละคน",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8a"
+   ]
+  },
+  {
+   "shot": 59,
+   "id": "s8b",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8a.js",
+   "start": 95.1,
+   "end": 96.68,
+   "duration": 1.58,
+   "framing": "ด้านข้าง โอมกับน้อง",
+   "camera": "เลื่อนตาม",
+   "action": "น้องลุกขึ้นแล้ววิ่งมากอดโอม",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8a"
+   ]
+  },
+  {
+   "shot": 60,
+   "id": "s8c",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8a.js",
+   "start": 96.68,
+   "end": 98.92,
+   "duration": 2.24,
+   "framing": "โอมถือกระดิ่ง แมวเดินผ่าน",
+   "camera": "เลื่อนช้า",
+   "action": "แมวเดินผ่านหน้าโอมไปเฉย ๆ",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8a"
+   ]
+  },
+  {
+   "shot": 61,
+   "id": "s8d",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8a.js",
+   "start": 98.92,
+   "end": 100.12,
+   "duration": 1.2,
+   "framing": "ใกล้แมว โอมด้านหลัง",
+   "camera": "ค้าง เลื่อนเล็กน้อย",
+   "action": "แมวหยุด แล้วหันกลับ",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8a"
+   ]
+  },
+  {
+   "shot": 62,
+   "id": "s8e",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8a.js",
+   "start": 100.12,
+   "end": 101.92,
+   "duration": 1.8,
+   "framing": "ใกล้แมวกับบอล",
+   "camera": "ตามบอล",
+   "action": "แมวเขี่ยบอลกลับมา",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8a"
+   ]
+  },
+  {
+   "shot": 63,
+   "id": "s8f",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8a.js",
+   "start": 101.92,
+   "end": 103.5,
+   "duration": 1.58,
+   "framing": "ใกล้โอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมหยิบบอลขึ้นมาแล้วยิ้ม",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": []
+  },
+  {
+   "shot": 64,
+   "id": "s8g",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8b.js",
+   "start": 103.5,
+   "end": 106.05,
+   "duration": 2.55,
+   "framing": "น้องกับโอม",
+   "camera": "เลื่อนช้า",
+   "action": "น้องชี้หัวโอมแล้วขำ",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8b"
+   ]
+  },
+  {
+   "shot": 65,
+   "id": "s8h",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8b.js",
+   "start": 106.05,
+   "end": 109.36,
+   "duration": 3.31,
+   "framing": "ใกล้หน้าโอม แล้วเงยขึ้นไปที่หัว",
+   "camera": "เงยขึ้น",
+   "action": "หูแมวเด้งขึ้นบนหัวโอม",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8b"
+   ]
+  },
+  {
+   "shot": 66,
+   "id": "s8i",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8b.js",
+   "start": 109.36,
+   "end": 111.3,
+   "duration": 1.94,
+   "framing": "กว้าง",
+   "camera": "เลื่อนช้า",
+   "action": "ชาวเมืองเดินใช้ชีวิตปกติ โอมยืนเท้าเอวกับน้องและแมว",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8c"
+   ]
+  },
+  {
+   "shot": 67,
+   "id": "s8j",
+   "scene": 8,
+   "file": "engine/episodes/orange_cat_king/s8b.js",
+   "start": 111.3,
+   "end": 113.3,
+   "duration": 2.0,
+   "framing": "ข้ามไหล่แมว",
+   "camera": "ตามบอล",
+   "action": "แมวยกอุ้งเท้า โอมคุกเข่ากลิ้งบอลให้ทันที",
+   "light": "พระจันทร์สว่าง อบอุ่น",
+   "narration": [
+    "s8c"
+   ]
+  },
+  {
+   "shot": 68,
+   "id": "s9a",
+   "scene": 9,
+   "file": "engine/episodes/orange_cat_king/s9.js",
+   "start": 113.3,
+   "end": 115.5,
+   "duration": 2.2,
+   "framing": "โอมด้านหน้า แมวบนเบาะด้านหลัง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมป้องหูฟังคำสั่งแมว",
+   "light": "อบอุ่น แล้วกลับเป็นแสงของช็อตแรก",
+   "narration": [
+    "s9"
+   ]
+  },
+  {
+   "shot": 69,
+   "id": "s9b",
+   "scene": 9,
+   "file": "engine/episodes/orange_cat_king/s9.js",
+   "start": 115.5,
+   "end": 120.0,
+   "duration": 4.5,
+   "framing": "ใกล้ขึ้น แล้วบินขึ้นไปหาหน้าแมว",
+   "camera": "พุ่งขึ้นไปจบที่มุมเดียวกับช็อตแรก (วนดูต่อได้)",
+   "action": "โอมผายมือชวนคุย แมวจ้องกล้อง",
+   "light": "อบอุ่น แล้วกลับเป็นแสงของช็อตแรก",
+   "narration": [
+    "s9"
+   ]
+  }
+ ]
+}
