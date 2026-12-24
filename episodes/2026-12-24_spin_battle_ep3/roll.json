@@ -1,0 +1,429 @@
+{
+ "seed": "56056eb348924623a46baf6628675ecb",
+ "trial": false,
+ "rolledAt": "2026-12-24T03:42:43.924Z",
+ "names": [
+  "art ful got you",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "art ful got you",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบเพลิง",
+     "icon": "⚔️",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมี",
+     "icon": "🐻",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "กระโดดทุบพื้น",
+     "icon": "💥",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำแข็ง",
+     "icon": "❄️",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "art ful got you",
+  "byDecision": false,
+  "rounds": 9,
+  "final": {
+   "art ful got you": 78,
+   "เรด": 0
+  },
+  "maxHp": {
+   "art ful got you": 230,
+   "เรด": 170
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 226
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 33,
+    "el": "fire",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 137
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "power",
+    "dmg": 20,
+    "el": "ice",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 206
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 199
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "art ful got you",
+    "kind": "power"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "weapon",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 194
+   },
+   {
+    "t": "slip",
+    "who": "art ful got you"
+   },
+   {
+    "t": "skip",
+    "who": "art ful got you"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "power",
+    "dmg": 22,
+    "el": "ice",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 172
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 166
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 119
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 162
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 34,
+    "el": "fire",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 85
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "power",
+    "dmg": 22,
+    "el": "ice",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 140
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 134
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 67
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 49
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "ult",
+    "dmg": 52,
+    "el": "ice",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 82
+   },
+   {
+    "t": "ult",
+    "who": "art ful got you",
+    "name": "กระโดดทุบพื้น"
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 22,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 27
+   },
+   {
+    "t": "stun",
+    "who": "เรด"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "skip",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 20,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 7
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "art ful got you",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 78
+   },
+   {
+    "t": "hit",
+    "who": "art ful got you",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 33,
+    "el": "fire",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}
