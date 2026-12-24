@@ -19,7 +19,7 @@ export default { duration: 18.4, mood: 'day', setup(ctx) {
     W.L.focus(cut === 'a' || cut === 'b' ? 13 : cut === 'e' ? -2 : 0, cut === 'a' || cut === 'b' ? 6 : -8, cut === 'a' || cut === 'b' ? 22 : 54, cut === 'a' || cut === 'b' ? { dir: [-14, 26, 22] } : undefined);
     const red = W.cars[0], lift = Math.max(0, g - 23.74);
     W.update(g, { up, sun: 0, spin: 0.05, twist: num([[33, 0.4], [36.7, 1.4]], g), bench: g < 23.7 ? [16.6, 0, 1.2, 0, -PI / 2, 0] : null,
-      itemFn: (o) => (Math.abs(o.x) < 10 && o.z > 1 ? [0, -90, 0, 0, 0, 0, 0.01] : null),
+      itemFn: (o) => ((Math.abs(o.x) < 10 && o.z > 1) || (cut === 'd' && o.type === 'umbrella' && o.x > 9 && o.z > -34) ? [0, -90, 0, 0, 0, 0, 0.01] : null),
       personFn: (q, i) => { if (cut !== 'j' || q.p.x !== -1.2) return null; const u = (g - 33.4) / 1.22; if (u > 1) return false; hover(q, V(3 + 3 * Math.sin(u * 2), mix(74, 170, E.in2(u) * 0.6 + u * 0.4), -4 - 2 * u), 0.7 + u, g * 0.9, 0.4, F.floatPose(g * 1.4, 0.1, 'flail'), 'wow'); return true; },
       ground: (q, i) => { const a = g * 1.0 + q.p.ph * 9; return { pose: A.addPose({ shoulderR: [-0.6 + Math.sin(a * 2.3) * 0.25, 0, -0.2], elbowR: [-1.1, 0, 0], shoulderL: [-0.1, 0, 0.12], elbowL: [-0.3, 0, 0], head: [0, Math.sin(a * 0.6) * 0.3, 0] }, A.idle(a, 1.3)), expr: 'smile' }; },
       carFn: (c, i) => { if (cut === 'j' && i === 3) { const u = (g - 33.4) / 1.7; return { p: V(-9 - 3 * u, 60 + 66 * u, -12), r: [0.5 + u, u * 1.4, 0.6] }; } if (i || g > 24.7) return null; const y = 1.4 * lift + 7.6 * lift * lift; return { p: V(c.x + 1.6, y, c.z + 6), r: [-0.24 * smooth(lift / 0.5) + 0.1 * lift, 0.25 + 0.3 * lift, 0.16 * lift] }; } });
