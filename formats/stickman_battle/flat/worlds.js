@@ -38,6 +38,8 @@
       { const k = val(L.scr, d, 1), l = lay(m, 0.3), x = l.x(L.sx || 0); if (k > 0) { const q = c.createRadialGradient(0, 0, 10, 0, 0, 640 * l.z); q.addColorStop(0, `rgba(190,198,222,${0.26 * k})`); q.addColorStop(1, 'rgba(190,198,222,0)'); c.save(); c.translate(x, fy + 26 * m.z); c.scale(1, 0.09); c.fillStyle = q; c.beginPath(); c.arc(0, 0, 640 * l.z, 0, TAU); c.fill(); c.restore(); } } c.restore(); },
     front(D, L) { const { c, d, cam: m } = D, fy = floorY(m); c.save(); turn(c, m); if (L.gate && val(L.gate, d, 0) > 0.01) { const l = lay(m, 0); Q.gate(c, l.x(L.gateX || 0), fy - 440 * l.z, 500 * l.z, val(L.gate, d, 0), d, true, fy); } const l = lay(m, -0.34), w = 420 * l.z * 0.86; if (l.z > 0 && isFinite(l.z)) each(m, l, L.pgap || 1900, L.px === undefined ? 1240 : L.px, 400, (i, x) => { c.drawImage(K.nearP.canvas, x - w / 2, -40, w, fy + 80 * m.z + 40); }); c.restore(); c.drawImage(A.vig.canvas, 0, 0, W, H); c.save(); c.globalAlpha = 0.7; c.drawImage(A.vig.canvas, 0, 0, W, H); c.restore(); } };
 
+  Q.PLACES.black = { back({ c }) { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = '#000000'; c.fillRect(0, 0, W, H); c.restore(); }, front() {} };      // nothing at all
+
   // ================================================================ the training ground
   const buildYard = () => { if (K.yard) return; if (!A.vig) Q.PLACES.colonnade.build(); Q.PLACES.plaza.build(); K.yard = 1;
     // hills

@@ -176,6 +176,6 @@
       say('GOLD', [[24, 'guard', { e: 's' }], [50, 'standTall', { set: low }], [134, 'standTall', { e: 's', set: low, add: { n: 8 } }]]);
       say('PURPLE', [[22, 'guard', { e: 's' }], [46, 'stand', { set: low }], [82, 'crossArms', {}], [134, 'crossArms', { e: 's', add: { a: 3 } }]]);
       for (const id in TEAM) { const e = TEAM[id][2]; s.fx(0, 'halo', { at: `${id}.P`, n: e, pow: (a) => 1 - ramp(a, e - 30, e) }); s.fx(e - 16, 'sound', { sfx: 'light', at: `${id}.C`, pow: 0.4 }); } for (let i = 0; i < 6; i++) s.fx(4 + i * 20, 'cloud', { at: [1975 + 60 * hs(i, 3), -90], r1: 70, n: 44, ash: 1, al: 0.26 });
-      K.done(); s.cam(0, { path: track([[0, -85, 0.62, 0.9], [30, -75, 0.6, 0.9], [120, 55, 0.44, 0.9], [135, 59, 0.436, 0.9]]) });
+      K.done(); s.cam(0, { path: track([[0, -85, 0.62, 0.9], [30, -75, 0.6, 0.9], [120, 150, 0.44, 0.9], [135, 190, 0.436, 0.9]]) });
     } });
 })();
