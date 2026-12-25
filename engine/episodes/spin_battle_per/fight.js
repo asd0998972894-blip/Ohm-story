@@ -281,6 +281,7 @@ export default {
     const quick = (th) => ((th > 20 && th < 28) || (th > 44 && th < 46) ? 0.32 : th > 50 ? 0.95 : 0.55);
     const dq = raid(DOGS, HD, [-0.5, yBase - 1.9], quick, 0.55), cq = raid(CATS, HC, [-0.5, rBase + 1.9], quick, 0.55);
     if (t > 0.2 && t < 1.1) { dq.run = 1; }
+    if (t >= T.ko - 0.1 && !ending) Object.assign(dq, { x: 3.4, z: -5.4, y: 0, run: 0, leap: 0, turn: 0 });   // out of the way of the fall (moves on the cut)
     if (ending) Object.assign(dq, { x: 4.6, z: 7.6, y: 0, run: 0, turn: 0 });
     kit.dog.group.position.set(dq.x, G + dq.y, dq.z); kit.dog.group.rotation.set(0, ending ? Math.PI : dq.turn ? Math.PI : 0, 0); kit.dog.set(1, t, { run: dq.run, howl: 0 });
     if (t > T.ko + 0.4 && !ending) Object.assign(cq, { x: -2.6, z: 7.4, y: Math.abs(Math.sin((t - T.win) * 6)) * 0.7, leap: 0, turn: 1 });
@@ -452,7 +453,7 @@ export default {
     const fl = (t0, o, d) => (t >= t0 ? Math.max(0, o * (1 - (t - t0) / d)) : 0);
     H.flash.set({ opacity: Math.max(top(EVENTS.filter((e) => e[4]), (e) => fl(e[0], 0.16, 0.1)), fl(T.boom, 0.9, 0.35), fl(T.bomb, 0.85, 0.3), fl(T.ko, 0.6, 0.16)) });
     const pop = (it, t0, t1, o = {}) => it.set({ scale: popScale(t, t0, { tOut: t1 }), opacity: t < t1 + 0.3 ? 1 : 0, ...o });
-    H.crits.forEach(({ t: c, item }, i) => pop(item, c, c + 0.55, { rot: i % 2 ? 0.05 : -0.06 })); H.stops.forEach(({ t: c, item }, i) => pop(item, c + 0.02, c + (c === 29.75 ? 0.35 : 0.6), { rot: i % 2 ? -0.05 : 0.05 }));
+    H.crits.forEach(({ t: c, item }, i) => pop(item, c, Math.min(c + 0.55, ...MISSES.filter((m) => m[0] > c).map((m) => m[0] - 0.12)), { rot: i % 2 ? 0.05 : -0.06 })); H.stops.forEach(({ t: c, item }, i) => pop(item, c + 0.02, c + (c === 29.75 ? 0.35 : 0.6), { rot: i % 2 ? -0.05 : 0.05 }));
     pop(H.regen, 24.35, 25.3, { rot: -0.04 }); pop(H.stun, T.stun, 18.2, { rot: 0.05 }); pop(H.ult1, T.call + 0.05, 34.0, { rot: 0.04 }); pop(H.ult2, 38.95, 39.75, { rot: -0.05 });
     pop(H.low, T.low, 50.35); H.low.set({ scale: H.low.mesh.scale.x * (1 + 0.05 * Math.sin(t * 16)) }); pop(H.ko, T.ko + 0.1, T.win - 0.15, { rot: -0.06 });
     pop(H.winT, T.win, T.card - 0.2, { rot: -0.04 }); pop(H.card, T.card + 0.05, T.end - 0.3); pop(H.card2, T.card2, T.end - 0.3, { rot: -0.04 });
