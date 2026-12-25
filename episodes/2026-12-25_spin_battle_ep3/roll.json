@@ -1,0 +1,548 @@
+{
+ "seed": "b02f279cbb60d460047bf6d7348c20a0",
+ "trial": false,
+ "rolledAt": "2026-12-25T11:14:13.497Z",
+ "names": [
+  "นโม",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "นโม",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "หุ่นยนต์",
+     "icon": "🤖",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำแข็ง",
+     "icon": "❄️",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบเพลิง",
+     "icon": "⚔️",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "หยุดเวลา",
+     "icon": "⏳",
+     "tier": "L",
+     "weight": 2,
+     "index": 9,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ไก่",
+     "icon": "🐔",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ปาเก้าอี้",
+     "icon": "🪑",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "นโม",
+  "byDecision": false,
+  "rounds": 12,
+  "final": {
+   "นโม": 127,
+   "เรด": 0
+  },
+  "maxHp": {
+   "นโม": 250,
+   "เรด": 200
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "timestop",
+    "who": "เรด",
+    "to": "นโม"
+   },
+   {
+    "t": "skip",
+    "who": "นโม"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "power",
+    "dmg": 8,
+    "el": "time",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 242
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 240
+   },
+   {
+    "t": "skip",
+    "who": "นโม"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 232
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 182
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "power",
+    "dmg": 8,
+    "el": "time",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 224
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 220
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 164
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 149
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 211
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 20,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 129
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "power",
+    "dmg": 18,
+    "el": "time",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 193
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 190
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 25,
+    "el": "ice",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 104
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 95
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 183
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 78
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ปาเก้าอี้"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "ult",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 168
+   },
+   {
+    "t": "stun",
+    "who": "นโม"
+   },
+   {
+    "t": "skip",
+    "who": "นโม"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 159
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 61
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "power",
+    "dmg": 9,
+    "el": "time",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 150
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 147
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 43
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 34
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 138
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 18
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "power",
+    "dmg": 9,
+    "el": "time",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 129
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "นโม",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 127
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 17,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 1
+   },
+   {
+    "t": "hit",
+    "who": "นโม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}

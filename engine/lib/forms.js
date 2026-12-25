@@ -70,6 +70,8 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  ice: { colors: [0xffffff, 0x9ae8ff, 0x4a9aff], light: 0x8adfff },
+  time: { colors: [0xfff0b0, 0xb890ff, 0x6a3aff], light: 0xa070ff },
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -456,4 +458,148 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ---------------------------------------------------------------- weapons: SWORD (plain steel) and FLAME SWORD ({ flame: true, scene })
+// Blade points forward-up when the arm is raised. set(k, t).
+export function swordKit(fighter, side = 'R', { flame = false, scene = null } = {}) {
+  const hand = handOf(fighter, side);
+  const g = new THREE.Group(); g.position.set(0, -0.3, 0.05); g.rotation.x = Math.PI / 2 + 0.35; hand.add(g);
+  const steel = flame ? std(0xffb050, { emissive: 0xff5a10, ei: 1.5, rough: 0.35 }) : std(0xdfe6f0, { metal: 0.75, rough: 0.22, emissive: 0x8a98b0, ei: 0.25 });
+  const edge = flame ? std(0xfff2c0, { emissive: 0xffc040, ei: 2.0 }) : std(0xffffff, { metal: 0.6, rough: 0.15, emissive: 0xaab8d0, ei: 0.3 });
+  const gold = std(flame ? 0x5a1a10 : 0xd8a83a, { metal: 0.8, rough: 0.3 }), grip = std(0x2a1a14, { rough: 0.8 });
+  g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.7, 10), grip), 0, 0, 0));
+  g.add(at(rbox(0.26, 0.2, 0.26, gold, 0.07), 0, -0.42, 0));
+  g.add(at(rbox(0.24, 0.2, 1.15, gold, 0.07), 0, 0.42, 0));
+  const bl = new THREE.Group(); bl.rotation.y = 0.75; g.add(bl);                                   // turned a little so the flat side shows from the front and the side
+  bl.add(at(rbox(0.16, 2.7, 0.5, steel, 0.05), 0, 1.85, 0));
+  bl.add(at(rbox(0.19, 2.5, 0.14, edge, 0.04), 0, 1.8, 0));
+  const tip = at(new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.55, 4), steel), 0, 3.46, 0); tip.geometry.scale(0.32, 1, 1); bl.add(tip);
+  g.scale.setScalar(1e-4);
+  const N = 90, P = flame && scene ? createParticles(scene, N) : null, r = rng(23), ph = Array.from({ length: N }, () => [r(), r(), r()]);
+  const light = flame ? new THREE.PointLight(0xff7a2a, 0, 7, 1.5) : null; if (light) { light.position.set(0, 2, 0); g.add(light); }
+  const w = new THREE.Vector3(), c = new THREE.Color();
+  return {
+    group: g,
+    set(k, t = 0) {
+      showScaled(g, k, 1.1);
+      if (!P) return;
+      light.intensity = k * (6 + Math.sin(t * 19) * 1.5); fighter.root.updateMatrixWorld(true);
+      for (let i = 0; i < N; i++) {
+        if (k < 0.01) { P.hide(i); continue; }
+        const [p0, p1, p2] = ph[i], age = (t * (1.5 + p1) + p0) % 1;
+        g.localToWorld(w.set((p2 - 0.5) * 0.25, 0.6 + p1 * 2.9, (p0 - 0.5) * 0.45));
+        c.set(age < 0.25 ? 0xfff0a0 : age < 0.6 ? 0xff9a20 : 0xff3a10);
+        P.set(i, w.x + Math.sin(t * 9 + p2 * 20) * 0.1 * age, w.y + age * 1.0, w.z, (0.62 * (1 - age) + 0.1) * k, (1 - age) * 0.75 * k, c);
+      }
+      P.commit();
+    },
+  };
+}
+
+// ---------------------------------------------------------------- pets: CHICKEN. set(k, t, { run, peck, flap }) all 0..1
+export function chickenKit(fighter, { pos = [-1.6, 0, 2.4], size = 1 } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g); g.position.set(...pos);
+  const mW = std(0xfff6e6, { rough: 0.8 }), mR = std(0xe0302a, { rough: 0.5 }), mY = std(0xffb422, { rough: 0.5 }), mK = std(0x111111, { rough: 0.2 }), mT = std(0xe8d2b0, { rough: 0.8 });
+  const body = new THREE.Group(); body.position.y = 1.15; g.add(body);
+  body.add(rbox(1.15, 1.05, 1.35, mW, 0.35));
+  for (let i = 0; i < 3; i++) body.add(at(rbox(0.22, 0.75, 0.3, i === 1 ? mW : mT, 0.09), (i - 1) * 0.24, 0.42, -0.78, -0.55, 0, (1 - i) * 0.2));
+  const neck = new THREE.Group(); neck.position.set(0, 0.35, 0.45); body.add(neck);
+  neck.add(at(rbox(0.62, 0.95, 0.6, mW, 0.2), 0, 0.42, 0.08));
+  neck.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.45, 4), mY), 0, 0.55, 0.55, Math.PI / 2));
+  neck.add(at(rbox(0.14, 0.28, 0.14, mR, 0.05), 0, 0.26, 0.42));
+  for (let i = 0; i < 3; i++) neck.add(at(rbox(0.13, 0.3 - Math.abs(i - 1) * 0.06, 0.22, mR, 0.05), 0, 1.0, 0.25 - i * 0.19));
+  for (const s of [-1, 1]) neck.add(at(rbox(0.07, 0.16, 0.14, mK, 0.03), s * 0.31, 0.66, 0.2));
+  const wings = [-1, 1].map((s) => { const w = new THREE.Group(); w.position.set(s * 0.55, 0.25, 0); body.add(w); w.add(at(rbox(0.16, 0.65, 0.9, mT, 0.07), s * 0.08, -0.25, -0.05)); return { w, s }; });
+  const legs = [-1, 1].map((s) => { const l = new THREE.Group(); l.position.set(s * 0.3, -0.45, 0); body.add(l); l.add(at(rbox(0.12, 0.7, 0.12, mY, 0.04), 0, -0.35, 0)); l.add(at(rbox(0.36, 0.09, 0.46, mY, 0.03), 0, -0.68, 0.12)); return l; });
+  g.scale.setScalar(1e-4);
+  function set(k, t, { run = 0, peck = 0, flap = 0 } = {}) {
+    showScaled(g, k, size);
+    legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 22 + i * Math.PI) * 0.8 * run; });
+    neck.rotation.x = peck * 1.15 + Math.sin(t * 3.1) * 0.06; neck.position.z = 0.45 + Math.sin(t * (run ? 22 : 4)) * 0.06; body.rotation.x = peck * 0.25;
+    for (const { w, s } of wings) w.rotation.z = s * (0.05 + flap * (0.9 + Math.sin(t * 30) * 0.7));
+  }
+  set(0, 0);
+  return { set, group: g, body };
+}
+
+// EAGLE: group origin = body centre, looks along +z. set(k, t, { flap: speed factor, dive: 0..1 wings swept back })
+export function eagleKit(fighter, { pos = [-2.6, 5.6, 0], size = 1.25 } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g); g.position.set(...pos);
+  const mB = std(0x9a5c2a, { rough: 0.8 }), mD = std(0x6a3c1a, { rough: 0.85 }), mW = std(0xffffff, { rough: 0.7 }), mY = std(0xffb422, { rough: 0.4 }), mK = std(0x141008, { rough: 0.2 });
+  const bird = new THREE.Group(); g.add(bird);
+  bird.add(rbox(0.75, 0.7, 1.35, mB, 0.25));
+  const head = new THREE.Group(); head.position.set(0, 0.32, 0.75); bird.add(head);
+  head.add(rbox(0.58, 0.56, 0.62, mW, 0.18));
+  head.add(at(rbox(0.24, 0.22, 0.4, mY, 0.07), 0, -0.04, 0.42)); head.add(at(rbox(0.18, 0.24, 0.14, mY, 0.05), 0, -0.16, 0.58));
+  for (const s of [-1, 1]) { head.add(at(rbox(0.06, 0.13, 0.15, mK, 0.02), s * 0.29, 0.08, 0.14)); head.add(at(rbox(0.08, 0.06, 0.28, mD, 0.02), s * 0.29, 0.19, 0.14, 0.25)); }
+  for (let i = 0; i < 3; i++) bird.add(at(rbox(0.28, 0.07, 0.85, mW, 0.03), (i - 1) * 0.22, -0.05, -0.95, 0, (1 - i) * 0.22));
+  for (const s of [-1, 1]) bird.add(at(rbox(0.16, 0.32, 0.34, mY, 0.06), s * 0.2, -0.48, 0.1));
+  const wings = [-1, 1].map((s) => {
+    const a = new THREE.Group(); a.position.set(s * 0.32, 0.18, 0.1); bird.add(a); a.add(at(rbox(1.25, 0.12, 0.95, mB, 0.05), s * 0.6, 0, 0));
+    const b = new THREE.Group(); b.position.set(s * 1.2, 0, 0); a.add(b); b.add(at(rbox(0.9, 0.09, 0.8, mD, 0.04), s * 0.42, 0, -0.05));
+    for (let i = 0; i < 4; i++) b.add(at(rbox(0.7, 0.05, 0.17, mD, 0.02), s * 1.05, 0, 0.26 - i * 0.21, 0, s * (0.1 + i * 0.14)));
+    return { a, b, s };
+  });
+  function set(k, t, { flap = 1, dive = 0 } = {}) {
+    showScaled(g, k, size);
+    const w = Math.sin(t * 8 * flap) * 0.55 * (1 - dive);
+    for (const { a, b, s } of wings) { a.rotation.set(0, s * dive * 0.75, s * (w + 0.12)); b.rotation.set(0, s * dive * 0.5, s * (w * 0.7 - 0.1)); }
+    bird.position.y = -w * 0.25;
+  }
+  set(0, 0);
+  return { set, group: g, bird };
+}
+
+// ---------------------------------------------------------------- props: wooden CHAIR, METEOR, magic CLOCK, ICE spikes
+export function createChair() {
+  const g = new THREE.Group(), w = std(0xb0702e, { rough: 0.6 }), d = std(0x7c4a1c, { rough: 0.7 });
+  g.add(rbox(1.5, 0.2, 1.4, w, 0.06));
+  for (const x of [-0.6, 0.6]) for (const z of [-0.55, 0.55]) g.add(at(rbox(0.2, 1.3, 0.2, d, 0.05), x, -0.7, z));
+  for (const x of [-0.6, 0.6]) g.add(at(rbox(0.2, 1.7, 0.2, d, 0.05), x, 0.85, -0.58));
+  for (const y of [0.75, 1.35]) g.add(at(rbox(1.3, 0.32, 0.13, w, 0.05), 0, y, -0.58));
+  return g;
+}
+
+export function createMeteor(scene) {
+  const g = new THREE.Group(), geo = new THREE.IcosahedronGeometry(1, 1), r = rng(9), p = geo.attributes.position, seen = {};
+  for (let i = 0; i < p.count; i++) { const key = [p.getX(i), p.getY(i), p.getZ(i)].map((v) => v.toFixed(2)).join(); const s = (seen[key] ??= 0.85 + r() * 0.3); p.setXYZ(i, p.getX(i) * s, p.getY(i) * s, p.getZ(i) * s); }
+  geo.computeVertexNormals();
+  for (let f = 0; f < p.count / 3; f++) geo.addGroup(f * 3, 3, r() < 0.3 ? 1 : 0);                  // dark rock with glowing lava facets
+  const rock = new THREE.Mesh(geo, [new THREE.MeshStandardMaterial({ color: 0x5a3a30, roughness: 0.9, flatShading: true, emissive: 0x5a1404, emissiveIntensity: 0.3 }), new THREE.MeshStandardMaterial({ color: 0xff7a1a, flatShading: true, emissive: 0xff6a10, emissiveIntensity: 1.3 })]); rock.castShadow = true;
+  const light = new THREE.PointLight(0xff7a2a, 0, 14, 1.4), halo = glowSprite(0xff8a28, 5.4); g.add(rock, halo, light); scene.add(g);
+  const N = 110, P = createParticles(scene, N), ph = Array.from({ length: N }, () => [r(), r(), r()]), c = new THREE.Color();
+  // pos = Vector3 centre, k = size (0 hidden); the flame trail streams up and away
+  return { group: g, set(k, t, pos) {
+    g.visible = k > 0.01; g.scale.setScalar(Math.max(1e-3, k)); g.position.copy(pos); rock.rotation.set(t * 0.8, t * 1.1, 0); light.intensity = k > 0.01 ? 14 * k : 0; halo.material.opacity = 0.5 + 0.1 * Math.sin(t * 15);
+    for (let i = 0; i < N; i++) {
+      if (k <= 0.01) { P.hide(i); continue; }
+      const [p0, p1, p2] = ph[i], age = (t * (0.9 + p1 * 0.6) + p0) % 1, a = p2 * 6.28, rr = k * (0.95 - age * 0.7);
+      c.set(age < 0.25 ? 0xfff0a0 : age < 0.6 ? 0xff9a20 : 0xff3a10);
+      P.set(i, pos.x + Math.cos(a) * rr + age * k * 0.5, pos.y + (0.1 + age * 2.6) * k, pos.z + Math.sin(a) * rr, k * (0.95 * (1 - age) + 0.12), 0.65 * (1 - age), c);
+    }
+    P.commit();
+  } };
+}
+
+export function createClock(size = 6) {
+  const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.translate(256, 256);
+  g.strokeStyle = '#e6d0ff'; g.lineWidth = 12; for (const rr of [240, 196]) { g.beginPath(); g.arc(0, 0, rr, 0, 7); g.stroke(); g.lineWidth = 5; }
+  g.fillStyle = 'rgba(120,70,255,0.28)'; g.beginPath(); g.arc(0, 0, 238, 0, 7); g.fill();
+  g.fillStyle = '#ffe9a0'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 44px serif';
+  ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].forEach((s, i) => { const a = i * Math.PI / 6; g.fillText(s, Math.sin(a) * 162, -Math.cos(a) * 162); g.save(); g.rotate(a); g.fillRect(-4, -236, 8, 34); g.restore(); });
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = (o) => new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, ...o });
+  const grp = new THREE.Group(), face = new THREE.Mesh(new THREE.PlaneGeometry(size, size), mat({ map: tex })); grp.add(face);
+  const hands = [[0.3, 0.06], [0.21, 0.09]].map(([len, w]) => { const h = new THREE.Group(), m = new THREE.Mesh(new THREE.PlaneGeometry(w * size * 0.5, len * size), mat({ color: 0xffe9a0 })); m.position.set(0, len * size / 2, 0.03); h.add(m); grp.add(h); return h; });
+  // k = opacity/size 0..1, a = minute hand angle (radians, clockwise)
+  return { group: grp, set(k, a = 0) { grp.visible = k > 0.01; grp.scale.setScalar(Math.max(1e-3, 0.6 + 0.4 * k)); face.material.opacity = 0.85 * k; hands[0].rotation.z = -a; hands[1].rotation.z = -a / 12; hands.forEach((h) => { h.children[0].material.opacity = k; }); } };
+}
+
+// a crown of ice crystals growing around a point on the floor; set(k, pos)
+export function createIceSpikes(scene, { n = 13, seed = 6 } = {}) {
+  const g = new THREE.Group(), r = rng(seed); scene.add(g);
+  const m = new THREE.MeshStandardMaterial({ color: 0xbfeeff, roughness: 0.12, metalness: 0.1, emissive: 0x3a9aff, emissiveIntensity: 0.55, transparent: true, opacity: 0.86, flatShading: true });
+  const list = Array.from({ length: n }, (_, i) => { const a = (i / n) * 6.28 + r() * 0.3, h = 1.2 + r() * 2.0, rr = 1.7 + r() * 0.7, s = new THREE.Mesh(new THREE.ConeGeometry(0.32 + r() * 0.18, h, 5), m); s.geometry.translate(0, h / 2, 0); s.position.set(Math.cos(a) * rr, 0, Math.sin(a) * rr); s.rotation.set(Math.sin(a) * 0.45, 0, -Math.cos(a) * 0.45); s.castShadow = true; g.add(s); return { s, d: r() * 0.35 }; });
+  return { group: g, set(k, pos) { g.visible = k > 0.01; if (!g.visible) return; g.position.copy(pos); for (const { s, d } of list) { const q = clamp01((k - d) / (1 - d)); s.scale.set(0.5 + 0.5 * q, Math.max(1e-3, q), 0.5 + 0.5 * q); } } };
 }
