@@ -1,0 +1,827 @@
+{
+ "seed": "6de28c0e6224ad3376e31ae517ffa362",
+ "trial": false,
+ "rolledAt": "2026-12-25T11:11:28.442Z",
+ "names": [
+  "สแตมป์",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "สแตมป์",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "แวมไพร์",
+     "icon": "🧛",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำแข็ง",
+     "icon": "❄️",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เตะหมุน",
+     "icon": "🦶",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "หุ่นยนต์",
+     "icon": "🤖",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ดิน",
+     "icon": "🪨",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ไม้เบสบอล",
+     "icon": "🏏",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ไก่",
+     "icon": "🐔",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 15,
+  "final": {
+   "สแตมป์": 0,
+   "เรด": 8
+  },
+  "maxHp": {
+   "สแตมป์": 230,
+   "เรด": 250
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 243
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 219
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 12,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 231
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 226
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "power",
+    "dmg": 13,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 209
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 203
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 215
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 194
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 204
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 188
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "power",
+    "dmg": 16,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 183
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 177
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 179
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 12,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 160
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "power",
+    "dmg": 14,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 156
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 150
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 151
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 141
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 138
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 131
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "power",
+    "dmg": 16,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 129
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 123
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 120
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 113
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 107
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 103
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "power",
+    "dmg": 15,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 102
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 96
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 93
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "ult",
+    "dmg": 53,
+    "el": "earth",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 45
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "ult",
+    "who": "สแตมป์",
+    "name": "เตะหมุน"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 28,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 65
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 6,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "power",
+    "dmg": 13,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 38
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 31
+   },
+   {
+    "t": "round",
+    "n": 13,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 49
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 22
+   },
+   {
+    "t": "round",
+    "n": 14,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 19,
+    "el": "ice",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 30
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 24
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "power",
+    "dmg": 13,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 14
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 7
+   },
+   {
+    "t": "round",
+    "n": 15,
+    "first": "สแตมป์"
+   },
+   {
+    "t": "hit",
+    "who": "สแตมป์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 8
+   },
+   {
+    "t": "heal",
+    "who": "สแตมป์",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "สแตมป์",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "สแตมป์"
+   }
+  ]
+ }
+}
