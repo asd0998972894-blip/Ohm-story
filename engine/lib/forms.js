@@ -70,6 +70,7 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  dark:  { colors: [0xe6c8ff, 0x8a3aff, 0x4a12c0], light: 0x9a50ff },    // swirls like water
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -456,4 +457,124 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ================================================================ added for Spin Battle EP3
+// ---------------------------------------------------------------- race: ELF (long pointed ears, leaf circlet, leaf shoulder pads). Fits over the viewer's hood.
+export function elfKit(fighter, { skin = 0xf1c7a5, leaf = 0x4fd06a, gold = 0xffd36a } = {}) {
+  const J = fighter.joints, parts = [];
+  const mS = std(skin, { rough: 0.6 }), mI = std(0xe08a78, { rough: 0.6 }), mL = std(leaf, { rough: 0.5, emissive: leaf, ei: 0.25 }), mG = std(gold, { metal: 0.8, rough: 0.3, emissive: 0x5a3a00, ei: 0.5 }), mJ = std(0x0a3018, { emissive: 0x6affa0, ei: 1.8 });
+  const ears = [-1, 1].map((s) => {
+    const e = new THREE.Group(); e.position.set(s * 0.95, 0.78, 0.15); J.head.add(e); parts.push({ obj: e, base: 1 });
+    const c = new THREE.Mesh(new THREE.ConeGeometry(0.27, 1.45, 4), mS); c.position.y = 0.66; c.scale.z = 0.5; c.castShadow = true;
+    const i = new THREE.Mesh(new THREE.ConeGeometry(0.15, 1.05, 4), mI); i.position.set(0, 0.56, 0.09); i.scale.z = 0.4;
+    e.add(c, i); return { e, s };
+  });
+  const cir = new THREE.Group(); cir.position.set(0, 1.62, 0.9); J.head.add(cir); parts.push({ obj: cir, base: 1 });
+  cir.add(rbox(1.5, 0.09, 0.09, mG, 0.03)); cir.add(at(rbox(0.24, 0.24, 0.12, mJ, 0.05), 0, 0.05, 0.05, 0, 0, Math.PI / 4));
+  for (const s of [-1, 1]) for (let i = 0; i < 3; i++) cir.add(at(rbox(0.16, 0.42, 0.06, mL, 0.05), s * (0.28 + i * 0.2), 0.2 - i * 0.03, 0, 0, 0, -s * (0.35 + i * 0.18)));
+  for (const s of [-1, 1]) {
+    const p = new THREE.Group(); J[s > 0 ? 'shoulderL' : 'shoulderR'].add(p); parts.push({ obj: p, base: 1 });
+    for (let i = 0; i < 3; i++) p.add(at(rbox(0.6 - i * 0.08, 0.09, 1.1 - i * 0.12, i % 2 ? mG : mL, 0.04), s * (0.15 + i * 0.16), 0.2 - i * 0.12, 0, 0, 0, -s * (0.25 + i * 0.25)));
+  }
+  function set(k, t) { for (const p of parts) showScaled(p.obj, k, p.base); for (const { e, s } of ears) e.rotation.set(-0.35, 0, -s * (1.05 + Math.sin(t * 3.1) * 0.05 + (Math.sin(t * 1.3) > 0.96 ? 0.18 : 0))); }
+  set(0, 0);
+  return { set };
+}
+
+// ---------------------------------------------------------------- race: WEREWOLF (ears, fur ruff, furry forearms and shins, claws, fangs, tail). set(k, t, { rage })
+export function werewolfKit(fighter, { fur = 0x5b6270, light = 0xaab0bd, glow = 0xff4a2a } = {}) {
+  const J = fighter.joints, parts = [];
+  const mF = std(fur, { rough: 0.95 }), mB = std(light, { rough: 0.95 }), mIn = std(0xd88a90, { rough: 0.8 }), mC = std(0xf4efe0, { rough: 0.3 }), mE = std(0x300400, { emissive: glow, ei: 0 });
+  const add = (parent, obj) => { parent.add(obj); parts.push(obj); return obj; };
+  const spike = (r, h, m, x, y, z, rx, ry, rz) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 4), m); c.castShadow = true; return at(c, x, y, z, rx, ry, rz); };
+  const ears = [-1, 1].map((s) => { const e = new THREE.Group(); e.position.set(s * 0.62, 1.5, 0.45); e.add(spike(0.46, 1.5, mF, 0, 0.6, 0, 0, Math.PI / 4, 0)); e.add(spike(0.27, 1.0, mIn, 0, 0.5, 0.17, 0, Math.PI / 4, 0)); add(J.head, e); return { e, s }; });
+  for (const s of [-1, 1]) add(J.head, spike(0.07, 0.26, mC, s * 0.14, 0.13, 0.79, Math.PI, 0, 0));
+  for (const s of [-1, 1]) { const ck = new THREE.Group(); ck.position.set(s * 0.78, 0.35, 0.35); for (let i = 0; i < 3; i++) ck.add(spike(0.17, 0.5, i % 2 ? mB : mF, 0, 0.18 - i * 0.2, -i * 0.05, 0, 0, -s * (1.7 + i * 0.25))); add(J.head, ck); }
+  const ruff = new THREE.Group(); ruff.position.set(0, 1.95, 0);                                       // thick fur collar: tufts hang outward and down
+  for (let i = 0; i < 16; i++) {
+    const a = i / 16 * Math.PI * 2, tuft = new THREE.Group(); tuft.position.set(Math.sin(a) * 0.72, 0.12, Math.cos(a) * 0.42); tuft.rotation.y = a;
+    tuft.add(spike(0.36, 1.0, i % 2 ? mB : mF, 0, -0.22, 0.3, Math.PI - 0.75, 0, 0)); ruff.add(tuft);
+  }
+  add(J.torso, ruff);
+  for (const s of ['L', 'R']) {
+    const fo = new THREE.Group(); fo.add(at(rbox(1.04, 0.5, 1.06, mF, 0.14), 0, -0.5, 0)); for (let i = 0; i < 4; i++) fo.add(spike(0.16, 0.5, mF, (i % 2 ? 1 : -1) * 0.5, -0.2, i < 2 ? 0.25 : -0.25, 0, 0, (i % 2 ? -1 : 1) * 0.35)); add(J['elbow' + s], fo);
+    const cl = new THREE.Group(); for (const x of [-0.24, 0, 0.24]) cl.add(spike(0.08, 0.36, mC, x, -0.58, 0.2, Math.PI - 0.25, 0, 0)); add(handOf(fighter, s), cl);
+    const sh = new THREE.Group(); sh.add(at(rbox(1.1, 0.42, 1.12, mF, 0.14), 0, -0.72, 0)); add(J['knee' + s], sh);
+  }
+  const tail = new THREE.Group(); tail.position.set(0, 0.35, -0.55); add(J.hips, tail);
+  const segs = []; let par = tail; for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.position.z = i ? -0.55 : 0; const w = [0.36, 0.5, 0.52, 0.34][i]; g.add(at(rbox(w, w, 0.7, i === 3 ? mB : mF, w * 0.4), 0, 0, -0.3)); par.add(g); par = g; segs.push(g); }
+  const eyes = [-1, 1].map((s) => add(J.head, at(rbox(0.16, 0.07, 0.03, mE, 0.02), s * 0.3, 0.72, 0.8)));
+  function set(k, t, { rage = 0 } = {}) {
+    for (const p of parts) showScaled(p, k);
+    for (const { e, s } of ears) e.rotation.set(0, 0, -s * (0.16 + (Math.sin(t * 1.7 + s) > 0.93 ? 0.16 : 0)));
+    segs.forEach((g, i) => g.rotation.set(i ? 0.12 : -0.55, Math.sin(t * (4 + rage * 4) - i * 0.6) * 0.22, 0));
+    mE.emissiveIntensity = rage * (2 + Math.sin(t * 20) * 0.4); for (const e of eyes) e.visible = rage > 0.01 && k > 0;
+  }
+  set(0, 0);
+  return { set };
+}
+
+// ---------------------------------------------------------------- weapon: SHIELD. It always faces the way the fighter faces, whatever the arm does. set(k, { glow })
+export function shieldKit(fighter, side = 'R', { color = 0xb3202a, trim = 0xd8dce4, emblem = 0xffc94a } = {}) {
+  const hand = handOf(fighter, side), g = new THREE.Group(); hand.add(g);
+  const mC = std(color, { rough: 0.4, metal: 0.3, emissive: 0xffe0a0, ei: 0 }), mT = std(trim, { metal: 0.85, rough: 0.28 }), mE = std(emblem, { metal: 0.8, rough: 0.3, emissive: 0x6a4000, ei: 0.5 });
+  const sh = new THREE.Shape(); sh.moveTo(-1.1, 1.15); sh.quadraticCurveTo(0, 1.5, 1.1, 1.15); sh.lineTo(1.1, -0.1); sh.quadraticCurveTo(1.0, -1.15, 0, -1.75); sh.quadraticCurveTo(-1.0, -1.15, -1.1, -0.1); sh.closePath();
+  const plate = (sc, d, m, z) => { const x = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelSize: 0.05, bevelThickness: 0.05, bevelSegments: 2 }), m); x.scale.set(sc, sc, 1); x.position.z = z; x.castShadow = x.receiveShadow = true; return x; };
+  const body = new THREE.Group(); body.position.set(0, 0.1, 0.55); g.add(body);
+  body.add(plate(1.1, 0.1, mT, 0), plate(0.94, 0.1, mC, 0.1));
+  body.add(at(rbox(0.22, 2.1, 0.1, mE, 0.04), 0, -0.2, 0.3)); body.add(at(rbox(1.5, 0.22, 0.1, mE, 0.04), 0, 0.3, 0.3)); body.add(at(rbox(0.55, 0.55, 0.16, mT, 0.08), 0, 0.3, 0.34, 0, 0, Math.PI / 4));
+  const q = new THREE.Quaternion(), r = new THREE.Quaternion();
+  function set(k, { glow = 0 } = {}) {
+    showScaled(g, k, 0.95); mC.emissiveIntensity = glow; if (k <= 0) return;
+    fighter.root.updateMatrixWorld(true); hand.getWorldQuaternion(q).invert(); fighter.root.getWorldQuaternion(r); g.quaternion.copy(q).multiply(r);
+  }
+  set(0);
+  return { set, group: g };
+}
+
+// ---------------------------------------------------------------- pet: CHICKEN. set(k, t, { run, peck, flap }): peck 0..1 = head jabs forward and down
+export function chickenKit(fighter, { pos = [2.4, 0, 1], body: bodyC = 0xffffff, wing = 0xe4e0d8, scarf = 0xc8262a, size = 1.1 } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g); g.position.set(...pos);
+  const mB = std(bodyC, { rough: 0.85 }), mW = std(wing, { rough: 0.85 }), mR = std(0xe0302a, { rough: 0.5 }), mY = std(0xffb42a, { rough: 0.45 }), mK = std(0x111111, { rough: 0.2 }), mS = std(scarf, { rough: 0.6, emissive: scarf, ei: 0.2 });
+  const body = new THREE.Group(); body.position.y = 1.0; g.add(body);
+  body.add(rbox(1.1, 1.0, 1.4, mB, 0.34)); body.add(at(rbox(0.85, 0.7, 0.5, mB, 0.2), 0, 0.1, 0.55));
+  for (let i = 0; i < 3; i++) body.add(at(rbox(0.22, 0.95 - i * 0.12, 0.3, i % 2 ? mW : mB, 0.1), (i - 1) * 0.24, 0.5, -0.75, -0.5));
+  const neck = new THREE.Group(); neck.position.set(0, 0.4, 0.5); body.add(neck);
+  neck.add(at(rbox(0.56, 0.95, 0.56, mB, 0.18), 0, 0.35, 0)); neck.add(at(rbox(0.66, 0.2, 0.66, mS, 0.08), 0, 0.12, 0)); neck.add(at(rbox(0.2, 0.42, 0.1, mS, 0.04), 0.12, -0.12, 0.34, 0.2));
+  const head = new THREE.Group(); head.position.set(0, 0.85, 0.05); neck.add(head);
+  head.add(rbox(0.66, 0.6, 0.66, mB, 0.18)); head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.46, 4), mY), 0, -0.03, 0.52, Math.PI / 2, Math.PI / 4));
+  head.add(at(rbox(0.16, 0.26, 0.12, mR, 0.05), 0, -0.3, 0.36));
+  for (let i = 0; i < 3; i++) head.add(at(rbox(0.13, [0.3, 0.38, 0.26][i], 0.22, mR, 0.05), 0, 0.4, 0.2 - i * 0.2));
+  for (const s of [-1, 1]) { head.add(at(rbox(0.06, 0.18, 0.16, mK, 0.03), s * 0.33, 0.06, 0.14)); head.add(at(rbox(0.2, 0.05, 0.05, mK, 0.02), s * 0.24, 0.2, 0.32, 0, 0, s * 0.45)); }
+  const wings = [-1, 1].map((s) => { const w = new THREE.Group(); w.position.set(s * 0.56, 0.25, 0.05); w.add(at(rbox(0.14, 0.62, 0.95, mW, 0.06), s * 0.05, -0.28, -0.05)); body.add(w); return { w, s }; });
+  const legs = [-1, 1].map((s) => { const l = new THREE.Group(); l.position.set(s * 0.28, -0.42, 0); body.add(l); l.add(at(rbox(0.11, 0.55, 0.11, mY, 0.03), 0, -0.28, 0)); l.add(at(rbox(0.34, 0.09, 0.44, mY, 0.03), 0, -0.54, 0.1)); return l; });
+  g.scale.setScalar(1e-4);
+  function set(k, t, { run = 0, peck = 0, flap = 0 } = {}) {
+    showScaled(g, k, size);
+    legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 20 + i * Math.PI) * 0.8 * run; });
+    body.position.y = 1.0 + Math.abs(Math.sin(t * 20)) * 0.1 * run + Math.sin(t * 2.6) * 0.02; body.rotation.x = peck * 0.4;
+    neck.rotation.x = peck * 0.9 + 0.1 * run; neck.position.z = 0.5 + Math.max(0, Math.sin(t * 5)) * 0.06 + peck * 0.2; head.rotation.set(peck * 0.2, Math.sin(t * 1.9) * 0.3 * (1 - peck) * (1 - run), 0);
+    for (const { w, s } of wings) w.rotation.z = s * (0.08 + flap * (0.9 + Math.sin(t * 34) * 0.7));
+  }
+  set(0, 0);
+  return { set, group: g, body };
+}
+
+// ---------------------------------------------------------------- ultimates: a wooden CHAIR and a METEOR rock (plain meshes, origin in the middle)
+export function chairMesh() {
+  const g = new THREE.Group(), mW = std(0xb5743a, { rough: 0.7 }), mD = std(0x8a5226, { rough: 0.75 });
+  g.add(at(rbox(1.5, 0.18, 1.5, mW, 0.06), 0, 0, 0));
+  for (const x of [-0.62, 0.62]) for (const z of [-0.62, 0.62]) g.add(at(rbox(0.18, 1.35, 0.18, mD, 0.05), x, -0.7, z));
+  for (const x of [-0.62, 0.62]) g.add(at(rbox(0.18, 1.6, 0.18, mD, 0.05), x, 0.85, -0.65));
+  for (const y of [0.7, 1.15, 1.55]) g.add(at(rbox(1.35, 0.24, 0.12, mW, 0.05), 0, y, -0.65));
+  return g;
+}
+export function meteorMesh(radius = 2, seed = 9) {
+  const g = new THREE.Group(), r = rng(seed), geo = new THREE.IcosahedronGeometry(radius, 2), p = geo.attributes.position, key = {};
+  for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map((v) => v.toFixed(3)).join(); const s = (key[k] ??= 0.84 + r() * 0.3); p.setXYZ(i, p.getX(i) * s, p.getY(i) * s, p.getZ(i) * s); }
+  geo.computeVertexNormals();
+  const rock = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x4a332c, roughness: 0.95, flatShading: true, emissive: 0xff4a10, emissiveIntensity: 0.45 })); rock.castShadow = true; g.add(rock);
+  for (let i = 0; i < 9; i++) { const a = r() * 6.28, u = r() * 1.8 - 0.9, s = Math.sqrt(1 - u * u); const c = new THREE.Mesh(new THREE.IcosahedronGeometry(radius * (0.12 + r() * 0.12), 0), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xff8a2a).multiplyScalar(1.5) })); c.position.set(Math.cos(a) * s, u, Math.sin(a) * s).multiplyScalar(radius * 0.93); rock.add(c); }
+  g.add(glowSprite(0xff6a1a, radius * 5)); g.rock = rock; return g;
 }
