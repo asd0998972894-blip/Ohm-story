@@ -1,0 +1,465 @@
+{
+ "seed": "9414400dfd271142b431e8318aaa2a06",
+ "trial": false,
+ "rolledAt": "2026-12-25T04:05:53.776Z",
+ "names": [
+  "บุญ",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "บุญ",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "เอลฟ์",
+     "icon": "🧝",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 10,
+  "final": {
+   "บุญ": 0,
+   "เรด": 80
+  },
+  "maxHp": {
+   "บุญ": 200,
+   "เรด": 190
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 193
+   },
+   {
+    "t": "slip",
+    "who": "บุญ"
+   },
+   {
+    "t": "skip",
+    "who": "บุญ"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "power",
+    "dmg": 35,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 158
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 151
+   },
+   {
+    "t": "hit",
+    "who": "บุญ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 17,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 173
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "บุญ",
+    "kind": "pet"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 144
+   },
+   {
+    "t": "hit",
+    "who": "บุญ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "power",
+    "dmg": 28,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 116
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 108
+   },
+   {
+    "t": "hit",
+    "who": "บุญ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 151
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "บุญ",
+    "kind": "pet"
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 102
+   },
+   {
+    "t": "slip",
+    "who": "บุญ"
+   },
+   {
+    "t": "skip",
+    "who": "บุญ"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "power",
+    "dmg": 34,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 68
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 62
+   },
+   {
+    "t": "ult",
+    "who": "บุญ",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "บุญ",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 35,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 116
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 55
+   },
+   {
+    "t": "slip",
+    "who": "บุญ"
+   },
+   {
+    "t": "skip",
+    "who": "บุญ"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "power",
+    "dmg": 32,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 23
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 16
+   },
+   {
+    "t": "hit",
+    "who": "บุญ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 19,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 97
+   },
+   {
+    "t": "hit",
+    "who": "บุญ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 87
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 9
+   },
+   {
+    "t": "hit",
+    "who": "บุญ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 80
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "บุญ",
+    "kind": "power",
+    "dmg": 31,
+    "el": "water",
+    "mult": 1.88,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "บุญ"
+   }
+  ]
+ }
+}
