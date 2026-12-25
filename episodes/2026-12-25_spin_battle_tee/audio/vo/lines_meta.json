@@ -1,0 +1,140 @@
+{
+ "f1": {
+  "text": "[shouting] เปิดเกม... เรดเอาโล่ฟาด คริติคอล!",
+  "dur": 3.04,
+  "gen": "QphQr0IMUgT025EoaGRv",
+  "credits": 21.3
+ },
+ "f11": {
+  "text": "[nervous] ลมมาอีกแล้ว... ทีเหลือสามสิบเอ็ด!",
+  "dur": 3.12,
+  "gen": "gH7adKm6hKPKUJlwWe5u",
+  "credits": 20.8
+ },
+ "f12": {
+  "text": "[dramatically] เลือดใกล้หมด... หมาป่าคลั่ง!",
+  "dur": 3.04,
+  "gen": "dazLuz25un6YRcTx4btT",
+  "credits": 20.8
+ },
+ "f13": {
+  "text": "[excited] พิษแรงขึ้น ดาบแรงขึ้น!",
+  "dur": 2.56,
+  "gen": "P0AtAMzVcRYSni8TMFia",
+  "credits": 15.5
+ },
+ "f14": {
+  "text": "[shouting] แต่เรดสวน... คริติคอล!",
+  "dur": 2.32,
+  "gen": "T0ygGxtNvgSlvciZPOxW",
+  "credits": 16.0
+ },
+ "f15": {
+  "text": "[excited] ทีสู้สุดใจ... พิษกับกบ ใส่ไม่ยั้ง!",
+  "dur": 3.68,
+  "gen": "YfpFQx5rvkETy0XYjdES",
+  "credits": 21.3
+ },
+ "f16": {
+  "text": "[dramatically] แล้วลมลูกสุดท้าย... ก็ปิดเกม!",
+  "dur": 3.28,
+  "gen": "i8fW7zCYPRY4clGpOKZl",
+  "credits": 21.3
+ },
+ "f2": {
+  "text": "[surprised] ทีฟันสวน... ติดโล่!",
+  "dur": 2.24,
+  "gen": "RzZfDJjg8rVj64oJFXcL",
+  "credits": 15.0
+ },
+ "f3": {
+  "text": "[excited] ลมแพ้ทางพิษ... ทีโดนเต็มๆ!",
+  "dur": 2.96,
+  "gen": "slpRO4jmu6Hk9bbWDIVY",
+  "credits": 17.4
+ },
+ "f4": {
+  "text": "หมาป่ากัดซ้ำ เรดดูดเลือดคืนอีก!",
+  "dur": 3.28,
+  "gen": "P0u6mKlMzgzrn8xCsg3U",
+  "credits": 15.0
+ },
+ "f5": {
+  "text": "[excited] ทีเอาคืน... ดาบเข้าแล้ว!",
+  "dur": 2.32,
+  "gen": "e2i1bKrcAT7UhUgoe5Ff",
+  "credits": 16.5
+ },
+ "f6": {
+  "text": "[excited] ปล่อยพิษใส่... เรดติดพิษ!",
+  "dur": 2.48,
+  "gen": "ouKDaDmiKId10yAk2WRM",
+  "credits": 17.0
+ },
+ "f7": {
+  "text": "[laughs] แต่ลมพัดพิษ... หายเกลี้ยง!",
+  "dur": 3.52,
+  "gen": "3DnP0dJIaSJq50of0a6w",
+  "credits": 17.0
+ },
+ "f8": {
+  "text": "[nervous] โดนลมอีกลูก... ทีเหลือไม่ถึงครึ่ง!",
+  "dur": 3.68,
+  "gen": "hw6AgzerqSL3GYPD722m",
+  "credits": 21.3
+ },
+ "h2": {
+  "text": "[excited] ที... ปะทะเรด!",
+  "dur": 2.08,
+  "gen": "tYSDJJYUU2OCDUuf2IqJ",
+  "credits": 11.6
+ },
+ "r1c": {
+  "text": "[excited] ส่วนที... มนุษย์หมาป่า!",
+  "dur": 2.56,
+  "gen": "rHbzFeZMoaYPS6CzcC7D",
+  "credits": 16.0
+ },
+ "r2b": {
+  "text": "เรดได้ลม!",
+  "dur": 1.68,
+  "gen": "BEscnXxs0Rwm97j499fE",
+  "credits": 4.4
+ },
+ "r2c": {
+  "text": "[excited] ส่วนที... พิษ!",
+  "dur": 2,
+  "gen": "RFvaW6QdSA739FrX1NyV",
+  "credits": 11.6
+ },
+ "r2d": {
+  "text": "[nervous] เดี๋ยวนะ... ลมพัดพิษหายนี่หว่า",
+  "dur": 2.88,
+  "gen": "tZ07l4TTbb8fhjsD8S3U",
+  "credits": 19.4
+ },
+ "r3c": {
+  "text": "[excited] ส่วนที... ดาบ!",
+  "dur": 2.08,
+  "gen": "INbCC5YySVEuRYLa9Z7C",
+  "credits": 11.6
+ },
+ "r4c": {
+  "text": "[laughs] ส่วนทีเป็นหมาป่าเอง... แต่ได้กบ!",
+  "dur": 4.16,
+  "gen": "f3qTzadOd9d0PUpKWRod",
+  "credits": 19.9
+ },
+ "r5c": {
+  "text": "[excited] ทียังไม่มีของแรร์... การันตี!",
+  "dur": 2.72,
+  "gen": "O8JV9Xf3pXeI93lTyniq",
+  "credits": 18.9
+ },
+ "w2": {
+  "text": "[laughs] ที่ฮาคือ... เก้าอี้ ยังไม่ได้ปาเลย!",
+  "dur": 4.56,
+  "gen": "72V7lKFecsEg02CTSAbI",
+  "credits": 21.3
+ }
+}
