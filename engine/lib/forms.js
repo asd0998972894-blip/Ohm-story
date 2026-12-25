@@ -70,6 +70,8 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  ice: { colors: [0xffffff, 0xa8ecff, 0x58b8ff], light: 0x9ae4ff },
+  wind: { colors: [0xffffff, 0xc8fff0, 0x7af0cc], light: 0xa0ffe0 },
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -456,4 +458,113 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ================================================================ EP3 parts
+// race: GOBLIN (long ears through the hood, long nose, tusks; the skin itself turns green)
+export function goblinKit(fighter, { green = 0x6fbf3a } = {}) {
+  const J = fighter.joints, mG = std(green, { rough: 0.6 }), mIn = std(0xd98a7a, { rough: 0.7 }), mT = std(0xfff6dc, { rough: 0.3 }), parts = [];
+  for (const s of [-1, 1]) {
+    const e = new THREE.Group(); e.position.set(s * 0.88, 0.85, 0.05); e.rotation.set(0, -s * 0.25, -s * 1.2); J.head.add(e);
+    const outer = at(new THREE.Mesh(new THREE.ConeGeometry(0.4, 1.35, 4), mG), 0, 0.62, 0, 0, Math.PI / 4); outer.scale.z = 0.45; outer.castShadow = true;
+    const inner = at(new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.95, 4), mIn), 0, 0.5, 0.12, 0, Math.PI / 4); inner.scale.z = 0.4;
+    e.add(outer, inner); parts.push({ obj: e, ear: s });
+    const t = at(new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.24, 5), mT), s * 0.25, 0.3, 0.8); J.head.add(t); parts.push({ obj: t });
+  }
+  const nose = new THREE.Group(); nose.position.set(0, 0.52, 0.76); J.head.add(nose); parts.push({ obj: nose });
+  nose.add(at(rbox(0.26, 0.24, 0.42, mG, 0.09), 0, 0, 0.16, 0.25)); nose.add(at(rbox(0.32, 0.26, 0.24, mG, 0.1), 0, -0.1, 0.38));
+  const skins = new Set(), head = J.head.children.find((c) => Array.isArray(c.material));
+  head.material.forEach((m) => skins.add(m));
+  const tint = new THREE.Color(0.36, 0.86, 0.3), white = new THREE.Color(1, 1, 1);
+  function set(k, t) {
+    for (const p of parts) { showScaled(p.obj, k); if (p.ear) p.obj.rotation.z = -p.ear * (1.2 + Math.sin(t * 3.1) * 0.07 + Math.max(0, Math.sin(t * 1.3) - 0.9) * 2.2); }
+    for (const m of skins) m.color.copy(white).lerp(tint, clamp01(k));
+  }
+  set(0, 0); return { set };
+}
+
+// weapon: a round wooden SHIELD that always faces forward from the left hand. set(k, { yaw, push })
+export function shieldKit(fighter, { side = 'L', wood = 0x9a6234, trim = 0xffd23a } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g);
+  const mW = std(wood, { rough: 0.75 }), mW2 = std(0x7d4c26, { rough: 0.8 }), mI = std(0xb8bec8, { metal: 0.8, rough: 0.3 }), mT = std(trim, { rough: 0.4, emissive: trim, ei: 0.25 });
+  const disc = (r, h, m, z) => { const d = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 32), m); d.rotation.x = Math.PI / 2; d.position.z = z; d.castShadow = d.receiveShadow = true; g.add(d); };
+  disc(1.22, 0.16, mI, 0); disc(1.08, 0.2, mW, 0.02);
+  for (let i = -2; i <= 2; i++) if (i) g.add(at(rbox(0.05, 1.9 - Math.abs(i) * 0.25, 0.04, mW2, 0.01), i * 0.36, 0, 0.13));
+  g.add(at(rbox(0.2, 2.1, 0.08, mT, 0.03), 0, 0, 0.14)); g.add(at(rbox(2.1, 0.2, 0.08, mT, 0.03), 0, 0, 0.14));
+  const boss = new THREE.Mesh(new THREE.SphereGeometry(0.34, 20, 12), mI); boss.scale.z = 0.7; boss.position.z = 0.16; g.add(boss);
+  for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283; g.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), mT), Math.cos(a) * 1.15, Math.sin(a) * 1.15, 0.1)); }
+  const v = new THREE.Vector3();
+  function set(k, { yaw = 0, push = 0 } = {}) {
+    fighter.root.updateMatrixWorld(true); handOf(fighter, side).localToWorld(v.set(0, -0.2, 0)); fighter.root.worldToLocal(v);
+    g.position.set(v.x, v.y + 0.1, v.z + 0.5 + push); g.rotation.set(0, yaw, 0); showScaled(g, k, 1);
+  }
+  set(0); return { set, group: g };
+}
+
+// cat: small orange tabby. set(k, t, { run, pounce })
+export function catKit(fighter, { pos = [2, 0, 1.2], fur = 0xf2a03c, stripe = 0xc06a1c, belly = 0xfff3df, size = 0.8 } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g); g.position.set(...pos);
+  const mF = std(fur, { rough: 0.85 }), mS = std(stripe, { rough: 0.85 }), mB = std(belly, { rough: 0.9 }), mE = std(0x1a3008, { emissive: 0x9aff4a, ei: 0.9 }), mP = std(0xff8fa6, { rough: 0.5 }), mK = std(0x141210);
+  const body = new THREE.Group(); body.position.y = 1.05; g.add(body);
+  body.add(rbox(0.8, 0.75, 1.5, mF, 0.25)); body.add(at(rbox(0.62, 0.2, 1.2, mB, 0.08), 0, -0.32, 0));
+  for (const z of [-0.45, -0.1, 0.25]) body.add(at(rbox(0.84, 0.5, 0.13, mS, 0.05), 0, 0.17, z));
+  const head = new THREE.Group(); head.position.set(0, 0.55, 0.85); body.add(head);
+  head.add(rbox(1.0, 0.86, 0.8, mF, 0.24)); head.add(at(rbox(0.5, 0.3, 0.16, mB, 0.08), 0, -0.17, 0.38)); head.add(at(rbox(0.14, 0.1, 0.08, mP, 0.03), 0, -0.07, 0.47));
+  for (const s of [-1, 1]) {
+    head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.46, 4), mF), s * 0.32, 0.55, 0, 0, Math.PI / 4)); head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.28, 4), mP), s * 0.32, 0.52, 0.1, 0, Math.PI / 4));
+    head.add(at(rbox(0.22, 0.24, 0.06, mE, 0.08), s * 0.25, 0.08, 0.39)); head.add(at(rbox(0.07, 0.2, 0.04, mK, 0.02), s * 0.25, 0.08, 0.43));
+    for (const y of [-0.12, -0.22]) head.add(at(rbox(0.5, 0.025, 0.025, mB, 0.01), s * 0.55, y, 0.36, 0, 0, s * (y + 0.17) * 3));
+  }
+  for (const x of [-0.18, 0, 0.18]) head.add(at(rbox(0.08, 0.26, 0.1, mS, 0.03), x, 0.36, 0.34));
+  const legs = [[-0.25, 0.5], [0.25, 0.5], [-0.25, -0.5], [0.25, -0.5]].map(([x, z]) => { const l = new THREE.Group(); l.position.set(x, -0.2, z); body.add(l); l.add(at(rbox(0.24, 0.8, 0.26, mF, 0.08), 0, -0.4, 0)); l.add(at(rbox(0.27, 0.16, 0.34, mB, 0.06), 0, -0.77, 0.04)); return l; });
+  const tail = []; let par = body;
+  for (let i = 0; i < 5; i++) { const s = new THREE.Group(); s.position.set(0, i ? 0.32 : 0.2, i ? 0 : -0.7); par.add(s); s.add(at(rbox(0.19, 0.38, 0.19, i % 2 ? mS : mF, 0.07), 0, 0.17, 0)); tail.push(s); par = s; }
+  function set(k, t, { run = 0, pounce = 0 } = {}) {
+    showScaled(g, k, size);
+    legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 17 + (i % 2 === (i < 2 ? 0 : 1) ? 0 : Math.PI)) * 0.8 * run * (1 - pounce) + pounce * (i < 2 ? -1.5 : 0.9); });
+    body.rotation.x = -pounce * 0.45; body.position.y = 1.05 + Math.sin(t * 2.4) * 0.02;
+    head.rotation.set(Math.sin(t * 1.5) * 0.05, Math.sin(t * 0.9) * 0.2 * (1 - run), Math.sin(t * 0.8) * 0.06);
+    tail.forEach((s, i) => { s.rotation.x = i === 0 ? -0.75 - pounce * 0.6 : 0.12; s.rotation.z = Math.sin(t * 3 - i * 0.7) * 0.2; });
+  }
+  set(0, 0); return { set, group: g, head, body };
+}
+
+// unicorn: white, golden glowing horn, rainbow mane and tail. set(k, t, { run, heal })  heal 0..1 = horn glow
+export function unicornKit(fighter, { pos = [2.6, 0, 1], size = 1 } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g); g.position.set(...pos);
+  const mW = std(0xfaf4ff, { rough: 0.6 }), mP = std(0xffc4dc, { rough: 0.6 }), mH = std(0xffd24a, { emissive: 0xffb020, ei: 0.8, rough: 0.3, metal: 0.3 }), mK = std(0x2a1840, { rough: 0.3 }), mGold = std(0xe8b84a, { metal: 0.7, rough: 0.3 });
+  const rb = [0xff5a7a, 0xffa03c, 0xffe04a, 0x5ae08a, 0x4ab8ff, 0xb070ff].map((c) => std(c, { rough: 0.55, emissive: c, ei: 0.18 }));
+  const body = new THREE.Group(); body.position.y = 2.05; g.add(body);
+  body.add(rbox(1.15, 1.15, 2.2, mW, 0.32));
+  const neck = new THREE.Group(); neck.position.set(0, 0.35, 0.85); neck.rotation.x = 0.35; body.add(neck);
+  neck.add(at(rbox(0.72, 1.6, 0.8, mW, 0.2), 0, 0.6, 0));
+  const head = new THREE.Group(); head.position.set(0, 1.4, 0.1); neck.add(head);
+  head.add(at(rbox(0.8, 0.8, 0.95, mW, 0.2), 0, 0, 0.12)); head.add(at(rbox(0.64, 0.52, 0.6, mP, 0.18), 0, -0.14, 0.72));
+  for (const s of [-1, 1]) { head.add(at(rbox(0.06, 0.26, 0.2, mK, 0.03), s * 0.41, 0.1, 0.25)); head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.42, 4), mW), s * 0.27, 0.56, -0.1)); }
+  const horn = new THREE.Group(); horn.position.set(0, 0.42, 0.42); horn.rotation.x = 0.45; head.add(horn);
+  for (let i = 0; i < 5; i++) horn.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.15 - (i + 1) * 0.027, 0.17 - i * 0.027, 0.24, 7), mH), 0, 0.12 + i * 0.22, 0, 0, i * 0.5));
+  const halo = glowSprite(0xffe08a, 1); halo.position.y = 1.0; horn.add(halo);
+  for (let i = 0; i < 6; i++) neck.add(at(rbox(0.34, 0.42, 0.42, rb[i], 0.12), 0, 1.75 - i * 0.32, -0.42, -0.2)); head.add(at(rbox(0.36, 0.3, 0.5, rb[0], 0.1), 0, 0.46, 0.05));
+  const legs = [[-0.36, 0.75], [0.36, 0.75], [-0.36, -0.75], [0.36, -0.75]].map(([x, z]) => { const l = new THREE.Group(); l.position.set(x, -0.4, z); body.add(l); l.add(at(rbox(0.36, 1.5, 0.38, mW, 0.1), 0, -0.75, 0)); l.add(at(rbox(0.42, 0.26, 0.46, mGold, 0.07), 0, -1.5, 0.02)); return l; });
+  const tail = []; let par = body;
+  for (let i = 0; i < 6; i++) { const s = new THREE.Group(); s.position.set(0, i ? -0.32 : 0.35, i ? 0 : -1.1); par.add(s); s.add(at(rbox(0.38 - i * 0.02, 0.4, 0.34, rb[i], 0.12), 0, -0.18, 0)); tail.push(s); par = s; }
+  function set(k, t, { run = 0, heal = 0 } = {}) {
+    showScaled(g, k, size);
+    legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 13 + (i % 2 === (i < 2 ? 0 : 1) ? 0 : Math.PI)) * 0.7 * run - (i === 0 ? heal * 0.8 : 0); });
+    body.position.y = 2.05 + Math.sin(t * 2) * 0.03; neck.rotation.x = 0.35 + heal * 0.35 + Math.sin(t * 1.2) * 0.04; head.rotation.y = Math.sin(t * 0.8) * 0.15 * (1 - heal);
+    mH.emissiveIntensity = 0.8 + heal * 2.5; halo.scale.setScalar(0.9 + heal * 3.2); halo.material.opacity = 0.45 + heal * 0.55;
+    tail.forEach((s, i) => { s.rotation.x = i === 0 ? 0.7 : -0.12; s.rotation.z = Math.sin(t * 2.4 - i * 0.6) * 0.14; });
+  }
+  set(0, 0); return { set, group: g, horn };
+}
+
+// a block of ice that closes around a fighter. set(k, crack): k 0..1 grows from the feet up
+export function iceBlock(scene, { w = 3.0, h = 5.7, d = 2.5, seed = 9 } = {}) {
+  const g = new THREE.Group(); scene.add(g); const r = rng(seed);
+  const m = new THREE.MeshStandardMaterial({ color: 0xa8e4ff, emissive: 0x3a90d0, emissiveIntensity: 0.28, roughness: 0.12, metalness: 0.1, transparent: true, opacity: 0.45, depthWrite: false });
+  const solid = std(0xd8f6ff, { rough: 0.2, emissive: 0x4aa8e0, ei: 0.35 });
+  g.add(at(new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.25), m), 0, h / 2, 0));
+  for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, L = 0.7 + r() * 1.3; const c = new THREE.Mesh(new THREE.ConeGeometry(0.24 + r() * 0.16, L, 5), solid); at(c, Math.cos(a) * w * 0.55, L * 0.4, Math.sin(a) * d * 0.6, Math.sin(a) * 0.45, r() * 3, -Math.cos(a) * 0.45); c.castShadow = true; g.add(c); }
+  for (let i = 0; i < 7; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.5 + r() * 0.5, 5), solid); at(c, (r() - 0.5) * w * 0.8, h + 0.15, (r() - 0.5) * d * 0.7, (r() - 0.5) * 0.5, 0, (r() - 0.5) * 0.5); g.add(c); }
+  return { group: g, set(k) { g.visible = k > 0.01; const s = ease.out(clamp01(k)); g.scale.set(0.75 + 0.25 * s, Math.max(0.01, s), 0.75 + 0.25 * s); } };
 }
