@@ -151,7 +151,7 @@ export default {
     };
     kit.ohm.pet.group.rotation.y = -0.25;
     // both ultimates: a fireball above Red's hands, a cracked boulder above the viewer's
-    const ball = F.fireball({ radius: 0.62 }), fireball = ball.group; scene.add(fireball);
+    const ball = F.fireball({ radius: 0.62 }), fireball = ball.group; scene.add(fireball); fireball.traverse((o) => o.layers.set(1)); camR.layers.enable(1);   // only Red's camera sees it: it floats right in front of the viewer's camera
     const rock = new THREE.Group(); rock.add(F.boulder({ radius: 0.8 }), F.glowSprite(0xff9a30, 2.6)); scene.add(rock);
     // viewer bonus: cyan pillar + rising sparks
     const pillar = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 26, 32, 1, true), new THREE.MeshBasicMaterial({ color: 0x22d3ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
