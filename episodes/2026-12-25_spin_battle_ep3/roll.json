@@ -1,0 +1,437 @@
+{
+ "seed": "d2df98eed600934ae0c04c0f6a1e03c4",
+ "trial": false,
+ "rolledAt": "2026-12-25T15:41:45.539Z",
+ "names": [
+  "อังซีน",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "viewer": "อังซีน",
+ "viewerDmgBonus": 1.14,
+ "fighters": [
+  {
+   "name": "อังซีน",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ดิน",
+     "icon": "🪨",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ธนู",
+     "icon": "🏹",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "อังซีน",
+  "byDecision": false,
+  "rounds": 8,
+  "final": {
+   "อังซีน": 62,
+   "เรด": 0
+  },
+  "maxHp": {
+   "อังซีน": 200,
+   "เรด": 200
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 184
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 32,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 168
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "power",
+    "dmg": 11,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 173
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 15,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 153
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 143
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 159
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 125
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "power",
+    "dmg": 21,
+    "el": "fire",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 138
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 132
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 107
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 97
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 124
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 22,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 75
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "ult",
+    "dmg": 29,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 95
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 59
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 46
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 85
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 21,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 25
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "power",
+    "dmg": 12,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 73
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "อังซีน",
+    "kind": "pet",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 62
+   },
+   {
+    "t": "ult",
+    "who": "อังซีน",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "อังซีน",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 34,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}
