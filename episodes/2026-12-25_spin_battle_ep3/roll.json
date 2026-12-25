@@ -1,0 +1,440 @@
+{
+ "seed": "62b97fd753458db3bc8df7213b5b87cf",
+ "trial": false,
+ "rolledAt": "2026-12-25T15:36:15.127Z",
+ "names": [
+  "ปาย",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "viewer": "ปาย",
+ "viewerDmgBonus": 1.14,
+ "fighters": [
+  {
+   "name": "ปาย",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ปีศาจ",
+     "icon": "😈",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ฟีนิกซ์",
+     "icon": "🐦‍🔥",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ปาเก้าอี้",
+     "icon": "🪑",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "มังกรทอง",
+     "icon": "🐲",
+     "tier": "L",
+     "weight": 2,
+     "index": 9,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "แยกร่าง",
+     "icon": "👥",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "ปาย",
+  "byDecision": false,
+  "rounds": 9,
+  "final": {
+   "ปาย": 155,
+   "เรด": 0
+  },
+  "maxHp": {
+   "ปาย": 260,
+   "เรด": 170
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปาย",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 251
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 158
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "dodge",
+    "who": "ปาย",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปาย",
+    "kind": "pet",
+    "dmg": 27,
+    "el": "fire",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 224
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "ปาย",
+    "kind": "power"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "ปาย",
+    "kind": "pet"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปาย",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 216
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 148
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปาย",
+    "kind": "power",
+    "dmg": 13,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 203
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปาย",
+    "kind": "pet",
+    "dmg": 16,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 187
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 21,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 127
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 18,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 109
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปาย",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 176
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 98
+   },
+   {
+    "t": "slip",
+    "who": "เรด"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "skip",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 80
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 16,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 64
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "แยกร่าง"
+   },
+   {
+    "t": "clone",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 51
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปาย",
+    "kind": "power",
+    "dmg": 12,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 164
+   },
+   {
+    "t": "dodge",
+    "who": "ปาย",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 20,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 31
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 27,
+    "el": "fire",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 4
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปาย",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 155
+   },
+   {
+    "t": "hit",
+    "who": "ปาย",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}
