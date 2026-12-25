@@ -1,0 +1,600 @@
+{
+ "seed": "0925429f37c42c6d70cb1d5f414cf887",
+ "trial": false,
+ "rolledAt": "2026-12-25T15:38:48.416Z",
+ "names": [
+  "ไม้",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "viewer": "ไม้",
+ "viewerDmgBonus": 1.14,
+ "fighters": [
+  {
+   "name": "ไม้",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โครงกระดูก",
+     "icon": "💀",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ไม้เบสบอล",
+     "icon": "🏏",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "สไลม์",
+     "icon": "🟢",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "แสง",
+     "icon": "✨",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ร่างที่สอง",
+     "icon": "🌟",
+     "tier": "L",
+     "weight": 2,
+     "index": 9,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 10,
+  "final": {
+   "ไม้": 0,
+   "เรด": 121
+  },
+  "maxHp": {
+   "ไม้": 160,
+   "เรด": 230
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "ไม้"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 220
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 156
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "ไม้"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "ไม้",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 213
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "power",
+    "dmg": 45,
+    "el": "light",
+    "mult": 1.5,
+    "crit": true,
+    "hpLeft": 111
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 105
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "ไม้"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 210
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "weapon",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 102
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "ไม้"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 207
+   },
+   {
+    "t": "poisoned",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 199
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "power",
+    "dmg": 22,
+    "el": "light",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 80
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 73
+   },
+   {
+    "t": "poison",
+    "who": "เรด",
+    "dmg": 10,
+    "hpLeft": 189
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "ไม้"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 20,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 177
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "weapon",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 68
+   },
+   {
+    "t": "poison",
+    "who": "เรด",
+    "dmg": 10,
+    "hpLeft": 167
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "ไม้"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 164
+   },
+   {
+    "t": "poisoned",
+    "who": "เรด"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "ไม้",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "power",
+    "dmg": 25,
+    "el": "light",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 43
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 38
+   },
+   {
+    "t": "poison",
+    "who": "เรด",
+    "dmg": 10,
+    "hpLeft": 154
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "ไม้"
+   },
+   {
+    "t": "ult",
+    "who": "ไม้",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 34,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 128
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 32
+   },
+   {
+    "t": "poison",
+    "who": "เรด",
+    "dmg": 10,
+    "hpLeft": 118
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "ไม้"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 23,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 103
+   },
+   {
+    "t": "poisoned",
+    "who": "เรด"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "ไม้",
+    "kind": "pet"
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 40,
+    "why": "พลังแสง"
+   },
+   {
+    "t": "poison",
+    "who": "เรด",
+    "dmg": 10,
+    "hpLeft": 133
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "ไม้"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 132
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 28
+   },
+   {
+    "t": "poison",
+    "who": "เรด",
+    "dmg": 10,
+    "hpLeft": 122
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "ไม้"
+   },
+   {
+    "t": "hit",
+    "who": "ไม้",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 9,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 121
+   },
+   {
+    "t": "poisoned",
+    "who": "เรด"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "ไม้",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "power",
+    "dmg": 23,
+    "el": "light",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 5
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ไม้",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "ไม้"
+   }
+  ]
+ }
+}
