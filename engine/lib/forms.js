@@ -70,6 +70,7 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  dark: { colors: [0xe6b8ff, 0x9a3cff, 0x4a12b8], light: 0x8a3cff },     // swirls like water
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -456,4 +457,73 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ---------------------------------------------------------------- race: GOBLIN (green skin, long ears, big nose, two little tusks)
+// The outfit stays as it is; only the skin colour changes and parts are added. Make the fighter smaller with root.scale.
+export function goblinKit(fighter, { skin = 0x86c548 } = {}) {
+  const J = fighter.joints, parts = [], mS = std(skin, { rough: 0.6 }), mI = std(0x5f8f34, { rough: 0.7 }), mW = std(0xfff6dc, { rough: 0.3 }), mGold = std(0xffc94a, { metal: 0.8, rough: 0.3 });
+  const headMesh = J.head.children.find((m) => Array.isArray(m.material)), skinMat = headMesh.material[0];
+  const from = new THREE.Color(fighter.colors.skin), to = new THREE.Color(skin), white = new THREE.Color(0xffffff), ratio = new THREE.Color().setRGB(to.r / from.r, to.g / from.g, to.b / from.b), orig = fighter.colors.skin;
+  const ears = [-1, 1].map((s) => {
+    const g = new THREE.Group(); g.position.set(s * 0.88, 0.85, 0.1); J.head.add(g); parts.push({ obj: g, base: 1 });
+    const cone = (r, len, m, x, z, d) => { const c = new THREE.Mesh(new THREE.ConeGeometry(r, len, 4), m); c.rotation.set(0, Math.PI / 4, 0); const h = new THREE.Group(); h.add(c); h.scale.z = d; h.rotation.z = -s * 1.25; h.position.set(s * x, x * 0.33, z); c.castShadow = true; g.add(h); };
+    cone(0.52, 1.75, mS, 0.72, 0, 0.32); cone(0.32, 1.2, mI, 0.62, 0.1, 0.3);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.04, 8, 18), mGold); ring.position.set(s * 0.55, -0.16, 0.08); g.add(ring);
+    return { g, s };
+  });
+  const nose = new THREE.Group(); nose.position.set(0, 0.5, 0.78); J.head.add(nose); parts.push({ obj: nose, base: 1 });
+  nose.add(at(rbox(0.26, 0.26, 0.34, mS, 0.1), 0, 0, 0.12)); nose.add(at(rbox(0.34, 0.24, 0.24, mS, 0.1), 0, -0.07, 0.3));
+  for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 5), mW); f.position.set(s * 0.17, 0.3, 0.8); J.head.add(f); parts.push({ obj: f, base: 1 }); }
+  let green = false;
+  function set(k, t = 0) {
+    for (const p of parts) showScaled(p.obj, k, p.base);
+    skinMat.color.copy(white).lerp(ratio, clamp01(k * 2));
+    const g = k > 0.25; if (g !== green) { green = g; fighter.colors.skin = g ? skin : orig; fighter.setExpression('neutral', true); }   // forces a redraw: call set() before setExpression()
+    for (const { g: e, s } of ears) e.rotation.set(0, s * -0.25, s * (Math.sin(t * 2.3) * 0.06 + Math.max(0, Math.sin(t * 1.1 + s)) ** 12 * 0.25));
+  }
+  return { set };
+}
+
+// ---------------------------------------------------------------- race: WEREWOLF (ears, snout, neck ruff, claws, tail; eyes burn red when he rages)
+export function werewolfKit(fighter, { fur = 0x5b6170, belly = 0xb9bfcc } = {}) {
+  const J = fighter.joints, parts = [], mF = std(fur, { rough: 0.9 }), mB = std(belly, { rough: 0.9 }), mP = std(0xd98a90, { rough: 0.8 }), mN = std(0x111114, { rough: 0.35 }), mW = std(0xfffaf0, { rough: 0.3 });
+  const add = (parent, obj) => { parent.add(obj); parts.push({ obj, base: 1 }); return obj; };
+  const ears = [-1, 1].map((s) => { const g = new THREE.Group(); g.position.set(s * 0.62, 1.68, 0.32); g.rotation.z = -s * 0.2; g.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.95, 4), mF), 0, 0.4, 0, 0, Math.PI / 4)); g.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.62, 4), mP), 0, 0.32, 0.14, 0, Math.PI / 4)); add(J.head, g); return { g, s }; });
+  const snout = new THREE.Group(); snout.position.set(0, 0.36, 0.76); add(J.head, snout);
+  snout.add(at(rbox(0.7, 0.3, 0.5, mB, 0.1), 0, 0.03, 0.18)); snout.add(at(rbox(0.56, 0.14, 0.4, mB, 0.05), 0, -0.19, 0.13)); snout.add(at(rbox(0.26, 0.18, 0.14, mN, 0.05), 0, 0.14, 0.44));
+  for (const s of [-1, 1]) snout.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.2, 5), mW), s * 0.22, -0.14, 0.38, Math.PI));
+  for (const s of [-1, 1]) { const c = new THREE.Group(); c.position.set(s * 0.78, 0.4, 0.3); for (let i = 0; i < 3; i++) c.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.5, 4), mF), s * 0.08, 0.18 - i * 0.24, 0, 0, 0, -s * (1.5 + i * 0.3))); add(J.head, c); }   // cheek fur
+  const ruff = new THREE.Group(); ruff.position.set(0, 2.1, 0); add(J.torso, ruff);
+  for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2; ruff.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.7, 4), i % 2 ? mF : mB), Math.sin(a) * 0.88, -0.08, Math.cos(a) * 0.62, Math.cos(a) * 1.9, 0, -Math.sin(a) * 1.9)); }
+  for (const side of ['L', 'R']) { const c = new THREE.Group(); add(handOf(fighter, side), c); c.add(at(rbox(0.86, 0.3, 0.86, mF, 0.1), 0, -0.05, 0)); for (let i = 0; i < 3; i++) c.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.34, 5), mW), (i - 1) * 0.24, -0.56, 0.24, Math.PI)); }
+  const tail = new THREE.Group(); tail.position.set(0, 0.1, -0.5); add(J.hips, tail); const segs = []; let par = tail;
+  [0.36, 0.48, 0.56, 0.5, 0.34].forEach((w, i) => { const g = new THREE.Group(); g.position.z = i ? -0.38 : 0; par.add(g); g.add(at(rbox(w, w, 0.5, i === 4 ? mB : mF, w * 0.3), 0, 0, -0.2)); segs.push(g); par = g; });
+  const eyes = [-1, 1].map((s) => { const e = glowSprite(0xff2010, 0.75); e.position.set(s * 0.3, 0.63, 0.86); J.head.add(e); return e; });
+  function set(k, t, { rage = 0 } = {}) {
+    for (const p of parts) showScaled(p.obj, k, p.base);
+    for (const { g, s } of ears) g.rotation.x = Math.max(0, Math.sin(t * 1.3 + s)) ** 14 * 0.3 - rage * 0.35;
+    segs.forEach((g, i) => { g.rotation.x = i ? 0.16 : -0.75 - rage * 0.3; g.rotation.y = Math.sin(t * (3 + rage * 5) - i * 0.6) * 0.16; });
+    for (const e of eyes) { e.visible = rage > 0.01 && k > 0.5; e.material.opacity = rage * (0.75 + 0.25 * Math.sin(t * 19)); }
+  }
+  set(0, 0);
+  return { set };
+}
+
+// ---------------------------------------------------------------- weapon: wooden baseball bat
+export function batKit(fighter, side = 'R') {
+  const g = new THREE.Group(); g.position.set(0, -0.3, 0.05); g.rotation.x = -0.45; handOf(fighter, side).add(g);
+  const wood = std(0xd9a05a, { rough: 0.5 }), dark = std(0x8a5426, { rough: 0.6 }), grip = std(0x1c1c22), cyl = (a, b, h, m, y) => { const c = at(new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, 14), m), 0, y, 0); c.castShadow = true; g.add(c); };
+  cyl(0.2, 0.2, 0.12, dark, 0.42); cyl(0.11, 0.11, 0.8, grip, 0); cyl(0.11, 0.2, 0.8, wood, -0.78); cyl(0.2, 0.31, 0.7, wood, -1.5); cyl(0.31, 0.32, 0.85, wood, -2.25); cyl(0.32, 0.22, 0.14, wood, -2.74); cyl(0.315, 0.318, 0.1, dark, -1.98);
+  g.scale.setScalar(1e-4);
+  return { set(k) { showScaled(g, k, 1); }, group: g };
+}
+
+// ---------------------------------------------------------------- shadow clone: turns an already dressed fighter into a see-through glowing copy
+// Call it last (after every kit is at k = 1). set(k) fades and pops it in.
+export function ghostify(fighter, color = 0xffffff) {
+  const seen = new Map(), mats = [], c = new THREE.Color(color);
+  const conv = (m) => { if (!seen.has(m)) { const n = m.clone(); n.transparent = true; if (n.emissive) { n.emissive.copy(c); n.emissiveIntensity = 0.32; n.emissiveMap = null; } seen.set(m, n); mats.push(n); } return seen.get(m); };
+  fighter.root.traverse((o) => { if (!o.isMesh) return; o.material = Array.isArray(o.material) ? o.material.map(conv) : conv(o.material); o.castShadow = false; });
+  return { set(k, t = 0, base = 1) { fighter.root.visible = k > 0.01; fighter.root.scale.setScalar(Math.max(1e-3, popK(k)) * base); for (const m of mats) m.opacity = Math.min(1, k) * (0.62 + 0.08 * Math.sin(t * 13)); } };
 }
