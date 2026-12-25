@@ -1,0 +1,399 @@
+{
+ "seed": "58956d9dc0c54bfa96e9616c98bf13d4",
+ "trial": false,
+ "rolledAt": "2026-12-25T15:39:58.455Z",
+ "names": [
+  "ชีวา",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "viewer": "ชีวา",
+ "viewerDmgBonus": 1.14,
+ "fighters": [
+  {
+   "name": "ชีวา",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "หุ่นยนต์",
+     "icon": "🤖",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "สายฟ้า",
+     "icon": "⚡",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "หอก",
+     "icon": "🔱",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "หุ่นยนต์",
+     "icon": "🤖",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "ชีวา",
+  "byDecision": false,
+  "rounds": 7,
+  "final": {
+   "ชีวา": 95,
+   "เรด": 0
+  },
+  "maxHp": {
+   "ชีวา": 250,
+   "เรด": 250
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "ชีวา"
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 235
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 234
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "ชีวา"
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 53,
+    "el": "lightning",
+    "mult": 2.25,
+    "crit": false,
+    "hpLeft": 182
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 179
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "power",
+    "dmg": 25,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 209
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 206
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "ชีวา"
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 163
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 193
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "ชีวา"
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 44,
+    "el": "lightning",
+    "mult": 2.25,
+    "crit": false,
+    "hpLeft": 119
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 116
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "power",
+    "dmg": 22,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 171
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 169
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "ชีวา"
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 98
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "ult",
+    "dmg": 51,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 118
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "ชีวา"
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 52,
+    "el": "lightning",
+    "mult": 2.25,
+    "crit": false,
+    "hpLeft": 46
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 43
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "power",
+    "dmg": 21,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 97
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ชีวา",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 95
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "ชีวา"
+   },
+   {
+    "t": "ult",
+    "who": "ชีวา",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "ชีวา",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 82,
+    "el": "lightning",
+    "mult": 2.25,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}

@@ -70,6 +70,7 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  lightning: { colors: [0xffffff, 0xfff07a, 0xffc21a], light: 0xffe04a }, // jumps from place to place
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -106,6 +107,7 @@ export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
           else { const h = p3 < 0.65 ? hp.L : hp.R; const a = t * 6 + p2 * 6.28; const rr = (0.45 + 0.2 * Math.sin(age * 6.28)) * scale; x = h.x + Math.cos(a) * rr; z = h.z + Math.sin(a) * rr; y = h.y + Math.sin(a * 1.5 + p1 * 5) * 0.35 * scale + (age - 0.5) * 0.3; size = (0.32 + p1 * 0.25) * scale; }
           c.set(A.colors[p1 < 0.25 ? 0 : p1 < 0.7 ? 1 : 2]);
         }
+        if (kind === 'lightning') { const j = Math.floor(t * 18 + p0 * 7), h = (n) => { const q = Math.sin(j * 12.9898 + p2 * 78.233 + n * 37.7) * 43758.5453; return (q - Math.floor(q) - 0.5) * 0.75 * scale; }; x += h(1); y += h(2); z += h(3); size *= 0.8; }
         const fade = Math.sin(Math.PI * Math.min(1, age * 1.15));
         P.set(i, x, y, z, size * (0.6 + 0.4 * k), fade * k * (kind === 'fire' ? 0.9 : 0.8), c);
       }
@@ -269,6 +271,73 @@ export function hammerKit(fighter, side = 'R') {
   g.children.forEach((c) => { c.castShadow = true; });
   g.scale.setScalar(1e-4);
   return { set(k) { showScaled(g, k, 1); }, group: g };
+}
+
+// spear with a three-pronged golden head (the wheel icon is a trident). Points along the hand's -y, like the hammer: aim both with aimWeapon()
+export function spearKit(fighter, side = 'R', { gem = 0xffd23a } = {}) {
+  const hand = handOf(fighter, side);
+  const g = new THREE.Group(); g.position.set(0, -0.3, 0.05); hand.add(g);
+  const wood = std(0x2a2f3c, { rough: 0.5, metal: 0.4 }), gold = std(0xf0b93a, { metal: 0.8, rough: 0.28 }), blade = std(0xe6ecf4, { metal: 0.9, rough: 0.18 }), mGem = std(0x2a2000, { emissive: gem, ei: 2.2 });
+  g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 4.2, 10), wood), 0, -0.55, 0));
+  g.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.4, 8), gold), 0, 1.75, 0));
+  for (const y of [0.25, -0.35, -2.3]) g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.14, 10), gold), 0, y, 0));
+  g.add(at(rbox(0.3, 0.26, 1.15, gold, 0.08), 0, -2.66, 0)); g.add(at(new THREE.Mesh(new THREE.OctahedronGeometry(0.2), mGem), 0, -2.66, 0)); g.children.at(-1).scale.x = 1.5;
+  const tine = (z, len) => { g.add(at(rbox(0.13, len, 0.2, blade, 0.05), 0, -2.75 - len / 2, z)); g.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.5, 4), blade), 0, -2.95 - len, z, Math.PI)); };
+  tine(0, 0.75); tine(-0.46, 0.45); tine(0.46, 0.45);
+  g.children.forEach((c) => { c.castShadow = true; });
+  g.scale.setScalar(1e-4);
+  return { set(k) { showScaled(g, k, 1); }, group: g };
+}
+
+// Point a hand-held weapon (built along -y) at an angle in the fighter's own forward/up plane, whatever the arm is doing.
+//   deg: 0 = straight ahead, 90 = up, 140 = back over the shoulder, -30 = ahead and down.  out = lean away from the body (deg)
+const qA = new THREE.Quaternion(), qB = new THREE.Quaternion(), qC = new THREE.Quaternion(), eA = new THREE.Euler();
+export function aimWeapon(fighter, group, deg, out = 0) {
+  const p = deg * Math.PI / 180; fighter.root.updateMatrixWorld(true);
+  group.parent.getWorldQuaternion(qA).invert(); fighter.root.getWorldQuaternion(qB);
+  eA.set(Math.atan2(-Math.cos(p), -Math.sin(p)), 0, out * Math.PI / 180, 'ZXY'); qC.setFromEuler(eA);
+  group.quaternion.copy(qA).multiply(qB).multiply(qC);
+}
+
+// ---------------------------------------------------------------- lightning: jagged glowing bolts between two moving points
+// set(t, from, to, k): k = 0..1 strength (0 hides it). The shape changes ~16 times a second, the same way every render.
+export function createBolt(scene, { strands = 3, segments = 11, color = 0xffe24a, width = 0.16, spread = 0.09, seed = 5 } = {}) {
+  const geo = new THREE.CylinderGeometry(1, 1, 1, 6), n = strands * segments;
+  const mk = (c, m, o) => { const x = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(m), transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false }), n); x.frustumCulled = false; x.renderOrder = 6; scene.add(x); return x; };
+  const core = mk(0xffffff, 1.8, 1), halo = mk(color, 1.3, 0.5), light = new THREE.PointLight(color, 0, 22, 1.3); scene.add(light);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(), mid = new THREE.Vector3(), d = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), a = new THREE.Vector3(), b = new THREE.Vector3();
+  return {
+    set(t, from, to, k = 1) {
+      const on = k > 0.01; core.visible = halo.visible = on; light.intensity = 0; if (!on) return;
+      const r = rng(((seed * 1000 + Math.floor(t * 16) + 1) * 48271) % 2147483647), len = from.distanceTo(to), amp = len * spread; let i = 0;
+      for (let s = 0; s < strands; s++) {
+        a.copy(from); const w = width * (s ? 0.45 : 1) * (0.6 + 0.4 * k), wild = s ? 1.9 : 1;
+        for (let j = 1; j <= segments; j++, i++) {
+          const u = j / segments, env = Math.min(1, 4 * u * (1 - u) + 0.1) * (j === segments ? 0 : 1);
+          b.copy(from).lerp(to, u); b.x += (r() - 0.5) * 2 * amp * wild * env; b.y += (r() - 0.5) * 2 * amp * wild * env; b.z += (r() - 0.5) * 2 * amp * wild * env;
+          d.copy(b).sub(a); const L = d.length() || 1e-4; Q.setFromUnitVectors(up, d.divideScalar(L)); mid.copy(a).add(b).multiplyScalar(0.5);
+          core.setMatrixAt(i, M.compose(mid, Q, S.set(w * 0.42, L * 1.04, w * 0.42))); halo.setMatrixAt(i, M.compose(mid, Q, S.set(w * 1.25, L * 1.04, w * 1.25))); a.copy(b);
+        }
+      }
+      core.instanceMatrix.needsUpdate = halo.instanceMatrix.needsUpdate = true;
+      light.position.copy(from).lerp(to, 0.75); light.intensity = k * (24 + 14 * r());
+    },
+  };
+}
+
+// short circuit: little arcs crawling over a body. set(t, centre, k, height)
+export function createShock(scene, { arcs = 5, color = 0xffe24a, seed = 9 } = {}) {
+  const bolts = Array.from({ length: arcs }, (_, i) => createBolt(scene, { strands: 1, segments: 6, color, width: 0.09, spread: 0.16, seed: seed + i }));
+  const a = new THREE.Vector3(), b = new THREE.Vector3();
+  return {
+    set(t, c, k, h = 5.4) {
+      bolts.forEach((bolt, i) => {
+        const r = rng(((seed * 77 + i * 1313 + Math.floor(t * 9 + i * 0.37)) * 48271) % 2147483647), th = r() * 6.28, y = r() * h, t2 = th + 0.8 + r() * 1.4, R = 1.25;
+        a.set(c.x + Math.cos(th) * R, c.y + y, c.z + Math.sin(th) * R * 0.8); b.set(c.x + Math.cos(t2) * R * 1.15, c.y + Math.max(0.1, Math.min(h, y + (r() - 0.5) * 3)), c.z + Math.sin(t2) * R);
+        bolt.set(t + i * 0.021, a, b, r() < 0.25 ? 0 : k * 0.35);
+      });
+    },
+  };
 }
 
 // ---------------------------------------------------------------- pets
