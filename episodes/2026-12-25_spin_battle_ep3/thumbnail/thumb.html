@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover for Spin Battle EP3 (1080x1920). Plate: plate_34.6.png rendered by engine/episodes/spin_battle_ep3/thumb_split.js.
+     Screenshot with: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #120c1e; font-family: "Loma", "Noto Color Emoji", sans-serif; font-weight: bold; }
+  .half { position: absolute; left: 0; width: 1080px; height: 960px; overflow: hidden; }
+  .top { top: 0; }
+  .top img { position: absolute; left: 0; top: 130px; width: 1080px; }          /* push Red down to make room for the title */
+  .bot { top: 960px; }
+  .bot img { position: absolute; left: -10px; top: -1180px; width: 1300px; }
+  .sky { position: absolute; left: 0; top: 0; width: 1080px; height: 420px;
+         background: linear-gradient(#2a1236 0%, rgba(42,18,54,0.85) 45%, rgba(42,18,54,0) 100%); }
+  .band { position: absolute; left: 0; top: 941px; width: 1080px; height: 38px; background: #0b0816; border-top: 8px solid #ffc94a; border-bottom: 8px solid #ffc94a; }
+  .vs { position: absolute; left: 540px; top: 960px; transform: translate(-50%, -50%) rotate(-6deg);
+        font-size: 120px; color: #fff; background: #14101f; border: 10px solid #ffc94a; border-radius: 80px; padding: 6px 44px 18px;
+        -webkit-text-stroke: 10px #b3202a; paint-order: stroke fill; box-shadow: 0 10px 40px rgba(0,0,0,0.6); }
+  .t1, .t2 { position: absolute; left: 0; width: 1080px; text-align: center; paint-order: stroke fill; line-height: 1.15; }
+  .t1 { top: 34px; font-size: 136px; color: #ffe14a; -webkit-text-stroke: 22px #3a0a00; text-shadow: 0 12px 0 #3a0a00, 0 18px 40px rgba(0,0,0,0.6); transform: rotate(-3deg); }
+  .t2 { top: 200px; font-size: 92px; color: #ffffff; -webkit-text-stroke: 18px #1a0a2a; text-shadow: 0 10px 0 #1a0a2a; transform: rotate(-3deg); }
+  .t2 b { color: #ff5a3a; }
+  .tag { position: absolute; padding: 10px 26px 18px; border-radius: 26px; font-size: 54px; color: #fff; border: 5px solid #fff; paint-order: stroke fill; }
+  .tagR { left: 34px; top: 800px; background: #b3202a; transform: rotate(-4deg); }
+  .tagO { left: 34px; top: 1010px; background: #2c2a3a; transform: rotate(3deg); }
+  .hook { position: absolute; right: 30px; top: 1660px; font-size: 70px; color: #fff; background: rgba(224,36,44,0.95); border: 6px solid #fff;
+          border-radius: 30px; padding: 6px 30px 20px; transform: rotate(-4deg); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+</style></head>
+<body>
+  <div class="half top"><img src="plate_34.6.png"><div class="sky"></div></div>
+  <div class="half bot"><img src="plate_34.6.png"></div>
+  <div class="band"></div>
+  <div class="t1">ท้าเรด!</div>
+  <div class="t2"><b>สแตมป์</b> สุ่มได้แวมไพร์</div>
+  <div class="tag tagR">เรด 🤖</div>
+  <div class="vs">VS</div>
+  <div class="hook">🦅 เจอ 🐔 ใครรอด?!</div>
+</body></html>
