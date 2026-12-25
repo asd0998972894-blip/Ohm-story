@@ -70,6 +70,8 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  wind: { colors: [0xffffff, 0xa8ffe4, 0x58d8c0], light: 0x9affe0 },     // swirls like water
+  gold: { colors: [0xffffff, 0xffd84a, 0xff9a1a], light: 0xffc83a },     // rises like fire (second form)
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -90,14 +92,14 @@ export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
     // split the particle budget by kind
     for (const [kind, k] of list) {
       const n = Math.round(count * (k / Math.max(1, total)) * Math.min(1, total));
-      const A = AURA[kind];
+      const A = AURA[kind], flame = kind === 'fire' || kind === 'gold';
       for (let j = 0; j < n && i < count; j++, i++) {
         const [p0, p1, p2, p3] = ph[i];
-        const life = kind === 'fire' ? 0.55 + p1 * 0.35 : 0.9 + p1 * 0.5;
+        const life = flame ? 0.55 + p1 * 0.35 : 0.9 + p1 * 0.5;
         const age = ((t / life + p0) % 1 + 1) % 1;
         const onFeet = p3 < 0.3;
         let x, y, z, size;
-        if (kind === 'fire') {
+        if (flame) {
           if (onFeet) { const a = p2 * 6.28 + t * 0.6; const rr = 1.7 * scale * (1 - age * 0.3); x = base.x + Math.cos(a) * rr; z = base.z + Math.sin(a) * rr; y = base.y + 0.1 + age * 2.2 * scale; size = (0.7 * (1 - age) + 0.15) * scale; }
           else { const h = p3 < 0.65 ? hp.L : hp.R; const sw = Math.sin(t * 7 + p2 * 20) * 0.12; x = h.x + (p2 - 0.5) * 0.45 + sw * age; z = h.z + (p1 - 0.5) * 0.45; y = h.y + age * 1.9 * scale; size = (0.85 * (1 - age) + 0.15) * scale; }
           cA.set(A.colors[0]); cB.set(A.colors[age < 0.4 ? 1 : 2]); c.copy(cA).lerp(cB, clamp01(age * 1.6));
@@ -107,7 +109,7 @@ export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
           c.set(A.colors[p1 < 0.25 ? 0 : p1 < 0.7 ? 1 : 2]);
         }
         const fade = Math.sin(Math.PI * Math.min(1, age * 1.15));
-        P.set(i, x, y, z, size * (0.6 + 0.4 * k), fade * k * (kind === 'fire' ? 0.9 : 0.8), c);
+        P.set(i, x, y, z, size * (0.6 + 0.4 * k), fade * k * (flame ? 0.9 : 0.8), c);
       }
     }
     for (; i < count; i++) P.hide(i);
@@ -456,4 +458,129 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ---------------------------------------------------------------- race: GOBLIN (long pointed ears, big nose, tusks, green skin; the shot also makes the fighter smaller)
+// Works on the viewer (skin colour comes from fighter.colors.skin and the hands' material).
+export const GOBLIN_SCALE = 0.86;
+export function goblinKit(fighter, { skin = 0x6fbf4a, dark = 0x4a8f32 } = {}) {
+  const J = fighter.joints, parts = [], add = (parent, obj) => { parent.add(obj); parts.push(obj); return obj; };
+  const mS = std(skin, { rough: 0.6 }), mD = std(dark, { rough: 0.7 }), mW = std(0xfff6da, { rough: 0.3 }), mGold = std(0xf0c04a, { metal: 0.8, rough: 0.3 });
+  const ears = [-1, 1].map((s) => {
+    const e = new THREE.Group(); e.position.set(s * 0.95, 0.85, 0.5); add(J.head, e);
+    const outer = new THREE.Mesh(new THREE.ConeGeometry(0.44, 1.7, 4), mS); outer.scale.z = 0.4; at(outer, s * 0.7, 0.18, 0, 0, 0, -s * 1.3); outer.castShadow = true;
+    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.05, 4), mD); inner.scale.z = 0.4; at(inner, s * 0.62, 0.15, 0.1, 0, 0, -s * 1.3);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 8, 18), mGold); at(ring, s * 0.42, -0.2, 0.08);
+    e.add(outer, inner, ring); return { e, s };
+  });
+  add(J.head, at(rbox(0.3, 0.42, 0.42, mD, 0.12), 0, 0.5, 0.88));
+  for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.26, 5), mW); add(J.head, at(f, s * 0.2, 0.3, 0.8)); }
+  const base = fighter.colors.skin, skinMat = handOf(fighter, 'R').children[0].material, green = new THREE.Color(0.38, 0.95, 0.42), white = new THREE.Color(1, 1, 1);
+  let on = false;
+  function set(k, t) {
+    for (const p of parts) showScaled(p, k);
+    for (const { e, s } of ears) e.rotation.z = s * (0.1 + Math.sin(t * 3 + s) * 0.06 + Math.max(0, Math.sin(t * 1.7)) ** 12 * 0.35);
+    const want = k > 0.3;
+    if (want !== on) { on = want; skinMat.color.copy(on ? green : white); fighter.colors.skin = on ? skin : base; fighter.setExpression('thinking', true); }   // forces the face to be redrawn
+  }
+  set(0, 0);
+  return { set };
+}
+
+// ---------------------------------------------------------------- bow (left hand) + quiver. set(k, draw): draw 0..1 = how far the string is pulled (an arrow shows while drawing)
+export function arrowMesh() {
+  const g = new THREE.Group(), wood = std(0xd9b27a), tip = std(0xdfe6ee, { metal: 0.9, rough: 0.2 }), red = std(0xe0302a, { emissive: 0x801010, ei: 0.5 });
+  const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), wood); sh.rotation.x = Math.PI / 2; g.add(sh);
+  g.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.4, 4), tip), 0, 0, 1.25, Math.PI / 2));
+  for (let i = 0; i < 3; i++) { const f = new THREE.Group(); f.rotation.z = i * 2.094; f.add(at(rbox(0.03, 0.26, 0.5, red, 0.01), 0, 0.14, -0.9)); g.add(f); }
+  return g;                                                                                    // points along +z
+}
+export function bowKit(fighter) {
+  const hand = handOf(fighter, 'L'), g = new THREE.Group(); g.position.set(0, -0.35, 0); hand.add(g);
+  const wood = std(0x8a4a22, { rough: 0.55 }), gold = std(0xf0c04a, { metal: 0.8, rough: 0.3 }), str = std(0xffffff, { emissive: 0xffffff, ei: 0.4 });
+  const N = 11, R = 1.9;
+  for (let i = 0; i < N; i++) { const a = lerp(-1.05, 1.05, i / (N - 1)), w = 0.24 - Math.abs(a) * 0.09; const s = rbox(w, w, 0.5, i === 5 || i === 0 || i === N - 1 ? gold : wood, w * 0.3); s.position.set(0, -Math.cos(a) * R + R - 0.05, Math.sin(a) * R); s.rotation.x = -a; g.add(s); }
+  const tipY = -Math.cos(1.05) * R + R - 0.05, tipZ = Math.sin(1.05) * R;
+  const strings = [-1, 1].map((s) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1, 5), str); g.add(m); return { m, s }; });
+  const arrow = arrowMesh(); arrow.rotation.x = Math.PI / 2; g.add(arrow);                        // +z -> -y (away from the archer)
+  const q = new THREE.Group(); q.position.set(-0.35, 1.3, -0.75); q.rotation.z = -0.45; fighter.joints.torso.add(q);
+  q.add(rbox(0.5, 1.5, 0.45, wood, 0.12)); q.add(at(rbox(0.54, 0.14, 0.5, gold, 0.04), 0, 0.68, 0));
+  for (let i = 0; i < 3; i++) { const a = arrowMesh(); a.rotation.x = Math.PI / 2; a.position.set((i - 1) * 0.13, 0.55, (i % 2) * 0.12 - 0.05); a.scale.setScalar(0.8); q.add(a); }
+  function set(k, draw = 0) {
+    showScaled(g, k, 1.05); showScaled(q, k);
+    const my = tipY + draw * 1.25;
+    for (const { m, s } of strings) { const dy = my - tipY, dz = tipZ; m.scale.y = Math.hypot(dy, dz); m.position.set(0, (my + tipY) / 2, s * tipZ / 2); m.rotation.x = Math.atan2(-s * dz, dy); }
+    arrow.visible = draw > 0.03; arrow.position.y = my - 1.1;
+  }
+  set(0, 0);
+  return { set, group: g };
+}
+
+// ---------------------------------------------------------------- cat: cream with grey patches, green eyes, short face, long tail that curls up
+export function catKit(fighter, { side = 1, pos = null, fur = 0xf4ead8, patch = 0x6a6470, size = 0.68 } = {}) {
+  const c = wolfKit(fighter, { side, pos, fur, belly: 0xffffff, eyes: 0x1f7a2a, size });
+  const mP = std(patch, { rough: 0.9 }), mPink = std(0xff8fa3, { rough: 0.5 }), mK = std(0x2a2a30);
+  c.head.scale.setScalar(1.22);
+  c.head.children[1].scale.set(0.9, 0.7, 0.45); c.head.children[1].position.z = 0.42;            // short muzzle
+  c.head.children[2].material = mPink; c.head.children[2].scale.setScalar(0.7); c.head.children[2].position.set(0, -0.06, 0.56);
+  for (const s of [-1, 1]) {
+    c.head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.46, 4), s > 0 ? mP : std(fur)), s * 0.27, 0.56, 0));
+    c.head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.28, 4), mPink), s * 0.27, 0.52, 0.1));
+    for (const y of [-0.14, -0.24]) c.head.add(at(rbox(0.5, 0.025, 0.025, mK, 0.01), s * 0.45, y, 0.46, 0, 0, s * (y + 0.19) * 2));
+  }
+  c.head.add(at(rbox(0.46, 0.2, 0.84, mP, 0.06), 0.2, 0.32, 0));
+  c.body.add(at(rbox(1.08, 0.4, 0.8, mP, 0.15), 0, 0.33, -0.4));
+  const tail = new THREE.Group(); tail.position.set(0, 0.3, -1.0); c.body.add(tail);
+  const segs = []; let parent = tail;
+  for (let i = 0; i < 5; i++) { const sg = new THREE.Group(); sg.position.y = i ? 0.42 : 0; parent.add(sg); sg.add(at(rbox(0.2, 0.5, 0.2, i > 2 ? mP : std(fur), 0.08), 0, 0.2, 0)); segs.push(sg); parent = sg; }
+  c.body.children.find((o) => o.isGroup && o !== c.head && o !== tail && o.position.z === -1.0).visible = false;   // no wolf tail
+  const base = c.set;
+  c.set = (k, t, o) => { base(k, t, o); segs.forEach((s, i) => { s.rotation.x = i === 0 ? -0.5 : 0.18; s.rotation.z = Math.sin(t * 3 - i * 0.7) * 0.2; }); };
+  return c;
+}
+
+// ---------------------------------------------------------------- tornado: a spinning funnel of light. set(k, t, pos, size, color)
+export function createTornado(scene, { count = 170, seed = 21 } = {}) {
+  const g = new THREE.Group(); scene.add(g);
+  const r = rng(seed), ph = Array.from({ length: count }, () => [r(), r(), r()]), P = createParticles(scene, count), c = new THREE.Color(), white = new THREE.Color(0xffffff);
+  const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const H = 5.6, rad = (u) => 0.35 + u * u * 1.5 + u * 0.35;
+  const rings = Array.from({ length: 9 }, (_, i) => { const u = i / 8, m = new THREE.Mesh(new THREE.TorusGeometry(rad(u), 0.06 + u * 0.08, 6, 30, Math.PI * 1.55), mat); m.rotation.x = Math.PI / 2; const h = new THREE.Group(); h.position.y = 0.15 + u * H; h.add(m); g.add(h); return { h, u }; });
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(rad(1), rad(0), H, 28, 1, true), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.1, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); cone.position.y = H / 2; g.add(cone);
+  function set(k, t, pos, size = 1, color = 0x9affe0) {
+    g.visible = k > 0.01;
+    if (!g.visible) { for (let i = 0; i < count; i++) P.hide(i); P.commit(); return; }
+    g.position.copy(pos); g.scale.setScalar(size * (0.4 + 0.6 * k)); mat.color.set(color); mat.opacity = 0.2 * k; cone.material.color.set(color); cone.material.opacity = 0.07 * k;
+    for (const { h, u } of rings) { h.rotation.set(Math.sin(t * 9 + u * 5) * 0.14, -t * (17 - u * 6) + u * 4, 0); h.position.x = Math.sin(t * 6 + u * 4) * 0.3 * u; }
+    for (let i = 0; i < count; i++) {
+      const [p0, p1, p2] = ph[i], u = (t * (0.8 + p1 * 0.7) + p0) % 1, a = p2 * 6.28 - t * (15 - u * 5), rr = rad(u) * size * (1 + p1 * 0.3);
+      c.set(color).lerp(white, i % 3 ? 0.15 : 0.8);
+      P.set(i, pos.x + Math.cos(a) * rr + Math.sin(t * 6 + u * 4) * 0.3 * u, pos.y + 0.1 + u * H * size, pos.z + Math.sin(a) * rr, (0.2 + p1 * 0.25) * size, k * 0.75 * Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.08)), c);
+    }
+    P.commit();
+  }
+  set(0, 0, v3);
+  return { set, group: g };
+}
+
+// ---------------------------------------------------------------- ultimate "second form": gold halo and a fan of floating light blades behind the back (adds parts only)
+export function secondFormKit(fighter, { color = 0xffc83a } = {}) {
+  const J = fighter.joints, g = new THREE.Group(); g.position.set(0, 2.1, -1.35); J.torso.add(g);
+  const mG = std(0x6a4400, { emissive: color, ei: 0.95, metal: 0.4, rough: 0.3 }), mW = std(0xffffff, { emissive: 0xfff0b0, ei: 0.7 });
+  const halo = new THREE.Group(); halo.position.y = 1.0; g.add(halo);
+  halo.add(new THREE.Mesh(new THREE.TorusGeometry(1.35, 0.09, 8, 48), mG));
+  for (let i = 0; i < 8; i++) { const s = new THREE.Group(); s.rotation.z = i * Math.PI / 4; s.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.5, 4), mG), 0, 1.65, 0)); halo.add(s); }
+  const blades = [];
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const p = new THREE.Group(); p.rotation.z = -s * (0.55 + i * 0.48); g.add(p);
+    const b = new THREE.Group(); b.position.y = 2.35 - i * 0.12; p.add(b);
+    const m = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), mG); m.scale.set(0.5, 2.3 - i * 0.25, 0.25); const n = new THREE.Mesh(new THREE.OctahedronGeometry(0.5), mW); n.scale.set(0.2, 1.7 - i * 0.2, 0.3); b.add(m, n); blades.push({ p, b, s, i });
+  }
+  const light = new THREE.PointLight(color, 0, 10, 1.4); light.position.set(0, 1.4, -1.2); g.add(light);
+  function set(k, t) {
+    showScaled(g, k); halo.rotation.z = t * 0.9; light.intensity = k > 0 ? 5 + Math.sin(t * 9) : 0;
+    for (const { p, b, s, i } of blades) { p.rotation.z = -s * (0.55 + i * 0.48) * (0.35 + 0.65 * clamp01(k)) + s * Math.sin(t * 2.4 + i * 0.6) * 0.07; b.position.y = 2.35 - i * 0.12 + Math.sin(t * 3 + i) * 0.12; }
+  }
+  set(0, 0);
+  return { set };
 }

@@ -1,0 +1,615 @@
+{
+ "seed": "2649cd8bd9fae47be17bb59650202317",
+ "trial": false,
+ "rolledAt": "2026-12-25T15:39:14.555Z",
+ "names": [
+  "EMS",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "viewer": "EMS",
+ "viewerDmgBonus": 1.14,
+ "fighters": [
+  {
+   "name": "EMS",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ธนู",
+     "icon": "🏹",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ร่างที่สอง",
+     "icon": "🌟",
+     "tier": "L",
+     "weight": 2,
+     "index": 9,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 14,
+  "final": {
+   "EMS": 0,
+   "เรด": 17
+  },
+  "maxHp": {
+   "EMS": 170,
+   "เรด": 200
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 26,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 174
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 155
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "EMS"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "EMS",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "power",
+    "dmg": 15,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 140
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 133
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 148
+   },
+   {
+    "t": "dodge",
+    "who": "EMS",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 17,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 131
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 123
+   },
+   {
+    "t": "dodge",
+    "who": "EMS",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "pet",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 119
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 20,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 103
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 105
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 12,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 91
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 82
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "power",
+    "dmg": 15,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 90
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 81
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "EMS"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "EMS",
+    "kind": "weapon"
+   },
+   {
+    "t": "dodge",
+    "who": "EMS",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "EMS"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "EMS",
+    "kind": "power"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "EMS",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "power",
+    "dmg": 16,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 65
+   },
+   {
+    "t": "dodge",
+    "who": "EMS",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "EMS"
+   },
+   {
+    "t": "ult",
+    "who": "EMS",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 39,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 43
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ร่างที่สอง"
+   },
+   {
+    "t": "awaken",
+    "who": "เรด",
+    "heal": 80
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 22,
+    "el": "wind",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 101
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "EMS",
+    "kind": "pet"
+   },
+   {
+    "t": "dodge",
+    "who": "EMS",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 55
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 85
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 40
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 69
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 61
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "power",
+    "dmg": 18,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 22
+   },
+   {
+    "t": "dodge",
+    "who": "EMS",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "round",
+    "n": 13,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 42
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 7
+   },
+   {
+    "t": "round",
+    "n": 14,
+    "first": "EMS"
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 26
+   },
+   {
+    "t": "hit",
+    "who": "EMS",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 17
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "EMS",
+    "kind": "power",
+    "dmg": 20,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "EMS"
+   }
+  ]
+ }
+}
