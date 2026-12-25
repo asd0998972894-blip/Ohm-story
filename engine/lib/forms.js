@@ -70,6 +70,8 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  wind: { colors: [0xffffff, 0xa8ffe0, 0x4adcb0], light: 0x8affd8 },     // swirls like water
+  earth: { colors: [0xffd9a0, 0xc98a4a, 0x8a5a2a], light: 0xd99a4a },    // orbits like water
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -425,6 +427,83 @@ export function vampireKit(fighter, { outer = 0x17121f, lining = 0xa3101c, glow 
   }
   set(0, 0);
   return { set };
+}
+
+// ---------------------------------------------------------------- race: GOBLIN (long pointed ears with a gold ring, big nose, tusks, green hands, bone necklace)
+// earX: how far out the ears start (wider for a head inside a hood)
+export function goblinKit(fighter, { skin = 0x5fbf3a, earX = 0.74 } = {}) {
+  const J = fighter.joints, parts = [], ears = [];
+  const mS = std(skin, { rough: 0.6 }), mIn = std(0xd98a7a, { rough: 0.7 }), mW = std(0xfff6dc, { rough: 0.35 }), mGold = std(0xe8b84a, { metal: 0.8, rough: 0.3 }), mCord = std(0x4a2f1a, { rough: 0.9 });
+  const add = (parent, obj, base = 1) => { parent.add(obj); parts.push({ obj, base }); return obj; };
+  for (const s of [-1, 1]) {
+    const e = new THREE.Group(); e.position.set(s * earX, 0.78, 0.12);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.46, 1.55, 4), mS); cone.castShadow = true; cone.scale.z = 0.45; cone.rotation.z = -s * 1.25; cone.position.set(s * 0.66, 0.2, 0); e.add(cone);
+    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.26, 1.05, 4), mIn); inner.scale.z = 0.3; inner.rotation.z = -s * 1.25; inner.position.set(s * 0.58, 0.18, 0.14); e.add(inner);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.035, 8, 18), mGold); ring.position.set(s * 0.72, -0.05, 0.08); e.add(ring);
+    add(J.head, e, 1); ears.push({ e, s });
+    const t = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.2, 5), mW); t.position.set(s * 0.3, 0.24, 0.8); add(J.head, t);
+    add(handOf(fighter, s > 0 ? 'L' : 'R'), at(rbox(0.84, 0.54, 0.84, mS, 0.12), 0, -0.23, 0));
+  }
+  const nose = new THREE.Group(); nose.position.set(0, 0.62, 0.84); nose.add(rbox(0.3, 0.3, 0.36, mS, 0.12)); nose.add(at(rbox(0.46, 0.2, 0.26, mS, 0.09), 0, -0.08, 0.02)); add(J.head, nose);
+  const neck = new THREE.Group(); neck.position.set(0, 1.93, 0.56); neck.add(rbox(1.25, 0.06, 0.06, mCord, 0.02));
+  for (let i = -2; i <= 2; i++) neck.add(i ? at(new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 8), Math.abs(i) === 1 ? mS : mCord), i * 0.22, -0.05, 0.05) : at(new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.38, 6), mW), 0, -0.2, 0.05, Math.PI)); add(J.torso, neck);
+  function set(k, t, { droop = 0 } = {}) {
+    for (const p of parts) showScaled(p.obj, k, p.base);
+    for (const { e, s } of ears) e.rotation.set(0, s * 0.25, s * (Math.sin(t * 2.3) * 0.06 + (Math.sin(t * 1.1) > 0.93 ? Math.sin(t * 34) * 0.14 : 0) - droop * 0.55));     // twitchy ears
+  }
+  set(0, 0);
+  return { set };
+}
+
+// ---------------------------------------------------------------- weapon: FLAMING SWORD. Blade points forward when the arm hangs down, so overhand swings read as slashes.
+export function fireSwordKit(scene, fighter, { side = 'R', count = 150 } = {}) {
+  const hand = handOf(fighter, side), g = new THREE.Group(); g.position.set(0, -0.28, 0.05); g.rotation.x = 1.95; hand.add(g);
+  const mBlade = std(0xffc27a, { metal: 0.3, rough: 0.3, emissive: 0xff5a10, ei: 1.3 }), mEdge = std(0xfff0b0, { emissive: 0xffc040, ei: 1.6 }), mGold = std(0xe0a83a, { metal: 0.8, rough: 0.3 }), mGrip = std(0x3a1a14, { rough: 0.8 }), mGem = std(0x400004, { emissive: 0xff2010, ei: 2 });
+  g.add(at(rbox(0.2, 0.85, 0.2, mGrip, 0.06), 0, 0, 0)); g.add(at(rbox(0.3, 0.22, 0.3, mGold, 0.08), 0, -0.5, 0));
+  g.add(at(rbox(0.28, 0.2, 1.15, mGold, 0.07), 0, 0.48, 0)); g.add(at(rbox(0.34, 0.24, 0.24, mGem, 0.06), 0, 0.48, 0));
+  g.add(at(rbox(0.14, 2.5, 0.5, mBlade, 0.05), 0, 1.8, 0)); g.add(at(rbox(0.08, 2.5, 0.62, mEdge, 0.03), 0, 1.8, 0));
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.6, 4), mBlade); tip.scale.x = 0.28; tip.position.y = 3.33; g.add(tip);
+  const light = new THREE.PointLight(0xff7a2a, 0, 7, 1.6); light.position.y = 2; g.add(light);
+  const P = createParticles(scene, count), r = rng(19), ph = Array.from({ length: count }, () => [r(), r(), r()]), c = new THREE.Color(), w = new THREE.Vector3();
+  function set(k, t, { power = 0.5 } = {}) {
+    showScaled(g, k, 1); light.intensity = k > 0.001 ? 4 + power * 5 + Math.sin(t * 19) : 0; g.updateWorldMatrix(true, false);
+    for (let i = 0; i < count; i++) {
+      if (k < 0.5) { P.hide(i); continue; }
+      const [p0, p1, p2] = ph[i], age = (t * (1.7 + p1) + p0) % 1;
+      g.localToWorld(w.set((p2 - 0.5) * 0.2, 0.7 + p1 * 2.7, (p0 - 0.5) * 0.5));
+      c.set(age < 0.25 ? 0xfff0a0 : age < 0.6 ? 0xffa020 : 0xff3a10);
+      P.set(i, w.x + Math.sin(t * 8 + p2 * 20) * 0.1 * age, w.y + age * (0.8 + power * 0.7), w.z + (p2 - 0.5) * age * 0.4, (0.55 + power * 0.35) * (1 - age) + 0.08, (1 - age) * (0.45 + power * 0.4), c);
+    }
+    P.commit();
+  }
+  set(0, 0);
+  // blade tip in world space (for trails)
+  return { set, group: g, tipOf: (v) => g.localToWorld(v.set(0, 3.4, 0)) };
+}
+
+// ---------------------------------------------------------------- pet: CHICKEN. set(k, t, { peck, flap, run }) peck 0..1 = head stabs forward and down
+export function chickenKit(fighter, { pos = [2.4, 0, 1.4], size = 1 } = {}) {
+  const g = new THREE.Group(); fighter.root.add(g); g.position.set(...pos);
+  const mW = std(0xfffaf0, { rough: 0.8 }), mW2 = std(0xe9dcc6, { rough: 0.85 }), mR = std(0xe0262a, { rough: 0.5 }), mO = std(0xffa51e, { rough: 0.45 }), mK = std(0x111111, { rough: 0.2 });
+  const body = new THREE.Group(); body.position.y = 1.15; g.add(body);
+  body.add(rbox(1.15, 1.05, 1.45, mW, 0.36)); body.add(at(rbox(0.9, 0.6, 0.5, mW2, 0.2), 0, -0.12, 0.55));
+  for (let i = -1; i <= 1; i++) body.add(at(rbox(0.22, 0.95, 0.34, i ? mW2 : mW, 0.1), i * 0.24, 0.55, -0.82, -0.55, 0, i * -0.25));
+  const neck = new THREE.Group(); neck.position.set(0, 0.35, 0.5); body.add(neck);
+  neck.add(at(rbox(0.6, 0.85, 0.58, mW, 0.2), 0, 0.3, 0.05)); const head = new THREE.Group(); head.position.set(0, 0.8, 0.1); neck.add(head);
+  head.add(rbox(0.72, 0.66, 0.68, mW, 0.2)); head.add(at(rbox(0.32, 0.2, 0.42, mO, 0.06), 0, -0.04, 0.48)); head.add(at(rbox(0.22, 0.3, 0.14, mR, 0.07), 0, -0.3, 0.36));
+  for (let i = 0; i < 3; i++) head.add(at(rbox(0.15, 0.32 + (i === 1 ? 0.12 : 0), 0.24, mR, 0.07), 0, 0.42 + (i === 1 ? 0.05 : 0), 0.2 - i * 0.2));
+  for (const s of [-1, 1]) head.add(at(rbox(0.07, 0.16, 0.14, mK, 0.03), s * 0.35, 0.08, 0.17));
+  const wings = [-1, 1].map((s) => { const w = new THREE.Group(); w.position.set(s * 0.56, 0.25, 0); body.add(w); w.add(at(rbox(0.16, 0.66, 0.95, mW2, 0.07), s * 0.06, -0.3, -0.05)); return { w, s }; });
+  const legs = [-1, 1].map((s) => { const l = new THREE.Group(); l.position.set(s * 0.28, -0.45, 0); body.add(l); l.add(at(rbox(0.12, 0.62, 0.12, mO, 0.04), 0, -0.36, 0)); l.add(at(rbox(0.36, 0.09, 0.46, mO, 0.04), 0, -0.66, 0.1)); return l; });
+  g.scale.setScalar(1e-4);
+  function set(k, t, { peck = 0, flap = 0, run = 0 } = {}) {
+    showScaled(g, k, size);
+    neck.rotation.x = peck * 1.15 + Math.sin(t * 7) * 0.05 * (1 - peck); neck.position.z = 0.5 + peck * 0.25 + (Math.sin(t * 3.5) > 0.4 ? 0.07 : 0); head.rotation.set(-peck * 0.45, Math.sin(t * 1.7) > 0.5 ? 0.35 * (1 - peck) : -0.1, 0);
+    for (const { w, s } of wings) w.rotation.z = s * (0.08 + flap * (0.9 + Math.sin(t * 32) * 0.7));
+    legs.forEach((l, i) => { l.rotation.x = Math.sin(t * 19 + i * Math.PI) * 0.8 * run; }); body.position.y = 1.15 + Math.abs(Math.sin(t * 19)) * 0.1 * run; body.rotation.x = peck * 0.25;
+  }
+  set(0, 0);
+  return { set, group: g, body };
 }
 
 // ---------------------------------------------------------------- a banana peel lying open (thrown on the floor)
