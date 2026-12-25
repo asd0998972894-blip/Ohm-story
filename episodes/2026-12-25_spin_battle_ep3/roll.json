@@ -1,0 +1,477 @@
+{
+ "seed": "0c9e0a51cd2eb2988e81712b7180ead1",
+ "trial": false,
+ "rolledAt": "2026-12-25T04:01:55.697Z",
+ "names": [
+  "zzzzxyou",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "zzzzxyou",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ไก่",
+     "icon": "🐔",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ดิน",
+     "icon": "🪨",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบเพลิง",
+     "icon": "⚔️",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ตะโกนขู่",
+     "icon": "📢",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 10,
+  "final": {
+   "zzzzxyou": 0,
+   "เรด": 19
+  },
+  "maxHp": {
+   "zzzzxyou": 170,
+   "เรด": 170
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 153
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 153
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "power",
+    "dmg": 15,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 138
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 132
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "zzzzxyou",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 149
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 113
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 132
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "power",
+    "dmg": 14,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 99
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 94
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 121
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 117
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "weapon",
+    "dmg": 28,
+    "el": "fire",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 66
+   },
+   {
+    "t": "ult",
+    "who": "zzzzxyou",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 34,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 83
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "power",
+    "dmg": 13,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 53
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 48
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 72
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 69
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 31
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 52
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "ตะโกนขู่"
+   },
+   {
+    "t": "scared",
+    "who": "zzzzxyou"
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "wind",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 36
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 33
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 13
+   },
+   {
+    "t": "hit",
+    "who": "zzzzxyou",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 19
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "zzzzxyou",
+    "kind": "power",
+    "dmg": 16,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "zzzzxyou"
+   }
+  ]
+ }
+}
