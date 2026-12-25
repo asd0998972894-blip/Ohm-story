@@ -70,6 +70,7 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  wind: { colors: [0xffffff, 0xaef5e2, 0x4fd8c0], light: 0x9af0dc },     // swirls like water
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -456,4 +457,88 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ---------------------------------------------------------------- race: GOBLIN (long green ears, big nose, tusks, green claws, belt pouch)
+// Make the fighter smaller with root.scale (about 0.82) at the same time: goblins are short and fast.
+export function goblinKit(fighter, { skin = 0x5fae3a, dark = 0x3c7a28 } = {}) {
+  const J = fighter.joints, parts = [], add = (parent, obj, base = 1) => { parent.add(obj); parts.push({ obj, base }); return obj; };
+  const mS = std(skin, { rough: 0.65 }), mD = std(dark, { rough: 0.7 }), mW = std(0xfff6dc, { rough: 0.35 }), mL = std(0x5a3a1e, { rough: 0.85 }), mG = std(0xe0b04a, { metal: 0.7, rough: 0.3 });
+  const ears = [-1, 1].map((s) => {
+    const e = new THREE.Group(); e.position.set(s * 0.74, 0.85, 0); add(J.head, e, 1.1);
+    const outer = new THREE.Mesh(new THREE.ConeGeometry(0.34, 1.5, 4), mS); outer.scale.z = 0.4; outer.rotation.z = -s * 1.25; outer.position.set(s * 0.62, 0.22, 0); outer.castShadow = true; e.add(outer);
+    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.05, 4), mD); inner.scale.z = 0.3; inner.rotation.z = -s * 1.25; inner.position.set(s * 0.55, 0.2, 0.1); e.add(inner);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 16), mG); ring.position.set(s * 0.62, -0.02, 0.1); e.add(ring);
+    return { e, s };
+  });
+  const nose = new THREE.Group(); nose.position.set(0, 0.62, 0.78); add(J.head, nose);
+  nose.add(at(rbox(0.3, 0.28, 0.5, mS, 0.12), 0, 0, 0.16, 0.25)); nose.add(at(rbox(0.2, 0.18, 0.2, mD, 0.08), 0, -0.1, 0.42));
+  for (const s of [-1, 1]) add(J.head, at(new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.26, 5), mW), s * 0.3, 0.32, 0.8));
+  for (const side of ['L', 'R']) {
+    const h = new THREE.Group(); add(handOf(fighter, side), h); h.add(at(rbox(0.86, 0.56, 0.86, mS, 0.12), 0, -0.22, 0));
+    for (let i = -1; i <= 1; i++) h.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.26, 5), mW), i * 0.25, -0.6, 0.25, Math.PI));
+  }
+  const belt = new THREE.Group(); add(J.torso, belt); belt.add(at(rbox(2.2, 0.26, 1.2, mL, 0.06), 0, 0.12, 0)); belt.add(at(rbox(0.4, 0.36, 0.12, mG, 0.06), 0, 0.12, 0.62)); belt.add(at(rbox(0.5, 0.5, 0.35, mL, 0.14), 0.8, -0.18, 0.62));
+  function set(k, t) { for (const p of parts) showScaled(p.obj, k, p.base); ears.forEach(({ e, s }) => { e.rotation.z = s * (Math.sin(t * 3.1) * 0.07 + Math.max(0, Math.sin(t * 1.7)) ** 12 * 0.3); }); }
+  set(0, 0);
+  return { set };
+}
+
+// ---------------------------------------------------------------- weapon: SWORD (blade points forward out of the fist, like the banana)
+export function swordKit(fighter, side = 'R') {
+  const g = new THREE.Group(); g.position.set(0, -0.3, 0.1); g.rotation.set(Math.PI / 2 - 0.45, 0, 0); handOf(fighter, side).add(g);
+  const steel = std(0xdfe8f4, { metal: 0.75, rough: 0.22, emissive: 0x8fb0d8, ei: 0.22 }), edge = std(0xffffff, { metal: 0.5, rough: 0.15, emissive: 0xffffff, ei: 0.3 }), gold = std(0xe0b04a, { metal: 0.8, rough: 0.3 }), grip = std(0x5a1a1a, { rough: 0.7 });
+  g.add(at(rbox(0.2, 0.8, 0.2, grip, 0.06), 0, 0, 0)); g.add(at(rbox(0.3, 0.26, 0.3, gold, 0.1), 0, -0.48, 0));
+  g.add(at(rbox(0.3, 0.2, 1.15, gold, 0.07), 0, 0.48, 0));
+  g.add(at(rbox(0.12, 2.5, 0.46, steel, 0.05), 0, 1.8, 0)); g.add(at(rbox(0.15, 2.3, 0.1, edge, 0.04), 0, 1.75, 0));
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.325, 0.6, 4), steel); tip.rotation.y = Math.PI / 4; const th = new THREE.Group(); th.add(tip); th.scale.x = 0.26; th.position.y = 3.33; g.add(th);
+  g.scale.setScalar(1e-4);
+  return { set(k) { showScaled(g, k, 1); }, group: g };
+}
+
+// ---------------------------------------------------------------- ultimate prop: a wooden CHAIR (free object: place it yourself)
+export function chairProp(scene) {
+  const g = new THREE.Group(), w = std(0xa8683a, { rough: 0.75 }), d = std(0x7c4826, { rough: 0.8 }); scene.add(g);
+  g.add(rbox(1.3, 0.2, 1.3, w, 0.06)); for (const x of [-0.52, 0.52]) for (const z of [-0.52, 0.52]) g.add(at(rbox(0.18, 1.1, 0.18, d, 0.04), x, -0.6, z));
+  for (const x of [-0.52, 0.52]) g.add(at(rbox(0.18, 1.5, 0.18, d, 0.04), x, 0.8, -0.55)); for (const y of [0.65, 1.1, 1.5]) g.add(at(rbox(1.2, 0.24, 0.12, w, 0.05), 0, y, -0.55));
+  g.scale.setScalar(1e-4); return { group: g, set(k) { showScaled(g, k, 1); } };
+}
+
+// ---------------------------------------------------------------- pet: GOLDEN DRAGON (long floating body). Free object: set(k, t, { pos, yaw, pitch, mouth })
+//   pos = head position in the world, yaw 0 = faces +z; mouthPos() = where fire comes out
+export function goldDragonKit(scene, { size = 1 } = {}) {
+  const g = new THREE.Group(); scene.add(g);
+  const gold = std(0xffc02e, { metal: 0.35, rough: 0.35, emissive: 0xd07800, ei: 0.35 }), belly = std(0xfff0b8, { rough: 0.5, emissive: 0xffc860, ei: 0.2 }), red = std(0xe0401e, { rough: 0.5, emissive: 0xc02a08, ei: 0.5 }), horn = std(0xfff6e0, { rough: 0.35 }), eye = std(0x102018, { emissive: 0x3affc0, ei: 2.2 }), dark = std(0x5a1408, { rough: 0.6 });
+  const head = new THREE.Group(); g.add(head);
+  head.add(rbox(1.15, 0.85, 1.15, gold, 0.22)); head.add(at(rbox(0.85, 0.42, 0.95, gold, 0.14), 0, -0.02, 0.9)); head.add(at(rbox(0.2, 0.18, 0.18, dark, 0.05), -0.22, 0.2, 1.3)); head.add(at(rbox(0.2, 0.18, 0.18, dark, 0.05), 0.22, 0.2, 1.3));
+  const jaw = new THREE.Group(); jaw.position.set(0, -0.28, 0.3); head.add(jaw); jaw.add(at(rbox(0.75, 0.22, 1.2, belly, 0.08), 0, -0.05, 0.5));
+  const whisk = [];
+  for (const s of [-1, 1]) {
+    head.add(at(rbox(0.12, 0.26, 0.32, eye, 0.05), s * 0.56, 0.16, 0.34)); head.add(at(rbox(0.2, 0.12, 0.5, red, 0.05), s * 0.52, 0.4, 0.34, 0.2));
+    const h = new THREE.Group(); h.position.set(s * 0.34, 0.4, -0.2); h.rotation.set(-0.8, 0, -s * 0.35); head.add(h);
+    h.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 0.8, 7), horn), 0, 0.4, 0)); h.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.5, 6), horn), 0, 1.0, -0.06, -0.3)); h.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.45, 6), horn), s * 0.14, 0.65, 0, 0, 0, -s * 0.9));
+    const w = new THREE.Group(); w.position.set(s * 0.4, -0.02, 1.25); head.add(w); w.add(at(rbox(0.06, 0.06, 1.5, red, 0.02), 0, 0, -0.7)); whisk.push({ w, s });
+    for (const y of [0.2, -0.15]) head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.8, 4), red), s * 0.58, y, -0.62, -1.9, 0, s * 0.3));
+  }
+  for (const x of [-0.25, 0.25]) head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.24, 4), horn), x, -0.3, 1.24, Math.PI));
+  const N = 13, segs = Array.from({ length: N }, (_, i) => {
+    const s = new THREE.Group(); g.add(s); const w = lerp(0.92, 0.22, i / (N - 1));
+    s.add(rbox(w, w * 0.95, 0.82, gold, w * 0.28)); s.add(at(rbox(w * 0.75, 0.12, 0.7, belly, 0.05), 0, -w * 0.45, 0)); s.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.16 + w * 0.1, 0.5, 4), red), 0, w * 0.6, 0, -0.5));
+    if (i === 2 || i === 6) for (const q of [-1, 1]) { s.add(at(rbox(0.24, 0.75, 0.26, gold, 0.08), q * w * 0.55, -0.5, 0.1, 0.4)); s.add(at(rbox(0.36, 0.16, 0.44, horn, 0.05), q * w * 0.55, -0.85, 0.32)); }
+    if (i === N - 1) for (const q of [-1, 0, 1]) s.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.2, 1.0, 4), red), q * 0.22, 0, -0.7, -Math.PI / 2, 0, q * 0.5));
+    return s;
+  });
+  const light = new THREE.PointLight(0xffc040, 0, 9, 1.5); light.position.set(0, 0.5, 2); head.add(light);
+  // body curve behind the head (local space): an S that flows with time and rises to the back
+  const curve = (u, t, o) => o.set(Math.sin(u * 5.2 - t * 2.2) * 0.95 * Math.min(1, u * 2.2), Math.sin(u * 6.6 - t * 2.2 + 1) * 0.6 * Math.min(1, u * 2.5) + u * 0.9, -0.6 - u * 7.2);
+  const a = new THREE.Vector3(), b = new THREE.Vector3(), m = new THREE.Vector3();
+  function set(k, t, { pos = [0, 6, 0], yaw = 0, pitch = 0, mouth = 0 } = {}) {
+    showScaled(g, k, size); g.position.set(pos[0], pos[1] + Math.sin(t * 2.1) * 0.2, pos[2]); g.rotation.set(0, yaw, 0);
+    head.rotation.set(pitch + Math.sin(t * 1.9) * 0.05, Math.sin(t * 1.3) * 0.1 * (1 - mouth), 0); jaw.rotation.x = mouth * 0.6 + 0.04;
+    segs.forEach((s, i) => { const u = i / (N - 1); curve(u, t, a); curve(Math.max(0, u - 0.05), t, b); s.position.copy(a); s.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); s.rotation.x = -Math.atan2(b.y - a.y, Math.hypot(b.x - a.x, b.z - a.z)); s.rotation.order = 'YXZ'; });
+    whisk.forEach(({ w, s }) => { w.rotation.set(Math.sin(t * 3) * 0.15, -s * (0.5 + Math.sin(t * 2.4) * 0.15), 0); });
+    light.intensity = k * 5;
+  }
+  set(0, 0);
+  return { set, group: g, head, mouthPos() { g.updateMatrixWorld(true); return head.localToWorld(m.set(0, -0.2, 1.6)).clone(); } };
 }
