@@ -1,0 +1,2458 @@
+{
+ "h2": {
+  "text": "[excited] ธันชะนก... ปะทะเรด!",
+  "dur": 2.24,
+  "gen": "FV2MFISahk2qrofZU6qz",
+  "credits": 14,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "ธั",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.28
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.28,
+    "end": 0.4
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.64
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.8
+   },
+   {
+    "text": "ก...",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.987
+   },
+   {
+    "text": "ปะ",
+    "type": "word",
+    "start": 1.013,
+    "end": 1.12
+   },
+   {
+    "text": "ทะ",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.36
+   },
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.68
+   },
+   {
+    "text": "ด!",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.08
+   }
+  ]
+ },
+ "r1b": {
+  "text": "[excited] เรดได้... สไลม์!",
+  "dur": 2.32,
+  "gen": "Lk7RzJTw6PIhpkr40Mp5",
+  "credits": 13,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.14
+   },
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "ได้...",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.12
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "text": "ไล",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.68
+   },
+   {
+    "text": "ม์!",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.32
+   }
+  ]
+ },
+ "r1c": {
+  "text": "[surprised] ส่วนธันชะนก... มนุษย์ธรรมดา?",
+  "dur": 2.72,
+  "gen": "44Z7RAVTeFg7YqoYaew3",
+  "credits": 19,
+  "words": [
+   {
+    "text": "[surprised]",
+    "type": "word",
+    "start": 0,
+    "end": 0.208
+   },
+   {
+    "text": "ส่",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.44
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.44,
+    "end": 0.48
+   },
+   {
+    "text": "ธั",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.72
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.88,
+    "end": 1
+   },
+   {
+    "text": "ก...",
+    "type": "word",
+    "start": 1,
+    "end": 1.32
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.6
+   },
+   {
+    "text": "นุ",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.707
+   },
+   {
+    "text": "ษ",
+    "type": "word",
+    "start": 1.707,
+    "end": 1.733
+   },
+   {
+    "text": "ย์",
+    "type": "word",
+    "start": 1.733,
+    "end": 2.04
+   },
+   {
+    "text": "ธ",
+    "type": "word",
+    "start": 2.04,
+    "end": 2.087
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 2.087,
+    "end": 2.133
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 2.133,
+    "end": 2.18
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 2.18,
+    "end": 2.227
+   },
+   {
+    "text": "ดา?",
+    "type": "word",
+    "start": 2.227,
+    "end": 2.72
+   }
+  ]
+ },
+ "r2b": {
+  "text": "เรดได้พลังดิน!",
+  "dur": 1.84,
+  "gen": "R5ZazyzD6aX5tFCduh8e",
+  "credits": 7,
+  "words": [
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.88
+   },
+   {
+    "text": "พ",
+    "type": "word",
+    "start": 0.88,
+    "end": 0.96
+   },
+   {
+    "text": "ลั",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.12
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.2
+   },
+   {
+    "text": "ดิ",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.44
+   },
+   {
+    "text": "น!",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.92
+   }
+  ]
+ },
+ "r2c": {
+  "text": "[excited] ส่วนธันชะนก... ไฟ!",
+  "dur": 2.32,
+  "gen": "9xlJ0QuTFm69qykBJnXp",
+  "credits": 14,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "ส่",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.36
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.4
+   },
+   {
+    "text": "ธั",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.8
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "ก...",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.28
+   },
+   {
+    "text": "ไฟ!",
+    "type": "word",
+    "start": 1.44,
+    "end": 2.32
+   }
+  ]
+ },
+ "r3b": {
+  "text": "เรดได้ไม้เบสบอล!",
+  "dur": 1.92,
+  "gen": "mxS2ZcQvDs3mS85AyqF4",
+  "credits": 8,
+  "words": [
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.8
+   },
+   {
+    "text": "ไม้",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "เบ",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.12
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.28
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.413
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 1.413,
+    "end": 1.547
+   },
+   {
+    "text": "ล!",
+    "type": "word",
+    "start": 1.547,
+    "end": 2
+   }
+  ]
+ },
+ "r3c": {
+  "text": "[excited] ส่วนธันชะนก... ดาบ!",
+  "dur": 2.4,
+  "gen": "lLR62EO3ydC6lf3LMDSg",
+  "credits": 14,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.14
+   },
+   {
+    "text": "ส่",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.373
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 0.373,
+    "end": 0.427
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.427,
+    "end": 0.48
+   },
+   {
+    "text": "ธั",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.66
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.66,
+    "end": 0.72
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.04
+   },
+   {
+    "text": "ก...",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.44
+   },
+   {
+    "text": "ดา",
+    "type": "word",
+    "start": 1.6,
+    "end": 2
+   },
+   {
+    "text": "บ!",
+    "type": "word",
+    "start": 2,
+    "end": 2.4
+   }
+  ]
+ },
+ "r4c": {
+  "text": "[excited] ส่วนธันชะนก... กบ!",
+  "dur": 2.24,
+  "gen": "YFhLzit1b0OG1LK61NL7",
+  "credits": 14,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.14
+   },
+   {
+    "text": "ส่",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.373
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 0.373,
+    "end": 0.427
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.427,
+    "end": 0.48
+   },
+   {
+    "text": "ธั",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.66
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.66,
+    "end": 0.72
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.88
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.88,
+    "end": 0.96
+   },
+   {
+    "text": "ก...",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.44
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 1.56,
+    "end": 1.68
+   },
+   {
+    "text": "บ!",
+    "type": "word",
+    "start": 1.68,
+    "end": 2.08
+   }
+  ]
+ },
+ "r5b": {
+  "text": "[excited] ทั้งคู่ยังไม่มีของแรร์... การันตี!",
+  "dur": 3.04,
+  "gen": "hcS45KwGyFSbaWyCtsvr",
+  "credits": 21,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "ทั้",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.16
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "คู่",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "ยั",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.62
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 0.62,
+    "end": 0.64
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.84
+   },
+   {
+    "text": "มี",
+    "type": "word",
+    "start": 0.84,
+    "end": 0.96
+   },
+   {
+    "text": "ข",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.067
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 1.067,
+    "end": 1.173
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 1.173,
+    "end": 1.28
+   },
+   {
+    "text": "แร",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.44
+   },
+   {
+    "text": "ร์...",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.84
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "รั",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.4
+   },
+   {
+    "text": "ตี!",
+    "type": "word",
+    "start": 2.4,
+    "end": 3.12
+   }
+  ]
+ },
+ "r5c": {
+  "text": "[shouting] เรดได้... อุกกาบาต!",
+  "dur": 2.4,
+  "gen": "pbGAOsE50jelX1PbCYSJ",
+  "credits": 15,
+  "words": [
+   {
+    "text": "[shouting]",
+    "type": "word",
+    "start": 0,
+    "end": 0.14
+   },
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.48
+   },
+   {
+    "text": "ได้...",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.2
+   },
+   {
+    "text": "อุ",
+    "type": "word",
+    "start": 1.24,
+    "end": 1.36
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.44
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "บา",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.84
+   },
+   {
+    "text": "ต!",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.4
+   }
+  ]
+ },
+ "r5d": {
+  "text": "[surprised] ส่วนธันชะนก... ก็อุกกาบาต!",
+  "dur": 2.56,
+  "gen": "yfu49P2TdHvlBW0MXTha",
+  "credits": 18,
+  "words": [
+   {
+    "text": "[surprised]",
+    "type": "word",
+    "start": 0,
+    "end": 0.144
+   },
+   {
+    "text": "ส่",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.36
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.4
+   },
+   {
+    "text": "ธั",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.8
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "ก...",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.28
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.52
+   },
+   {
+    "text": "อุ",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.6
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.68
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.84
+   },
+   {
+    "text": "บา",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.08
+   },
+   {
+    "text": "ต!",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.56
+   }
+  ]
+ },
+ "f1": {
+  "text": "[excited] ธันชะนกเปิดก่อน... ฟันเต็มดาบ!",
+  "dur": 2.88,
+  "gen": "9MvzMKYkCohtuA8Zo4Ja",
+  "credits": 19,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "ธั",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "ชะ",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.4
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "เปิ",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.8
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "ก่",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.067
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 1.067,
+    "end": 1.173
+   },
+   {
+    "text": "น...",
+    "type": "word",
+    "start": 1.173,
+    "end": 1.44
+   },
+   {
+    "text": "ฟั",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.8
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 1.8,
+    "end": 1.92
+   },
+   {
+    "text": "เต็",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.08
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "ดา",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.48
+   },
+   {
+    "text": "บ!",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.88
+   }
+  ]
+ },
+ "f2": {
+  "text": "เรดสวนด้วยไม้เบสบอล!",
+  "dur": 2.08,
+  "gen": "39y3YTs0D37CJ3oRZnot",
+  "credits": 10,
+  "words": [
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "ด้",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.72
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.76
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 0.76,
+    "end": 0.8
+   },
+   {
+    "text": "ไม้",
+    "type": "word",
+    "start": 0.8,
+    "end": 1.04
+   },
+   {
+    "text": "เบ",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.2
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.28
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.413
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 1.413,
+    "end": 1.547
+   },
+   {
+    "text": "ล!",
+    "type": "word",
+    "start": 1.547,
+    "end": 2.08
+   }
+  ]
+ },
+ "f3": {
+  "text": "[nervous] เดี๋ยวนะ... สไลม์ฟื้นเลือดเองได้นี่หว่า",
+  "dur": 3.44,
+  "gen": "LQ8NfJEoTw7JJhVXRXU0",
+  "credits": 24,
+  "words": [
+   {
+    "text": "[nervous]",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "เดี๋",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.6
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.66
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 0.66,
+    "end": 0.69
+   },
+   {
+    "text": "นะ...",
+    "type": "word",
+    "start": 0.69,
+    "end": 1.16
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.52
+   },
+   {
+    "text": "ไล",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.68
+   },
+   {
+    "text": "ม์",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.84
+   },
+   {
+    "text": "ฟื้",
+    "type": "word",
+    "start": 1.84,
+    "end": 2
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 2,
+    "end": 2.04
+   },
+   {
+    "text": "เลื",
+    "type": "word",
+    "start": 2.04,
+    "end": 2.12
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 2.12,
+    "end": 2.16
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.24
+   },
+   {
+    "text": "เอ",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.347
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 2.347,
+    "end": 2.4
+   },
+   {
+    "text": "ได้",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.6
+   },
+   {
+    "text": "นี่",
+    "type": "word",
+    "start": 2.6,
+    "end": 2.72
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 2.72,
+    "end": 2.8
+   },
+   {
+    "text": "ว่า",
+    "type": "word",
+    "start": 2.8,
+    "end": 3.28
+   }
+  ]
+ },
+ "f4": {
+  "text": "[excited] งั้นเจอไฟ... สไลม์แพ้ไฟ!",
+  "dur": 2.8,
+  "gen": "P2tdSY7LZ3MHAFvnWQZE",
+  "credits": 16,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "งั้",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.267
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.267,
+    "end": 0.32
+   },
+   {
+    "text": "เจ",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.533
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 0.533,
+    "end": 0.64
+   },
+   {
+    "text": "ไฟ...",
+    "type": "word",
+    "start": 0.64,
+    "end": 1.2
+   },
+   {
+    "text": "ส",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.44
+   },
+   {
+    "text": "ไล",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "ม์",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "แพ้",
+    "type": "word",
+    "start": 1.76,
+    "end": 2
+   },
+   {
+    "text": "ไฟ!",
+    "type": "word",
+    "start": 2,
+    "end": 2.8
+   }
+  ]
+ },
+ "f5": {
+  "text": "เรดปาหินใส่ หมากัดซ้ำอีก!",
+  "dur": 3.04,
+  "gen": "S5hWF2rFb8z0R0w8pWoe",
+  "credits": 12,
+  "words": [
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 0,
+    "end": 0.24
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "ปา",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "หิ",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.76
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.76,
+    "end": 0.88
+   },
+   {
+    "text": "ใส่",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.2
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.68
+   },
+   {
+    "text": "มา",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.88
+   },
+   {
+    "text": "กั",
+    "type": "word",
+    "start": 1.88,
+    "end": 2.08
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "ซ้ำ",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.48
+   },
+   {
+    "text": "อี",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.64
+   },
+   {
+    "text": "ก!",
+    "type": "word",
+    "start": 2.64,
+    "end": 3.12
+   }
+  ]
+ },
+ "f6": {
+  "text": "[excited] แลกกันหมัดต่อหมัด ไม่มีใครยอมใคร!",
+  "dur": 3.04,
+  "gen": "1zQEg4B53ia7tZ4faHVH",
+  "credits": 21,
+  "words": [
+   {
+    "text": "[excited]",
+    "type": "word",
+    "start": 0,
+    "end": 0.224
+   },
+   {
+    "text": "แล",
+    "type": "word",
+    "start": 0.272,
+    "end": 0.32
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.36
+   },
+   {
+    "text": "กั",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.48
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.56
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.6
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.72
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.8
+   },
+   {
+    "text": "ต่",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.92
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 0.92,
+    "end": 0.96
+   },
+   {
+    "text": "ห",
+    "type": "word",
+    "start": 0.96,
+    "end": 1
+   },
+   {
+    "text": "มั",
+    "type": "word",
+    "start": 1,
+    "end": 1.12
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.2
+   },
+   {
+    "text": "ไม่",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.6
+   },
+   {
+    "text": "มี",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "ใค",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.973
+   },
+   {
+    "text": "ร",
+    "type": "word",
+    "start": 1.973,
+    "end": 2.08
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.24
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "ใค",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.533
+   },
+   {
+    "text": "ร!",
+    "type": "word",
+    "start": 2.533,
+    "end": 3.04
+   }
+  ]
+ },
+ "f7": {
+  "text": "[shouting] ดาบคริติคอล!",
+  "dur": 1.52,
+  "gen": "6xPnHbMsfGls5OnFkzgn",
+  "credits": 11,
+  "words": [
+   {
+    "text": "[shouting]",
+    "type": "word",
+    "start": 0,
+    "end": 0.14
+   },
+   {
+    "text": "ดา",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.4
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.52
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 0.52,
+    "end": 0.6
+   },
+   {
+    "text": "ติ",
+    "type": "word",
+    "start": 0.6,
+    "end": 0.8
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.88
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 0.88,
+    "end": 1.04
+   },
+   {
+    "text": "ล!",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.52
+   }
+  ]
+ },
+ "f8": {
+  "text": "[nervous] แต่เรดก็... คริติคอลคืน!",
+  "dur": 2.72,
+  "gen": "K2GlJWqOJ0vm5WniKKlH",
+  "credits": 16,
+  "words": [
+   {
+    "text": "[nervous]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.32
+   },
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.56
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.72
+   },
+   {
+    "text": "ก็...",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.36
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.56
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 1.56,
+    "end": 1.64
+   },
+   {
+    "text": "ติ",
+    "type": "word",
+    "start": 1.64,
+    "end": 1.76
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.84
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 1.84,
+    "end": 1.92
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "คื",
+    "type": "word",
+    "start": 2,
+    "end": 2.2
+   },
+   {
+    "text": "น!",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.72
+   }
+  ]
+ },
+ "f9": {
+  "text": "[shouting] ไฟคริติคอล... สามสิบแปด!",
+  "dur": 2.48,
+  "gen": "aC8HFbkYHc1AfX5gbJEP",
+  "credits": 17,
+  "words": [
+   {
+    "text": "[shouting]",
+    "type": "word",
+    "start": 0,
+    "end": 0.133
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.36
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 0.36,
+    "end": 0.48
+   },
+   {
+    "text": "ติ",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.8
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.92
+   },
+   {
+    "text": "ล...",
+    "type": "word",
+    "start": 0.92,
+    "end": 1.28
+   },
+   {
+    "text": "สา",
+    "type": "word",
+    "start": 1.4,
+    "end": 1.48
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 1.48,
+    "end": 1.52
+   },
+   {
+    "text": "สิ",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.6
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.68
+   },
+   {
+    "text": "แป",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.92
+   },
+   {
+    "text": "ด!",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.48
+   }
+  ]
+ },
+ "f10": {
+  "text": "[dramatically] ท่าไม้ตาย... เรียกอุกกาบาต!",
+  "dur": 2.8,
+  "gen": "L3m3ZqTJgSJKFtkxvHXC",
+  "credits": 20,
+  "words": [
+   {
+    "text": "[dramatically]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "ท่า",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.4
+   },
+   {
+    "text": "ไม้",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.72
+   },
+   {
+    "text": "ตา",
+    "type": "word",
+    "start": 0.72,
+    "end": 0.933
+   },
+   {
+    "text": "ย...",
+    "type": "word",
+    "start": 0.933,
+    "end": 1.24
+   },
+   {
+    "text": "เรี",
+    "type": "word",
+    "start": 1.44,
+    "end": 1.64
+   },
+   {
+    "text": "ย",
+    "type": "word",
+    "start": 1.64,
+    "end": 1.68
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.84
+   },
+   {
+    "text": "อุ",
+    "type": "word",
+    "start": 1.84,
+    "end": 1.92
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 2,
+    "end": 2.08
+   },
+   {
+    "text": "บา",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.32
+   },
+   {
+    "text": "ต!",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.8
+   }
+  ]
+ },
+ "f11": {
+  "text": "[shouting] ตูม! ลงหัวเรดเต็มๆ!",
+  "dur": 2.56,
+  "gen": "6QRTZ5sgB4zqIydUrYiF",
+  "credits": 15,
+  "words": [
+   {
+    "text": "[shouting]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "ตู",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.4
+   },
+   {
+    "text": "ม!",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.72
+   },
+   {
+    "text": "ล",
+    "type": "word",
+    "start": 0.88,
+    "end": 1
+   },
+   {
+    "text": "ง",
+    "type": "word",
+    "start": 1,
+    "end": 1.12
+   },
+   {
+    "text": "หั",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.28
+   },
+   {
+    "text": "ว",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.36
+   },
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.52
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.6
+   },
+   {
+    "text": "เต็",
+    "type": "word",
+    "start": 1.6,
+    "end": 1.76
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.84
+   },
+   {
+    "text": "ๆ!",
+    "type": "word",
+    "start": 1.84,
+    "end": 2.56
+   }
+  ]
+ },
+ "f12": {
+  "text": "[nervous] แต่เรดก็มี... อุกกาบาตเหมือนกัน!",
+  "dur": 3.44,
+  "gen": "lW7n2ASTzVjtGkGZcckF",
+  "credits": 20,
+  "words": [
+   {
+    "text": "[nervous]",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.64
+   },
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.8
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "ก็",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.12
+   },
+   {
+    "text": "มี...",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.72
+   },
+   {
+    "text": "อุ",
+    "type": "word",
+    "start": 2,
+    "end": 2.16
+   },
+   {
+    "text": "ก",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.24
+   },
+   {
+    "text": "กา",
+    "type": "word",
+    "start": 2.24,
+    "end": 2.32
+   },
+   {
+    "text": "บา",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.48
+   },
+   {
+    "text": "ต",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.56
+   },
+   {
+    "text": "เห",
+    "type": "word",
+    "start": 2.56,
+    "end": 2.613
+   },
+   {
+    "text": "มื",
+    "type": "word",
+    "start": 2.613,
+    "end": 2.693
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 2.693,
+    "end": 2.747
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 2.747,
+    "end": 2.8
+   },
+   {
+    "text": "กั",
+    "type": "word",
+    "start": 2.8,
+    "end": 2.98
+   },
+   {
+    "text": "น!",
+    "type": "word",
+    "start": 2.98,
+    "end": 3.28
+   }
+  ]
+ },
+ "f13": {
+  "text": "[shouting] โดนเข้าไป... สี่สิบสาม!",
+  "dur": 2.48,
+  "gen": "9l2juvtBQI80hkwQUyGi",
+  "credits": 16,
+  "words": [
+   {
+    "text": "[shouting]",
+    "type": "word",
+    "start": 0,
+    "end": 0.14
+   },
+   {
+    "text": "โด",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.32
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.4
+   },
+   {
+    "text": "เข้า",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.56
+   },
+   {
+    "text": "ไป...",
+    "type": "word",
+    "start": 0.56,
+    "end": 1.2
+   },
+   {
+    "text": "สี่",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.52
+   },
+   {
+    "text": "สิ",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.627
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 1.627,
+    "end": 1.68
+   },
+   {
+    "text": "สา",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.947
+   },
+   {
+    "text": "ม!",
+    "type": "word",
+    "start": 1.947,
+    "end": 2.48
+   }
+  ]
+ },
+ "f14": {
+  "text": "[nervous] เหลือเลือดแค่... สิบเอ็ด!",
+  "dur": 2.72,
+  "gen": "bCbQnlX7MimMBxxoNL42",
+  "credits": 17,
+  "words": [
+   {
+    "text": "[nervous]",
+    "type": "word",
+    "start": 0,
+    "end": 0.32
+   },
+   {
+    "text": "เห",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.453
+   },
+   {
+    "text": "ลื",
+    "type": "word",
+    "start": 0.453,
+    "end": 0.56
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 0.56,
+    "end": 0.64
+   },
+   {
+    "text": "เลื",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.76
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 0.76,
+    "end": 0.8
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.8,
+    "end": 0.96
+   },
+   {
+    "text": "แค่...",
+    "type": "word",
+    "start": 0.96,
+    "end": 1.64
+   },
+   {
+    "text": "สิ",
+    "type": "word",
+    "start": 1.84,
+    "end": 1.92
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "เอ็",
+    "type": "word",
+    "start": 2,
+    "end": 2.2
+   },
+   {
+    "text": "ด!",
+    "type": "word",
+    "start": 2.2,
+    "end": 2.72
+   }
+  ]
+ },
+ "f15": {
+  "text": "[shouting] ฮึดสุดท้าย... ไฟคริติคอล!",
+  "dur": 2.48,
+  "gen": "GJ9VeTjDOz96tZwBRnxk",
+  "credits": 17,
+  "words": [
+   {
+    "text": "[shouting]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "ฮึ",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.16
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.16,
+    "end": 0.24
+   },
+   {
+    "text": "สุ",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.4
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.48
+   },
+   {
+    "text": "ท้า",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.72
+   },
+   {
+    "text": "ย...",
+    "type": "word",
+    "start": 0.72,
+    "end": 1.12
+   },
+   {
+    "text": "ไฟ",
+    "type": "word",
+    "start": 1.28,
+    "end": 1.52
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.56
+   },
+   {
+    "text": "ริ",
+    "type": "word",
+    "start": 1.56,
+    "end": 1.64
+   },
+   {
+    "text": "ติ",
+    "type": "word",
+    "start": 1.64,
+    "end": 1.76
+   },
+   {
+    "text": "ค",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.92
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 1.92,
+    "end": 2
+   },
+   {
+    "text": "ล!",
+    "type": "word",
+    "start": 2,
+    "end": 2.48
+   }
+  ]
+ },
+ "f16": {
+  "text": "[dramatically] เกือบแล้ว... แต่เรดปาหินปิดเกม!",
+  "dur": 3.12,
+  "gen": "ujuPeXbLDmnMR7rjIoxX",
+  "credits": 22,
+  "words": [
+   {
+    "text": "[dramatically]",
+    "type": "word",
+    "start": 0,
+    "end": 0.067
+   },
+   {
+    "text": "เกื",
+    "type": "word",
+    "start": 0.08,
+    "end": 0.24
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.32
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 0.32,
+    "end": 0.4
+   },
+   {
+    "text": "แล้",
+    "type": "word",
+    "start": 0.4,
+    "end": 0.76
+   },
+   {
+    "text": "ว...",
+    "type": "word",
+    "start": 0.76,
+    "end": 1.04
+   },
+   {
+    "text": "แต่",
+    "type": "word",
+    "start": 1.2,
+    "end": 1.36
+   },
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 1.36,
+    "end": 1.52
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.68
+   },
+   {
+    "text": "ปา",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.92
+   },
+   {
+    "text": "หิ",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.1
+   },
+   {
+    "text": "น",
+    "type": "word",
+    "start": 2.1,
+    "end": 2.16
+   },
+   {
+    "text": "ปิ",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.34
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 2.34,
+    "end": 2.4
+   },
+   {
+    "text": "เก",
+    "type": "word",
+    "start": 2.4,
+    "end": 2.667
+   },
+   {
+    "text": "ม!",
+    "type": "word",
+    "start": 2.667,
+    "end": 3.12
+   }
+  ]
+ },
+ "w2": {
+  "text": "[surprised] สูสีสุดๆ... เรดเหลือเลือดแค่สามสิบแปด!",
+  "dur": 3.36,
+  "gen": "lSgiiDhtJMNjpMvTJlFe",
+  "credits": 24,
+  "words": [
+   {
+    "text": "[surprised]",
+    "type": "word",
+    "start": 0,
+    "end": 0.208
+   },
+   {
+    "text": "สู",
+    "type": "word",
+    "start": 0.24,
+    "end": 0.48
+   },
+   {
+    "text": "สี",
+    "type": "word",
+    "start": 0.48,
+    "end": 0.64
+   },
+   {
+    "text": "สุ",
+    "type": "word",
+    "start": 0.64,
+    "end": 0.94
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 0.94,
+    "end": 1.04
+   },
+   {
+    "text": "ๆ...",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.36
+   },
+   {
+    "text": "เร",
+    "type": "word",
+    "start": 1.52,
+    "end": 1.68
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 1.68,
+    "end": 1.76
+   },
+   {
+    "text": "เห",
+    "type": "word",
+    "start": 1.76,
+    "end": 1.813
+   },
+   {
+    "text": "ลื",
+    "type": "word",
+    "start": 1.813,
+    "end": 1.88
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 1.88,
+    "end": 1.92
+   },
+   {
+    "text": "เลื",
+    "type": "word",
+    "start": 1.92,
+    "end": 2.04
+   },
+   {
+    "text": "อ",
+    "type": "word",
+    "start": 2.04,
+    "end": 2.08
+   },
+   {
+    "text": "ด",
+    "type": "word",
+    "start": 2.08,
+    "end": 2.16
+   },
+   {
+    "text": "แค่",
+    "type": "word",
+    "start": 2.16,
+    "end": 2.32
+   },
+   {
+    "text": "สา",
+    "type": "word",
+    "start": 2.32,
+    "end": 2.427
+   },
+   {
+    "text": "ม",
+    "type": "word",
+    "start": 2.427,
+    "end": 2.48
+   },
+   {
+    "text": "สิ",
+    "type": "word",
+    "start": 2.48,
+    "end": 2.64
+   },
+   {
+    "text": "บ",
+    "type": "word",
+    "start": 2.64,
+    "end": 2.76
+   },
+   {
+    "text": "แป",
+    "type": "word",
+    "start": 2.76,
+    "end": 2.88
+   },
+   {
+    "text": "ด!",
+    "type": "word",
+    "start": 2.88,
+    "end": 3.36
+   }
+  ]
+ }
+}

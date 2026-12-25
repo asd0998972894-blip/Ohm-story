@@ -70,6 +70,7 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  earth: { colors: [0xffd9a0, 0xc98a4a, 0x8a5a30], light: 0xd99a50 },    // sandy dust, swirls like water
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
@@ -456,4 +457,92 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ---------------------------------------------------------------- race: SLIME (jelly cap that drips over the head, jelly shoulders and cuffs, puddle, bubbles)
+// The face and outfit stay visible: the jelly is see-through and sits above the brow line. set(k, t, { wobble }) wobble 0..1 = shaken by a hit
+export function slimeKit(fighter, { color = 0x4be05a, dark = 0x1f9a3a } = {}) {
+  const J = fighter.joints, parts = [];
+  const jelly = new THREE.MeshPhysicalMaterial({ color, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.1, transparent: true, opacity: 0.66, emissive: dark, emissiveIntensity: 0.55, depthWrite: false });
+  const solid = std(color, { rough: 0.15, emissive: dark, ei: 0.5 }), shine = std(0xf2fff0, { rough: 0.1, emissive: 0xffffff, ei: 0.5 }), eyeM = std(0x0c2210, { rough: 0.2 });
+  const add = (parent, obj, base = 1, amp = 0.05) => { parent.add(obj); parts.push({ obj, base, amp }); return obj; };
+  // a baby slime blob sitting on the head
+  const cap = new THREE.Group(); cap.position.set(0, 1.5, 0);
+  const slab = rbox(1.86, 0.4, 1.8, jelly, 0.18); slab.castShadow = false; cap.add(slab);
+  const blob = new THREE.Mesh(new THREE.SphereGeometry(0.82, 26, 16, 0, Math.PI * 2, 0, Math.PI / 2), jelly); blob.position.y = 0.16; blob.scale.set(1.05, 1.05, 1); cap.add(blob);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.45, 14), jelly); tip.position.y = 1.12; cap.add(tip);
+  for (const s of [-1, 1]) { cap.add(at(rbox(0.16, 0.24, 0.08, eyeM, 0.06), s * 0.3, 0.52, 0.76)); cap.add(at(rbox(0.06, 0.07, 0.04, shine, 0.02), s * 0.3 + 0.04, 0.59, 0.81)); }
+  cap.add(at(rbox(0.22, 0.06, 0.05, eyeM, 0.02), 0, 0.34, 0.81)); cap.add(at(rbox(0.3, 0.1, 0.06, shine, 0.03), -0.38, 0.82, 0.5, -0.6, 0, 0.5));
+  for (const [x, z, h] of [[-0.8, 0.84, 0.5], [0.82, 0.84, 0.36], [-0.9, 0.1, 0.8], [0.9, -0.2, 0.7], [0.2, -0.88, 0.9], [-0.5, -0.88, 0.6]]) cap.add(at(rbox(0.26, h, 0.2, jelly, 0.1), x, -h / 2, z));
+  add(J.head, cap, 1, 0.07);
+  for (const s of [-1, 1]) {
+    const sh = J[s > 0 ? 'shoulderL' : 'shoulderR'], el = J[s > 0 ? 'elbowL' : 'elbowR'], g = new THREE.Group(); g.position.y = 0.08;
+    g.add(rbox(1.22, 0.42, 1.22, jelly, 0.2)); for (const [x, z, h] of [[0.3 * s, 0.55, 0.55], [-0.2 * s, 0.56, 0.35], [0.56 * s, -0.1, 0.65]]) g.add(at(rbox(0.22, h, 0.16, jelly, 0.08), x, -h / 2, z));
+    add(sh, g, 1, 0.05); add(el, at(rbox(1.06, 0.36, 1.06, jelly, 0.16), 0, -0.25, 0), 1, 0.06);
+  }
+  const puddle = new THREE.Group(); puddle.position.y = 0.05; fighter.root.add(puddle); parts.push({ obj: puddle, base: 1, amp: 0.05, flat: true });
+  for (const [x, z, r] of [[0, 0, 1.75], [1.4, 0.7, 0.6], [-1.3, 0.9, 0.7], [-1.1, -1.0, 0.55], [1.2, -0.9, 0.5]]) { const p = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 10), jelly); p.scale.y = 0.07; p.position.set(x, 0, z); puddle.add(p); }
+  const drops = Array.from({ length: 5 }, (_, i) => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.12 + (i % 3) * 0.04, 12, 8), solid); fighter.root.add(d); return d; });
+  function set(k, t, { wobble = 0, ground = true } = {}) {
+    parts.forEach(({ obj, base, amp, flat }, i) => { showScaled(obj, k, base); const w = Math.sin(t * (wobble > 0.05 ? 26 : 5) + i * 1.3) * (amp + wobble * 0.22); if (flat) { obj.scale.x *= 1 + w; obj.scale.z *= 1 - w; obj.visible = obj.visible && ground; } else { obj.scale.y *= 1 + w; obj.scale.x *= 1 - w * 0.6; obj.scale.z *= 1 - w * 0.6; } });
+    drops.forEach((d, i) => { const u = (t * 0.55 + i * 0.21) % 1, a = i * 2.4; d.visible = k > 0.5 && ground; d.position.set(Math.cos(a) * 1.25, 4.4 * (1 - u * u), Math.sin(a) * 1.1); d.scale.set(1, 1.2 + u * 0.8, 1); });
+  }
+  set(0, 0);
+  return { set, materials: { jelly } };
+}
+
+// ---------------------------------------------------------------- weapons: sword and baseball bat (grip in the fist, pointing up like the banana)
+export function swordKit(fighter, side = 'R', { gem = 0x3ad0ff } = {}) {
+  const g = new THREE.Group(); g.position.set(0, -0.3, -0.1); g.rotation.set(Math.PI / 2 - 0.35, 0, 0); handOf(fighter, side).add(g);
+  const steel = std(0xe4ebf5, { metal: 0.55, rough: 0.22, emissive: 0x8aa0c0, ei: 0.35 }), core = std(0x9fb2cc, { metal: 0.6, rough: 0.3 }), gold = std(0xf0b83a, { metal: 0.7, rough: 0.3 }), grip = std(0x5a2f1a, { rough: 0.8 }), gemM = std(gem, { emissive: gem, ei: 1.2, rough: 0.2 });
+  g.add(at(rbox(0.2, 0.75, 0.2, grip, 0.06), 0, 0, 0)); g.add(at(rbox(0.32, 0.26, 0.32, gold, 0.08), 0, -0.45, 0));
+  g.add(at(rbox(0.3, 0.24, 1.25, gold, 0.08), 0, 0.46, 0)); g.add(at(rbox(0.36, 0.26, 0.3, gemM, 0.08), 0, 0.46, 0));
+  g.add(at(rbox(0.12, 2.5, 0.5, steel, 0.05), 0, 1.8, 0)); g.add(at(rbox(0.15, 2.2, 0.14, core, 0.03), 0, 1.7, 0));
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.55, 4), steel); tip.scale.x = 0.24; tip.position.y = 3.3; tip.castShadow = true; g.add(tip);
+  g.scale.setScalar(1e-4);
+  return { set(k) { showScaled(g, k, 1); }, group: g };
+}
+export function batKit(fighter, side = 'R') {
+  const g = new THREE.Group(); g.position.set(0, -0.3, -0.1); g.rotation.set(Math.PI / 2 - 0.35, 0, 0); handOf(fighter, side).add(g);
+  const wood = std(0xd9a05a, { rough: 0.45 }), tape = std(0xb3202a, { rough: 0.7 }), dark = std(0x8a5a2a, { rough: 0.5 });
+  const cyl = (r1, r0, h, m, y) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, h, 14), m); c.position.y = y; c.castShadow = true; g.add(c); };
+  cyl(0.2, 0.2, 0.12, dark, -0.5); cyl(0.12, 0.12, 0.9, tape, 0); cyl(0.27, 0.13, 1.3, wood, 1.05); cyl(0.32, 0.27, 1.2, wood, 2.3); cyl(0.325, 0.325, 0.12, dark, 2.1);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.32, 14, 8), wood); cap.scale.y = 0.5; cap.position.y = 2.9; g.add(cap);
+  g.scale.setScalar(1e-4);
+  return { set(k) { showScaled(g, k, 1); }, group: g };
+}
+
+// ---------------------------------------------------------------- low-poly rocks: a lumpy rock, stones orbiting an "earth power" fighter, and a burning meteor
+export function rock(size = 1, seed = 1, color = 0x8a6a4c) {
+  const geo = new THREE.IcosahedronGeometry(size, 1).toNonIndexed(), p = geo.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = Math.sin(v.x * 5.1 / size + seed) * Math.cos(v.y * 4.3 / size + seed * 2.1) * Math.sin(v.z * 4.7 / size + seed * 0.7); v.multiplyScalar(1 + n * 0.28); p.setXYZ(i, v.x, v.y, v.z); }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.95, flatShading: true })); m.castShadow = true; return m;
+}
+export function stonesKit(scene, fighter, { count = 7, seed = 5 } = {}) {
+  const r = rng(seed), list = Array.from({ length: count }, (_, i) => { const m = rock(0.2 + r() * 0.2, i + 1, i % 2 ? 0x9a7450 : 0x7a5c40); scene.add(m); return { m, a: (i / count) * 6.28, h: 1.2 + r() * 3.6, s: 0.8 + r() * 0.5 }; });
+  return { set(k, t) { const b = fighter.root.position; for (const o of list) { const a = o.a + t * 1.3 * o.s; showScaled(o.m, k); o.m.position.set(b.x + Math.cos(a) * 2.2, b.y + o.h + Math.sin(t * 2 + o.a) * 0.3, b.z + Math.sin(a) * 2.2); o.m.rotation.set(t * o.s, t * 1.3, 0); } } };
+}
+export function createMeteor(scene, { size = 2.2, trail = 260, seed = 9 } = {}) {
+  const g = new THREE.Group(); scene.add(g);
+  const body = rock(size, seed, 0x4a3028); body.material.emissive = new THREE.Color(0xff4a10); body.material.emissiveIntensity = 0.55; g.add(body);
+  for (let i = 0; i < 9; i++) { const c = rock(size * 0.3, i + 2, 0xff7a1a); c.material.emissive = new THREE.Color(0xff6a10); c.material.emissiveIntensity = 1.5; const a = i * 2.4, y = 1 - (i / 8) * 2, q = Math.sqrt(Math.max(0, 1 - y * y)); c.position.set(Math.cos(a) * q, y, Math.sin(a) * q).multiplyScalar(size * 0.82); g.add(c); }
+  const halo = glowSprite(0xff7a20, size * 4.2); scene.add(halo);
+  const light = new THREE.PointLight(0xff8a30, 0, 60, 1.1); scene.add(light);
+  const P = createParticles(scene, trail), r = rng(seed), ph = Array.from({ length: trail }, () => [r(), r(), r(), r()]), c = new THREE.Color(), dir = new THREE.Vector3();
+  // pos = where it is now, from = where it came from (the fire trail points back there); k = visible 0..1
+  function set(k, t, pos, from, scale = 1) {
+    g.visible = halo.visible = k > 0.001; light.intensity = k * 70 * Math.min(1, (size * scale / 2.2) ** 2);
+    if (!g.visible) { for (let i = 0; i < trail; i++) P.hide(i); P.commit(); return; }
+    g.position.copy(pos); g.rotation.set(t * 2.2, t * 1.7, 0); g.scale.setScalar(scale); halo.position.copy(pos); halo.scale.setScalar(size * 4.2 * scale * (1 + Math.sin(t * 30) * 0.06)); halo.material.opacity = 0.75 * k;
+    light.position.copy(pos); dir.copy(from).sub(pos); const L = Math.min(size * 6.5 * scale, dir.length()); dir.normalize();
+    for (let i = 0; i < trail; i++) {
+      const [p0, p1, p2, p3] = ph[i], u = (t * 2.4 + p0) % 1, w = size * scale * (0.85 - u * 0.5), a = p1 * 6.28 + t * 2;
+      c.set(u < 0.18 ? 0xfff0b0 : u < 0.55 ? 0xffa020 : 0xff3a10);
+      P.set(i, pos.x + dir.x * u * L + Math.cos(a) * w * p2, pos.y + dir.y * u * L + (p3 - 0.5) * w * 1.6, pos.z + dir.z * u * L + Math.sin(a) * w * p2, size * scale * (1.1 - u * 0.75), k * (1 - u) * 0.75, c);
+    }
+    P.commit();
+  }
+  set(0, 0, new THREE.Vector3(), new THREE.Vector3(0, 1, 0));
+  return { set, group: g };
 }

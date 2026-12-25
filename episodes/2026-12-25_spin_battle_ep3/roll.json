@@ -1,0 +1,669 @@
+{
+ "seed": "3b091edda51b2dc582608975316bc6ba",
+ "trial": false,
+ "rolledAt": "2026-12-25T11:14:05.889Z",
+ "names": [
+  "ธัญชนก",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "ธัญชนก",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "สไลม์",
+     "icon": "🟢",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ดิน",
+     "icon": "🪨",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ไม้เบสบอล",
+     "icon": "🏏",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 12,
+  "final": {
+   "ธัญชนก": 0,
+   "เรด": 38
+  },
+  "maxHp": {
+   "ธัญชนก": 200,
+   "เรด": 230
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 219
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 190
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "fire",
+    "mult": 1.3,
+    "crit": false,
+    "hpLeft": 209
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 204
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "power",
+    "dmg": 13,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 177
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 171
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 201
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 161
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 21,
+    "el": "fire",
+    "mult": 1.3,
+    "crit": false,
+    "hpLeft": 188
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 184
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "power",
+    "dmg": 12,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 149
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 143
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 173
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 132
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 18,
+    "el": "fire",
+    "mult": 1.3,
+    "crit": false,
+    "hpLeft": 163
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 158
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "power",
+    "dmg": 19,
+    "el": "earth",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 113
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "pet",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 102
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 153
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 94
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 38,
+    "el": "fire",
+    "mult": 1.3,
+    "crit": true,
+    "hpLeft": 123
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 118
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "power",
+    "dmg": 14,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 80
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 73
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "ult",
+    "who": "ธัญชนก",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 65
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "meteor_hit",
+    "who": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 41,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 93
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 19,
+    "el": "fire",
+    "mult": 1.3,
+    "crit": false,
+    "hpLeft": 74
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 70
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "เรด"
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 68
+   },
+   {
+    "t": "meteor_hit",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "ult",
+    "dmg": 43,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 22
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 11
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "ธัญชนก"
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 33,
+    "el": "fire",
+    "mult": 1.3,
+    "crit": true,
+    "hpLeft": 43
+   },
+   {
+    "t": "hit",
+    "who": "ธัญชนก",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 38
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ธัญชนก",
+    "kind": "power",
+    "dmg": 13,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "ธัญชนก"
+   }
+  ]
+ }
+}
