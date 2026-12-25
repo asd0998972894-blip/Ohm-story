@@ -1,0 +1,875 @@
+{
+ "title": "วันที่เงาของโอมหนีไป",
+ "duration": 114.6,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "id": "s1a",
+   "scene": 1,
+   "file": "engine/episodes/runaway_shadow/s1.js",
+   "start": 0,
+   "end": 2.72,
+   "duration": 2.72,
+   "framing": "เต็มตัว มุมสูง",
+   "camera": "ถอยและยกขึ้น ให้เห็นเงาทั้งตัว",
+   "action": "โอมหยุดเดิน แต่เงายังเดินต่อมาหาคนดู โอมก้มมอง",
+   "light": "เช้าสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "id": "s1b",
+   "scene": 1,
+   "file": "engine/episodes/runaway_shadow/s1.js",
+   "start": 2.72,
+   "end": 4.2,
+   "duration": 1.48,
+   "framing": "มองข้ามไหล่โอมลงพื้น",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "เงาหยุด หันหัวกลับมา ตาสองดวงเรืองแสง กะพริบหนึ่งครั้ง",
+   "light": "เช้าสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "id": "s1c",
+   "scene": 1,
+   "file": "engine/episodes/runaway_shadow/s1.js",
+   "start": 4.2,
+   "end": 5.75,
+   "duration": 1.55,
+   "framing": "มุมสูงจากหลังโอม",
+   "camera": "พุ่งตาม",
+   "action": "เงาหันหลังวิ่งหนีไปตามถนน โอมวิ่งตาม",
+   "light": "เช้าสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "id": "s2a",
+   "scene": 2,
+   "file": "engine/episodes/runaway_shadow/s2.js",
+   "start": 5.75,
+   "end": 7.86,
+   "duration": 2.11,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมยกมือขึ้นดู ปลายนิ้วเริ่มใส มีละอองแสงหลุดออกมา",
+   "light": "เช้า → ภาพในหัวเป็นพระอาทิตย์ตก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 5,
+   "id": "s2b",
+   "scene": 2,
+   "file": "engine/episodes/runaway_shadow/s2.js",
+   "start": 7.86,
+   "end": 9.98,
+   "duration": 2.12,
+   "framing": "ใกล้หน้า",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "มองทะลุมือตัวเองเห็นหน้าที่ช็อก",
+   "light": "เช้า → ภาพในหัวเป็นพระอาทิตย์ตก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "id": "s2c",
+   "scene": 2,
+   "file": "engine/episodes/runaway_shadow/s2.js",
+   "start": 9.98,
+   "end": 12.36,
+   "duration": 2.38,
+   "framing": "ครึ่งตัวลุง",
+   "camera": "เลื่อนเข้าต่ำ ๆ",
+   "action": "ลุงขายโคมไฟโน้มตัวมาเตือน ยกมือชี้",
+   "light": "เช้า → ภาพในหัวเป็นพระอาทิตย์ตก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "id": "s2d",
+   "scene": 2,
+   "file": "engine/episodes/runaway_shadow/s2.js",
+   "start": 12.36,
+   "end": 14.3,
+   "duration": 1.94,
+   "framing": "เต็มตัว ย้อนแสง",
+   "camera": "ถอยออก",
+   "action": "ภาพที่จะเกิด: พระอาทิตย์ตก โอมสลายเป็นละอองแสงทั้งตัว",
+   "light": "เช้า → ภาพในหัวเป็นพระอาทิตย์ตก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "id": "s2e",
+   "scene": 2,
+   "file": "engine/episodes/runaway_shadow/s2.js",
+   "start": 14.3,
+   "end": 16.5,
+   "duration": 2.2,
+   "framing": "กรอบรูปบนผนัง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมหายไปจากรูปถ่าย เหลือน้องข้างบ้านโบกมืออยู่คนเดียว",
+   "light": "เช้า → ภาพในหัวเป็นพระอาทิตย์ตก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "id": "s3a",
+   "scene": 3,
+   "file": "engine/episodes/runaway_shadow/s3.js",
+   "start": 16.5,
+   "end": 18.62,
+   "duration": 2.12,
+   "framing": "เต็มตัว",
+   "camera": "ถอยนำหน้าไปกับโอม",
+   "action": "โอมวิ่งสุดแรง เงาวิ่งนำอยู่นิดเดียว",
+   "light": "สาย → บ่าย → เย็น (เร่งเวลา)",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 10,
+   "id": "s3b",
+   "scene": 3,
+   "file": "engine/episodes/runaway_shadow/s3.js",
+   "start": 18.62,
+   "end": 20.5,
+   "duration": 1.88,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "ตามแล้วสั่นตอนลงพื้น",
+   "action": "โอมกระโดดตะครุบ ได้แต่ฝุ่น",
+   "light": "สาย → บ่าย → เย็น (เร่งเวลา)",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 11,
+   "id": "s3c",
+   "scene": 3,
+   "file": "engine/episodes/runaway_shadow/s3.js",
+   "start": 20.5,
+   "end": 22.55,
+   "duration": 2.05,
+   "framing": "กว้าง เห็นกำแพง",
+   "camera": "แพนตามเงาขึ้นกำแพง",
+   "action": "เงาไหลขึ้นกำแพง ยืนตัวตรงแล้วโบกมือให้",
+   "light": "สาย → บ่าย → เย็น (เร่งเวลา)",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 12,
+   "id": "s3d",
+   "scene": 3,
+   "file": "engine/episodes/runaway_shadow/s3.js",
+   "start": 22.55,
+   "end": 25.7,
+   "duration": 3.15,
+   "framing": "มุมต่ำ เงยหาเงา",
+   "camera": "ถอยลงต่ำ",
+   "action": "เวลาผ่านไปเร็ว พระอาทิตย์ต่ำลง เงาโตขึ้นจนสูงเท่ากำแพง โอมถอย มือเริ่มใส",
+   "light": "สาย → บ่าย → เย็น (เร่งเวลา)",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "id": "s3e",
+   "scene": 3,
+   "file": "engine/episodes/runaway_shadow/s3.js",
+   "start": 25.7,
+   "end": 27.42,
+   "duration": 1.72,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมมองสองมือที่ใสเหมือนแก้ว",
+   "light": "สาย → บ่าย → เย็น (เร่งเวลา)",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 14,
+   "id": "s3f",
+   "scene": 3,
+   "file": "engine/episodes/runaway_shadow/s3.js",
+   "start": 27.42,
+   "end": 29.68,
+   "duration": 2.26,
+   "framing": "สองคน",
+   "camera": "เลื่อนข้าง",
+   "action": "น้องข้างบ้านเดินมาหยุดมอง",
+   "light": "สาย → บ่าย → เย็น (เร่งเวลา)",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 15,
+   "id": "s3g",
+   "scene": 3,
+   "file": "engine/episodes/runaway_shadow/s3.js",
+   "start": 29.68,
+   "end": 30.95,
+   "duration": 1.27,
+   "framing": "ใกล้หน้าน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องเอียงคอถามว่าพี่เป็นใคร",
+   "light": "สาย → บ่าย → เย็น (เร่งเวลา)",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 16,
+   "id": "s3h",
+   "scene": 3,
+   "file": "engine/episodes/runaway_shadow/s3.js",
+   "start": 30.95,
+   "end": 32.0,
+   "duration": 1.05,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมหน้าเศร้าลง ก้มหน้า",
+   "light": "สาย → บ่าย → เย็น (เร่งเวลา)",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 17,
+   "id": "s4a",
+   "scene": 4,
+   "file": "engine/episodes/runaway_shadow/s4.js",
+   "start": 32.0,
+   "end": 34.3,
+   "duration": 2.3,
+   "framing": "ครึ่งตัวสองคน",
+   "camera": "เลื่อนเข้า",
+   "action": "ลุงยื่นโคมเปล่าให้โอม",
+   "light": "เย็น สีส้มอมม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 18,
+   "id": "s4b",
+   "scene": 4,
+   "file": "engine/episodes/runaway_shadow/s4.js",
+   "start": 34.3,
+   "end": 36.72,
+   "duration": 2.42,
+   "framing": "ใกล้โคม",
+   "camera": "เลื่อนเข้า",
+   "action": "ฝาโคมเปิด เงาแมวที่เดินผ่านถูกดูดหายเข้าไป ฝาปิดปั๊บ",
+   "light": "เย็น สีส้มอมม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 19,
+   "id": "s4c",
+   "scene": 4,
+   "file": "engine/episodes/runaway_shadow/s4.js",
+   "start": 36.72,
+   "end": 38.42,
+   "duration": 1.7,
+   "framing": "กว้างในตรอก",
+   "camera": "เลื่อนตามเข้าไป",
+   "action": "โอมต้อนเงาเข้าตรอกตัน",
+   "light": "เย็น สีส้มอมม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 20,
+   "id": "s4d",
+   "scene": 4,
+   "file": "engine/episodes/runaway_shadow/s4.js",
+   "start": 38.42,
+   "end": 40.3,
+   "duration": 1.88,
+   "framing": "มองข้ามไหล่โอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมยกโคมขึ้น เงาเห็นแล้วตาเบิกกว้าง",
+   "light": "เย็น สีส้มอมม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 21,
+   "id": "s4e",
+   "scene": 4,
+   "file": "engine/episodes/runaway_shadow/s4.js",
+   "start": 40.3,
+   "end": 42.58,
+   "duration": 2.28,
+   "framing": "เงาเต็มกำแพง",
+   "camera": "เลื่อนเข้า",
+   "action": "เงาส่ายหัว โบกมือห้ามสุดชีวิต",
+   "light": "เย็น สีส้มอมม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 22,
+   "id": "s4f",
+   "scene": 4,
+   "file": "engine/episodes/runaway_shadow/s4.js",
+   "start": 42.58,
+   "end": 44.28,
+   "duration": 1.7,
+   "framing": "ใกล้หน้าและมือ",
+   "camera": "เลื่อนเข้า",
+   "action": "มือโอมจางลงอีก ไม่มีเวลาแล้ว",
+   "light": "เย็น สีส้มอมม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 23,
+   "id": "s4g",
+   "scene": 4,
+   "file": "engine/episodes/runaway_shadow/s4.js",
+   "start": 44.28,
+   "end": 46.95,
+   "duration": 2.67,
+   "framing": "กว้าง เห็นโคมกับกำแพง",
+   "camera": "พุ่งเข้าแล้วสั่น",
+   "action": "ฝาเปิด เงาบิดเป็นเกลียวถูกดูดเข้าโคมทั้งตัว ฝาปิด",
+   "light": "เย็น สีส้มอมม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 24,
+   "id": "s4h",
+   "scene": 4,
+   "file": "engine/episodes/runaway_shadow/s4.js",
+   "start": 46.95,
+   "end": 47.9,
+   "duration": 0.95,
+   "framing": "ใกล้โคม",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "ตาสองดวงโผล่ในโคม มองโอมอย่างเศร้า",
+   "light": "เย็น สีส้มอมม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 25,
+   "id": "s5a",
+   "scene": 5,
+   "file": "engine/episodes/runaway_shadow/s5.js",
+   "start": 47.9,
+   "end": 50.25,
+   "duration": 2.35,
+   "framing": "ครึ่งตัว",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมถือโคมเดินกลับ แล้วชะงัก มองรอบตัว",
+   "light": "ก่อนพระอาทิตย์ตก แสงสีแดงส้ม",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 26,
+   "id": "s5b",
+   "scene": 5,
+   "file": "engine/episodes/runaway_shadow/s5.js",
+   "start": 50.25,
+   "end": 53.0,
+   "duration": 2.75,
+   "framing": "กว้างจากที่สูง",
+   "camera": "เครนขึ้น",
+   "action": "เห็นทั้งถนน ชาวเมืองทุกคนไม่มีเงาเลย",
+   "light": "ก่อนพระอาทิตย์ตก แสงสีแดงส้ม",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 27,
+   "id": "s5c",
+   "scene": 5,
+   "file": "engine/episodes/runaway_shadow/s5.js",
+   "start": 53.0,
+   "end": 55.85,
+   "duration": 2.85,
+   "framing": "เต็มตัวลุงและพื้น",
+   "camera": "ถอยขึ้น",
+   "action": "เงาเดียวในเมืองคือเงาของลุง แล้วมันแตกออกเป็นสิบหัว ตาเรืองแสงทุกหัว",
+   "light": "ก่อนพระอาทิตย์ตก แสงสีแดงส้ม",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 28,
+   "id": "s5d",
+   "scene": 5,
+   "file": "engine/episodes/runaway_shadow/s5.js",
+   "start": 55.85,
+   "end": 58.85,
+   "duration": 3.0,
+   "framing": "ภาพย้อน แล้วใกล้หน้าโอม",
+   "camera": "เลื่อนผ่านไหล่โอมไปหาลุง",
+   "action": "โอมนึกออกว่าเงาโบกมือห้าม ลุงยืนยิ้มอยู่ข้างหลัง แว่นเรืองแสง",
+   "light": "ก่อนพระอาทิตย์ตก แสงสีแดงส้ม",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 29,
+   "id": "s5e",
+   "scene": 5,
+   "file": "engine/episodes/runaway_shadow/s5.js",
+   "start": 58.85,
+   "end": 60.95,
+   "duration": 2.1,
+   "framing": "ใกล้โคมและมือ",
+   "camera": "เลื่อนเข้า",
+   "action": "โคมหลุดไปอยู่ในมือลุง ลุงหัวเราะ",
+   "light": "ก่อนพระอาทิตย์ตก แสงสีแดงส้ม",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 30,
+   "id": "s6a",
+   "scene": 6,
+   "file": "engine/episodes/runaway_shadow/s6.js",
+   "start": 60.95,
+   "end": 62.3,
+   "duration": 1.35,
+   "framing": "กว้าง",
+   "camera": "แพนตามแรง",
+   "action": "โอมกระชากโคมคืนแล้ววิ่ง",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 31,
+   "id": "s6b",
+   "scene": 6,
+   "file": "engine/episodes/runaway_shadow/s6.js",
+   "start": 62.3,
+   "end": 63.95,
+   "duration": 1.65,
+   "framing": "กว้าง ย้อนแสง",
+   "camera": "เลื่อนเข้าหาขอบฟ้า",
+   "action": "พระอาทิตย์เหลือเสี้ยวเดียว โอมหยุดยืนหอบ",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 32,
+   "id": "s6c",
+   "scene": 6,
+   "file": "engine/episodes/runaway_shadow/s6.js",
+   "start": 63.95,
+   "end": 66.3,
+   "duration": 2.35,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "แง้มฝา เงาตัวเองยื่นมาแตะ ตัวโอมกลับมาทึบชั่วครู่",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 33,
+   "id": "s6d",
+   "scene": 6,
+   "file": "engine/episodes/runaway_shadow/s6.js",
+   "start": 66.3,
+   "end": 70.1,
+   "duration": 3.8,
+   "framing": "ข้างในโคม",
+   "camera": "ดิ่งลงไปเรื่อย ๆ",
+   "action": "เงาของทุกคนอัดกันอยู่ เงาของโอมอยู่ก้นสุด ยกมือแล้วพยักหน้า",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 34,
+   "id": "s6e",
+   "scene": 6,
+   "file": "engine/episodes/runaway_shadow/s6.js",
+   "start": 70.1,
+   "end": 71.25,
+   "duration": 1.15,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมหันไปมองถนน",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 35,
+   "id": "s6f",
+   "scene": 6,
+   "file": "engine/episodes/runaway_shadow/s6.js",
+   "start": 71.25,
+   "end": 72.3,
+   "duration": 1.05,
+   "framing": "ครึ่งตัวน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องข้างบ้านก็กำลังจางหาย",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 36,
+   "id": "s6g",
+   "scene": 6,
+   "file": "engine/episodes/runaway_shadow/s6.js",
+   "start": 72.3,
+   "end": 74.3,
+   "duration": 2.0,
+   "framing": "เต็มตัว มุมต่ำ",
+   "camera": "เลื่อนเข้าแล้วสั่นแรง",
+   "action": "โอมชูโคมสองมือแล้วทุบลงพื้น แสงวาบ",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 37,
+   "id": "s7a",
+   "scene": 7,
+   "file": "engine/episodes/runaway_shadow/s7.js",
+   "start": 74.3,
+   "end": 76.85,
+   "duration": 2.55,
+   "framing": "กว้างมาก",
+   "camera": "ถอยขึ้นเร็ว",
+   "action": "เงานับร้อยพุ่งออกจากโคมไปตามถนน",
+   "light": "แสงขาวม่วง → พลบค่ำ → มืดสนิท",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 38,
+   "id": "s7b",
+   "scene": 7,
+   "file": "engine/episodes/runaway_shadow/s7.js",
+   "start": 76.85,
+   "end": 79.1,
+   "duration": 2.25,
+   "framing": "กว้าง",
+   "camera": "เลื่อนข้าง",
+   "action": "เงาไหลไปต่อกับเท้าเจ้าของทีละคน ทุกคนดีใจ",
+   "light": "แสงขาวม่วง → พลบค่ำ → มืดสนิท",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 39,
+   "id": "s7c",
+   "scene": 7,
+   "file": "engine/episodes/runaway_shadow/s7.js",
+   "start": 79.1,
+   "end": 81.72,
+   "duration": 2.62,
+   "framing": "ครึ่งตัวน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องกลับมาทึบ จำได้ หันไปตะโกนเรียกพี่โอม",
+   "light": "แสงขาวม่วง → พลบค่ำ → มืดสนิท",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 40,
+   "id": "s7d",
+   "scene": 7,
+   "file": "engine/episodes/runaway_shadow/s7.js",
+   "start": 81.72,
+   "end": 83.35,
+   "duration": 1.63,
+   "framing": "กว้าง ที่ว่าง",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "ตรงนั้นไม่มีใครยืนอยู่ มีแค่ละอองแสงสุดท้าย",
+   "light": "แสงขาวม่วง → พลบค่ำ → มืดสนิท",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 41,
+   "id": "s7e",
+   "scene": 7,
+   "file": "engine/episodes/runaway_shadow/s7.js",
+   "start": 83.35,
+   "end": 85.1,
+   "duration": 1.75,
+   "framing": "น้องตัวเล็กกลางถนน",
+   "camera": "ถอยออก",
+   "action": "น้องยืนคนเดียว แสงดับลง",
+   "light": "แสงขาวม่วง → พลบค่ำ → มืดสนิท",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 42,
+   "id": "s8a",
+   "scene": 8,
+   "file": "engine/episodes/runaway_shadow/s8.js",
+   "start": 85.1,
+   "end": 86.88,
+   "duration": 1.78,
+   "framing": "ครึ่งตัวลุง มุมต่ำ",
+   "camera": "เลื่อนเข้า",
+   "action": "ลุงหัวเราะลั่น",
+   "light": "กลางคืน ไฟถนนดับทีละดวง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 43,
+   "id": "s8b",
+   "scene": 8,
+   "file": "engine/episodes/runaway_shadow/s8.js",
+   "start": 86.88,
+   "end": 89.35,
+   "duration": 2.47,
+   "framing": "กว้าง",
+   "camera": "เลื่อนตามลุง",
+   "action": "ไฟถนนดับทีละดวง ลุงเปิดโคมย่องเข้าหาน้อง",
+   "light": "กลางคืน ไฟถนนดับทีละดวง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 44,
+   "id": "s8c",
+   "scene": 8,
+   "file": "engine/episodes/runaway_shadow/s8.js",
+   "start": 89.35,
+   "end": 92.2,
+   "duration": 2.85,
+   "framing": "ใกล้หน้าลุง",
+   "camera": "เลื่อนเข้าแล้วเงย",
+   "action": "พื้นสั่น ลุงหยุดยิ้มแล้วเงยหน้ามองฟ้า",
+   "light": "กลางคืน ไฟถนนดับทีละดวง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 45,
+   "id": "s8d",
+   "scene": 8,
+   "file": "engine/episodes/runaway_shadow/s8.js",
+   "start": 92.2,
+   "end": 94.42,
+   "duration": 2.22,
+   "framing": "โลกทั้งใบจากอวกาศ",
+   "camera": "ถอยออก",
+   "action": "ด้านกลางคืนของโลกลืมตาขึ้นสองดวง",
+   "light": "กลางคืน ไฟถนนดับทีละดวง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 46,
+   "id": "s8e",
+   "scene": 8,
+   "file": "engine/episodes/runaway_shadow/s8.js",
+   "start": 94.42,
+   "end": 96.48,
+   "duration": 2.06,
+   "framing": "กว้างมาก",
+   "camera": "เงยขึ้นตาม",
+   "action": "เงาโอมลุกขึ้นจากขอบฟ้า ใหญ่เท่าท้องฟ้า แล้วเอื้อมมือลงมา",
+   "light": "กลางคืน ไฟถนนดับทีละดวง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 47,
+   "id": "s8f",
+   "scene": 8,
+   "file": "engine/episodes/runaway_shadow/s8.js",
+   "start": 96.48,
+   "end": 97.5,
+   "duration": 1.02,
+   "framing": "กว้างแล้วใกล้โคม",
+   "camera": "ตัดเร็ว สั่น",
+   "action": "มือเงาหยิบลุงขึ้นแล้วยัดใส่โคม ฝาปิด",
+   "light": "กลางคืน ไฟถนนดับทีละดวง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 48,
+   "id": "s8g",
+   "scene": 8,
+   "file": "engine/episodes/runaway_shadow/s8.js",
+   "start": 97.5,
+   "end": 100.5,
+   "duration": 3.0,
+   "framing": "กว้าง",
+   "camera": "เลื่อนลงตามมือ",
+   "action": "มือเงาวางโอมลงบนพื้นเบา ๆ น้องวิ่งมากอด เงายักษ์ขยิบตาให้",
+   "light": "กลางคืน ไฟถนนดับทีละดวง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 49,
+   "id": "s9a",
+   "scene": 9,
+   "file": "engine/episodes/runaway_shadow/s9.js",
+   "start": 100.5,
+   "end": 103.45,
+   "duration": 2.95,
+   "framing": "เต็มตัว",
+   "camera": "ถอยนำหน้า",
+   "action": "เช้าวันใหม่ โอมเดินโบกมือ แล้วมองเงาตัวเอง",
+   "light": "เช้าสดใส → กลางคืน แสงโคมอุ่น",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 50,
+   "id": "s9b",
+   "scene": 9,
+   "file": "engine/episodes/runaway_shadow/s9.js",
+   "start": 103.45,
+   "end": 105.62,
+   "duration": 2.17,
+   "framing": "กว้าง",
+   "camera": "เลื่อนข้าง",
+   "action": "เด็กตัวเล็กได้เงาคนตัวใหญ่ ผู้หญิงตัวสูงได้เงาเด็ก",
+   "light": "เช้าสดใส → กลางคืน แสงโคมอุ่น",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 51,
+   "id": "s9c",
+   "scene": 9,
+   "file": "engine/episodes/runaway_shadow/s9.js",
+   "start": 105.62,
+   "end": 106.85,
+   "duration": 1.23,
+   "framing": "ใกล้แมว",
+   "camera": "เลื่อนเข้า",
+   "action": "แมวส้มได้เงาตำรวจ เงาทำวันทยหัตถ์",
+   "light": "เช้าสดใส → กลางคืน แสงโคมอุ่น",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 52,
+   "id": "s9d",
+   "scene": 9,
+   "file": "engine/episodes/runaway_shadow/s9.js",
+   "start": 106.85,
+   "end": 108.5,
+   "duration": 1.65,
+   "framing": "เต็มตัวตำรวจ",
+   "camera": "เลื่อนเข้า",
+   "action": "ตำรวจได้เงาแมว เห็นแล้วสะดุ้งกระโดด",
+   "light": "เช้าสดใส → กลางคืน แสงโคมอุ่น",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 53,
+   "id": "s9e",
+   "scene": 9,
+   "file": "engine/episodes/runaway_shadow/s9.js",
+   "start": 108.5,
+   "end": 112.05,
+   "duration": 3.55,
+   "framing": "ครึ่งตัวกับกำแพง",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมยกมือ เงาบนกำแพงยกตามช้าไปครึ่งวินาที",
+   "light": "เช้าสดใส → กลางคืน แสงโคมอุ่น",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 54,
+   "id": "s9f",
+   "scene": 9,
+   "file": "engine/episodes/runaway_shadow/s9.js",
+   "start": 112.05,
+   "end": 114.6,
+   "duration": 2.55,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมชี้มาที่คนดู ข้างหลังเงาลืมตาโบกมือ พอโอมหันไปก็นิ่งสนิท แล้วลืมตาอีกครั้ง",
+   "light": "เช้าสดใส → กลางคืน แสงโคมอุ่น",
+   "narration": [
+    "p9"
+   ]
+  }
+ ]
+}
