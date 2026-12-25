@@ -1,0 +1,484 @@
+{
+ "seed": "e4989d7aa0590ee05d795af0a887d9b9",
+ "trial": false,
+ "rolledAt": "2026-12-25T04:05:46.580Z",
+ "names": [
+  "ดีม",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "ดีม",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ไก่",
+     "icon": "🐔",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โครงกระดูก",
+     "icon": "💀",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ดิน",
+     "icon": "🪨",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ธนู",
+     "icon": "🏹",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 9,
+  "final": {
+   "ดีม": 0,
+   "เรด": 49
+  },
+  "maxHp": {
+   "ดีม": 170,
+   "เรด": 160
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 154
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 158
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 5,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 149
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 147
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "power",
+    "dmg": 17,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 141
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "pet",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 124
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 131
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 112
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 7,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 124
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 122
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "power",
+    "dmg": 16,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 96
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "pet",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 84
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 107
+   },
+   {
+    "t": "dodge",
+    "who": "ดีม",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 5,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 102
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 100
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "power",
+    "dmg": 14,
+    "el": "earth",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 70
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "pet",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 56
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "ดีม"
+   },
+   {
+    "t": "ult",
+    "who": "ดีม",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 42
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "ดีม"
+   },
+   {
+    "t": "meteor_hit",
+    "who": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 34,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 66
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 8,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 58
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 56
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "เรด"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "ดีม"
+   },
+   {
+    "t": "hit",
+    "who": "ดีม",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 49
+   },
+   {
+    "t": "meteor_hit",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "ult",
+    "dmg": 41,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 1
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ดีม",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "ดีม"
+   }
+  ]
+ }
+}
