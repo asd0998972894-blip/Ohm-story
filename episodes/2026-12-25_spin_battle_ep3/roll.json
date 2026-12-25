@@ -1,0 +1,461 @@
+{
+ "seed": "9f80c2a4e22766017705e747b68b8bfc",
+ "trial": false,
+ "rolledAt": "2026-12-25T04:00:16.734Z",
+ "names": [
+  "วิน",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "วิน",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ยูนิคอร์น",
+     "icon": "🦄",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "หมัดรัว",
+     "icon": "👊",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ความมืด",
+     "icon": "🌑",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "กระโดดทุบพื้น",
+     "icon": "💥",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 8,
+  "final": {
+   "วิน": 0,
+   "เรด": 124
+  },
+  "maxHp": {
+   "วิน": 170,
+   "เรด": 230
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "วิน"
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 214
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "weapon",
+    "dmg": 20,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 150
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "วิน"
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 17,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 197
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "power",
+    "dmg": 21,
+    "el": "dark",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 129
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 6,
+    "why": "ดูดพลังความมืด"
+   },
+   {
+    "t": "dodge",
+    "who": "วิน",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "วิน"
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 188
+   },
+   {
+    "t": "heal",
+    "who": "วิน",
+    "amount": 18,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 128
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "วิน"
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 15,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 173
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "power",
+    "dmg": 21,
+    "el": "dark",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 107
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 6,
+    "why": "ดูดพลังความมืด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "pet",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 96
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "วิน"
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 163
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "weapon",
+    "dmg": 21,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 75
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "วิน"
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 147
+   },
+   {
+    "t": "heal",
+    "who": "วิน",
+    "amount": 18,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "power",
+    "dmg": 23,
+    "el": "dark",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 70
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 7,
+    "why": "ดูดพลังความมืด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "pet",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 58
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "วิน"
+   },
+   {
+    "t": "ult",
+    "who": "วิน",
+    "name": "หมัดรัว"
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 145
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 136
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 128
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "weapon",
+    "dmg": 20,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 38
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "วิน"
+   },
+   {
+    "t": "hit",
+    "who": "วิน",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 115
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "power",
+    "dmg": 29,
+    "el": "dark",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 9
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 9,
+    "why": "ดูดพลังความมืด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "วิน",
+    "kind": "pet",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "วิน"
+   }
+  ]
+ }
+}
