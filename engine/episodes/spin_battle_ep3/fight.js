@@ -84,7 +84,7 @@ const TR = [[0, 'fightReady'], ...swing(2.7), [3.9, 'fightReady'], [4.2, 'shocke
   ...cast(29.75, 0.45), [30.7, P.point], [31.4, P.point], [31.8, 'shocked'], [32.4, 'shocked'], [32.7, P.blown], [33.2, P.guard], [34.0, P.guard], [34.2, P.blown], [34.9, P.blown], [35.5, P.tired], [38.4, P.tired], [38.75, 'fightReady'], [39.0, P.raise], [39.55, P.raise], [39.7, P.strike], [40.3, P.strike], [40.9, 'shocked'], [42.3, 'shocked'], [T.ko + 0.05, P.bitten], [T.koFall, P.lying], [60, P.lying]];
 const TY = [[0, 'fightReady'], [2.7, 'fightReady'], ...swing(3.5), [4.2, P.hold], [4.8, P.hold], [5.1, 'fightReady'], [5.7, P.brace], [6.4, P.brace], [6.7, 'alert'], [7.35, P.guard], [7.65, P.guard], [7.8, P.blown], [8.3, P.guard], [8.7, 'fightReady'], ...cast(9.45, 0.45), [10.3, P.point], [10.8, P.point], [11.1, 'shocked'], [11.45, 'fightReady'], ...swing(12.6), [13.35, P.guard], [14.0, P.guard], [14.4, P.guard], [14.8, P.guard], ...cast(15.25, 0.6), [16.2, P.point], [16.8, P.point], [17.1, 'fightReady'],
   ...swing(18.55).slice(0, 4), [18.95, P.toss], [19.15, P.tossE], [19.6, 'armsCrossed'], [21.6, 'armsCrossed'], ...cast(22.25, 0.55), [23.15, P.point], [23.7, P.point], [24.2, 'fightReady'], [25.4, 'fightReady'], [25.75, 'shocked'], [26.5, 'shocked'], [26.8, 'thinking'], [27.5, 'thinking'], [28.05, P.raise], [28.2, P.raise], [T.guess, P.strike], [28.75, P.strike], [29.2, 'fightReady'], [29.8, P.guard], [30.4, P.guard], [30.9, 'alert'], [31.2, 'crouch'], [31.45, 'victory'], [32.0, 'victory'], ...cast(32.45, 0.5), [33.3, P.point], [34.3, P.point], [34.7, 'victory'], [35.5, 'victory'], [36.0, 'fightReady'], [39.4, 'fightReady'],
-  [39.72, P.brace], [40.3, P.brace], [40.7, 'armsCrossed'], [41.3, 'armsCrossed'], [41.7, P.raise], [T.ko - 0.12, P.raise], [T.ko, P.strike], [43.2, P.strike], [T.win, 'victory'], [45.0, 'victory'], [46.6, P.raise], [48.9, P.raise], [60, P.raise]];
+  [39.72, P.brace], [40.3, P.brace], [40.7, 'armsCrossed'], [41.3, 'armsCrossed'], [41.7, P.raise], [T.ko - 0.12, P.raise], [T.ko, P.strike], [43.2, P.strike], [T.win, 'victory'], [45.0, 'victory'], [46.6, P.hold], [48.9, P.hold], [60, P.hold]];
 const clean = (tr) => tr.filter((e, i) => i === 0 || e[0] > Math.max(...tr.slice(0, i).map((x) => x[0])) + 1e-3);
 const TRc = clean(TR), TYc = clean(TY);
 // gold dragon: head positions; phoenix: body positions (world)
@@ -365,7 +365,7 @@ export default {
       [35.7, [[-6.8, 4.4, 5.8], [0, 3.8, -4.6], 58], [[-5.4, 3.6, 3.6], [0, 3.2, -5.4], 54], A.ease.out],
       [38.45, [[-5.4, 3.2, 4.6], [0.1, 3.5, -5], 50], [[-3.8, 2.9, 2.8], [0.1, 3.6, -5], 47]],
       [40.35, [[-13, 3.4, 0.4], [0, 3.6, 0.8], 60], [[-12.4, 3.0, 2.8], [0, 3.8, 3.4], 58]],
-      [41.15, [[-9.6, 3.4, 2.2], [0, 4.2, 4.2], 56], [[-8.8, 3.4, 2.4], [0, 4.4, 4.4], 54]],
+      [41.15, [[-9.2, 3.4, -1.2], [0, 4.2, 4.6], 52], [[-8.4, 3.4, -0.8], [0, 4.4, 4.9], 50]],
       [42.6, [[-13, 2.2, 2.4], [0, 4.0, 3.4], 59], [[-11.8, 2.0, 2.8], [0, 4.1, 3.2], 59]],
       [T.win - 0.1, [[-13, 2.6, 0.6], [0, 3.2, -0.4], 60], [[-12.4, 2.6, -1.6], [0, 2.2, -3.2], 58], A.ease.out],
       [T.sad, [[-5.4, 1.8, -2.6], [0.2, 4.8, 5], 54], [[-4.8, 2.4, -2.2], [0.2, 4.8, 5], 53]],

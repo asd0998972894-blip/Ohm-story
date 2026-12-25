@@ -47,7 +47,7 @@ const P = {
   swipeR: { torso: [0.05, 0.15, 0], head: [0, -0.3, 0], shoulderR: [0.35, 0, -0.35], elbowR: [-0.1, 0, 0], shoulderL: [-0.2, 0, 0.15] },
   shrug: { shoulderL: [-0.75, 0, 0.55], elbowL: [-1.1, 0, 0.5], shoulderR: [-0.75, 0, -0.55], elbowR: [-1.1, 0, -0.5], head: [0.1, 0, 0.12] },
   bombHold: { shoulderL: [-1.25, 0, -0.12], elbowL: [-0.35, 0, 0], shoulderR: [-1.25, 0, 0.12], elbowR: [-0.35, 0, 0], head: [0.12, 0, 0] },
-  chairUp: { shoulderR: [-2.2, 0, -0.55], elbowR: [-0.5, 0, 0], head: [-0.1, 0.35, 0], shoulderL: [0.05, 0, 0.3], torso: [0, 0.1, 0] },
+  chairUp: { shoulderR: [-1.75, 0, 0.12], elbowR: [-0.35, 0, 0], head: [-0.1, 0.35, 0], shoulderL: [0.05, 0, 0.3], torso: [0, 0.1, 0] },
   lift: { shoulderL: [-2.85, 0, 0.1], shoulderR: [-2.85, 0, -0.1], elbowL: [-0.15, 0, 0], elbowR: [-0.15, 0, 0], head: [-0.25, 0, 0] },
   handsUp: { shoulderL: [-1.35, 0, 0.25], elbowL: [-0.7, 0, 0], shoulderR: [-1.35, 0, -0.25], elbowR: [-0.7, 0, 0], head: [0.3, 0, 0], torso: [0.05, 0, 0] },
   holdOut: { shoulderR: [-1.25, 0, -0.1], elbowR: [-0.45, 0, 0], head: [0.22, 0.15, 0], shoulderL: [0.05, 0, 0.12], torso: [0, 0.1, 0] },
@@ -248,7 +248,7 @@ export default {
 
     // the viewer's chair pops up over the raised hands; Red's copies slide out to both sides and back
     S.chair.set(A.clamp01((t - STOP_OHM(4)) / 0.35) * (1 - A.progress(t, MERGE - 0.3, MERGE - 0.05)));
-    ohm.root.updateMatrixWorld(true); F.handOf(ohm, 'R').getWorldPosition(S.chair.group.position); S.chair.group.position.y += 0.75; S.chair.group.position.z -= 0.6; S.chair.group.rotation.set(0.15, Math.PI * 0.85 + Math.sin(t * 2) * 0.2, 0.1);
+    ohm.root.updateMatrixWorld(true); F.handOf(ohm, 'R').getWorldPosition(S.chair.group.position); S.chair.group.position.y += 0.9; S.chair.group.scale.multiplyScalar(0.85); S.chair.group.rotation.set(0.15, Math.PI * 0.85 + Math.sin(t * 2) * 0.2, 0.1);
     const ck = A.progress(t, STOP_RED(4), STOP_RED(4) + 0.35, A.ease.back) * (1 - A.progress(t, STOP_RED(4) + 2.6, STOP_RED(4) + 2.95));
     S.clones.forEach((c) => { c.root.visible = ck > 0.02; if (!c.root.visible) return; c.root.scale.setScalar(GOBLIN); c.root.position.set(R.x + c.side * 2.5 * ck, ARENA_TOP, R.z - 0.7); c.setPose(A.addPose(A.poseAt(S.tracks.red, t), A.idle(t + c.side))); c.setExpression('smirk', A.isBlinking(t, 2)); });
 
