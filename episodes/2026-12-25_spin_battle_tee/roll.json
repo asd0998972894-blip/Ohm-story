@@ -1,0 +1,589 @@
+{
+ "seed": "33a0bd4f6e37eccab4bc58b919f76ac6",
+ "trial": false,
+ "rolledAt": "2026-12-25T15:37:53.630Z",
+ "names": [
+  "Tee",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "viewer": "Tee",
+ "viewerDmgBonus": 1.14,
+ "fighters": [
+  {
+   "name": "Tee",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "แวมไพร์",
+     "icon": "🧛",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ปาเก้าอี้",
+     "icon": "🪑",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 10,
+  "final": {
+   "Tee": 0,
+   "เรด": 150
+  },
+  "maxHp": {
+   "Tee": 230,
+   "เรด": 230
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 216
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "Tee",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "power",
+    "dmg": 24,
+    "el": "wind",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 192
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 5,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "pet",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 178
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "dodge",
+    "who": "เรด",
+    "from": "Tee",
+    "kind": "power"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 227
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "Tee"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 219
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 168
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "Tee"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 9,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 212
+   },
+   {
+    "t": "poisoned",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 209
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "power",
+    "dmg": 23,
+    "el": "wind",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 145
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 5,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "pet",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 130
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "Tee"
+   },
+   {
+    "t": "block",
+    "who": "เรด",
+    "from": "Tee",
+    "kind": "weapon"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 121
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "power",
+    "dmg": 28,
+    "el": "wind",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 93
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 6,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "pet",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 79
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "ult",
+    "who": "Tee",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 32,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 196
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 70
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 189
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "power",
+    "dmg": 26,
+    "el": "wind",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 44
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 5,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "pet",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 31
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 14,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 183
+   },
+   {
+    "t": "poisoned",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 177
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "Tee"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 164
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 16
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "Tee"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 151
+   },
+   {
+    "t": "poisoned",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "Tee",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 144
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "Tee",
+    "kind": "power",
+    "dmg": 29,
+    "el": "wind",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 6,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "ko",
+    "who": "Tee"
+   }
+  ]
+ }
+}
