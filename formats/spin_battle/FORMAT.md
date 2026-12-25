@@ -51,3 +51,4 @@
 |---|---|---|
 | EP1 (กติกา v1: 5 วง × 8 ช่อง, เรดชุด ep1) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-17_spin_battle_ep1/` |
 | EP2 (กติกา v2, คนดู **art ful got you** vs เรดชุดขาว, ผู้ชนะ: เรด) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-17_spin_battle_ep2/` |
+| EP3 (กติกา v2 + โบนัสคนดู ×1.14, คนดู **winning** vs เรดชุดขาว, ผู้ชนะ: winning) | กำลังเรนเดอร์ | `episodes/2026-12-25_spin_battle_ep3/` |
