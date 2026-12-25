@@ -1,0 +1,779 @@
+{
+ "seed": "bbd48671d85642fbd0704848143dc945",
+ "trial": false,
+ "rolledAt": "2026-12-25T15:40:57.937Z",
+ "names": [
+  "เรด",
+  "ปองคุณ"
+ ],
+ "baseHp": 200,
+ "viewer": "ปองคุณ",
+ "viewerDmgBonus": 1.14,
+ "fighters": [
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "หุ่นยนต์",
+     "icon": "🤖",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำแข็ง",
+     "icon": "❄️",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ยูนิคอร์น",
+     "icon": "🦄",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "หมัดรัว",
+     "icon": "👊",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "ปองคุณ",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เรด",
+  "byDecision": false,
+  "rounds": 20,
+  "final": {
+   "เรด": 157,
+   "ปองคุณ": 0
+  },
+  "maxHp": {
+   "เรด": 250,
+   "ปองคุณ": 170
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 246
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 152
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 233
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 231
+   },
+   {
+    "t": "dodge",
+    "who": "ปองคุณ",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 227
+   },
+   {
+    "t": "block",
+    "who": "ปองคุณ",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 18,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 12,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 233
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 228
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "power",
+    "dmg": 12,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 140
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 224
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 126
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 213
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 210
+   },
+   {
+    "t": "dodge",
+    "who": "ปองคุณ",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 18,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 223
+   },
+   {
+    "t": "dodge",
+    "who": "ปองคุณ",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 212
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 209
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "power",
+    "dmg": 14,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 112
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 205
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 94
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 18,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 14,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 209
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 206
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "power",
+    "dmg": 15,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 79
+   },
+   {
+    "t": "freeze",
+    "who": "ปองคุณ"
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "skip",
+    "who": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 64
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "ult",
+    "who": "ปองคุณ",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 29,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 177
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "power",
+    "dmg": 12,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 52
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 18,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "round",
+    "n": 13,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 193
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 36
+   },
+   {
+    "t": "round",
+    "n": 14,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 180
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 176
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "power",
+    "dmg": 16,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 20
+   },
+   {
+    "t": "freeze",
+    "who": "ปองคุณ"
+   },
+   {
+    "t": "round",
+    "n": 15,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "skip",
+    "who": "ปองคุณ"
+   },
+   {
+    "t": "block",
+    "who": "ปองคุณ",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 18,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "round",
+    "n": 16,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 183
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 179
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "power",
+    "dmg": 14,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 6
+   },
+   {
+    "t": "round",
+    "n": 17,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 176
+   },
+   {
+    "t": "dodge",
+    "who": "ปองคุณ",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 18,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 9,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 163
+   },
+   {
+    "t": "dodge",
+    "who": "ปองคุณ",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 18,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "round",
+    "n": 19,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 170
+   },
+   {
+    "t": "block",
+    "who": "ปองคุณ",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "round",
+    "n": 20,
+    "first": "ปองคุณ"
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 10,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 160
+   },
+   {
+    "t": "hit",
+    "who": "ปองคุณ",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 157
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "ปองคุณ",
+    "kind": "power",
+    "dmg": 12,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "ปองคุณ"
+   }
+  ]
+ }
+}
