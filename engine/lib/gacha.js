@@ -141,17 +141,17 @@ export function rollFighters(names, rand) {
 // EP2 was rolled with a base of 170 (see roll.mjs, which re-checks it with that number).
 export const BASE_HP = 200;
 export const raceHp = (race, baseHp = BASE_HP) => Math.round(race.hp * (baseHp / 100));
-// Viewer bonus (from EP3): a viewer challenger starts with more HP so they win about 60% against Ohm/Red.
-// The wheels and the fight rules stay the same for both sides. It is an open rule: tell the audience in the clip and caption.
-export const VIEWER_HP_BONUS = 1.16;
+// Viewer bonus (from EP3): a viewer challenger hits a little harder so they win about 60% against Ohm/Red.
+// It multiplies the final damage of every hit (not poison). Wheels, HP and all other rules are the same for both sides. It is an open rule: tell the audience in the clip and caption.
+export const VIEWER_DMG_BONUS = 1.14;
 export const HOST_NAMES = ['โอม', 'เรด'];
 // the viewer = the one name that is not a host; null when there is none or when both are viewers (then it is 50/50)
 export const findViewer = (names) => { const v = names.filter((n) => !HOST_NAMES.includes(n)); return v.length === 1 ? v[0] : null; };
-export function buildFighter({ name, picks }, baseHp = BASE_HP, hpBonus = 1) {
+export function buildFighter({ name, picks }, baseHp = BASE_HP) {
   const [race, power, weapon, pet, ult] = picks.map((p) => p.slot);
   return {
     name, race, power, weapon, pet, ult,
-    maxHp: Math.round(raceHp(race, baseHp) * hpBonus), hp: Math.round(raceHp(race, baseHp) * hpBonus),
+    maxHp: raceHp(race, baseHp), hp: raceHp(race, baseHp),
     atk: race.atk, def: race.def + (power.def || 0) + (weapon.def || 0),
     spd: race.spd + (power.spd || 0) + (weapon.spd || 0),
     dodge: (race.dodge || 0) + (power.dodge || 0) + (pet.dodge || 0),
@@ -171,9 +171,8 @@ function mult(att, def, el) {
 }
 
 // Fight until one falls (max 20 rounds; then the one with more HP % wins). Returns a log of events for the video.
-export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = BASE_HP, viewer = null, viewerHpBonus = VIEWER_HP_BONUS } = {}) {
-  const bonus = (p) => (viewer && p.name === viewer ? viewerHpBonus : 1);
-  const A = buildFighter(picksA, baseHp, bonus(picksA)), B = buildFighter(picksB, baseHp, bonus(picksB)), HP_SCALE = baseHp / 100;
+export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = BASE_HP, viewer = null, viewerDmgBonus = VIEWER_DMG_BONUS } = {}) {
+  const A = buildFighter(picksA, baseHp), B = buildFighter(picksB, baseHp), HP_SCALE = baseHp / 100;
   const log = [];
   const ev = (e) => log.push(e);
   const roll = (p) => rand() < p;
@@ -189,6 +188,7 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
     const m = mult(att, def, el) * (el && el !== 'time' && att.race.magic && kind === 'power' ? att.race.magic : 1);
     const crit = roll(0.08 + (att.pet.crit || 0));
     let dmg = (base + atk * 0.6) * m * vary() * (crit ? 1.5 : 1) - def.def * 0.45 * (1 - pierce);
+    if (viewer && att.name === viewer) dmg *= viewerDmgBonus;
     dmg = Math.max(2, Math.round(dmg));
     def.hp = Math.max(0, def.hp - dmg);
     ev({ t: 'hit', who: att.name, to: def.name, kind, dmg, el, mult: +m.toFixed(2), crit, hpLeft: def.hp });

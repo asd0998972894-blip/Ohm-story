@@ -1,7 +1,7 @@
 // Fairness check for Spin Battle v2: roll + fight many times with real random seeds and print the numbers.
 //   node sim_gacha.mjs [N=20000]
 import { randomBytes } from 'crypto';
-import { WHEELS_V2, rollFighters, simulateBattle, rngFromSeed, isRare, VIEWER_HP_BONUS } from './lib/gacha.js';
+import { WHEELS_V2, rollFighters, simulateBattle, rngFromSeed, isRare, VIEWER_DMG_BONUS } from './lib/gacha.js';
 const N = +(process.argv[2] || 20000);
 const tierCount = {}, slotCount = {}, wins = { A: 0, B: 0 }, rounds = [], pity = { 0: 0, 1: 0, 2: 0 };
 let decision = 0, revives = 0, upsets = 0, upsetChances = 0;
@@ -36,7 +36,7 @@ for (let i = 0; i < N; i++) {
   const [A, B] = rollFighters(names, rand);
   if (simulateBattle(A, B, rand, { viewer: 'คนดู' }).winner === 'คนดู') viewerWins++;
 }
-console.log(`คนดู (เลือด ×${VIEWER_HP_BONUS}) ชนะ ${pct(viewerWins)}  (ควรใกล้ 60%)`);
+console.log(`คนดู (ตีแรง ×${VIEWER_DMG_BONUS}) ชนะ ${pct(viewerWins)}  (ควรใกล้ 60%)`);
 console.log(`ได้ของแรร์เองโดยไม่ต้องการันตี: ทั้งคู่ ${pct(pity[0])}, การันตี 1 คน ${pct(pity[1])}, การันตีทั้งคู่ ${pct(pity[2])}`);
 rounds.sort((a, b) => a - b);
 console.log(`ความยาวการต่อสู้: เฉลี่ย ${(rounds.reduce((a, b) => a + b, 0) / N).toFixed(1)} รอบ, ครึ่งหนึ่งอยู่ระหว่าง ${rounds[Math.floor(N * 0.25)]}-${rounds[Math.floor(N * 0.75)]} รอบ, ตัดสินด้วยคะแนน ${pct(decision)}`);

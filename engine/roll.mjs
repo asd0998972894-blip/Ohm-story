@@ -4,7 +4,7 @@
 import { randomBytes } from 'crypto';
 import fs from 'fs';
 import path from 'path';
-import { rollFighters, simulateBattle, rngFromSeed, isRare, TIERS, BASE_HP, VIEWER_HP_BONUS, findViewer } from './lib/gacha.js';
+import { rollFighters, simulateBattle, rngFromSeed, isRare, TIERS, BASE_HP, VIEWER_DMG_BONUS, findViewer } from './lib/gacha.js';
 const args = process.argv.slice(2);
 const dir = args[0]; if (!dir) { console.error('usage: node roll.mjs <episode_dir> [--names a,b] [--trial] [--seed hex]'); process.exit(2); }
 const opt = (k) => { const i = args.indexOf(k); return i > 0 ? args[i + 1] : null; };
@@ -16,14 +16,14 @@ if (!trial && !opt('--seed') && fs.existsSync(out)) { console.error(`${out} exis
 // re-checking an old roll uses the base HP it was rolled with (rolls saved before this field existed used 170)
 const old = opt('--seed') && fs.existsSync(out) ? JSON.parse(fs.readFileSync(out)) : null;
 const baseHp = old && old.seed === seed ? old.baseHp ?? 170 : BASE_HP;
-// a viewer challenger gets the open HP bonus; rolls saved before the bonus existed had none
+// a viewer challenger gets the open damage bonus; rolls saved before the bonus existed had none
 const viewer = findViewer(names);
-const viewerHpBonus = !viewer ? 1 : old && old.seed === seed ? old.viewerHpBonus ?? 1 : VIEWER_HP_BONUS;
+const viewerDmgBonus = !viewer ? 1 : old && old.seed === seed ? old.viewerDmgBonus ?? 1 : VIEWER_DMG_BONUS;
 const rand = rngFromSeed(seed);
 const fighters = rollFighters(names, rand);
-const battle = simulateBattle(fighters[0], fighters[1], rand, { baseHp, viewer, viewerHpBonus });
+const battle = simulateBattle(fighters[0], fighters[1], rand, { baseHp, viewer, viewerDmgBonus });
 const result = {
-  seed, trial, rolledAt: new Date().toISOString(), names, baseHp, viewer, viewerHpBonus,
+  seed, trial, rolledAt: new Date().toISOString(), names, baseHp, viewer, viewerDmgBonus,
   fighters: fighters.map((f) => ({ name: f.name, pity: f.pity, picks: f.picks.map((p) => ({ wheel: p.wheel, title: p.title, label: p.slot.label, icon: p.slot.icon, tier: p.slot.tier, weight: p.slot.weight, index: p.index, pity: p.pity })) })),
   battle,
 };
@@ -34,7 +34,8 @@ const L = [];
 L.push(`${trial ? 'ทดลองสุ่ม (ไม่ใช่ผลจริงของตอน)' : 'ผลสุ่มจริง'}  seed ${seed}`);
 for (const f of result.fighters) {
   L.push(`\n${f.name}:` + (f.pity ? '  (วงสุดท้ายได้การันตีของแรร์)' : ''));
-  L.push(`  เลือดเต็ม ${battle.maxHp[f.name]} (ฐาน ${baseHp} ปรับตามเผ่า${f.name === viewer && viewerHpBonus !== 1 ? ` + โบนัสคนดู ${Math.round((viewerHpBonus - 1) * 100)}%` : ''})`);
+  L.push(`  เลือดเต็ม ${battle.maxHp[f.name]} (ฐาน ${baseHp} ปรับตามเผ่า)`);
+  if (f.name === viewer && viewerDmgBonus !== 1) L.push(`  โบนัสคนดู: ตีแรงขึ้น ${Math.round((viewerDmgBonus - 1) * 100)}%`);
   for (const p of f.picks) L.push(`  ${p.title.padEnd(9)} ${p.icon} ${p.label}  [${TIERS[p.tier].name} ${p.weight}%]${p.pity ? ' ← การันตี' : ''}`);
 }
 const nm = (e) => e.who;
