@@ -70,6 +70,8 @@ const AURA = {
   fire:  { colors: [0xfff2b0, 0xffa020, 0xff3a10], light: 0xff7a2a },
   water: { colors: [0xe8fbff, 0x4ac8ff, 0x1a5aff], light: 0x3aa8ff },
   poison: { colors: [0xe6ff9a, 0x7de02a, 0x9a3cff], light: 0x7de02a },   // swirls like water
+  wind: { colors: [0xffffff, 0x9affe0, 0x4adcb0], light: 0x6affd0 },
+  lightning: { colors: [0xffffff, 0xffe14a, 0x6ab8ff], light: 0xffe14a },
 };
 export function createAura(scene, fighter, { count = 260, seed = 3 } = {}) {
   const P = createParticles(scene, count);
