@@ -1,0 +1,887 @@
+{
+ "seed": "102ffab18548ef704d496044d17ad529",
+ "trial": false,
+ "rolledAt": "2026-12-25T11:13:59.422Z",
+ "names": [
+  "เปอร์",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "fighters": [
+  {
+   "name": "เปอร์",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "สไลม์",
+     "icon": "🟢",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลม",
+     "icon": "🌪️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์",
+     "icon": "🧑",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "สายฟ้า",
+     "icon": "⚡",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ธนู",
+     "icon": "🏹",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เปอร์",
+  "byDecision": false,
+  "rounds": 18,
+  "final": {
+   "เปอร์": 71,
+   "เรด": 0
+  },
+  "maxHp": {
+   "เปอร์": 230,
+   "เรด": 200
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 219
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 194
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เรด"
+   },
+   {
+    "t": "dodge",
+    "who": "เปอร์",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "block",
+    "who": "เปอร์",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 13,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 181
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 175
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 220
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 171
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "power",
+    "dmg": 15,
+    "el": "lightning",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 213
+   },
+   {
+    "t": "stun",
+    "who": "เปอร์"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 206
+   },
+   {
+    "t": "skip",
+    "who": "เปอร์"
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 205
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 166
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "power",
+    "dmg": 25,
+    "el": "lightning",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 188
+   },
+   {
+    "t": "dodge",
+    "who": "เปอร์",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 11,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 155
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 149
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 178
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 143
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "power",
+    "dmg": 17,
+    "el": "lightning",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 169
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 162
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 12,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 131
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 127
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "weapon",
+    "dmg": 20,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 150
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 122
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "power",
+    "dmg": 12,
+    "el": "lightning",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 146
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 140
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 14,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 108
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 103
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 129
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 99
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "เรด"
+   },
+   {
+    "t": "block",
+    "who": "เปอร์",
+    "from": "เรด",
+    "kind": "power"
+   },
+   {
+    "t": "block",
+    "who": "เปอร์",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 14,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 85
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 80
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 13,
+    "first": "เรด"
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 76
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 14,
+    "first": "เรด"
+   },
+   {
+    "t": "meteor_hit",
+    "who": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "ult",
+    "dmg": 44,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 109
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "power",
+    "dmg": 16,
+    "el": "lightning",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 93
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 86
+   },
+   {
+    "t": "ult",
+    "who": "เปอร์",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 35,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 41
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 15,
+    "first": "เรด"
+   },
+   {
+    "t": "block",
+    "who": "เปอร์",
+    "from": "เรด",
+    "kind": "weapon"
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 35
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 16,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "power",
+    "dmg": 13,
+    "el": "lightning",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 89
+   },
+   {
+    "t": "block",
+    "who": "เปอร์",
+    "from": "เรด",
+    "kind": "pet"
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 12,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 23
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 18
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 17,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 81
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 12
+   },
+   {
+    "t": "heal",
+    "who": "เปอร์",
+    "amount": 8,
+    "why": "สไลม์ฟื้นตัว"
+   },
+   {
+    "t": "round",
+    "n": 18,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "power",
+    "dmg": 13,
+    "el": "lightning",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 76
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "เปอร์",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 71
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 10,
+    "el": "wind",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 2
+   },
+   {
+    "t": "hit",
+    "who": "เปอร์",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}
