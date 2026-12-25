@@ -247,7 +247,8 @@ export default {
     const fly = prog(31.2, 31.5, A.ease.out) * (1 - prog(32.0, 32.4));
     let yz = kn(t, YOU_Z), yx = kn(t, YOU_X);
     const yy = hopY(HOPS_Y) + fly * 3.2;
-    you.root.position.set(ending ? -4.4 : yx, ARENA_TOP + (ending ? 0 : yy), ending ? 9.8 : yz + kY * 0.5); you.root.rotation.set(0, Math.PI, 0); you.root.visible = t < T.you + 0.12; if (t >= T.you + 0.12) you.root.position.y = -30;
+    you.root.position.set(ending ? -4.4 : yx, ARENA_TOP + (ending ? 0 : yy), ending ? 9.8 : yz + kY * 0.5); you.root.rotation.set(0, Math.PI, 0); you.root.visible = t < T.you + 0.12 && !(t >= 25.4 && t < 27.5);   // 25.4-27.5 is seen from his own eyes
+    if (t >= T.you + 0.12) you.root.position.y = -30;
     if (!ending) you.root.rotation.y = Math.PI + 0.55 * prog(T.win - 0.2, T.win + 0.3);
     let pY = A.blendPose(A.poseAt(TYc, t), A.walk(t + 0.2, { run: true, speed: 2.1 }), running(RUN_Y));
     if (t > 26.6 && t < 27.6) pY = A.addPose(pY, { head: [0, Math.sin((t - 26.6) * 9) * 0.45, 0] });                          // which one is real?
@@ -267,7 +268,7 @@ export default {
     const mouth = Math.max(win(T.breath - 0.1, 8.0), win(14.3, 14.85), win(T.breath2 - 0.1, 31.65)), dp = ending ? [3.4, 7.2, 13] : kv(t, DRAGON), sorry = win(44.4, 48.8, 0.5);
     kit.dragon.set(1, t, { pos: dp, yaw: ending ? Math.PI : sorry * -0.5, pitch: ending ? 0.1 : 0.22 * mouth + 0.12 + 0.45 * sorry, mouth });
     const pp = ending ? [-5.2, 7.6, 11.5] : kv(t, PHOENIX), diveK = [T.dodgeB, 16.4, 23.3, T.crit].reduce((m, d) => Math.max(m, win(d - 0.45, d + 0.1, 0.1)), 0);
-    S.nest.rotation.y = Math.PI; S.nest.position.set(pp[0] + 2.9, pp[1] - 6.6, pp[2] + 0.8); S.nest.updateMatrixWorld(true); S.nest.visible = !(t >= T.you);
+    S.nest.rotation.y = Math.PI; S.nest.position.set(pp[0] + 2.9, pp[1] - 6.6, pp[2] + 0.8); S.nest.updateMatrixWorld(true); S.nest.visible = !(t >= T.you) && !(t >= 25.4 && t < 27.5);
     kit.phoenix.set(t >= T.you ? 0 : 1, t); kit.phoenix.bird.rotation.x = 0.15 + diveK * 0.85; kit.phoenix.bird.scale.setScalar(1.6 + diveK * 0.7);
 
     // ================= attack streams: wind tornado beams and dragon fire =================
