@@ -337,7 +337,7 @@ export function wolfKit(fighter, { side = -1, pos = null, fur = 0x7d838f, belly 
     tail.rotation.set(0.45, Math.sin(t * 6) * 0.35, 0);
   }
   set(0, 0);
-  return { set, group: g, head, body };
+  return { set, group: g, head, body, legs, tail };
 }
 
 // dog: the wolf's little cousin (shiba colours, brown eyes, red collar, curly tail tip, tongue out)
@@ -456,4 +456,83 @@ export function createOrb(scene, color = 0xffffff) {
     },
     position: g.position,
   };
+}
+
+// ---------------------------------------------------------------- race: WEREWOLF (ears, muzzle, fur ruff, clawed fur arms, bushy tail)
+// Works over a hooded viewer: the hood and outfit stay, fur only adds on top. set(k, t, { rage }) rage 0..1 = glowing red eyes.
+export function werewolfKit(fighter, { fur = 0x6f7480, belly = 0xc4c8d2, headTop = 1.72 } = {}) {
+  const J = fighter.joints, parts = [];
+  const mF = std(fur, { rough: 0.95 }), mB = std(belly, { rough: 0.9 }), mIn = std(0xd79a9a, { rough: 0.8 }), mN = std(0x111114, { rough: 0.35 }), mW = std(0xffffff, { rough: 0.25 }), mC = std(0xf2ead8, { rough: 0.3 });
+  const add = (parent, obj, base = 1) => { parent.add(obj); parts.push({ obj, base }); return obj; };
+  const ears = [-1, 1].map((s) => {
+    const e = new THREE.Group(); e.position.set(s * 0.55, headTop, 0.1); e.rotation.z = -s * 0.16; add(J.head, e);
+    e.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.95, 4), mF), 0, 0.4, 0, 0, Math.PI / 4)); e.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.62, 4), mIn), 0, 0.34, 0.14, 0, Math.PI / 4)); return { e, s };
+  });
+  const muzzle = new THREE.Group(); muzzle.position.set(0, 0.3, 0.75); add(J.head, muzzle);
+  muzzle.add(at(rbox(0.66, 0.4, 0.5, mB, 0.12), 0, 0, 0.2)); muzzle.add(at(rbox(0.5, 0.16, 0.44, mF, 0.07), 0, 0.2, 0.18)); muzzle.add(at(rbox(0.24, 0.17, 0.14, mN, 0.05), 0, 0.2, 0.45));
+  muzzle.add(at(rbox(0.5, 0.05, 0.04, mN, 0.015), 0, -0.07, 0.45));
+  for (const s of [-1, 1]) muzzle.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.2, 5), mW), s * 0.17, -0.17, 0.42, Math.PI));
+  // cheek tufts just inside the hood rim
+  for (const s of [-1, 1]) for (let i = 0; i < 2; i++) add(J.head, at(new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.42, 4), mF), s * 0.66, 0.42 - i * 0.24, 0.82, 0.2, 0, s * (1.9 + i * 0.35)));
+  // ruff around the neck
+  const ruff = new THREE.Group(); ruff.position.set(0, 2.12, 0); add(J.torso, ruff);
+  for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2, c = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.62, 4), i % 2 ? mF : mB); c.position.set(Math.sin(a) * 1.0, -0.12, Math.cos(a) * 0.72); c.rotation.set(Math.cos(a) * 2.3, 0, -Math.sin(a) * 2.3); c.castShadow = true; ruff.add(c); }
+  // fur gauntlets + claws
+  for (const s of ['L', 'R']) {
+    const el = J['elbow' + s], g = new THREE.Group(); add(el, g);
+    for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2, c = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.5, 4), mF); c.position.set(Math.sin(a) * 0.5, -0.62, Math.cos(a) * 0.5); c.rotation.set(-Math.cos(a) * 0.5, 0, Math.sin(a) * 0.5); g.add(c); }
+    const hand = handOf(fighter, s), h = new THREE.Group(); add(hand, h); h.add(at(rbox(0.86, 0.4, 0.86, mF, 0.14), 0, -0.14, 0));
+    for (let i = 0; i < 4; i++) h.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.075, 0.36, 5), mC), -0.28 + i * 0.187, -0.56, 0.28, Math.PI));
+  }
+  // bushy tail
+  const tailRoot = new THREE.Group(); tailRoot.position.set(0, 0.1, -0.5); add(J.hips, tailRoot);
+  const segs = []; let parent = tailRoot; [0.42, 0.58, 0.62, 0.48].forEach((w, i) => { const sg = new THREE.Group(); sg.position.z = i ? -0.5 : 0; parent.add(sg); sg.add(at(rbox(w, w, 0.62, i === 3 ? mB : mF, w * 0.3), 0, 0, -0.26)); segs.push(sg); parent = sg; });
+  const eyes = [-1, 1].map((s) => { const g = glowSprite(0xff2a10, 0.75); g.position.set(s * 0.3, 0.64, 0.86); J.head.add(g); return g; });
+  function set(k, t, { rage = 0 } = {}) {
+    for (const p of parts) showScaled(p.obj, k, p.base);
+    ears.forEach(({ e, s }) => { e.rotation.z = -s * (0.16 + Math.max(0, Math.sin(t * 2.3 + s)) ** 12 * 0.35); });
+    segs.forEach((sg, i) => { sg.rotation.x = i === 0 ? 0.5 : -0.16; sg.rotation.y = Math.sin(t * (3 + rage * 5) - i * 0.6) * 0.24; });
+    for (const g of eyes) { g.visible = rage > 0.01 && k > 0.5; g.material.opacity = rage * (0.7 + 0.3 * Math.sin(t * 19)); g.scale.setScalar(0.6 + rage * 0.3); }
+  }
+  set(0, 0);
+  return { set };
+}
+
+// cat: orange tabby built on the wolf body. set(k, t, { run, howl, swipe }) swipe 0..1 = right front paw claws forward
+export function catKit(fighter, { side = 1, pos = null, fur = 0xf09a3a, belly = 0xfff3e0, stripe = 0xb8601a, eyes = 0x7dff5a, size = 0.72 } = {}) {
+  const cat = wolfKit(fighter, { side, pos, fur, belly, eyes, size }), mS = std(stripe, { rough: 0.9 }), mP = std(0xff8fa0, { rough: 0.5 }), mW = std(0xffffff, { rough: 0.4 }), mF = std(fur, { rough: 0.9 }), mC = std(0xf2ead8, { rough: 0.3 });
+  for (let i = 0; i < 3; i++) cat.body.add(at(rbox(1.1, 0.5, 0.18, mS, 0.05), 0, 0.27, 0.15 - i * 0.42));
+  for (const x of [-0.2, 0, 0.2]) cat.head.add(at(rbox(0.09, 0.08, 0.5, mS, 0.02), x, 0.38, 0.12));
+  cat.head.scale.set(1.25, 1.2, 1.0);
+  cat.head.add(at(rbox(0.2, 0.13, 0.1, mP, 0.04), 0, -0.02, 0.87));
+  for (const s of [-1, 1]) { for (let i = 0; i < 2; i++) cat.head.add(at(rbox(0.55, 0.025, 0.025, mW, 0.01), s * 0.5, -0.1 - i * 0.12, 0.72, 0, 0, s * (0.12 - i * 0.22))); cat.head.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.26, 4), mP), s * 0.27, 0.52, 0.0)); }
+  // swap the bushy wolf tail for a long raised one
+  cat.tail.clear(); const seg = []; let p = cat.tail; for (let i = 0; i < 5; i++) { const g = new THREE.Group(); g.position.z = i ? -0.42 : 0; p.add(g); g.add(at(rbox(0.2, 0.2, 0.48, i % 2 ? mS : mF, 0.08), 0, 0, -0.2)); seg.push(g); p = g; }
+  const claws = new THREE.Group(); claws.position.set(0, -1.2, 0.18); cat.legs[0].add(claws); for (const x of [-0.1, 0, 0.1]) claws.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.3, 5), mC), x, -0.05, 0.08, Math.PI / 2));
+  const base = cat.set;
+  function set(k, t, { run = 0, howl = 0, swipe = 0 } = {}) {
+    base(k, t, { run, howl }); if (swipe > 0) { cat.legs[0].rotation.x = -2.4 + swipe * 1.5; cat.legs[0].rotation.z = -0.4 + swipe * 0.7; } else cat.legs[0].rotation.z = 0;
+    claws.visible = swipe > 0;
+    seg.forEach((g, i) => { g.rotation.x = i === 0 ? 0.7 : 0.18; g.rotation.y = Math.sin(t * 3 - i * 0.7) * 0.16; });
+  }
+  set(0, 0);
+  return { ...cat, set };
+}
+
+// spear / trident: held in the fist, aimed in the fighter's own frame so it never swings through the floor.
+// Call set(k, aim) AFTER setPose: aim 0 = upright at rest, 1 = levelled straight ahead for a thrust.
+export function spearKit(fighter, side = 'R', { metal = 0xffc94a, shaft = 0x5a2f1a } = {}) {
+  const hand = handOf(fighter, side), g = new THREE.Group(); g.position.set(0, -0.3, 0); hand.add(g);
+  const mS = std(shaft, { rough: 0.7 }), mM = std(metal, { metal: 0.8, rough: 0.28, emissive: 0x3a2400, ei: 0.6 }), mR = std(0xb3202a, { rough: 0.6 });
+  g.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 5.0, 10), mS), 0, 0.7, 0)); g.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.35, 8), mM), 0, -1.95, 0, Math.PI));
+  g.add(at(rbox(1.15, 0.18, 0.2, mM, 0.06), 0, 3.2, 0)); g.add(at(rbox(0.3, 0.45, 0.3, mR, 0.08), 0, 2.85, 0));
+  for (const x of [-0.5, 0, 0.5]) { const L = x ? 0.6 : 0.95; g.add(at(rbox(0.14, L, 0.14, mM, 0.05), x, 3.2 + L / 2, 0)); g.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.45, 4), mM), x, 3.2 + L + 0.15, 0)); }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  const up = new THREE.Vector3(0, 1, 0), dir = new THREE.Vector3(), qR = new THREE.Quaternion(), qH = new THREE.Quaternion(), qD = new THREE.Quaternion();
+  return { group: g, set(k, aim = 0) {
+    showScaled(g, k, 1); if (k <= 0) return;
+    const a = aim * Math.PI / 2 + (1 - aim) * 0.12; dir.set(0, Math.cos(a), Math.sin(a));
+    fighter.root.updateMatrixWorld(true); fighter.root.getWorldQuaternion(qR); hand.getWorldQuaternion(qH); qD.setFromUnitVectors(up, dir);
+    g.quaternion.copy(qH.invert().multiply(qR).multiply(qD));
+  } };
 }
