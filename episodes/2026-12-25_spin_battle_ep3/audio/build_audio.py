@@ -286,6 +286,10 @@ def main():
     mix = ROOT / '.claude/skills/ohm-audio-mix/scripts/ohm_mix.py'
     subprocess.run([sys.executable, str(mix), '--narration', str(AUD / 'narration.wav'), '--music-cues', str(AUD / 'music_cues.csv'),
                     '--sfx', str(AUD / 'sfx.csv'), '--tp', '-3', '--out', str(AUD / 'mix.wav')], check=True)
+    # the limited mix lands at -15.1 LUFS: lift it 1.1 dB (true peak stays under -1 dBTP)
+    up = AUD / 'mix_up.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(AUD / 'mix.wav'), '-af', 'volume=1.1dB', '-c:a', 'pcm_s16le', str(up)], check=True)
+    up.replace(AUD / 'mix.wav')
 
 
 if __name__ == '__main__':
