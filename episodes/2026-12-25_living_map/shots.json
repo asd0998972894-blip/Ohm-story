@@ -1,0 +1,1291 @@
+{
+ "title": "แผนที่ที่วาดตัวเองได้",
+ "duration": 113.0,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "id": "s1_a",
+   "scene": 1,
+   "file": "engine/episodes/living_map/s1.js",
+   "start": 0,
+   "end": 2.03,
+   "duration": 2.03,
+   "framing": "มองข้ามแผนที่ในมือโอม",
+   "camera": "เลื่อนเข้าหาแผนที่",
+   "action": "รอยเท้าดำของโอมขึ้นบนแผนที่ตามก้าว แล้วรอยเท้าแดงโผล่ตามหลัง",
+   "light": "บ่าย สีทอง",
+   "narration": [
+    "a"
+   ]
+  },
+  {
+   "shot": 2,
+   "id": "s1_b",
+   "scene": 1,
+   "file": "engine/episodes/living_map/s1.js",
+   "start": 2.03,
+   "end": 3.6,
+   "duration": 1.57,
+   "framing": "ครึ่งตัว",
+   "camera": "ถอยนำหน้าโอม",
+   "action": "โอมเดินอยู่คนเดียว ก้มมองแผนที่แล้วช้าลง",
+   "light": "บ่าย สีทอง",
+   "narration": [
+    "a"
+   ]
+  },
+  {
+   "shot": 3,
+   "id": "s1_c",
+   "scene": 1,
+   "file": "engine/episodes/living_map/s1.js",
+   "start": 3.6,
+   "end": 4.95,
+   "duration": 1.35,
+   "framing": "ใกล้แผนที่",
+   "camera": "เลื่อนตามรอยเท้าแดง",
+   "action": "รอยเท้าแดงก้าวเข้ามาใกล้รอยเท้าดำทีละก้าว",
+   "light": "บ่าย สีทอง",
+   "narration": [
+    "a"
+   ]
+  },
+  {
+   "shot": 4,
+   "id": "s1_d",
+   "scene": 1,
+   "file": "engine/episodes/living_map/s1.js",
+   "start": 4.95,
+   "end": 6.24,
+   "duration": 1.29,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "พุ่งเข้าหาหน้า",
+   "action": "โอมหันขวับไปข้างหลังด้วยสีหน้าตกใจ",
+   "light": "บ่าย สีทอง",
+   "narration": [
+    "a"
+   ]
+  },
+  {
+   "shot": 5,
+   "id": "s2_a",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 6.24,
+   "end": 7.32,
+   "duration": 1.08,
+   "framing": "กว้าง มองจากในห้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมเปิดประตูเข้ามา ห้องว่างเปล่า",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b"
+   ]
+  },
+  {
+   "shot": 6,
+   "id": "s2_b",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 7.32,
+   "end": 8.27,
+   "duration": 0.95,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนตาม",
+   "action": "โอมมองเตียงที่ไม่มีใครนอน สีหน้าใจหาย",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b"
+   ]
+  },
+  {
+   "shot": 7,
+   "id": "s2_c",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 8.27,
+   "end": 9.86,
+   "duration": 1.59,
+   "framing": "เต็มผนัง",
+   "camera": "เลื่อนข้าง",
+   "action": "รูปไดโนเสาร์สีเทียนตัวใหญ่บนผนัง",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b"
+   ]
+  },
+  {
+   "shot": 8,
+   "id": "s2_d",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 9.86,
+   "end": 10.84,
+   "duration": 0.98,
+   "framing": "ใกล้",
+   "camera": "เลื่อนเข้า",
+   "action": "กล่องสีเทียน มีช่องว่างอยู่หนึ่งแท่ง",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b"
+   ]
+  },
+  {
+   "shot": 9,
+   "id": "s2_e",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 10.84,
+   "end": 11.78,
+   "duration": 0.94,
+   "framing": "มองลงที่พื้น",
+   "camera": "ลดลงหาแผนที่",
+   "action": "แผนที่เก่าคลี่อยู่บนพื้น",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b"
+   ]
+  },
+  {
+   "shot": 10,
+   "id": "s2_f",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 11.78,
+   "end": 13.1,
+   "duration": 1.32,
+   "framing": "ใกล้มากบนแผนที่",
+   "camera": "พุ่งเข้าหา",
+   "action": "น้องตัวจิ๋วในแผนที่โบกมือเรียก",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b"
+   ]
+  },
+  {
+   "shot": 11,
+   "id": "s2_g",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 13.1,
+   "end": 14.62,
+   "duration": 1.52,
+   "framing": "ใกล้บนแผนที่",
+   "camera": "เลื่อนตามพระอาทิตย์",
+   "action": "พระอาทิตย์ในแผนที่ลอยต่ำลง คำเตือนเขียนตัวเองขึ้นมา",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b"
+   ]
+  },
+  {
+   "shot": 12,
+   "id": "s2_h",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 14.62,
+   "end": 16.9,
+   "duration": 2.28,
+   "framing": "บนแผนที่",
+   "camera": "เลื่อนลง",
+   "action": "นักสำรวจตัวจิ๋วละลายเป็นหมึก",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b"
+   ]
+  },
+  {
+   "shot": 13,
+   "id": "s2_i",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 16.9,
+   "end": 17.95,
+   "duration": 1.05,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมกลืนน้ำลาย แล้วตัดสินใจ",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "b",
+    "c"
+   ]
+  },
+  {
+   "shot": 14,
+   "id": "s2_j",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 17.95,
+   "end": 18.74,
+   "duration": 0.79,
+   "framing": "ใกล้มือ",
+   "camera": "เลื่อนตามมือ",
+   "action": "ปลายนิ้วแตะแผนที่ กระดาษเป็นวงคลื่นเหมือนผิวน้ำ",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "c"
+   ]
+  },
+  {
+   "shot": 15,
+   "id": "s2_k",
+   "scene": 2,
+   "file": "engine/episodes/living_map/s2.js",
+   "start": 18.74,
+   "end": 20.12,
+   "duration": 1.38,
+   "framing": "เต็มตัว",
+   "camera": "หมุนและดูดเข้าไป",
+   "action": "โอมถูกดูดลงแผนที่ทั้งตัว",
+   "light": "เช้า แล้วมืดลงตามคำเตือน",
+   "narration": [
+    "c"
+   ]
+  },
+  {
+   "shot": 16,
+   "id": "s3_a",
+   "scene": 3,
+   "file": "engine/episodes/living_map/s3.js",
+   "start": 20.12,
+   "end": 21.3,
+   "duration": 1.18,
+   "framing": "มุมต่ำ เงยหาฟ้า",
+   "camera": "ดิ่งตามโอม",
+   "action": "โอมร่วงลงมากลางหน้ากระดาษ ลงพื้นจนหมึกกระเด็น",
+   "light": "ขาวกระดาษ แล้วสีสดท่วมเข้ามา",
+   "narration": [
+    "c"
+   ]
+  },
+  {
+   "shot": 17,
+   "id": "s3_b",
+   "scene": 3,
+   "file": "engine/episodes/living_map/s3.js",
+   "start": 21.3,
+   "end": 23.42,
+   "duration": 2.12,
+   "framing": "กว้าง",
+   "camera": "ถอยและยกขึ้น",
+   "action": "สีท่วมออกจากตัวโอม ต้นไม้ใบหญ้าผุดขึ้นเป็นของจริง",
+   "light": "ขาวกระดาษ แล้วสีสดท่วมเข้ามา",
+   "narration": [
+    "c"
+   ]
+  },
+  {
+   "shot": 18,
+   "id": "s3_c",
+   "scene": 3,
+   "file": "engine/episodes/living_map/s3.js",
+   "start": 23.42,
+   "end": 24.97,
+   "duration": 1.55,
+   "framing": "กว้างจากหลังโอม",
+   "camera": "ยกขึ้น",
+   "action": "เส้นประบนแผนที่กลายเป็นทางเดินหินไปถึงวิหาร",
+   "light": "ขาวกระดาษ แล้วสีสดท่วมเข้ามา",
+   "narration": [
+    "c"
+   ]
+  },
+  {
+   "shot": 19,
+   "id": "s4_a",
+   "scene": 4,
+   "file": "engine/episodes/living_map/s4.js",
+   "start": 24.97,
+   "end": 26.42,
+   "duration": 1.45,
+   "framing": "เต็มตัวด้านข้าง",
+   "camera": "เลื่อนตาม",
+   "action": "โอมเดินบนทางหิน ถือแผนที่มองซ้ายขวา",
+   "light": "บ่ายแก่ แสงย้อนจากหลังหมอก",
+   "narration": [
+    "d"
+   ]
+  },
+  {
+   "shot": 20,
+   "id": "s4_b",
+   "scene": 4,
+   "file": "engine/episodes/living_map/s4.js",
+   "start": 26.42,
+   "end": 28.3,
+   "duration": 1.88,
+   "framing": "ใกล้แผนที่",
+   "camera": "เลื่อนตามเส้นทาง",
+   "action": "รอยเท้าแดงโผล่ขึ้นมาทีละข้าง",
+   "light": "บ่ายแก่ แสงย้อนจากหลังหมอก",
+   "narration": [
+    "d"
+   ]
+  },
+  {
+   "shot": 21,
+   "id": "s4_c",
+   "scene": 4,
+   "file": "engine/episodes/living_map/s4.js",
+   "start": 28.3,
+   "end": 29.36,
+   "duration": 1.06,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "กิ่งไม้หัก โอมหยุดแล้วหันหลัง",
+   "light": "บ่ายแก่ แสงย้อนจากหลังหมอก",
+   "narration": [
+    "d"
+   ]
+  },
+  {
+   "shot": 22,
+   "id": "s4_d",
+   "scene": 4,
+   "file": "engine/episodes/living_map/s4.js",
+   "start": 29.36,
+   "end": 31.36,
+   "duration": 2.0,
+   "framing": "กว้าง ข้ามไหล่โอม",
+   "camera": "เงยขึ้นช้า ๆ",
+   "action": "เงาตัวใหญ่มีเขาสองข้างยืนอยู่ในหมอก",
+   "light": "บ่ายแก่ แสงย้อนจากหลังหมอก",
+   "narration": [
+    "d"
+   ]
+  },
+  {
+   "shot": 23,
+   "id": "s4_e",
+   "scene": 4,
+   "file": "engine/episodes/living_map/s4.js",
+   "start": 31.36,
+   "end": 32.72,
+   "duration": 1.36,
+   "framing": "มุมต่ำหาเงา",
+   "camera": "พุ่งเข้า กล้องสั่น",
+   "action": "เงายกแขนแล้วกรีดร้อง คลื่นเสียงพัดใบไม้",
+   "light": "บ่ายแก่ แสงย้อนจากหลังหมอก",
+   "narration": [
+    "d"
+   ]
+  },
+  {
+   "shot": 24,
+   "id": "s4_f",
+   "scene": 4,
+   "file": "engine/episodes/living_map/s4.js",
+   "start": 32.72,
+   "end": 34.12,
+   "duration": 1.4,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "ถอยออก",
+   "action": "โอมตกใจผงะ แล้วหันหลังวิ่ง",
+   "light": "บ่ายแก่ แสงย้อนจากหลังหมอก",
+   "narration": [
+    "d"
+   ]
+  },
+  {
+   "shot": 25,
+   "id": "s5_a",
+   "scene": 5,
+   "file": "engine/episodes/living_map/s5.js",
+   "start": 34.12,
+   "end": 35.0,
+   "duration": 0.88,
+   "framing": "เต็มตัวด้านหน้า",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมวิ่งสุดชีวิตออกจากป่า",
+   "light": "บ่ายแก่",
+   "narration": [
+    "e"
+   ]
+  },
+  {
+   "shot": 26,
+   "id": "s5_b",
+   "scene": 5,
+   "file": "engine/episodes/living_map/s5.js",
+   "start": 35.0,
+   "end": 36.14,
+   "duration": 1.14,
+   "framing": "กว้างด้านข้าง",
+   "camera": "เลื่อนตาม",
+   "action": "โอมวิ่งข้ามสะพานที่แกว่งไปมา",
+   "light": "บ่ายแก่",
+   "narration": [
+    "e"
+   ]
+  },
+  {
+   "shot": 27,
+   "id": "s5_c",
+   "scene": 5,
+   "file": "engine/episodes/living_map/s5.js",
+   "start": 36.14,
+   "end": 36.74,
+   "duration": 0.6,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมฟันเชือกเส้นแรก",
+   "light": "บ่ายแก่",
+   "narration": [
+    "e"
+   ]
+  },
+  {
+   "shot": 28,
+   "id": "s5_d",
+   "scene": 5,
+   "file": "engine/episodes/living_map/s5.js",
+   "start": 36.74,
+   "end": 37.42,
+   "duration": 0.68,
+   "framing": "ครึ่งตัวอีกฝั่ง",
+   "camera": "เลื่อนเข้า สั่นตอนฟัน",
+   "action": "โอมฟันเชือกเส้นที่สอง",
+   "light": "บ่ายแก่",
+   "narration": [
+    "e"
+   ]
+  },
+  {
+   "shot": 29,
+   "id": "s5_e",
+   "scene": 5,
+   "file": "engine/episodes/living_map/s5.js",
+   "start": 37.42,
+   "end": 39.02,
+   "duration": 1.6,
+   "framing": "กว้าง",
+   "camera": "ก้มตามสะพาน",
+   "action": "สะพานร่วงลงเหว",
+   "light": "บ่ายแก่",
+   "narration": [
+    "e"
+   ]
+  },
+  {
+   "shot": 30,
+   "id": "s5_f",
+   "scene": 5,
+   "file": "engine/episodes/living_map/s5.js",
+   "start": 39.02,
+   "end": 41.3,
+   "duration": 2.28,
+   "framing": "ใกล้แผนที่",
+   "camera": "เลื่อนตามรอยเท้า",
+   "action": "รอยเท้าแดงเดินมาหยุดที่ขอบเหว",
+   "light": "บ่ายแก่",
+   "narration": [
+    "e"
+   ]
+  },
+  {
+   "shot": 31,
+   "id": "s5_g",
+   "scene": 5,
+   "file": "engine/episodes/living_map/s5.js",
+   "start": 41.3,
+   "end": 42.92,
+   "duration": 1.62,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมถอนหายใจ ปาดเหงื่อ",
+   "light": "บ่ายแก่",
+   "narration": [
+    "e"
+   ]
+  },
+  {
+   "shot": 32,
+   "id": "s5_h",
+   "scene": 5,
+   "file": "engine/episodes/living_map/s5.js",
+   "start": 42.92,
+   "end": 43.95,
+   "duration": 1.03,
+   "framing": "กว้างมาก ข้ามเหว",
+   "camera": "ถอยออก",
+   "action": "โอมเดินต่อ ฝั่งโน้นมีเงาเล็ก ๆ ยืนอยู่ โอมไม่เห็น",
+   "light": "บ่ายแก่",
+   "narration": []
+  },
+  {
+   "shot": 33,
+   "id": "s6a_a",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6a.js",
+   "start": 43.95,
+   "end": 45.2,
+   "duration": 1.25,
+   "framing": "กว้าง",
+   "camera": "เลื่อนเข้า",
+   "action": "วิหารกลางป่า หมึกดำไหลออกมาจากประตู",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f"
+   ]
+  },
+  {
+   "shot": 34,
+   "id": "s6b_a",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6b.js",
+   "start": 45.2,
+   "end": 46.98,
+   "duration": 1.78,
+   "framing": "กว้างจากหลังโอม",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "น้องนั่งหันหลังอยู่ในลำแสง",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f"
+   ]
+  },
+  {
+   "shot": 35,
+   "id": "s6b_b",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6b.js",
+   "start": 46.98,
+   "end": 48.24,
+   "duration": 1.26,
+   "framing": "เต็มตัว",
+   "camera": "เลื่อนตาม แล้วช้าลงตอนกอด",
+   "action": "โอมวิ่งเข้าไปกอดน้อง",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f"
+   ]
+  },
+  {
+   "shot": 36,
+   "id": "s6b_c",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6b.js",
+   "start": 48.24,
+   "end": 49.86,
+   "duration": 1.62,
+   "framing": "ใกล้มือ",
+   "camera": "เลื่อนเข้า",
+   "action": "มือโอมเปื้อนสีดำ หมึกหยดลงพื้น",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f"
+   ]
+  },
+  {
+   "shot": 37,
+   "id": "s6b_d",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6b.js",
+   "start": 49.86,
+   "end": 51.6,
+   "duration": 1.74,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "เลื่อนเข้าช้ามาก",
+   "action": "น้องค่อย ๆ หันหน้ามา",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f"
+   ]
+  },
+  {
+   "shot": 38,
+   "id": "s6b_e",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6b.js",
+   "start": 51.6,
+   "end": 53.16,
+   "duration": 1.56,
+   "framing": "ใกล้หน้า",
+   "camera": "พุ่งเข้า",
+   "action": "ใบหน้าว่างเปล่า ไม่มีตา ไม่มีปาก",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f"
+   ]
+  },
+  {
+   "shot": 39,
+   "id": "s6b_f",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6b.js",
+   "start": 53.16,
+   "end": 54.42,
+   "duration": 1.26,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "เงยตาม",
+   "action": "ร่างละลายเป็นหมึก แล้วปีศาจตัวใหญ่ผุดขึ้น",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f"
+   ]
+  },
+  {
+   "shot": 40,
+   "id": "s6b_g",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6b.js",
+   "start": 54.42,
+   "end": 55.98,
+   "duration": 1.56,
+   "framing": "ใกล้แผนที่",
+   "camera": "เลื่อนเข้า",
+   "action": "รูปน้องที่วิหารในแผนที่ละลายหายไป",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f"
+   ]
+  },
+  {
+   "shot": 41,
+   "id": "s6b_h",
+   "scene": 6,
+   "file": "engine/episodes/living_map/s6b.js",
+   "start": 55.98,
+   "end": 57.4,
+   "duration": 1.42,
+   "framing": "มุมต่ำหาปีศาจ",
+   "camera": "พุ่งเข้า กล้องสั่น",
+   "action": "ปีศาจคำราม",
+   "light": "มืด มีลำแสงลำเดียว",
+   "narration": [
+    "f",
+    "g"
+   ]
+  },
+  {
+   "shot": 42,
+   "id": "s7a_a",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7a.js",
+   "start": 57.4,
+   "end": 58.34,
+   "duration": 0.94,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมก้มมองแผนที่ที่สั่นในมือ",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g"
+   ]
+  },
+  {
+   "shot": 43,
+   "id": "s7a_b",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7a.js",
+   "start": 58.34,
+   "end": 61.02,
+   "duration": 2.68,
+   "framing": "ใกล้แผนที่",
+   "camera": "เลื่อนตามลายมือ",
+   "action": "ตัวหนังสือแดงเขียนตัวเอง: พี่โอม หนีไป!",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g"
+   ]
+  },
+  {
+   "shot": 44,
+   "id": "s7a_c",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7a.js",
+   "start": 61.02,
+   "end": 62.95,
+   "duration": 1.93,
+   "framing": "บนแผนที่",
+   "camera": "เลื่อนย้อนรอยเท้าแดง",
+   "action": "รอยเท้าแดงทั้งเส้นทาง",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g"
+   ]
+  },
+  {
+   "shot": 45,
+   "id": "s7b_a",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7b.js",
+   "start": 62.95,
+   "end": 63.62,
+   "duration": 0.67,
+   "framing": "ใกล้มือน้อง",
+   "camera": "เลื่อนขึ้นหาหน้า",
+   "action": "น้องตัวจริงกำลังเขียนด้วยสีเทียนแดง",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g"
+   ]
+  },
+  {
+   "shot": 46,
+   "id": "s7b_b",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7b.js",
+   "start": 63.62,
+   "end": 64.5,
+   "duration": 0.88,
+   "framing": "ใกล้หน้าน้อง",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "น้องเงยหน้ามอง น้ำตาคลอ",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g"
+   ]
+  },
+  {
+   "shot": 47,
+   "id": "s7b_c",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7b.js",
+   "start": 64.5,
+   "end": 66.02,
+   "duration": 1.52,
+   "framing": "กว้าง ในหมอก",
+   "camera": "ถอยออก",
+   "action": "เงามีเขาจางลง กลายเป็นน้องผมแกละ",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g"
+   ]
+  },
+  {
+   "shot": 48,
+   "id": "s7b_d",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7b.js",
+   "start": 66.02,
+   "end": 67.62,
+   "duration": 1.6,
+   "framing": "เต็มตัวด้านหน้า",
+   "camera": "ถอยนำหน้า",
+   "action": "น้องวิ่งโบกมือเรียก \"พี่โอม! รอด้วย\"",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g"
+   ]
+  },
+  {
+   "shot": 49,
+   "id": "s7b_e",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7b.js",
+   "start": 67.62,
+   "end": 69.1,
+   "duration": 1.48,
+   "framing": "กว้าง ข้ามไหล่น้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องเห็นโอมฟันสะพานอยู่ฝั่งโน้น",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g"
+   ]
+  },
+  {
+   "shot": 50,
+   "id": "s7c_a",
+   "scene": 7,
+   "file": "engine/episodes/living_map/s7c.js",
+   "start": 69.1,
+   "end": 69.85,
+   "duration": 0.75,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมเสียใจ แล้วหันวิ่งกลับ",
+   "light": "เย็น สีส้มแดง",
+   "narration": [
+    "g",
+    "h"
+   ]
+  },
+  {
+   "shot": 51,
+   "id": "s8_a",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8.js",
+   "start": 69.85,
+   "end": 71.15,
+   "duration": 1.3,
+   "framing": "เต็มตัวด้านหน้า",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมวิ่งกลับ ปีศาจไล่ตามมาติด ๆ",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 52,
+   "id": "s8_b",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8.js",
+   "start": 71.15,
+   "end": 72.22,
+   "duration": 1.07,
+   "framing": "กว้างข้ามเหว",
+   "camera": "เลื่อนข้าง",
+   "action": "โอมเบรกที่ขอบเหว โบกมือหาน้อง",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 53,
+   "id": "s8_c",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8.js",
+   "start": 72.22,
+   "end": 72.74,
+   "duration": 0.52,
+   "framing": "ครึ่งตัว ฝั่งน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องเหวี่ยงแขนโยนสีเทียน",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 54,
+   "id": "s8_d",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8.js",
+   "start": 72.74,
+   "end": 73.9,
+   "duration": 1.16,
+   "framing": "ตามสีเทียน",
+   "camera": "บินตามข้ามเหว",
+   "action": "สีเทียนหมุนข้ามเหว โอมกระโดดคว้า",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 55,
+   "id": "s8_e",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8.js",
+   "start": 73.9,
+   "end": 74.52,
+   "duration": 0.62,
+   "framing": "ใกล้มือ",
+   "camera": "เลื่อนเข้า",
+   "action": "ในมือเหลือสีเทียนแท่งสั้นนิดเดียว",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 56,
+   "id": "s8_f",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8.js",
+   "start": 74.52,
+   "end": 76.9,
+   "duration": 2.38,
+   "framing": "ใกล้แผนที่",
+   "camera": "เลื่อนจากฝั่งหนึ่งไปอีกฝั่ง",
+   "action": "ประตูจาง ๆ สองบานขึ้นบนแผนที่ แต่วาดได้แค่บานเดียว",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 57,
+   "id": "s8_g",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8.js",
+   "start": 76.9,
+   "end": 79.5,
+   "duration": 2.6,
+   "framing": "กว้างข้ามเหว",
+   "camera": "เลื่อนข้าง",
+   "action": "ประตูจาง ๆ ขึ้นฝั่งโอม แล้วย้ายไปฝั่งน้อง",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 58,
+   "id": "s8b_a",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8b.js",
+   "start": 79.5,
+   "end": 80.32,
+   "duration": 0.82,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมมองน้อง แล้วยิ้ม",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 59,
+   "id": "s8b_b",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8b.js",
+   "start": 80.32,
+   "end": 81.5,
+   "duration": 1.18,
+   "framing": "ใกล้แผนที่",
+   "camera": "เลื่อนตามสีเทียน",
+   "action": "โอมวาดประตูลงฝั่งน้อง มีรูปหัวใจ",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h"
+   ]
+  },
+  {
+   "shot": 60,
+   "id": "s8b_c",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8b.js",
+   "start": 81.5,
+   "end": 83.62,
+   "duration": 2.12,
+   "framing": "เต็มตัว ฝั่งน้อง",
+   "camera": "ถอยและหมุน",
+   "action": "ประตูแดงผุดขึ้นจริงแล้วเปิดออก แสงอุ่นท่วม ดึงน้องเข้าไป",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "h",
+    "i"
+   ]
+  },
+  {
+   "shot": 61,
+   "id": "s8b_d",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8b.js",
+   "start": 83.62,
+   "end": 84.82,
+   "duration": 1.2,
+   "framing": "กว้างข้ามไหล่โอม",
+   "camera": "เลื่อนออก",
+   "action": "ประตูปิด แล้วจางหายไป",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "i"
+   ]
+  },
+  {
+   "shot": 62,
+   "id": "s8b_e",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8b.js",
+   "start": 84.82,
+   "end": 86.32,
+   "duration": 1.5,
+   "framing": "กว้างมาก",
+   "camera": "นิ่งแล้วค่อย ๆ ถอย",
+   "action": "พระอาทิตย์ตก โลกทั้งใบกลายเป็นสีหมึก",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "i"
+   ]
+  },
+  {
+   "shot": 63,
+   "id": "s8b_f",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8b.js",
+   "start": 86.32,
+   "end": 88.24,
+   "duration": 1.92,
+   "framing": "ครึ่งตัวถึงขา",
+   "camera": "เลื่อนขึ้น",
+   "action": "หมึกไต่ขึ้นขาโอม",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": [
+    "i"
+   ]
+  },
+  {
+   "shot": 64,
+   "id": "s8b_g",
+   "scene": 8,
+   "file": "engine/episodes/living_map/s8b.js",
+   "start": 88.24,
+   "end": 89.9,
+   "duration": 1.66,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "เลื่อนเข้าช้ามาก",
+   "action": "มือปีศาจโอบเข้ามา โอมหลับตา แล้วภาพมืดลง",
+   "light": "พระอาทิตย์ใกล้ตก สีแดงส้ม แล้วมืดเป็นสีหมึก",
+   "narration": []
+  },
+  {
+   "shot": 65,
+   "id": "s9a_a",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9a.js",
+   "start": 89.9,
+   "end": 90.74,
+   "duration": 0.84,
+   "framing": "กว้าง ฟ้ามืด",
+   "camera": "ค่อย ๆ เงยขึ้น",
+   "action": "แสงเขียวจุดหนึ่งติดขึ้นกลางฟ้ามืด",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 66,
+   "id": "s9a_b",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9a.js",
+   "start": 90.74,
+   "end": 92.5,
+   "duration": 1.76,
+   "framing": "กว้างมาก",
+   "camera": "กวาดตามเส้น",
+   "action": "สีเทียนเขียวแท่งยักษ์ลากเส้นผ่านฟ้า สีสันกลับมา",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 67,
+   "id": "s9b_a",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9b.js",
+   "start": 92.5,
+   "end": 93.52,
+   "duration": 1.02,
+   "framing": "ใกล้น้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องก้มวาดอยู่บนแผนที่ในห้องนอน",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 68,
+   "id": "s9b_b",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9b.js",
+   "start": 93.52,
+   "end": 94.34,
+   "duration": 0.82,
+   "framing": "ใกล้",
+   "camera": "เลื่อนเข้า",
+   "action": "กล่องสีเทียนเต็มกล่อง",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 69,
+   "id": "s9b_c",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9b.js",
+   "start": 94.34,
+   "end": 95.12,
+   "duration": 0.78,
+   "framing": "เต็มตัว",
+   "camera": "เลื่อนตามเส้น",
+   "action": "น้องลากเส้นจากแผนที่ขึ้นผนัง ไปถึงไดโนเสาร์ ตามันกะพริบ",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 70,
+   "id": "s9b_d",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9b.js",
+   "start": 95.12,
+   "end": 96.1,
+   "duration": 0.98,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "ถอยแล้วพุ่งตาม",
+   "action": "ไดโนเสาร์หลุดจากผนัง คำราม แล้วกระโดดลงแผนที่",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 71,
+   "id": "s9c_a",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9c.js",
+   "start": 96.1,
+   "end": 97.02,
+   "duration": 0.92,
+   "framing": "มุมต่ำ เงยหาฟ้า",
+   "camera": "ดิ่งตาม กล้องสั่นตอนงับ",
+   "action": "ไดโนเสาร์ร่วงจากฟ้ามางับปีศาจ",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 72,
+   "id": "s9c_b",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9c.js",
+   "start": 97.02,
+   "end": 97.84,
+   "duration": 0.82,
+   "framing": "ใกล้หน้าไดโนเสาร์",
+   "camera": "เลื่อนเข้า",
+   "action": "ไดโนเสาร์สะบัดหัวแล้วกลืนเอื้อก",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 73,
+   "id": "s9c_c",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9c.js",
+   "start": 97.84,
+   "end": 99.16,
+   "duration": 1.32,
+   "framing": "กว้าง",
+   "camera": "เลื่อนข้าง",
+   "action": "ประตูสายรุ้งวาดตัวเองขึ้น หมึกหลุดจากขาโอม",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 74,
+   "id": "s9c_d",
+   "scene": 9,
+   "file": "engine/episodes/living_map/s9c.js",
+   "start": 99.16,
+   "end": 100.5,
+   "duration": 1.34,
+   "framing": "เต็มตัวจากด้านหลัง",
+   "camera": "พุ่งตาม",
+   "action": "โอมวิ่งแล้วกระโดดเข้าประตูก่อนปิด",
+   "light": "มืดสีหมึก แล้วสีสดกลับมาทั้งฟ้า",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 75,
+   "id": "s10_a",
+   "scene": 10,
+   "file": "engine/episodes/living_map/s10.js",
+   "start": 100.5,
+   "end": 101.92,
+   "duration": 1.42,
+   "framing": "กว้าง",
+   "camera": "เลื่อนตามโอม",
+   "action": "โอมพุ่งออกจากแผนที่ ก้นกระแทกพื้น น้องวิ่งเข้าหา",
+   "light": "เย็น อบอุ่น",
+   "narration": [
+    "j"
+   ]
+  },
+  {
+   "shot": 76,
+   "id": "s10_b",
+   "scene": 10,
+   "file": "engine/episodes/living_map/s10.js",
+   "start": 101.92,
+   "end": 103.34,
+   "duration": 1.42,
+   "framing": "ครึ่งตัวสองคน",
+   "camera": "วนช้า ๆ",
+   "action": "น้องกระโดดกอดคอโอม",
+   "light": "เย็น อบอุ่น",
+   "narration": [
+    "k"
+   ]
+  },
+  {
+   "shot": 77,
+   "id": "s10_c",
+   "scene": 10,
+   "file": "engine/episodes/living_map/s10.js",
+   "start": 103.34,
+   "end": 106.2,
+   "duration": 2.86,
+   "framing": "ครึ่งตัวสองคน",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมยกมือสัญญา แล้วตบมือกับน้อง",
+   "light": "เย็น อบอุ่น",
+   "narration": [
+    "k"
+   ]
+  },
+  {
+   "shot": 78,
+   "id": "s10_d",
+   "scene": 10,
+   "file": "engine/episodes/living_map/s10.js",
+   "start": 106.2,
+   "end": 108.24,
+   "duration": 2.04,
+   "framing": "กว้าง",
+   "camera": "เด้งออกตอนไดโนเสาร์โผล่",
+   "action": "ไดโนเสาร์พุ่งออกจากแผนที่ แล้วเอาหัวดันโอม",
+   "light": "เย็น อบอุ่น",
+   "narration": [
+    "k"
+   ]
+  },
+  {
+   "shot": 79,
+   "id": "s10_e",
+   "scene": 10,
+   "file": "engine/episodes/living_map/s10.js",
+   "start": 108.24,
+   "end": 110.0,
+   "duration": 1.76,
+   "framing": "กว้างรอบกระดาษ",
+   "camera": "ยกขึ้นวน",
+   "action": "รูปที่น้องวาดลอยออกจากกระดาษ ไดโนเสาร์งับไอติม",
+   "light": "เย็น อบอุ่น",
+   "narration": [
+    "k"
+   ]
+  },
+  {
+   "shot": 80,
+   "id": "s10_f",
+   "scene": 10,
+   "file": "engine/episodes/living_map/s10.js",
+   "start": 110.0,
+   "end": 113.0,
+   "duration": 3.0,
+   "framing": "ครึ่งตัวทั้งกลุ่ม",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "เครื่องหมายคำถามวาดตัวเองขึ้น โอมกับน้องโบกมือให้คนดู",
+   "light": "เย็น อบอุ่น",
+   "narration": [
+    "k"
+   ]
+  }
+ ]
+}
