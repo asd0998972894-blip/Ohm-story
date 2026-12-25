@@ -1,0 +1,646 @@
+{
+ "seed": "63ed4bdc529af46fd5d085cc10f6f529",
+ "trial": false,
+ "rolledAt": "2026-12-25T15:41:32.485Z",
+ "names": [
+  "winning",
+  "เรด"
+ ],
+ "baseHp": 200,
+ "viewer": "winning",
+ "viewerDmgBonus": 1.14,
+ "fighters": [
+  {
+   "name": "winning",
+   "pity": true,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "มนุษย์หมาป่า",
+     "icon": "🐺",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "กล้วย",
+     "icon": "🍌",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เรด",
+   "pity": false,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "แวมไพร์",
+     "icon": "🧛",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "หอก",
+     "icon": "🔱",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "กบ",
+     "icon": "🐸",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เตะหมุน",
+     "icon": "🦶",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "winning",
+  "byDecision": false,
+  "rounds": 12,
+  "final": {
+   "winning": 2,
+   "เรด": 0
+  },
+  "maxHp": {
+   "winning": 230,
+   "เรด": 230
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 211
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 222
+   },
+   {
+    "t": "slip",
+    "who": "เรด"
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "winning"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 22,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 200
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 192
+   },
+   {
+    "t": "skip",
+    "who": "เรด"
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 192
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 188
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "power",
+    "dmg": 30,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 162
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 6,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 154
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 20,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 176
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 139
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 162
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "winning"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 19,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 143
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 128
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "power",
+    "dmg": 26,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 113
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 5,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 105
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 89
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "ult",
+    "who": "winning",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "ult",
+    "dmg": 35,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 103
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "winning"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 16,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 87
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 77
+   },
+   {
+    "t": "ult",
+    "who": "เรด",
+    "name": "เตะหมุน"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "ult",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 70
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 55
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 72
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "power",
+    "dmg": 26,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 29
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 5,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 21
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 26,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 53
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 38
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "เรด"
+   },
+   {
+    "t": "hit",
+    "who": "เรด",
+    "to": "winning",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 2
+   },
+   {
+    "t": "heal",
+    "who": "เรด",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 31
+   },
+   {
+    "t": "slip",
+    "who": "เรด"
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "winning"
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "power",
+    "dmg": 24,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 7
+   },
+   {
+    "t": "hit",
+    "who": "winning",
+    "to": "เรด",
+    "kind": "pet",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เรด"
+   }
+  ]
+ }
+}
