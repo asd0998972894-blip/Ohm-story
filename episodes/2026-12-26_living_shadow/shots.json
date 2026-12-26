@@ -1,0 +1,247 @@
+{
+ "title": "เงาของโอมขยับเอง",
+ "duration": 38.0,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "id": "A",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 0.0,
+   "end": 2.88,
+   "duration": 2.88,
+   "action": "โอมยืนเฉยหน้ากำแพง เงาบนกำแพงโบกมือ",
+   "camera": "ดันเข้า",
+   "light_music": "แดดเย็นสีทอง / พิซซิคาโตซน ๆ",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "id": "B",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 2.88,
+   "end": 4.35,
+   "duration": 1.47,
+   "action": "เงาวิ่งหนีไปตามกำแพง ผ่านลูกโป่งแดงที่ลอยอยู่",
+   "camera": "แพนตาม",
+   "light_music": "แดดเย็นสีทอง / พิซซิคาโตซน ๆ",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "id": "C",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 4.35,
+   "end": 6.55,
+   "duration": 2.2,
+   "action": "โอมมองมือตัวเองที่เริ่มโปร่งใส",
+   "camera": "ใกล้",
+   "light_music": "เพลงเริ่มกังวล",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "id": "D",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 6.55,
+   "end": 9.67,
+   "duration": 3.12,
+   "action": "วิ่งไล่เงากลางถนน พระอาทิตย์ดวงใหญ่อยู่ข้างหลัง",
+   "camera": "ถอยหน้าโอม",
+   "light_music": "เพลงไล่ล่า",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 5,
+   "id": "E",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 9.67,
+   "end": 12.28,
+   "duration": 2.61,
+   "action": "กระโดดตะครุบ เงาหลบ โอมไถลกับพื้น",
+   "camera": "จากด้านหน้า โอมพุ่งเข้าหากล้อง",
+   "light_music": "เพลงหยุดตอนกระแทก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "id": "F",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 12.28,
+   "end": 14.8,
+   "duration": 2.52,
+   "action": "เงาหยุดใต้ลูกโป่งแดงที่เชือกห้อยอยู่เฉย ๆ",
+   "camera": "มุมสูงแล้วเงยขึ้น",
+   "light_music": "ลึกลับ",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "id": "G",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 14.8,
+   "end": 16.81,
+   "duration": 2.01,
+   "action": "เด็กค่อย ๆ ปรากฏแบบโปร่งใส",
+   "camera": "ใกล้",
+   "light_music": "กลิสซานโดกล่องดนตรี",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "id": "H",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 16.81,
+   "end": 19.0,
+   "duration": 2.19,
+   "action": "คนเดินผ่านน้องไปโดยไม่เห็น",
+   "camera": "กลาง",
+   "light_music": "เศร้า",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "id": "I",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 19.0,
+   "end": 21.3,
+   "duration": 2.3,
+   "action": "เงาผายมือไปที่น้อง โอมเข้าใจ",
+   "camera": "กว้างข้าง",
+   "light_music": "อบอุ่น",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 10,
+   "id": "J",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 21.3,
+   "end": 23.5,
+   "duration": 2.2,
+   "action": "โอมส่งเงาให้น้อง เงาเลื่อนจากเท้าโอมไปเท้าน้อง",
+   "camera": "ย้อนแสง",
+   "light_music": "ซึ้ง",
+   "narration": [
+    "p3a"
+   ]
+  },
+  {
+   "shot": 11,
+   "id": "K",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 23.5,
+   "end": 25.75,
+   "duration": 2.25,
+   "action": "น้องชัดขึ้น โอมยิ้มแล้วสลายเป็นแสง",
+   "camera": "ดันเข้า",
+   "light_music": "เพลงบางลงจนเงียบ",
+   "narration": [
+    "p3a"
+   ]
+  },
+  {
+   "shot": 12,
+   "id": "L",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 25.75,
+   "end": 27.15,
+   "duration": 1.4,
+   "action": "น้องยืนคนเดียว ฟ้าเริ่มมืด (ไม่มีเสียงพูด)",
+   "camera": "ถอยออก",
+   "light_music": "เงียบ",
+   "narration": []
+  },
+  {
+   "shot": 13,
+   "id": "M",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 27.15,
+   "end": 28.9,
+   "duration": 1.75,
+   "action": "น้องคว้าอากาศ มีมือจาง ๆ เรืองขึ้น",
+   "camera": "ใกล้",
+   "light_music": "เปียโน",
+   "narration": [
+    "p3b"
+   ]
+  },
+  {
+   "shot": 14,
+   "id": "N",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 28.9,
+   "end": 31.04,
+   "duration": 2.14,
+   "action": "ไฟถนนติด เงาแยกเป็นสอง โอมกลับมา",
+   "camera": "กว้าง",
+   "light_music": "ระเบิดความดีใจ",
+   "narration": [
+    "p3b"
+   ]
+  },
+  {
+   "shot": 15,
+   "id": "O",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 31.04,
+   "end": 31.72,
+   "duration": 0.68,
+   "action": "โอมยิ้มแล้วชะงัก ก้มดูพื้น",
+   "camera": "ใกล้",
+   "light_music": "เพลงหยุด ตลก",
+   "narration": [
+    "p3b"
+   ]
+  },
+  {
+   "shot": 16,
+   "id": "O2",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 31.72,
+   "end": 33.41,
+   "duration": 1.69,
+   "action": "เงาโอมบนกำแพงมีผมแกละ",
+   "camera": "เงยขึ้นหาผมแกละ",
+   "light_music": "เพลงหยุด ตลก",
+   "narration": [
+    "p3b"
+   ]
+  },
+  {
+   "shot": 17,
+   "id": "P",
+   "file": "engine/episodes/living_shadow/main.js",
+   "start": 33.41,
+   "end": 38.0,
+   "duration": 4.59,
+   "action": "หน้ากำแพง เงาผมแกละโบกมือให้คนดู (วนกลับไปต่อต้นคลิปได้)",
+   "camera": "ดันเข้า",
+   "light_music": "เพลงซนกลับมา",
+   "narration": [
+    "p3b"
+   ]
+  }
+ ]
+}
