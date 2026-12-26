@@ -4,7 +4,7 @@
 [PASS] duration: 29.60 s
 [PASS] audio format: aac 48000 Hz
 [PASS] loudness: -14.9 LUFS (target -14)
-[PASS] true peak: -2.7 dBTP (max -1.0)
+[PASS] true peak: -2.6 dBTP (max -1.0)
 [PASS] silence gaps: none
 [PASS] no still/slideshow shots: none
 [PASS] black frames: none
