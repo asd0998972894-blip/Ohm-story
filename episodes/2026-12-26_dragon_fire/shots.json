@@ -1,0 +1,323 @@
+{
+ "title": "มังกรขโมยไฟ",
+ "duration": 121.6,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/dragon_fire/s1.js",
+   "start": 0,
+   "end": 1.86,
+   "duration": 1.86,
+   "framing": "กว้าง มุมต่ำ หลังโอม",
+   "camera": "เลื่อนเข้า สั่นตามเสียงคำราม",
+   "action": "โอมเดินเข้าไป มังกรกางปีกคำราม",
+   "light": "ถ้ำ แสงไฟส้ม",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/dragon_fire/s1.js",
+   "start": 1.86,
+   "end": 2.86,
+   "duration": 1.0,
+   "framing": "ครึ่งตัวมังกร",
+   "camera": "ดันเข้า",
+   "action": "มังกรหุบปีก หน้าเริ่มเบ้",
+   "light": "ถ้ำ แสงไฟส้ม",
+   "narration": []
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/dragon_fire/s1.js",
+   "start": 2.86,
+   "end": 3.92,
+   "duration": 1.06,
+   "framing": "ใกล้หน้า",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "มังกรน้ำตาไหล",
+   "light": "ถ้ำ แสงไฟส้ม",
+   "narration": []
+  },
+  {
+   "shot": 4,
+   "scene": 1,
+   "file": "engine/episodes/dragon_fire/s1.js",
+   "start": 3.92,
+   "end": 5.6,
+   "duration": 1.68,
+   "framing": "สองคนในเฟรม",
+   "camera": "เลื่อนข้าง",
+   "action": "มังกรประสานมือขอร้อง โอมงง",
+   "light": "ถ้ำ แสงไฟส้ม",
+   "narration": []
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "file": "engine/episodes/dragon_fire/s2.js",
+   "start": 5.6,
+   "end": 18.6,
+   "duration": 13.0,
+   "framing": "กว้างทั้งหมู่บ้าน → ใกล้น้องใบข้าว → สูงเห็นทุกหลังมืด → ชาวบ้านหนาว → โอมย่อตัวข้างน้อง",
+   "camera": "เลื่อนต่อเนื่อง ตัดตามประโยค",
+   "action": "มังกรบินผ่าน ไฟดับไล่ทั้งหมู่บ้าน น้องกอดเทียน น้ำแข็งลามพื้น",
+   "light": "หมู่บ้านหิมะ กลางคืน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 3,
+   "file": "engine/episodes/dragon_fire/s3.js",
+   "start": 18.6,
+   "end": 30.6,
+   "duration": 12.0,
+   "framing": "เผชิญหน้า → กว้างภูเขา → ใกล้เท้า → เงาบนฟ้า → ใกล้มือแตะหิมะ → มองไปปากถ้ำ",
+   "camera": "ตามโอมขึ้นเขา สั่นตามจังหวะพื้น",
+   "action": "โอมปีนเขา พื้นสั่น โอมแตะหิมะแล้วรู้ว่าอุ่น",
+   "light": "เขาหิมะ กลางคืน",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 4,
+   "file": "engine/episodes/dragon_fire/s4a.js",
+   "start": 30.6,
+   "end": 37.4,
+   "duration": 6.8,
+   "framing": "กว้างในถ้ำ → ใกล้มังกรหลับ → หน้าโอมย่อง → จุดคบ → วิ่งหาเรา",
+   "camera": "เลื่อนเข้า แล้วถอยหนีตอนโอมวิ่ง",
+   "action": "โอมย่องจุดคบแล้ววิ่ง",
+   "light": "ในถ้ำและหน้าถ้ำ",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 4,
+   "file": "engine/episodes/dragon_fire/s4b.js",
+   "start": 37.4,
+   "end": 42.6,
+   "duration": 5.2,
+   "framing": "ปากถ้ำ → ครึ่งตัว → กว้างมาก",
+   "camera": "ถอยและสั่น",
+   "action": "ไฟในถ้ำดับ ภูเขาถล่ม โอมวิ่งหลบหิน",
+   "light": "ในถ้ำและหน้าถ้ำ",
+   "narration": []
+  },
+  {
+   "shot": 9,
+   "scene": 5,
+   "file": "engine/episodes/dragon_fire/s4b.js",
+   "start": 42.6,
+   "end": 46.95,
+   "duration": 4.35,
+   "framing": "มุมต่ำมองหิน → มุมสูง → กว้าง",
+   "camera": "สั่นแรงตอนกระแทก",
+   "action": "หินยักษ์ตกลงมา มังกรกางปีกรับ หินแตก",
+   "light": "หน้าถ้ำและภูเขาทั้งลูก",
+   "narration": [
+    "p5a"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 5,
+   "file": "engine/episodes/dragon_fire/s4b.js",
+   "start": 46.95,
+   "end": 54.75,
+   "duration": 7.8,
+   "framing": "สองคน → ใกล้น้ำตา → เอาหูแนบพื้น → กว้างเห็นรอยแดง",
+   "camera": "เลื่อนเข้า แล้วยกสูง",
+   "action": "มังกรร้องไห้แนบหูกับพื้น โอมฟังตาม พื้นเต้นเป็นแสง",
+   "light": "หน้าถ้ำและภูเขาทั้งลูก",
+   "narration": [
+    "p5b"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 5,
+   "file": "engine/episodes/dragon_fire/s5b.js",
+   "start": 54.75,
+   "end": 59.85,
+   "duration": 5.1,
+   "framing": "จากไหล่เขาถอยออกจนเห็นทั้งลูก",
+   "camera": "ถอยยาว",
+   "action": "เห็นว่าภูเขาคือแม่มังกร หัวใจเต้นเป็นแสง",
+   "light": "หน้าถ้ำและภูเขาทั้งลูก",
+   "narration": []
+  },
+  {
+   "shot": 12,
+   "scene": 5,
+   "file": "engine/episodes/dragon_fire/s5b.js",
+   "start": 59.85,
+   "end": 68.4,
+   "duration": 8.55,
+   "framing": "ใกล้หน้าแม่ → กว้างในพายุ → ลูกบนจมูกแม่",
+   "camera": "เลื่อนช้า",
+   "action": "หัวใจแม่อ่อนลง ลูกเอาไฟมาซบแม่",
+   "light": "หน้าถ้ำและภูเขาทั้งลูก",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 6,
+   "file": "engine/episodes/dragon_fire/s6.js",
+   "start": 68.4,
+   "end": 75.95,
+   "duration": 7.55,
+   "framing": "สองคน → ใกล้คบ → มองลงไปหมู่บ้าน → ลูกมังกรอ้อนวอน",
+   "camera": "เลื่อนเข้า",
+   "action": "เหลือไฟดวงเดียว โอมมองทั้งสองฝั่ง",
+   "light": "รอยแยกบนเขา มืด",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 6,
+   "file": "engine/episodes/dragon_fire/s6.js",
+   "start": 75.95,
+   "end": 81.75,
+   "duration": 5.8,
+   "framing": "วนรอบโอม → ใกล้หน้า → มองมือ",
+   "camera": "วน แล้วดันเข้า",
+   "action": "โอมลังเล นึกถึงหิมะที่อุ่น แล้วตัดสินใจ",
+   "light": "รอยแยกบนเขา มืด",
+   "narration": [
+    "p8a"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 6,
+   "file": "engine/episodes/dragon_fire/s6.js",
+   "start": 81.75,
+   "end": 84.05,
+   "duration": 2.3,
+   "framing": "มุมต่ำ → มุมสูงลงรอยแยก",
+   "camera": "ตามคบที่ลอย",
+   "action": "โอมโยนไฟลงรอยแยก",
+   "light": "รอยแยกบนเขา มืด",
+   "narration": []
+  },
+  {
+   "shot": 16,
+   "scene": 6,
+   "file": "engine/episodes/dragon_fire/s6.js",
+   "start": 84.05,
+   "end": 93.0,
+   "duration": 8.95,
+   "framing": "ชาวบ้านวิ่งมา → ชี้หน้า → ใกล้เทียน → กว้างมืด",
+   "camera": "เลื่อนช้ามากในความเงียบ",
+   "action": "ชาวบ้านโกรธ เทียนดับ ทุกคนนิ่ง",
+   "light": "รอยแยกบนเขา มืด",
+   "narration": [
+    "p8b"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 7,
+   "file": "engine/episodes/dragon_fire/s7.js",
+   "start": 93.0,
+   "end": 97.15,
+   "duration": 4.15,
+   "framing": "ใกล้ตายักษ์ → มุมต่ำจากลานหมู่บ้าน",
+   "camera": "ดันเข้า แล้วเงยตาม",
+   "action": "แม่มังกรลืมตา ลุกขึ้นคำราม หิมะร่วง",
+   "light": "หมู่บ้าน กลางคืนเป็นรุ่งเช้า",
+   "narration": [
+    "p9a"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 7,
+   "file": "engine/episodes/dragon_fire/s7.js",
+   "start": 97.15,
+   "end": 103.1,
+   "duration": 5.95,
+   "framing": "กว้างมาก → ข้างลมหายใจ → มุมสูงหมู่บ้าน",
+   "camera": "เลื่อนลอย",
+   "action": "แม่กางปีกโอบหมู่บ้าน พ่นลมอุ่น ไฟติดไล่ทุกบ้าน",
+   "light": "หมู่บ้าน กลางคืนเป็นรุ่งเช้า",
+   "narration": [
+    "p9b"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 7,
+   "file": "engine/episodes/dragon_fire/s7.js",
+   "start": 103.1,
+   "end": 108.8,
+   "duration": 5.7,
+   "framing": "ใกล้น้องใบข้าว → ทุกคน มีแม่อยู่ข้างหลัง",
+   "camera": "ถอยออก",
+   "action": "น้องยิ้ม ลูกมังกรกระโดดดีใจ",
+   "light": "หมู่บ้าน กลางคืนเป็นรุ่งเช้า",
+   "narration": []
+  },
+  {
+   "shot": 20,
+   "scene": 8,
+   "file": "engine/episodes/dragon_fire/s8.js",
+   "start": 108.8,
+   "end": 114.5,
+   "duration": 5.7,
+   "framing": "กว้างบนเนิน → ครึ่งตัว → ใกล้มือ",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมเดินมานั่งพัก แตะพื้นแล้วอุ่น",
+   "light": "เช้าสดใส",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 8,
+   "file": "engine/episodes/dragon_fire/s8.js",
+   "start": 114.5,
+   "end": 118.45,
+   "duration": 3.95,
+   "framing": "ใกล้หน้า → มองแม่มังกรไกล ๆ → ก้มมองพื้น",
+   "camera": "เลื่อนเข้า สั่นตามตึก ตึก",
+   "action": "พื้นเต้น โอมเริ่มเอะใจ",
+   "light": "เช้าสดใส",
+   "narration": []
+  },
+  {
+   "shot": 22,
+   "scene": 8,
+   "file": "engine/episodes/dragon_fire/s8.js",
+   "start": 118.45,
+   "end": 121.6,
+   "duration": 3.15,
+   "framing": "ถอยออกจนเห็นเนินทั้งลูก",
+   "camera": "ถอยเร็วแล้วค่อยเข้า",
+   "action": "เนินคือหัวมังกรอีกตัว ลืมตา โอมตกใจ",
+   "light": "เช้าสดใส",
+   "narration": []
+  }
+ ]
+}
