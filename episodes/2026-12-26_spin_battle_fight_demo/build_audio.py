@@ -28,5 +28,5 @@ for t, s, k in C['H']:
     elif k == 'block': P(S.thud(), t, -9)
     else: P(S.impact(0.5, 0.5 + 0.4 * s), t, -9 + 4 * s); P(S.thud(), t, -8); P(S.snare(0.1), t, -16)
 end = int(0.3 * S.SR); mus[-end:] *= np.linspace(1, 0, end); mix = np.tanh((S.norm(mus, 0.8) * 0.4 + S.norm(out, 0.9) * 0.9) * 3.0)          # dense, loud, no overs
-S.write(R / 'raw.wav', S.norm(mix, 0.72))
+S.write(R / 'raw.wav', S.norm(S.lowpass(mix, 14000), 0.68))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R / 'raw.wav', '-af', 'aresample=48000', '-ar', '48000', R / 'mix.wav'], check=True)
