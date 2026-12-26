@@ -47,8 +47,11 @@ const lin = (x) => x, clamp = (x) => Math.max(0, Math.min(1, x)), mix = (a, b, k
 // ---- where each fighter stands: home, dash in for a melee hit, hop back
 function stand(who, t) {
   const s = who === 'red' ? -1 : 1; let z = s * HOME, y = 0, run = 0;
+  const other = melee(who === 'red' ? 'you' : 'red');
   for (const m of melee(who)) {
-    const early = m.t < 2 ? 1.5 : 0.42, a = m.t - 0.08 - early, b = m.t - 0.08, c = m.t + 0.25, d = m.t + 0.62, tgt = -s * (HOME - REACH);
+    // two melee attacks back to back: the first one hops home faster and the answer starts later, so the bodies never pass through each other
+    const answered = other.some((o) => o.t > m.t && o.t - m.t < 0.75), answers = other.some((o) => o.t < m.t && m.t - o.t < 0.75);
+    const early = m.t < 2 ? 1.5 : answers ? 0.26 : 0.42, a = m.t - 0.08 - early, b = m.t - 0.08, c = m.t + (answered ? 0.08 : 0.25), d = m.t + (answered ? 0.36 : 0.62), tgt = -s * (HOME - REACH);
     if (t > a && t < b) { const k = (t - a) / early; z = mix(s * HOME, tgt, early > 1 ? io(k) : k); run = Math.min(1, k * 8, (1 - k) * 8 + 0.2); } else if (t >= b && t <= c) z = tgt;
     else if (t > c && t < d) { const k = (t - c) / (d - c); z = mix(tgt, s * HOME, io(k)); y = Math.sin(Math.PI * k) * 1.5; }
   }
