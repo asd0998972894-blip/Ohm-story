@@ -51,7 +51,7 @@ export default {
     S.glow.intensity = c * 1.2; S.conf.update(t);
     lib.cameraAt(camera, [[9.1, { pos: [-2.5, 21, 31], look: [0, 3, -0.5], fov: 44 }], [10.7, { pos: [1.2, 19, 29.5], look: [0, 3.4, -0.5], fov: 44 }, A.ease.linear], [11.5, { pos: [2.5, 11, 23.5], look: [0, 3.6, 0], fov: 44 }], [13.15, { pos: [-2.5, 9, 22.5], look: [0, 3.8, 0.6], fov: 44 }, A.ease.linear], [13.8, { pos: [-1.6, 5, 24], look: [0, 6, 3], fov: 40 }], [16.3, { pos: [1.6, 4.4, 21.5], look: [0, 6, 3], fov: 40 }, A.ease.linear]], t);
     shake(camera, t, B.fight + 0.3, 0.28); [12.0, 12.36, 12.66, 12.94, 13.2].forEach((x) => shake(camera, t, x, 0.14, 0.2)); shake(camera, t, B.champ + 0.1, 0.15);
-    pop(S.rule, t, 9.3, 10.2, -0.03); pop(S.ten, t, B.ten, 11.7, 0.03);
+    pop(S.rule, t, 9.3, 10.05, -0.03); pop(S.ten, t, B.ten, 11.7, 0.03);
     S.count.forEach((c2, i) => { const on = t > 11.95 && outs === i && t < B.champ - 0.05; const t0 = i ? Object.values(OUT).sort((a, b) => a - b)[i - 1] : 11.95; c2.set({ scale: on ? c2.fit * (1 + 0.25 * Math.max(0, 1 - (t - t0) / 0.12)) : 0 }); });
     pop(S.champ, t, B.champ, null, -0.02); S.subs(t, { hide: t > B.champ - 0.2 });
   },
