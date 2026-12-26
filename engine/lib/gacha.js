@@ -87,14 +87,80 @@ for (const w of WHEELS_V2) {
   if (sum !== 100) throw new Error(`wheel ${w.key} weights add to ${sum}`);
 }
 
+// ---------------------------------------------------------------- v3 wheels (from the 16-player tournament on)
+// User, 2026-12-26: nobody should feel cheated by junk. Every slot has a skill worth showing; banana, chicken, chair etc. are gone.
+// Same odds layout as v2. WHEELS_V2 stays as it was: older episodes and their seeds depend on it.
+const pick = (k, label, tier, i, extra = {}) => { const o = WHEELS_V2.find((w) => w.key === k).slots.find((x) => x.label === label); return { ...o, ...extra, tier, weight: W[tier][i] }; };
+const N = (tier, i, label, icon, stats, note) => ({ ...S(tier, i, label, icon, stats, note), isNew: true });
+export const WHEELS_V3 = [
+  { key: 'race', title: 'เผ่า', slots: [
+    N('C', 0, 'นินจา', '🥷', { hp: 106, atk: 12, def: 9, spd: 16, backstab: 0.25 }, 'หายตัวไปโผล่ข้างหลัง 25% หลบไม่ได้และแรงขึ้น 50%'),
+    pick('race', 'ก็อบลิน', 'C', 1, { hp: 108, atk: 12 }),
+    N('C', 2, 'โกเลม', '🗿', { hp: 116, atk: 9, def: 14, spd: 6, immune: ['poison'], weak: { water: 1.3 } }, 'ตัวหิน เกราะหนามาก ไม่ติดพิษ แต่ช้าและแพ้น้ำ'),
+    pick('race', 'โครงกระดูก', 'C', 3, { hp: 106 }),
+    pick('race', 'หุ่นยนต์', 'U', 0, { hp: 114, def: 15 }), pick('race', 'มนุษย์หมาป่า', 'U', 1), pick('race', 'เอลฟ์', 'U', 2, { hp: 112, atk: 13 }),
+    pick('race', 'แวมไพร์', 'R', 0), pick('race', 'ปีศาจ', 'R', 1), pick('race', 'มังกร', 'L', 0, { hp: 130, resist: { fire: 0.5, lava: 0.5 }, boost: { fire: 1.25, lava: 1.25 } }),
+  ] },
+  { key: 'power', title: 'พลัง', slots: [
+    pick('power', 'ไฟ', 'C', 0, { pow: 15 }), pick('power', 'น้ำ', 'C', 1), pick('power', 'น้ำแข็ง', 'C', 2, { pow: 15 }), pick('power', 'พิษ', 'C', 3, { pow: 12 }),
+    pick('power', 'สายฟ้า', 'U', 0),
+    N('U', 1, 'ลาวา', '🌋', { el: 'lava', pow: 14, burn: 2 }, 'พื้นระเบิด ศัตรูไหม้ต่ออีก 2 รอบ แพ้น้ำ'),
+    N('U', 2, 'แรงโน้มถ่วง', '🧲', { el: 'gravity', pow: 15, slam: 0.3 }, 'ยกศัตรูลอยแล้วทุ่ม 30% เสียเทิร์น แรงมากกับตัวที่บินได้'),
+    pick('power', 'แสง', 'R', 0), pick('power', 'ความมืด', 'R', 1, { pow: 20 }), pick('power', 'หยุดเวลา', 'L', 0, { pow: 24, timestop: 3, note: 'หยุดเวลาศัตรู 3 เทิร์น (ครั้งเดียว) แล้วพลังแรงที่สุด' }),
+  ] },
+  { key: 'weapon', title: 'อาวุธ', slots: [
+    pick('weapon', 'ดาบ', 'C', 0, { dmg: 12 }),
+    pick('weapon', 'โล่', 'C', 1, { dmg: 7, def: 2, reflect: 9, note: 'กันได้ 20% แล้วกระแทกสวนทันที' }),
+    N('C', 2, 'โซ่ตะขอ', '⛓️', { dmg: 11, hook: 0.35 }, 'เกี่ยวศัตรูเข้ามาซัดซ้ำ 35%'),
+    pick('weapon', 'ธนู', 'C', 3, { dmg: 13 }),
+    pick('weapon', 'ค้อนยักษ์', 'U', 0, { dmg: 19 }), pick('weapon', 'หอก', 'U', 1, { dmg: 16 }),
+    N('U', 2, 'เคียวยมทูต', '🌙', { dmg: 13, execute: 0.9 }, 'ยิ่งศัตรูเลือดน้อยยิ่งฟันแรง'),
+    pick('weapon', 'ดาบเพลิง', 'R', 0, { dmg: 26 }), pick('weapon', 'ปืนเลเซอร์', 'R', 1, { dmg: 26 }), pick('weapon', 'ดาบแสงจักรวาล', 'L', 0, { dmg: 28 }),
+  ] },
+  { key: 'pet', title: 'คู่หู', slots: [
+    pick('pet', 'แมว', 'C', 0), pick('pet', 'หมา', 'C', 1),
+    N('C', 2, 'แมงป่องยักษ์', '🦂', { pet: 4, every: 2, sting: 2 }, 'ต่อยแล้วติดพิษ'),
+    N('C', 3, 'ฉลามบก', '🦈', { pet: 9, every: 3, sure: true }, 'มุดดินมางับ หลบไม่ได้'),
+    pick('pet', 'หมาป่า', 'U', 0, { pet: 13 }), pick('pet', 'นกอินทรี', 'U', 1, { pet: 9 }), pick('pet', 'หมี', 'U', 2, { pet: 19 }),
+    pick('pet', 'ยูนิคอร์น', 'R', 0, { petHeal: 21 }), pick('pet', 'ฟีนิกซ์', 'R', 1), pick('pet', 'มังกรทอง', 'L', 0, { pet: 36 }),
+  ] },
+  { key: 'ult', title: 'ท่าไม้ตาย', slots: [
+    pick('ult', 'หมัดรัว', 'C', 0), pick('ult', 'เตะหมุน', 'C', 1, { dmg: 20 }), pick('ult', 'พุ่งชนเต็มแรง', 'C', 2), pick('ult', 'กระโดดทุบพื้น', 'C', 3, { dmg: 18 }),
+    pick('ult', 'แยกร่าง', 'U', 0),
+    N('U', 1, 'หลุมดำ', '🕳️', { ult: 'hit', dmg: 24, sure: true, stun: 0.4 }, 'ดูดเข้าไปแล้วบีบ หลบไม่ได้ อาจมึนต่อ'),
+    N('U', 2, 'พายุดาบ', '🌀', { ult: 'hits', n: 10, dmg: 1 }, 'ฟันรัว 10 ที'),
+    pick('ult', 'ระเบิดพลัง', 'R', 0, { dmg: 52 }), pick('ult', 'เรียกอุกกาบาต', 'R', 1, { dmg: 72 }), pick('ult', 'ร่างที่สอง', 'L', 0, { heal: 0.5, atkMul: 1.7 }),
+  ] },
+];
+for (const w of WHEELS_V3) if (w.slots.length !== 10 || w.slots.reduce((a, s) => a + s.weight, 0) !== 100) throw new Error(`v3 wheel ${w.key} is wrong`);
+export const wheelsFor = (rules) => (rules >= 3 ? WHEELS_V3 : WHEELS_V2);
+
+// Secret skills: two matching results unlock one extra move, used once (first match in the list counts).
+export const COMBOS = [
+  { name: 'ราชันมังกรเพลิง', a: ['มังกร'], b: ['ไฟ', 'ลาวา', 'ดาบเพลิง', 'มังกรทอง'] },
+  { name: 'ดาบภูเขาไฟ', a: ['ลาวา', 'ไฟ'], b: ['ดาบเพลิง', 'ดาบ'] },
+  { name: 'ยมทูตเก็บวิญญาณ', a: ['โครงกระดูก', 'แวมไพร์', 'ปีศาจ'], b: ['เคียวยมทูต'] },
+  { name: 'นักฆ่าเงา', a: ['นินจา'], b: ['ดาบ', 'โซ่ตะขอ', 'เคียวยมทูต'] },
+  { name: 'เทพสายฟ้า', a: ['สายฟ้า'], b: ['หอก', 'ธนู', 'ดาบ'] },
+  { name: 'ดาวตกทมิฬ', a: ['แรงโน้มถ่วง'], b: ['ค้อนยักษ์', 'หลุมดำ', 'เรียกอุกกาบาต'] },
+  { name: 'ทุบนรกแตก', a: ['โกเลม', 'หุ่นยนต์'], b: ['ค้อนยักษ์', 'กระโดดทุบพื้น'] },
+  { name: 'ฝูงล่าเนื้อ', a: ['มนุษย์หมาป่า'], b: ['หมา', 'หมาป่า'] },
+  { name: 'พิษมรณะ', a: ['พิษ'], b: ['แมงป่องยักษ์'] },
+  { name: 'สึนามิฉลาม', a: ['น้ำ', 'น้ำแข็ง'], b: ['ฉลามบก'] },
+];
+export const findCombo = (picks) => { const L = picks.map((p) => p.slot.label); return COMBOS.find((c) => c.a.some((x) => L.includes(x)) && c.b.some((x) => L.includes(x))) || null; };
+// v3 fight rules, the same for both sides
+export const V3 = { comboDmg: 26, counter: 0.12, clash: 0.3, lastStand: 0.15, fury: 1.25 };
+
 // Element matchups (attacker element -> defender element -> multiplier). Defender element = their power.
 export const ELEMENT = {
-  water: { fire: 1.5 },               // น้ำดับไฟ
+  water: { fire: 1.5, lava: 1.5 },    // น้ำดับไฟ ดับลาวา
   fire: { ice: 1.5 },                 // ไฟละลายน้ำแข็ง
   ice: { water: 1.5 },                // น้ำแข็งแช่แข็งน้ำ
   lightning: { water: 1.5, earth: 0.5 }, // สายฟ้าช็อตน้ำ, ดินเป็นสายดิน
   wind: { poison: 1.5 },              // ลมพัดพิษกระจาย
   earth: { lightning: 1.5 },          // ดินกันไฟฟ้าแล้วสวนกลับ
+  lava: { ice: 1.5 },                 // ลาวาละลายน้ำแข็ง
   light: { dark: 1.5 },
   dark: { light: 1.5 },
 };
@@ -119,11 +185,11 @@ export function pickWeighted(slots, r) {
 
 // Roll all 5 wheels for each fighter, alternating like the video (A wheel 1, B wheel 1, A wheel 2 ...).
 // Pity: on the LAST wheel, a fighter who has no rare yet spins a wheel limited to rare slots (same relative odds).
-export function rollFighters(names, rand) {
+export function rollFighters(names, rand, wheels = WHEELS_V2) {
   const out = names.map((name) => ({ name, picks: [], pity: false }));
-  WHEELS_V2.forEach((w, k) => {
+  wheels.forEach((w, k) => {
     for (const f of out) {
-      const last = k === WHEELS_V2.length - 1;
+      const last = k === wheels.length - 1;
       const needPity = last && !f.picks.some((p) => isRare(p.slot));
       const pool = needPity ? w.slots.filter(isRare) : w.slots;
       const r = rand();
@@ -156,7 +222,7 @@ export function buildFighter({ name, picks }, baseHp = BASE_HP) {
     spd: race.spd + (power.spd || 0) + (weapon.spd || 0),
     dodge: (race.dodge || 0) + (power.dodge || 0) + (pet.dodge || 0),
     el: power.el, flying: !!race.flying,
-    status: { skip: 0, poison: 0, scared: 0, clone: 0, slow: 0 },
+    status: { skip: 0, poison: 0, scared: 0, clone: 0, slow: 0, burn: 0 }, combo: findCombo(picks),
     used: { ult: false, heal: false, timestop: false, revive: false }, meteorIn: 0, awaken: false,
   };
 }
@@ -171,7 +237,8 @@ function mult(att, def, el) {
 }
 
 // Fight until one falls (max 20 rounds; then the one with more HP % wins). Returns a log of events for the video.
-export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = BASE_HP, viewer = null, viewerDmgBonus = VIEWER_DMG_BONUS } = {}) {
+export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = BASE_HP, viewer = null, viewerDmgBonus = VIEWER_DMG_BONUS, rules = 2 } = {}) {
+  const hard = rules >= 3;                                   // v3 extras; nothing below draws a random number in v2, so old seeds replay exactly
   const A = buildFighter(picksA, baseHp), B = buildFighter(picksB, baseHp), HP_SCALE = baseHp / 100;
   const log = [];
   const ev = (e) => log.push(e);
@@ -180,12 +247,19 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
 
   function damage(att, def, base, { el = null, ranged = false, sure = false, pierce = 0, ground = false, kind }) {
     if (ground && def.flying) { ev({ t: 'miss', who: att.name, kind, why: 'บินอยู่ ไม่โดนแผ่นดินไหว' }); return 0; }
+    if (kind === 'weapon' && att.race.backstab && roll(att.race.backstab)) { sure = true; base = (base + att.atk * 0.6) * 1.5 - att.atk * 0.6; ev({ t: 'backstab', who: att.name }); }
+    if (kind === 'weapon' && att.weapon.execute) base *= 1 + att.weapon.execute * (1 - def.hp / def.maxHp);
     const dodge = sure ? 0 : Math.min(0.6, def.dodge + (def.status.clone ? 0.5 : 0) + (def.flying && !ranged ? 0.1 : 0)); // flyers dodge melee more
     if (!sure && roll(dodge)) { ev({ t: 'dodge', who: def.name, from: att.name, kind }); return 0; }
-    if (def.weapon.block && roll(def.weapon.block)) { ev({ t: 'block', who: def.name, from: att.name, kind }); return 0; }
+    if (!(hard && sure) && def.weapon.block && roll(def.weapon.block)) {
+      ev({ t: 'block', who: def.name, from: att.name, kind });
+      if (def.weapon.reflect) { const d = Math.min(att.hp - 1, def.weapon.reflect); if (d > 0) { att.hp -= d; ev({ t: 'reflect', who: def.name, to: att.name, dmg: d, hpLeft: att.hp }); } }
+      return 0;
+    }
     let atk = att.atk * (att.awaken ? att.ult.atkMul : 1) * (att.status.scared ? 0.6 : 1);
     if (att.race.rage && att.hp / att.maxHp < 0.3) atk *= 1.5;
-    const m = mult(att, def, el) * (el && el !== 'time' && att.race.magic && kind === 'power' ? att.race.magic : 1);
+    if (hard && att.hp / att.maxHp < 0.3) atk *= V3.fury;
+    const m = mult(att, def, el) * (el === 'gravity' && def.flying ? 1.5 : 1) * (el && el !== 'time' && att.race.magic && kind === 'power' ? att.race.magic : 1);
     const crit = roll(0.08 + (att.pet.crit || 0));
     let dmg = (base + atk * 0.6) * m * vary() * (crit ? 1.5 : 1) - def.def * 0.45 * (1 - pierce);
     if (viewer && att.name === viewer) dmg *= viewerDmgBonus;
@@ -198,6 +272,7 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
 
   function checkDown(def) {
     if (def.hp > 0) return false;
+    if (hard && !def.used.last && roll(V3.lastStand)) { def.used.last = true; def.hp = 1; ev({ t: 'laststand', who: def.name }); return false; }
     if (def.pet.revive && !def.used.revive) {
       def.used.revive = true; def.hp = Math.round(def.maxHp * def.pet.revive);
       ev({ t: 'revive', who: def.name, hp: def.hp, why: 'ฟีนิกซ์ชุบชีวิต' }); return false;
@@ -212,7 +287,7 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
       att.used.ult = true; const u = att.ult; ev({ t: 'ult', who: att.name, name: u.label });
       if (u.ult === 'hit' || u.ult === 'hits') {
         for (let i = 0; i < (u.n || 1); i++) {
-          damage(att, def, u.dmg, { kind: 'ult', el: u.elFromPower ? att.el : null, ground: u.ground });
+          damage(att, def, u.dmg, { kind: 'ult', el: u.elFromPower ? att.el : null, ground: u.ground, sure: u.sure });
           if (checkDown(def)) return true;
         }
         if (u.stun && roll(u.stun)) { def.status.skip = 1; ev({ t: 'stun', who: def.name }); }
@@ -222,6 +297,10 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
       else if (u.ult === 'meteor') { att.meteorIn = 1; ev({ t: 'meteor_call', who: att.name }); }
       else if (u.ult === 'awaken') { const h = Math.round(att.maxHp * u.heal); att.hp = Math.min(att.maxHp, att.hp + h); att.awaken = true; ev({ t: 'awaken', who: att.name, heal: h }); }
       return false;
+    }
+    if (hard && att.combo && !att.used.combo && round >= 3 && (att.hp / att.maxHp <= 0.75 || round >= 5)) {
+      att.used.combo = true; ev({ t: 'combo', who: att.name, name: att.combo.name });
+      damage(att, def, V3.comboDmg, { kind: 'combo', sure: true }); return checkDown(def);
     }
     // light: heal once when below half
     if (att.power.heal && !att.used.heal && att.hp / att.maxHp < 0.5) {
@@ -236,6 +315,7 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
       const w = att.weapon;
       damage(att, def, w.dmg, { kind: 'weapon', el: w.el || null, ranged: w.ranged, sure: w.sure, pierce: w.pierce || 0 });
       if (checkDown(def)) return true;
+      if (w.hook && roll(w.hook)) { ev({ t: 'hook', who: att.name, to: def.name }); damage(att, def, 2, { kind: 'hook', sure: true }); if (checkDown(def)) return true; }
       if (w.slip && def.status.skip === 0 && roll(w.slip)) { def.status.skip = 1; ev({ t: 'slip', who: def.name }); }
     } else {
       const p = att.power;
@@ -243,6 +323,8 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
       if (checkDown(def)) return true;
       if (dmg && p.freeze && roll(p.freeze)) { def.status.skip = 1; ev({ t: 'freeze', who: def.name }); }
       if (dmg && p.stun && roll(p.stun)) { def.status.skip = 1; ev({ t: 'stun', who: def.name }); }
+      if (dmg && p.slam && roll(p.slam)) { def.status.skip = 1; ev({ t: 'slam', who: def.name }); }
+      if (dmg && p.burn && !(def.race.resist || {}).lava) { def.status.burn = p.burn; ev({ t: 'burning', who: def.name }); }
       if (dmg && p.poison && !(def.race.immune || []).includes('poison')) { def.status.poison = 3; ev({ t: 'poisoned', who: def.name }); }
       if (dmg && p.drain) { const h = Math.round(dmg * p.drain); att.hp = Math.min(att.maxHp, att.hp + h); ev({ t: 'heal', who: att.name, amount: h, why: 'ดูดพลังความมืด' }); }
     }
@@ -250,7 +332,10 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
     const pt = att.pet;
     if (round % pt.every === 0) {
       if (pt.petHeal) { const h = Math.round(pt.petHeal * HP_SCALE); att.hp = Math.min(att.maxHp, att.hp + h); ev({ t: 'heal', who: att.name, amount: h, why: pt.label }); }
-      else { damage(att, def, pt.pet, { kind: 'pet', el: pt.el || null, ranged: pt.ranged }); if (checkDown(def)) return true; }
+      else {
+        const d = damage(att, def, pt.pet, { kind: 'pet', el: pt.el || null, ranged: pt.ranged, sure: pt.sure }); if (checkDown(def)) return true;
+        if (d && pt.sting && !(def.race.immune || []).includes('poison')) { def.status.poison = Math.max(def.status.poison, pt.sting); ev({ t: 'poisoned', who: def.name }); }
+      }
       if (pt.slow) { def.status.slow = 2; }
     }
     return false;
@@ -261,8 +346,19 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
       const d = (f.power.el === 'wind') ? 0 : Math.round(5 * HP_SCALE); f.status.poison--;
       if (d) { f.hp = Math.max(0, f.hp - d); ev({ t: 'poison', who: f.name, dmg: d, hpLeft: f.hp }); }
     }
+    if (f.status.burn > 0 && f.hp > 0) { const d = Math.round(4 * HP_SCALE); f.status.burn--; f.hp = Math.max(0, f.hp - d); ev({ t: 'burn', who: f.name, dmg: d, hpLeft: f.hp }); }
     if (f.race.regen && f.hp > 0) { const h = Math.round(f.race.regen * HP_SCALE); f.hp = Math.min(f.maxHp, f.hp + h); ev({ t: 'heal', who: f.name, amount: h, why: 'สไลม์ฟื้นตัว' }); }
     for (const k of ['scared', 'clone', 'slow']) if (f.status[k] > 0) f.status[k]--;
+  }
+
+  // v3: both throw their power at once; the stronger one breaks through and lands harder
+  const ready = (f) => !f.status.skip && !(!f.used.ult && f.hp / f.maxHp <= 0.4) && !(f.power.timestop && !f.used.timestop) && !f.meteorIn;
+  function clash() {
+    const force = (a, b) => (a.power.pow + a.atk * 0.6) * mult(a, b, a.power.el) * vary();
+    const a = force(A, B), b = force(B, A), [w, l] = a > b || (a === b && rand() < 0.5) ? [A, B] : [B, A];
+    ev({ t: 'clash', a: A.name, b: B.name, who: w.name, name: w.power.label });
+    damage(w, l, w.power.pow * 1.4, { kind: 'power', el: w.power.el, sure: true });
+    return checkDown(l) ? w : null;
   }
 
   let winner = null;
@@ -270,10 +366,16 @@ export function simulateBattle(picksA, picksB, rand, { maxRounds = 20, baseHp = 
     const sa = A.spd - (A.status.slow ? 2 : 0), sb = B.spd - (B.status.slow ? 2 : 0);
     const order = sa > sb || (sa === sb && rand() < 0.5) ? [A, B] : [B, A];
     ev({ t: 'round', n: round, first: order[0].name });
-    for (const att of order) {
+    if (hard && round % 2 === 0 && ready(A) && ready(B) && roll(V3.clash)) winner = clash();
+    else for (const att of order) {
       const def = att === A ? B : A;
       if (att.meteorIn > 0 && --att.meteorIn === 0) { ev({ t: 'meteor_hit', who: att.name }); damage(att, def, att.ult.dmg, { kind: 'ult', sure: true }); if (checkDown(def)) { winner = att; break; } }
+      const mark = log.length;
       if (act(att, def, round)) { winner = att; break; }
+      if (hard && !def.status.skip && log.slice(mark).some((e) => e.t === 'hit' && (e.kind === 'weapon' || e.kind === 'power')) && roll(V3.counter)) {
+        ev({ t: 'counter', who: def.name }); damage(def, att, 5, { kind: 'counter', sure: true });
+        if (checkDown(att)) { winner = def; break; }
+      }
     }
     if (!winner) for (const f of [A, B]) { endOfRound(f); if (f.hp <= 0 && checkDown(f)) { winner = f === A ? B : A; break; } }
   }
