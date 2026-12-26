@@ -33,7 +33,7 @@ const STOP_OHM = (k) => STOPS_V[k];                           // "ohm" slot of t
 const BONUS = 7.28;                                          // open rule: the viewer's damage bonus is stamped on screen
 const MERGE = 42.36;                                          // split -> one full frame again
 const FIGHT_T = 43.16;                                        // "FIGHT!"
-const DURATION = 44.21;
+const DURATION = 44.2;
 const SPLIT_IN = [3.94, 4.34];
 const PURPLE = 0xa060ff;
 
