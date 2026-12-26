@@ -60,5 +60,5 @@ for (w, t0), t1 in zip(C['sec'], ends):
         if s in (0, 3, 6, 10, 13) and not big: S.place(mus, S.pluck(ch[(i // 3) % 3] + k + 12, .25), t, .16)
 mix = np.tanh((S.norm(mus, .8) * .34 + S.norm(out, .9) * .95) * 2.6)[:int(T * S.SR)]; e = int(.4 * S.SR); mix[-e:] *= np.linspace(1, 0, e)
 S.write(R / 'raw.wav', S.norm(lp(mix, 14000), .68))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R / 'raw.wav', '-af', 'highpass=f=30,lowpass=f=13000,volume=7dB,aresample=192000,alimiter=limit=0.72:attack=2:release=60:level=false,aresample=48000', '-ar', '48000', R / 'mix.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R / 'raw.wav', '-af', 'highpass=f=30,lowpass=f=13000,volume=7dB,aresample=192000,alimiter=limit=0.64:attack=2:release=60:level=false,aresample=48000', '-ar', '48000', R / 'mix.wav'], check=True)
 print('seconds', round(T, 2), 'skills', len(C['n']), 'sfx', len(C['o']), 'hits', len(C['h']))
