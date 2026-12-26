@@ -55,7 +55,7 @@ const RED_CLIPS = [
   ...BASH.flatMap((h) => [[h - 0.42, h - 0.08, M.bashWind, 0.2, 0.05], [h - 0.02, h + 0.34, M.bash, 0.08, 0.28]]),
   ...WIND.filter((h) => h < T.ko).map((h) => [h - 0.8, h + 0.2, M.beam, 0.22, 0.3]), [T.giant - 0.2, T.giant + 0.7, M.power, 0.25, 0.1], [T.giant + 0.72, T.ko + 0.4, M.beam, 0.12, 0.4],
   ...BLOCK.map((h) => [h - 0.32, h + 0.4, M.block, 0.18, 0.3]), ...DODGE.map((h) => [h - 0.32, h + 0.3, P0.dodge, 0.15, 0.3]),
-  ...SLASH_HIT.map((h) => hurt(h)), ...POISON.filter((h) => !DODGE.includes(h)).map((h) => hurt(h, 0.4)), [8.55, 9.8, M.drain, 0.25, 0.3], [16.75, 17.9, M.sick, 0.25, 0.3],
+  ...SLASH_HIT.map((h) => hurt(h)), ...POISON.filter((h) => !DODGE.includes(h)).map((h) => hurt(h, 0.4)), [8.55, 9.8, M.drain, 0.25, 0.3], [16.9, 17.9, { ...M.sick, ...low }, 0.25, 0.3],
   [T.charge + 0.5, T.boom + 0.6, M.guardUp, 0.3, 0.4], [44.7, 45.6, M.sick, 0.25, 0.2],
 ].sort((a, b) => a[0] - b[0]);
 const YOU_CLIPS = [
@@ -217,7 +217,7 @@ export default {
     const rz = kn(t, RED_Z) - kR * 0.45, side = DODGE.reduce((s, h) => s + win(h - 0.35, h + 0.65, 0.28), 0);
     red.root.position.set(ending ? 2.6 : side * 2.5, ARENA_TOP + hopZ + side * 0.25, ending ? 9.8 : rz); red.root.rotation.set(0, ending ? Math.PI : t > T.win - 0.3 ? -0.5 * prog(T.win - 0.3, T.win + 0.2) : 0, 0);
     const CROSS = { ...A.POSES.armsCrossed, ...low };
-    let pR = t > T.win - 0.25 ? A.poseAt([[T.win - 0.25, M.guard], [T.win + 0.05, 'victory'], [T.card, 'victory'], [T.card + 0.45, M.shrug], [T.unused - 0.2, M.shrug], [T.unused + 0.2, CROSS], [80, CROSS]], t) : layer(A, t > 28.4 && t < 30.6 ? A.poseAt([[28.4, M.guard], [28.7, GUARD_LOW], [30.3, GUARD_LOW], [30.55, M.guard]], t) : A.blendPose(M.guard, GUARD_LOW, win(17.0, 18.6, 0.3)), RED_CLIPS, t);
+    let pR = t > T.win - 0.25 ? A.poseAt([[T.win - 0.25, M.guard], [T.win + 0.05, 'victory'], [T.card, 'victory'], [T.card + 0.45, M.shrug], [T.unused - 0.2, M.shrug], [T.unused + 0.2, CROSS], [80, CROSS]], t) : layer(A, t > 28.4 && t < 30.6 ? A.poseAt([[28.4, M.guard], [28.7, GUARD_LOW], [30.3, GUARD_LOW], [30.55, M.guard]], t) : A.blendPose(M.guard, GUARD_LOW, win(16.9, 18.6, 0.3)), RED_CLIPS, t);
     pR = A.blendPose(pR, A.walk(t, { run: true, speed: 2.1 }), run);
     pR = A.addPose(A.addPose(pR, A.idle(t + 1.3, 0.7)), { torso: [-0.3 * kR, 0.2 * kR, 0], head: [-0.35 * kR, 0, 0.12 * kR] });
     red.setPose(pR);
@@ -405,7 +405,7 @@ export default {
     if (t < 1.85) cam = move(0, 1.85, { pos: [-5.0, 8.6, 20.5], look: [0.5, 3, 0], fov: 50 }, { pos: [-11.8, 4.0, 5.6], look: [0, 3.4, 0], fov: 55 }, inOut);
     else if (cc) { cam = V[cc[2]](cc[0], cc[1]); if (cc[2] === 'bite') { const d = yz - HOME + 0.7; cam.pos[2] += d; cam.look[2] += d; } }
     else if (!ending) { const a = prog(T.win - 0.1, T.end, lin); cam = { pos: [-6.4 + a * 1.6, 2.0 + a * 0.8, 7.2 - a * 0.6], look: [-0.6, 4.0, -4], fov: 50 }; }
-    else cam = { pos: [-0.9, 5.4, -8.4 + prog(T.end, T.DURATION, lin) * 1.5], look: [-0.9, 4.3, 8], fov: 58 };
+    else cam = { pos: [1.9, 5.4, -8.4 + prog(T.end, T.DURATION, lin) * 1.5], look: [-0.9, 4.3, 8], fov: 58 };
     const shakeAt = (t0, amp, d = 0.5) => (t > t0 && t < t0 + d ? amp * (1 - (t - t0) / d) : 0);
     const sh = EVENTS.reduce((s, [te, , amt, kind]) => s + (amt < 0 && kind !== 'tick' && kind !== 'ult' ? shakeAt(te, 0.05 + Math.min(0.2, -amt * 0.012), 0.4) : 0), 0) + shakeAt(T.boom, 0.6, 1.0) + BLOCK.reduce((s, h) => s + shakeAt(h, 0.12, 0.3), 0) + shakeAt(T.koFall, 0.3) + win(T.rage, T.rage + 0.9, 0.2) * 0.06 + win(T.giant, T.ko, 0.5) * 0.05 + win(T.charge, T.throwB, 0.5) * 0.05;
     camera.position.set(cam.pos[0] + Math.sin(t * 61) * sh, cam.pos[1] + Math.cos(t * 53) * sh, cam.pos[2]);
