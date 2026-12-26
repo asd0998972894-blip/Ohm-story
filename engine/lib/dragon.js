@@ -46,7 +46,7 @@ const joint = (parent, x = 0, y = 0, z = 0) => { const g = new THREE.Group(); g.
 
 // ---------- head ----------
 // Looks along +z. Origin = where the neck comes in. set({ lid 0 open..1 shut, sad 0..1, jaw 0..1, look [x, y], ear 0..1 drooping, glow })
-export function dragonHead(C = BABY, { baby = true, eyeGlow = 0 } = {}) {
+export function dragonHead(C = BABY, { baby = true, eyeGlow = 0, spikes = true } = {}) {
   const g = new THREE.Group(), r = rng(7), L = [];
   L.push(part(ico(1, 2), C.skin, 0, 0.75, 0.55, 0, 0, 0, [1.62, 1.38, 1.5]));                                     // skull
   L.push(part(ico(1, 2), C.skin, 0, 0.28, 1.75, 0.08, 0, 0, [1.08, 0.72, 1.12]));                                  // snout
@@ -57,7 +57,7 @@ export function dragonHead(C = BABY, { baby = true, eyeGlow = 0 } = {}) {
     L.push(part(cone(0.32, baby ? 1.35 : 2.7, 6), C.horn, s * 0.78, 1.75, -0.1, -0.75, 0, -s * 0.32));             // horns
     L.push(part(cone(0.16, 0.5, 5), C.horn, s * 0.78, 0.02, 2.35, PI, 0, 0));                                      // fangs
   }
-  for (let i = 0; i < 4; i++) L.push(part(cone(0.24 - i * 0.02, 0.62 + (i === 1 ? 0.2 : 0), 4), C.spike, 0, 2.02 - i * i * 0.13, 0.75 - i * 0.62, -0.25 - i * 0.28, PI / 4, 0));
+  for (let i = 0; i < 4 && spikes; i++) L.push(part(cone(0.24 - i * 0.02, 0.62 + (i === 1 ? 0.2 : 0), 4), C.spike, 0, 2.02 - i * i * 0.13, 0.75 - i * 0.62, -0.25 - i * 0.28, PI / 4, 0));
   const skull = mesh(L); g.add(skull);
   const jaw = joint(g, 0, -0.1, 0.55); jaw.add(mesh([part(ico(1, 2), C.skin2, 0, -0.18, 0.95, 0, 0, 0, [0.92, 0.36, 1.2]), part(ico(1, 1), C.belly, 0, -0.34, 0.75, 0, 0, 0, [0.82, 0.32, 1.05]), part(ico(1, 1), C.mouth, 0, 0.02, 0.95, 0, 0, 0, [0.76, 0.26, 1.02])]));
   const eyes = [], ears = [], shine = [];
@@ -66,7 +66,7 @@ export function dragonHead(C = BABY, { baby = true, eyeGlow = 0 } = {}) {
     const w = new THREE.Mesh(new THREE.SphereGeometry(R, 24, 16), new THREE.MeshStandardMaterial({ color: baby ? 0xffffff : 0xffd98a, roughness: 0.18, emissive: baby ? 0xffffff : 0xffa030, emissiveIntensity: baby ? 0.12 : eyeGlow })); w.scale.z = 0.8; e.add(w);
     const ball = joint(e); const iris = new THREE.Mesh(new THREE.SphereGeometry(R * 0.68, 20, 14), new THREE.MeshStandardMaterial({ color: C.eye, roughness: 0.25, emissive: C.eye, emissiveIntensity: baby ? 0.25 : eyeGlow })); iris.position.z = R * 0.36; iris.scale.set(1, 1.08, 0.75); ball.add(iris);
     const pupil = new THREE.Mesh(new THREE.SphereGeometry(R * 0.4, 18, 12), new THREE.MeshStandardMaterial({ color: 0x140a14, roughness: 0.1 })); pupil.position.z = R * 0.66; pupil.scale.set(baby ? 1 : 0.5, 1.2, 0.6); ball.add(pupil);
-    for (const [x, y, q] of [[-0.16, 0.24, 0.15], [0.17, -0.12, 0.07]]) { const h = new THREE.Mesh(new THREE.SphereGeometry(R * q, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.95, 0.95, 1.0), toneMapped: false })); h.position.set(x * R * 2, y * R * 2, R * 0.9); e.add(h); shine.push(h); }
+    for (const [x, y, q] of [[-0.13, 0.05, 0.13], [0.15, -0.16, 0.07]]) { const h = new THREE.Mesh(new THREE.SphereGeometry(R * q, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.95, 0.95, 1.0), toneMapped: false })); h.position.set(x * R * 2, y * R * 2, R * 0.9); e.add(h); shine.push(h); }
     const lid = joint(e); { const q = new THREE.SphereGeometry(R * 1.13, 16, 8, 0, PI * 2, 0, PI / 2), m = mesh([part(q, C.skin2)]); m.material = paint(0.62, THREE.DoubleSide); m.scale.z = 0.86; lid.add(m); }
     const low = joint(e); { const q = new THREE.SphereGeometry(R * 1.09, 16, 6, 0, PI * 2, 0, PI / 2), m = mesh([part(q, C.skin2)]); m.material = paint(0.62, THREE.DoubleSide); m.scale.z = 0.86; low.add(m); low.rotation.x = PI + 0.5; }
     eyes.push({ e, w, ball, iris, lid, low, s });
