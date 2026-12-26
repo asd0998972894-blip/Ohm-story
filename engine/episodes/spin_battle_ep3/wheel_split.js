@@ -172,7 +172,7 @@ export default {
     const guest = hud.add(textCanvas('คนดูขอมาสู้!', { size: 110, color: '#ffe27a', stroke: '#2a0f00', strokeWidth: 16 }), { x: 540, y: 1560, z: 6, opacity: 0 });
     const pity = hud.add(textCanvas('การันตี! แรร์ขึ้นไป', { size: 84, color: '#ffe27a', stroke: '#2a0f00', strokeWidth: 14, bg: '#5b1fb8', border: '#ffc94a', pad: 26, radius: 30 }), { x: 540, y: 1270, z: 7, opacity: 0 });
     const bonus = hud.add(textCanvas('⚔️ โบนัสคนดู ตีแรงขึ้น 14%', { size: 68, color: '#ffffff', stroke: '#14042c', strokeWidth: 10, bg: '#6a2ad0', border: '#e0c8ff', pad: 26, radius: 30 }), { x: 540, y: 380, z: 7, opacity: 0 });
-    const rareV = hud.add(textCanvas('แรร์ 4%!', { size: 74, color: '#e6c8ff', stroke: '#14042c', strokeWidth: 10, bg: '#4a1a9a', border: '#c89aff', pad: 22, radius: 26 }), { x: 540, y: 225, z: 7, opacity: 0 });
+    const rareV = hud.add(textCanvas('แรร์ 4%!', { size: 74, color: '#e6c8ff', stroke: '#14042c', strokeWidth: 10, bg: '#4a1a9a', border: '#c89aff', pad: 22, radius: 26 }), { x: 540, y: 505, z: 7, opacity: 0 });
     const fight = hud.add(textCanvas('สู้!', { size: 230, color: '#ffd84a', stroke: '#7a0a0a', strokeWidth: 26 }), { x: 540, y: 1640, z: 7, opacity: 0 });
 
     const vTop = { camera: camR, rect: [0, 0.5, 1, 0.5] }, vBot = { camera: camO, rect: [0, 0, 1, 0.5] };
