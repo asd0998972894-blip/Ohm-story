@@ -7,7 +7,7 @@ AUD = Path(__file__).resolve().parent; ROOT = AUD.parents[2]
 sys.path.insert(0, str(ROOT / '.claude/skills/ohm-audio-mix/scripts'))
 import ohm_synth as S  # noqa: E402
 js = (ROOT / 'engine/episodes/spin_battle_announce/vo_cues.js').as_posix()
-C = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import * as m from '{js}';console.log(JSON.stringify({{VO:m.VO,B:m.B,S:m.SCENES}}))"]))
+C = json.loads(subprocess.check_output(['node', '--input-type=module', '-e', f"import * as m from '{js}';console.log(JSON.stringify({{VO:m.VO,KO:m.KO,B:m.B,S:m.SCENES}}))"]))
 B, SC = C['B'], C['S']; TOTAL = SC[-1]; N = int(TOTAL * S.SR)
 blank = lambda: np.zeros(N, dtype=np.float32)
 
@@ -56,7 +56,7 @@ def sfx():
     for d in (0.35, 0.85, 1.35): P(S.thud(), B['fix'] + d, -8); P(S.ding(), B['fix'] + d, -20)
     P(S.pop(), 9.3, -12); P(S.pop(), B['ten'], -10); tk = blank(); S.place(tk, S.ticks(B['spin'] - 0.1, B['fight'] + 0.2, B['fight'] + 0.5), 0); out[:] += tk * 10 ** (-15 / 20)
     P(S.impact(1.2, 0.9), B['fight'] + 0.3, -6)
-    for i, t in enumerate((12.0, 12.2, 12.36, 12.52, 12.66, 12.8, 12.94, 13.07, 13.2)): P(S.pop(420 + i * 60, 900 + i * 110), t, -11); (i % 3 == 0) and P(S.thud(), t, -11)
+    for i, t in enumerate(C['KO']): P(S.impact(0.7, 0.6), t, -9); P(S.pop(420 + i * 120, 900 + i * 220), t, -9); P(S.whoosh(0.22, 500, 2400), t + 0.06, -17)
     P(S.fanfare(), B['champ'], -8); P(S.shimmer(), B['champ'] + 0.1, -14)
     P(S.whoosh(0.5, 300, 2200), SC[3], -10); P(S.pop(700, 1400), B['open'], -7); P(S.whoosh(0.3, 600, 2600), B['open'] + 0.1, -16); P(S.pop(700, 1400), B['tap'], -5); P(S.ding(), B['tap'] + 0.08, -14)
     P(S.shimmer(), B['tuesday'], -17); P(S.pop(), B['tuesday'], -12)

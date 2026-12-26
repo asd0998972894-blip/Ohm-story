@@ -1,4 +1,4 @@
-// Scene 1: the hook. Ohm in front of the spinning wheel, fast push-in, "10 people a week".
+// Scene 1: the hook. Ohm in front of the spinning wheel, fast push-in, "16 people a week".
 import { createWheel } from '../../lib/wheel.js';
 import { WHEELS_V2 } from '../../lib/gacha.js';
 import { softBurst, base, big, pop, shake, ARENA_TOP } from './common.js';
@@ -12,7 +12,7 @@ export default {
     const h = S.hud;
     return { ...S, wheel, ohm, burst: softBurst(scene, { seed: 3 }),
       a: big(h, 'SPIN BATTLE', { size: 150, stroke: '#4a0c8a', strokeWidth: 24 }, { y: 1690 }), b: big(h, 'รูปแบบใหม่!', { size: 120, color: '#ffffff', stroke: '#b3202a', strokeWidth: 20 }, { y: 1520 }),
-      c: big(h, '10 คน / สัปดาห์', { size: 128, bg: '#b3202a', border: '#ffc94a', pad: 30, radius: 34, color: '#fff' }, { y: 640 }) };
+      c: big(h, '16 คน / สัปดาห์', { size: 128, bg: '#b3202a', border: '#ffc94a', pad: 30, radius: 34, color: '#fff' }, { y: 640 }) };
   },
   update(tt, { camera, actions: A, lib }, S) {
     const t = tt + S.T0; S.arena.update(t);

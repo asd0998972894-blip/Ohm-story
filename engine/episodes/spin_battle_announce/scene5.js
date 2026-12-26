@@ -13,7 +13,7 @@ export default {
     const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.15, 2.2, 8), new THREE.MeshStandardMaterial({ color: 0x5a4a78, roughness: 0.8 })); ped.position.set(2.1, ARENA_TOP + 1.1, 1.4); ped.castShadow = true; scene.add(ped);
     const cup = trophy(); cup.position.set(2.1, ARENA_TOP + 2.2, 1.4); cup.scale.setScalar(1.15); scene.add(cup);
     const h = S.hud;
-    return { ...S, wheel, ohm, cup, men: viewers(scene, 4), burst: softBurst(scene, { seed: 21, count: 160 }), only: big(h, '10 คนเท่านั้น!', { size: 150, color: '#fff', stroke: '#b3202a', strokeWidth: 24 }, { y: 1700 }), who: big(h, 'ใครจะได้เป็นแชมป์?', { size: 120 }, { y: 1700 }),
+    return { ...S, wheel, ohm, cup, men: viewers(scene, 4), burst: softBurst(scene, { seed: 21, count: 160 }), only: big(h, '16 คนเท่านั้น!', { size: 150, color: '#fff', stroke: '#b3202a', strokeWidth: 24 }, { y: 1700 }), who: big(h, 'ใครจะได้เป็นแชมป์?', { size: 120 }, { y: 1700 }),
       meet: big(h, 'เจอกันในสนามรบ!', { size: 126, stroke: '#7a0a0a', strokeWidth: 24, color: '#ffd84a' }, { y: 1700 }), info: big(h, 'หน้าช่อง > โพสต์ · วันอังคารนี้', { size: 60, color: '#fff', stroke: null, strokeWidth: 0, bg: '#5b1fb8', border: '#ffc94a', pad: 24, radius: 32 }, { y: 450 }) };
   },
   update(tt, { camera, actions: A, lib }, S) {
