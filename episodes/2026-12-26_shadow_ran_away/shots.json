@@ -1,0 +1,1047 @@
+{
+ "title": "วันที่เงาของโอมหนีไป",
+ "duration": 110.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "id": "s1a",
+   "scene": 1,
+   "file": "engine/episodes/shadow_ran_away/s1.js",
+   "start": 0.0,
+   "end": 3.08,
+   "duration": 3.08,
+   "framing": "มุมสูง เห็นโอมกับเงาทั้งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมโบกมือ น้องกำลังวาดชอล์ก แต่เงาบนพื้นยืนนิ่ง",
+   "light": "เช้าสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "id": "s1b",
+   "scene": 1,
+   "file": "engine/episodes/shadow_ran_away/s1.js",
+   "start": 3.08,
+   "end": 4.78,
+   "duration": 1.7,
+   "framing": "ใกล้ หัวของเงาบนพื้น",
+   "camera": "กดลงหาเงา",
+   "action": "เงาลืมตาขึ้น กะพริบ แล้วเหลือบมองโอม",
+   "light": "เช้าสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "id": "s1c",
+   "scene": 1,
+   "file": "engine/episodes/shadow_ran_away/s1.js",
+   "start": 4.78,
+   "end": 6.16,
+   "duration": 1.38,
+   "framing": "กว้าง ข้างตัวโอม",
+   "camera": "ส่ายตามเงาที่วิ่งไปตามถนน",
+   "action": "เงาดึงตัวหลุดจากเท้าโอมแล้ววิ่งหนี โอมสะดุ้ง",
+   "light": "เช้าสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "id": "s1d",
+   "scene": 1,
+   "file": "engine/episodes/shadow_ran_away/s1.js",
+   "start": 6.16,
+   "end": 8.0,
+   "duration": 1.84,
+   "framing": "ครึ่งตัวจากมุมสูง",
+   "camera": "ถอยและยกขึ้น",
+   "action": "โอมมองตาม แล้วก้มดูเส้นชอล์กที่ว่างเปล่า ที่ขอบถนนมีเงามีเขาขยับ (ปูไว้)",
+   "light": "เช้าสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 5,
+   "id": "s2a",
+   "scene": 2,
+   "file": "engine/episodes/shadow_ran_away/s2.js",
+   "start": 8.0,
+   "end": 9.42,
+   "duration": 1.42,
+   "framing": "สองคน ระดับสายตา",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมหันไปบอกน้อง",
+   "light": "เช้า แล้วเร่งเวลาเป็นเย็นส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "id": "s2b",
+   "scene": 2,
+   "file": "engine/episodes/shadow_ran_away/s2.js",
+   "start": 9.42,
+   "end": 11.62,
+   "duration": 2.2,
+   "framing": "ใกล้ หน้าน้อง",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "น้องเอียงคอมองเหมือนคนแปลกหน้า",
+   "light": "เช้า แล้วเร่งเวลาเป็นเย็นส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "id": "s2c",
+   "scene": 2,
+   "file": "engine/episodes/shadow_ran_away/s2.js",
+   "start": 11.62,
+   "end": 13.3,
+   "duration": 1.68,
+   "framing": "ใกล้ มือโอม",
+   "camera": "เลื่อนเข้าหามือ",
+   "action": "โอมยกมือขึ้น มือใสเหมือนแก้วจนเห็นฉากหลัง",
+   "light": "เช้า แล้วเร่งเวลาเป็นเย็นส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "id": "s2d",
+   "scene": 2,
+   "file": "engine/episodes/shadow_ran_away/s2.js",
+   "start": 13.3,
+   "end": 15.5,
+   "duration": 2.2,
+   "framing": "ทั้งตัว โอมคนเดียว",
+   "camera": "ถอยห่างออก",
+   "action": "โอมยกมือสองข้างที่ใสขึ้นเรื่อย ๆ มาดู",
+   "light": "เช้า แล้วเร่งเวลาเป็นเย็นส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "id": "s2e",
+   "scene": 2,
+   "file": "engine/episodes/shadow_ran_away/s2.js",
+   "start": 15.5,
+   "end": 17.25,
+   "duration": 1.75,
+   "framing": "กว้าง จากหลังโอม เห็นฟ้าเหนือเมือง",
+   "camera": "เลื่อนเข้า",
+   "action": "ท้องฟ้าเร่งเวลาจากกลางวันเป็นเย็น เมฆไหลเร็ว",
+   "light": "เช้า แล้วเร่งเวลาเป็นเย็นส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 10,
+   "id": "s2f",
+   "scene": 2,
+   "file": "engine/episodes/shadow_ran_away/s2.js",
+   "start": 17.25,
+   "end": 18.8,
+   "duration": 1.55,
+   "framing": "ครึ่งตัว โอมย้อนแสง",
+   "camera": "เลื่อนเข้า",
+   "action": "ตัวโอมใสแล้วจางหายไปทั้งตัว (ภาพในหัว)",
+   "light": "เช้า แล้วเร่งเวลาเป็นเย็นส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 11,
+   "id": "s2g",
+   "scene": 2,
+   "file": "engine/episodes/shadow_ran_away/s2.js",
+   "start": 18.8,
+   "end": 21.1,
+   "duration": 2.3,
+   "framing": "ข้ามไหล่น้อง เห็นหน้าโอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมมองน้องที่จำเขาไม่ได้ แล้วตัดสินใจ",
+   "light": "เช้า แล้วเร่งเวลาเป็นเย็นส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 12,
+   "id": "s3a",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 21.1,
+   "end": 22.62,
+   "duration": 1.52,
+   "framing": "กว้าง ตามหลัง",
+   "camera": "วิ่งตาม",
+   "action": "โอมวิ่งไล่แล้วพุ่งตะครุบเงา ชาวเมืองเดินกระจาย",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "id": "s3b",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 22.62,
+   "end": 23.72,
+   "duration": 1.1,
+   "framing": "ข้าง ผนังบ้าน",
+   "camera": "วิ่งขนาน",
+   "action": "เงาไต่ขึ้นไปวิ่งบนผนังบ้าน",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 14,
+   "id": "s3c",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 23.72,
+   "end": 25.38,
+   "duration": 1.66,
+   "framing": "มุมสูงด้านหน้า",
+   "camera": "ถอยขึ้น",
+   "action": "โอมกระโจนทับ แต่เงาไหลลอดมือออกไป",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 15,
+   "id": "s3d",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 25.38,
+   "end": 26.5,
+   "duration": 1.12,
+   "framing": "กว้างในตรอกตัน",
+   "camera": "เลื่อนเข้า",
+   "action": "เงาจนมุมที่กำแพง โอมเบรก",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 16,
+   "id": "s3e",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 26.5,
+   "end": 27.42,
+   "duration": 0.92,
+   "framing": "ใกล้ มือกับไฟฉาย",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมชักไฟฉายขึ้นมากดเปิด",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 17,
+   "id": "s3f",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 27.42,
+   "end": 29.15,
+   "duration": 1.73,
+   "framing": "กลาง เงาบนกำแพง",
+   "camera": "เลื่อนเข้า",
+   "action": "เงาบนกำแพงหยีตา แล้วทำตาโต",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 18,
+   "id": "s3g",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 29.15,
+   "end": 31.05,
+   "duration": 1.9,
+   "framing": "กว้าง หลังโอม",
+   "camera": "ต่ำลงและเงยขึ้น",
+   "action": "โอมเดินเข้าไปใกล้ เงาบนกำแพงยิ่งโต",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 19,
+   "id": "s3h",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 31.05,
+   "end": 32.35,
+   "duration": 1.3,
+   "framing": "ใกล้ หน้าโอมมุมต่ำ",
+   "camera": "เลื่อนเข้าและเอียง",
+   "action": "โอมเงยหน้าตาโต ถอยหลัง",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 20,
+   "id": "s3i",
+   "scene": 3,
+   "file": "engine/episodes/shadow_ran_away/s3.js",
+   "start": 32.35,
+   "end": 33.2,
+   "duration": 0.85,
+   "framing": "มุมต่ำมาก",
+   "camera": "เงยตามเงายักษ์",
+   "action": "เงายักษ์ท่วมกำแพง แล้วมีเขางอกขึ้นมา",
+   "light": "บ่ายแก่ แล้วเย็นส้มในตรอก",
+   "narration": []
+  },
+  {
+   "shot": 21,
+   "id": "s4a",
+   "scene": 4,
+   "file": "engine/episodes/shadow_ran_away/s4.js",
+   "start": 33.2,
+   "end": 34.42,
+   "duration": 1.22,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมจ้องนิ่ง",
+   "light": "เย็นมืดลง แสงม่วงขอบเงา",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 22,
+   "id": "s4b",
+   "scene": 4,
+   "file": "engine/episodes/shadow_ran_away/s4.js",
+   "start": 34.42,
+   "end": 35.86,
+   "duration": 1.44,
+   "framing": "มุมต่ำ เงยขึ้นหาเขา",
+   "camera": "ไล่ขึ้นไปบนกำแพง",
+   "action": "เห็นเขาสองข้างกับตาวาว",
+   "light": "เย็นมืดลง แสงม่วงขอบเงา",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 23,
+   "id": "s4c",
+   "scene": 4,
+   "file": "engine/episodes/shadow_ran_away/s4.js",
+   "start": 35.86,
+   "end": 37.62,
+   "duration": 1.76,
+   "framing": "กว้าง",
+   "camera": "กระแทกถอย",
+   "action": "เจ้าเขาดำลอกตัวออกจากกำแพงมายืน",
+   "light": "เย็นมืดลง แสงม่วงขอบเงา",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 24,
+   "id": "s4d",
+   "scene": 4,
+   "file": "engine/episodes/shadow_ran_away/s4.js",
+   "start": 37.62,
+   "end": 40.0,
+   "duration": 2.38,
+   "framing": "กว้างบนถนน",
+   "camera": "เลื่อนตาม",
+   "action": "เจ้าเขาดำเดินดูดเงาของชาวเมืองทีละคน",
+   "light": "เย็นมืดลง แสงม่วงขอบเงา",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 25,
+   "id": "s4e",
+   "scene": 4,
+   "file": "engine/episodes/shadow_ran_away/s4.js",
+   "start": 40.0,
+   "end": 41.4,
+   "duration": 1.4,
+   "framing": "กว้างในตรอก",
+   "camera": "เลื่อนเข้า",
+   "action": "เงาของโอมพุ่งเข้ามายืนกางแขน",
+   "light": "เย็นมืดลง แสงม่วงขอบเงา",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 26,
+   "id": "s4f",
+   "scene": 4,
+   "file": "engine/episodes/shadow_ran_away/s4.js",
+   "start": 41.4,
+   "end": 42.32,
+   "duration": 0.92,
+   "framing": "กลาง โอมกับเงา",
+   "camera": "เลื่อนข้าง",
+   "action": "เงาหันมามองโอม โอมเริ่มเข้าใจ",
+   "light": "เย็นมืดลง แสงม่วงขอบเงา",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 27,
+   "id": "s4g",
+   "scene": 4,
+   "file": "engine/episodes/shadow_ran_away/s4.js",
+   "start": 42.32,
+   "end": 45.3,
+   "duration": 2.98,
+   "framing": "ย้อนอดีต หน้าบ้านตอนเช้า",
+   "camera": "ตามเงาที่วิ่ง",
+   "action": "ภาพ hook จากอีกมุม: เจ้าเขาดำคลานมา เงาจึงวิ่งล่อมันออกไป",
+   "light": "เย็นมืดลง แสงม่วงขอบเงา",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 28,
+   "id": "s4h",
+   "scene": 4,
+   "file": "engine/episodes/shadow_ran_away/s4.js",
+   "start": 45.3,
+   "end": 46.0,
+   "duration": 0.7,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมอึ้ง",
+   "light": "เย็นมืดลง แสงม่วงขอบเงา",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 29,
+   "id": "s5a",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 46.0,
+   "end": 47.42,
+   "duration": 1.42,
+   "framing": "ครึ่งตัว",
+   "camera": "โคจรรอบโอม",
+   "action": "โอมหันมองซ้ายขวา",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 30,
+   "id": "s5b",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 47.42,
+   "end": 49.36,
+   "duration": 1.94,
+   "framing": "มุมสูง",
+   "camera": "ลอยข้าม",
+   "action": "ชาวเมืองซีดเทา ไม่มีเงาใต้เท้าสักคน",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 31,
+   "id": "s5c",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 49.36,
+   "end": 51.12,
+   "duration": 1.76,
+   "framing": "กว้าง ย้อนแสง",
+   "camera": "เลื่อนเข้าหาพระอาทิตย์",
+   "action": "โอมกับเงายืนมองพระอาทิตย์ที่กำลังจม",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 32,
+   "id": "s5d",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 51.12,
+   "end": 52.3,
+   "duration": 1.18,
+   "framing": "มุมสูงด้านหน้า",
+   "camera": "ถอยหนีเร็ว",
+   "action": "โอมกับเงาวิ่ง เจ้าเขาดำไล่หลัง",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 33,
+   "id": "s5e",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 52.3,
+   "end": 54.5,
+   "duration": 2.2,
+   "framing": "มุมนก",
+   "camera": "ลอยขึ้นสูง",
+   "action": "เห็นลานวงกลมกับเสาไฟครบวง",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 34,
+   "id": "s5f",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 54.5,
+   "end": 55.36,
+   "duration": 0.86,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมมองเสาไฟ แล้วชูนิ้ว",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 35,
+   "id": "s5g",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 55.36,
+   "end": 56.95,
+   "duration": 1.59,
+   "framing": "กว้าง",
+   "camera": "เลื่อนข้าง",
+   "action": "สาธิต: ไฟดวงเดียวส่อง เงาทอดยาว",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 36,
+   "id": "s5h",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 56.95,
+   "end": 59.84,
+   "duration": 2.89,
+   "framing": "กว้างมุมสูง",
+   "camera": "โคจรรอบวง",
+   "action": "เสาไฟเปิดทีละดวงจนครบ เงาทุกด้านหายหมด",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 37,
+   "id": "s5i",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 59.84,
+   "end": 61.95,
+   "duration": 2.11,
+   "framing": "กลาง โอมกับเงา",
+   "camera": "เลื่อนเข้า",
+   "action": "เงาของโอมสลายเป็นแสงข้าง ๆ โอม (ภาพในหัว)",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 38,
+   "id": "s5j",
+   "scene": 5,
+   "file": "engine/episodes/shadow_ran_away/s5.js",
+   "start": 61.95,
+   "end": 63.7,
+   "duration": 1.75,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมก้มดูมือตัวเองที่จางหายไป",
+   "light": "พระอาทิตย์เหลือเสี้ยวเดียว ฟ้าม่วงแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 39,
+   "id": "s6a",
+   "scene": 6,
+   "file": "engine/episodes/shadow_ran_away/s6.js",
+   "start": 63.7,
+   "end": 65.62,
+   "duration": 1.92,
+   "framing": "กลาง สองคนที่ตู้สวิตช์",
+   "camera": "เลื่อนช้า",
+   "action": "เงาหันมาพยักหน้าให้โอม",
+   "light": "มืดเกือบสนิท → สว่างจ้าทุกทิศ → ค่ำสีน้ำเงิน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 40,
+   "id": "s6b",
+   "scene": 6,
+   "file": "engine/episodes/shadow_ran_away/s6.js",
+   "start": 65.62,
+   "end": 67.98,
+   "duration": 2.36,
+   "framing": "มุมต่ำ",
+   "camera": "ตามการกระโดด + กล้องสั่น",
+   "action": "เงาพุ่งกระโดดกอดเจ้าเขาดำ มันดิ้น",
+   "light": "มืดเกือบสนิท → สว่างจ้าทุกทิศ → ค่ำสีน้ำเงิน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 41,
+   "id": "s6c",
+   "scene": 6,
+   "file": "engine/episodes/shadow_ran_away/s6.js",
+   "start": 67.98,
+   "end": 69.42,
+   "duration": 1.44,
+   "framing": "ใกล้ โอมกับคันโยก",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมลังเล มือสั่น แล้วสับคันโยกลง",
+   "light": "มืดเกือบสนิท → สว่างจ้าทุกทิศ → ค่ำสีน้ำเงิน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 42,
+   "id": "s6d",
+   "scene": 6,
+   "file": "engine/episodes/shadow_ran_away/s6.js",
+   "start": 69.42,
+   "end": 70.95,
+   "duration": 1.53,
+   "framing": "กว้างทั้งลาน",
+   "camera": "ลอยเข้า + กล้องสั่น",
+   "action": "ไฟสว่างพร้อมกันทุกดวง",
+   "light": "มืดเกือบสนิท → สว่างจ้าทุกทิศ → ค่ำสีน้ำเงิน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 43,
+   "id": "s6e",
+   "scene": 6,
+   "file": "engine/episodes/shadow_ran_away/s6.js",
+   "start": 70.95,
+   "end": 72.72,
+   "duration": 1.77,
+   "framing": "กลาง → กว้าง",
+   "camera": "เข้าใกล้ แล้วกระแทกถอย",
+   "action": "เงาโบกมือลา แล้วเจ้าเขาดำแตกกระจาย",
+   "light": "มืดเกือบสนิท → สว่างจ้าทุกทิศ → ค่ำสีน้ำเงิน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 44,
+   "id": "s6f",
+   "scene": 6,
+   "file": "engine/episodes/shadow_ran_away/s6.js",
+   "start": 72.72,
+   "end": 74.25,
+   "duration": 1.53,
+   "framing": "มุมสูง",
+   "camera": "ลอยข้าม",
+   "action": "เงาที่ถูกกลืนพุ่งกลับไปหาเจ้าของ",
+   "light": "มืดเกือบสนิท → สว่างจ้าทุกทิศ → ค่ำสีน้ำเงิน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 45,
+   "id": "s6g",
+   "scene": 6,
+   "file": "engine/episodes/shadow_ran_away/s6.js",
+   "start": 74.25,
+   "end": 75.72,
+   "duration": 1.47,
+   "framing": "กลาง ชาวเมือง",
+   "camera": "เลื่อนข้าง",
+   "action": "ชาวเมืองได้เงาคืน กระโดดดีใจ",
+   "light": "มืดเกือบสนิท → สว่างจ้าทุกทิศ → ค่ำสีน้ำเงิน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 46,
+   "id": "s6h",
+   "scene": 6,
+   "file": "engine/episodes/shadow_ran_away/s6.js",
+   "start": 75.72,
+   "end": 77.0,
+   "duration": 1.28,
+   "framing": "มุมสูง โอมคนเดียว",
+   "camera": "ถอยขึ้น",
+   "action": "โอมก้มดูพื้น ไม่มีเงา",
+   "light": "มืดเกือบสนิท → สว่างจ้าทุกทิศ → ค่ำสีน้ำเงิน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 47,
+   "id": "s7a",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 77.0,
+   "end": 78.7,
+   "duration": 1.7,
+   "framing": "ครึ่งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมก้มดูมือตัวเองที่ใสขึ้นเรื่อย ๆ",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 48,
+   "id": "s7b",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 78.7,
+   "end": 80.62,
+   "duration": 1.92,
+   "framing": "มุมสูง เห็นทั้งลาน",
+   "camera": "ถอยขึ้น",
+   "action": "โอมจางหายไปจนเหลือลานเปล่า",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 49,
+   "id": "s7c",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 80.62,
+   "end": 83.1,
+   "duration": 2.48,
+   "framing": "กว้างหน้าบ้าน",
+   "camera": "เลื่อนลงหารอยชอล์ก",
+   "action": "น้องเดินมาเจอรอยชอล์กรูปคน",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 50,
+   "id": "s7d",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 83.1,
+   "end": 84.92,
+   "duration": 1.82,
+   "framing": "ใกล้ หน้าน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องเอียงคอ เอามือแตะคาง",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 51,
+   "id": "s7e",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 84.92,
+   "end": 86.42,
+   "duration": 1.5,
+   "framing": "กลาง มือน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องหยิบชอล์กสีดำ เริ่มระบาย",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 52,
+   "id": "s7f",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 86.42,
+   "end": 87.62,
+   "duration": 1.2,
+   "framing": "มุมบน",
+   "camera": "หมุนช้า ๆ",
+   "action": "น้องระบายจนเต็มทั้งตัว",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 53,
+   "id": "s7g",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 87.62,
+   "end": 89.86,
+   "duration": 2.24,
+   "framing": "ใกล้ หน้าน้อง",
+   "camera": "เลื่อนเข้าช้ามาก",
+   "action": "น้องกอดชอล์กไว้ เรียกชื่อเบา ๆ",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 54,
+   "id": "s7h",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 89.86,
+   "end": 91.72,
+   "duration": 1.86,
+   "framing": "ใกล้ หัวของเงา",
+   "camera": "กดลงหาเงา (มุมเดียวกับ hook)",
+   "action": "เงาในเส้นชอล์กลืมตา",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 55,
+   "id": "s7i",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 91.72,
+   "end": 93.2,
+   "duration": 1.48,
+   "framing": "กลาง",
+   "camera": "ลดลงระดับสายตา",
+   "action": "โอมค่อย ๆ ปรากฏขึ้นจากเงา",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 56,
+   "id": "s7j",
+   "scene": 7,
+   "file": "engine/episodes/shadow_ran_away/s7.js",
+   "start": 93.2,
+   "end": 94.5,
+   "duration": 1.3,
+   "framing": "สองคน",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องวิ่งเข้ามากอด",
+   "light": "ค่ำสีน้ำเงิน แสงไฟหน้าต่างเหลือง",
+   "narration": []
+  },
+  {
+   "shot": 57,
+   "id": "s8a",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 94.5,
+   "end": 95.98,
+   "duration": 1.48,
+   "framing": "กว้าง",
+   "camera": "เลื่อนเข้า",
+   "action": "เงาตัวจิ๋วมีเขาย่องเข้ามา",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 58,
+   "id": "s8b",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 95.98,
+   "end": 97.5,
+   "duration": 1.52,
+   "framing": "ใกล้ เงาตัวจิ๋ว",
+   "camera": "กดลงหาเงา",
+   "action": "มันทำตาแป๋ว หูตก",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 59,
+   "id": "s8c",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 97.5,
+   "end": 100.62,
+   "duration": 3.12,
+   "framing": "กว้าง ภาพอดีต",
+   "camera": "ถอยช้า ๆ",
+   "action": "มันยืนอยู่คนเดียว คนเดินผ่านไม่มีใครมอง",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 60,
+   "id": "s8d",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 100.62,
+   "end": 101.95,
+   "duration": 1.33,
+   "framing": "กลาง",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมย่อตัวยื่นมือให้",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 61,
+   "id": "s8e",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 101.95,
+   "end": 103.1,
+   "duration": 1.15,
+   "framing": "กลาง",
+   "camera": "ยกขึ้น",
+   "action": "มันกระโดดดีใจมาอยู่ข้างเงาของโอม",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 62,
+   "id": "s8f",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 103.1,
+   "end": 104.2,
+   "duration": 1.1,
+   "framing": "มุมสูง ถนนตอนเช้า",
+   "camera": "ถอย",
+   "action": "โอมเดินมีสองเงาตามหลัง",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 63,
+   "id": "s8g",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 104.2,
+   "end": 106.1,
+   "duration": 1.9,
+   "framing": "ทั้งตัว",
+   "camera": "เลื่อนเข้า",
+   "action": "โอมโบกมือให้คนดู เงาโบกตามช้ากว่า",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 64,
+   "id": "s8h",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 106.1,
+   "end": 107.55,
+   "duration": 1.45,
+   "framing": "ใกล้ หัวเงาสองเงา",
+   "camera": "กดลงหาเงา",
+   "action": "เงาลืมตามองกล้อง",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 65,
+   "id": "s8i",
+   "scene": 8,
+   "file": "engine/episodes/shadow_ran_away/s8.js",
+   "start": 107.55,
+   "end": 110.4,
+   "duration": 2.85,
+   "framing": "ทั้งตัว จบที่ภาพเดียวกับวินาทีแรก",
+   "camera": "ถอย",
+   "action": "โอมชี้ชวนคอมเมนต์ เงาขยิบตา แล้วทุกอย่างกลับไปท่าเดิม (วนดูซ้ำได้)",
+   "light": "ค่ำ → เย็นหม่น (อดีต) → เช้าสดใสเหมือน hook",
+   "narration": [
+    "p8"
+   ]
+  }
+ ]
+}
