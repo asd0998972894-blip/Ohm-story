@@ -1,0 +1,8 @@
+// Scene 4b (7.77 - 11.13 of scene 4): so in there, nobody can fight at all. Ohm runs in.
+import * as W from './world.js'; const { V, rig, num, ramp, mix, E, wob, kick, PI } = W;
+const shot = W.cut(2.3);
+export default { duration: 3.3667, mood: 'day', setup(ctx) { const S = W.createGate(ctx), O = W.ohmActor(ctx, S), K = W.keeper(ctx.scene, { k: 16, color: 0xffd8b8 }), R = W.bagRig(S, O, ctx.scene); return { S, O, K, R }; },
+  update(t, { camera, actions: A }, { S, O, K, R }) { const i = shot(t); S.update(t, { doors: 1, sun: 0.16 }); S.L.focus(0, -8, 40); R.worn(); S.bag.set(t, { seal: 0.7 }); [S.hero, S.mage, S.tank, S.pim].forEach((P, j) => W.away(S, j + 1, P));
+    if (i === 0) { const c = ramp(t, 0.55, 0.9), g = ramp(t, 1.35, 1.6); O.place(t, 0.5, 2, 0.12, A.addPose(A.blendPose(A.blendPose(W.LOAD, { ...A.POSES.thinking, torso: [0.12, 0, 0] }, ramp(t, 0, 0.25)), { torso: [0.08, 0, 0], head: [0.02, 0.22 * Math.sin(t * 10) * (1 - g), 0], shoulderL: [-2.2, -0.45, 0.5], shoulderR: [-2.2, 0.45, -0.5], elbowL: [-1.75, 0, 0], elbowR: [-1.75, 0, 0] }, c), A.idle(t, 1.4)), t < 0.5 ? 'thinking' : 'scared', { blink: false }); rig(camera, [[0, { p: [-0.6, 4.4, 10.6], l: [0.3, 5.0, 0], f: 42 }], [2.3, { p: [0.6, 4.6, 8.0], l: [0.5, 5.0, 0], f: 41 }]], t, { shake: 0.06 * c }); }
+    else { const d = (t - 2.3) * 17, z = 0 - d; O.place(t, 0.4, z, PI, A.addPose(W.RUN(d), { torso: [0.18, 0, 0] }), 'determined', { y: z < -18 ? 1.2 : 0 }); S.bag.set(t, { seal: 0.9, shake: 0.6 }); rig(camera, [[2.3, { p: [2.6, 2.2, 10.5], l: [0, 7.4, -14], f: 52 }], [3.3667, { p: [1.2, 2.6, 6.0], l: [0, 8.2, -20], f: 52 }]], t, { shake: 0.10 }); S.post.u.fade.value = 1 - 0.0 * ramp(t, 3.1, 3.36); }
+    K.set(O.headAt(), camera, i ? 0.5 : 1); } };
