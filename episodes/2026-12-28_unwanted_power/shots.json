@@ -1,0 +1,521 @@
+{
+ "title": "พลังที่ไม่มีใครอยากได้",
+ "duration": 77.43,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/unwanted_power/s1.js",
+   "start": 0,
+   "end": 2.05,
+   "duration": 2.05,
+   "framing": "กว้าง มุมสูง",
+   "camera": "ลอยผ่านเมือง",
+   "action": "คนบินเต็มฟ้าเหนือเมืองลอยฟ้า",
+   "light": "เมืองลอยฟ้า กลางวันสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/unwanted_power/s1.js",
+   "start": 2.05,
+   "end": 5.07,
+   "duration": 3.02,
+   "framing": "กลางเต็มตัว",
+   "camera": "ถอยหลังนำหน้าโอม",
+   "action": "โอมเดินผ่าน พลังของทุกคนดับทีละคน ของและคนร่วงลงมา",
+   "light": "เมืองลอยฟ้า กลางวันสดใส",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 2,
+   "file": "engine/episodes/unwanted_power/s2.js",
+   "start": 5.07,
+   "end": 7.49,
+   "duration": 2.42,
+   "framing": "กลาง ด้านข้าง",
+   "camera": "เลื่อนตามโอม",
+   "action": "โอมเดินผ่านแผงขนมปัง ไฟของคนขายดับ",
+   "light": "ตลาดกลางเมือง กลางวัน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 2,
+   "file": "engine/episodes/unwanted_power/s2.js",
+   "start": 7.49,
+   "end": 9.29,
+   "duration": 1.8,
+   "framing": "กว้าง ข้ามไหล่โอม",
+   "camera": "หันตามคนที่ตก",
+   "action": "คนส่งของที่บินอยู่ร่วงใส่แผงแตงโม โอมสะดุ้ง",
+   "light": "ตลาดกลางเมือง กลางวัน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "file": "engine/episodes/unwanted_power/s2.js",
+   "start": 9.29,
+   "end": 11.69,
+   "duration": 2.4,
+   "framing": "มุมเงยแล้วลดลง",
+   "camera": "เงยรับแล้วก้มตาม",
+   "action": "พลอยบินวนลงมาหาโอม",
+   "light": "ตลาดกลางเมือง กลางวัน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/unwanted_power/s2.js",
+   "start": 11.69,
+   "end": 13.73,
+   "duration": 2.04,
+   "framing": "กลางสองคน",
+   "camera": "ถอยหลังนำหน้า",
+   "action": "พลอยจับมือโอม เดินแกว่งแขนด้วยกัน",
+   "light": "ตลาดกลางเมือง กลางวัน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 3,
+   "file": "engine/episodes/unwanted_power/s3.js",
+   "start": 13.73,
+   "end": 16.35,
+   "duration": 2.62,
+   "framing": "กลาง พลอยนั่งรอ",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "เงาแดดหมุนผ่านสามวัน พลอยนั่งแกว่งขารอแล้วเริ่มเศร้า",
+   "light": "ลานเมืองและซุ้มประตูหิน วันสลับคืน แล้วเย็นสีชมพู",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 3,
+   "file": "engine/episodes/unwanted_power/s3.js",
+   "start": 16.35,
+   "end": 18.85,
+   "duration": 2.5,
+   "framing": "กลางแล้วเข้าใกล้",
+   "camera": "ลอยขึ้นมองลงมา",
+   "action": "พลอยล้มลง ผมกลายเป็นสีขาว",
+   "light": "ลานเมืองและซุ้มประตูหิน วันสลับคืน แล้วเย็นสีชมพู",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 3,
+   "file": "engine/episodes/unwanted_power/s3.js",
+   "start": 18.85,
+   "end": 20.33,
+   "duration": 1.48,
+   "framing": "กลางต่ำ",
+   "camera": "ดันเข้า",
+   "action": "โอมคุกเข่าข้างพลอย",
+   "light": "ลานเมืองและซุ้มประตูหิน วันสลับคืน แล้วเย็นสีชมพู",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 3,
+   "file": "engine/episodes/unwanted_power/s3.js",
+   "start": 20.33,
+   "end": 21.35,
+   "duration": 1.02,
+   "framing": "กลาง โอมกับชาวเมือง",
+   "camera": "ถอยตามโอม",
+   "action": "ทุกคนชี้หน้าโอม โอมถอยหลังอย่างกลัว ๆ",
+   "light": "ลานเมืองและซุ้มประตูหิน วันสลับคืน แล้วเย็นสีชมพู",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 3,
+   "file": "engine/episodes/unwanted_power/s3.js",
+   "start": 21.35,
+   "end": 23.33,
+   "duration": 1.98,
+   "framing": "กว้าง ด้านหลังโอม",
+   "camera": "ตามหลัง",
+   "action": "โอมเดินคอตกลงบันไดใต้เมือง หันกลับมามองครั้งหนึ่ง",
+   "light": "ลานเมืองและซุ้มประตูหิน วันสลับคืน แล้วเย็นสีชมพู",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 4,
+   "file": "engine/episodes/unwanted_power/s4.js",
+   "start": 23.33,
+   "end": 26.23,
+   "duration": 2.9,
+   "framing": "กว้าง ด้านหลังโอม",
+   "camera": "ลดต่ำแล้วเงย",
+   "action": "โอมเดินมาหยุดหน้าหัวใจยักษ์สีม่วง ผงะ",
+   "light": "ใต้เมือง แสงม่วงเข้ม",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 4,
+   "file": "engine/episodes/unwanted_power/s4b.js",
+   "start": 26.23,
+   "end": 29.13,
+   "duration": 2.9,
+   "framing": "กว้างมาก นอกเมือง",
+   "camera": "เลื่อนลงจากเมืองถึงหัวใจ",
+   "action": "เส้นพลังดูดชีวิตจากคนบินลงมาที่หัวใจ",
+   "light": "ใต้เมือง แสงม่วงเข้ม",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 4,
+   "file": "engine/episodes/unwanted_power/s4.js",
+   "start": 29.13,
+   "end": 31.61,
+   "duration": 2.48,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมยกมือของตัวเองขึ้นมามอง",
+   "light": "ใต้เมือง แสงม่วงเข้ม",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 4,
+   "file": "engine/episodes/unwanted_power/s4.js",
+   "start": 31.61,
+   "end": 33.63,
+   "duration": 2.02,
+   "framing": "กลาง ด้านข้าง",
+   "camera": "ถอยแล้วกระแทก",
+   "action": "โอมยื่นมือ เส้นพลังแตะมือแล้วแตกกระจาย",
+   "light": "ใต้เมือง แสงม่วงเข้ม",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 4,
+   "file": "engine/episodes/unwanted_power/s4.js",
+   "start": 33.63,
+   "end": 34.57,
+   "duration": 0.94,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมทำหน้ามุ่งมั่น",
+   "light": "ใต้เมือง แสงม่วงเข้ม",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 5,
+   "file": "engine/episodes/unwanted_power/s5.js",
+   "start": 34.57,
+   "end": 35.72,
+   "duration": 1.15,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "หันตามโอมวิ่ง",
+   "action": "โอมวิ่งจากซุ้มประตูมาหาพลอยที่นอนอยู่",
+   "light": "ลานเมือง เย็นหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 5,
+   "file": "engine/episodes/unwanted_power/s5.js",
+   "start": 35.72,
+   "end": 38.07,
+   "duration": 2.35,
+   "framing": "ใกล้ สองคน",
+   "camera": "ดันเข้า",
+   "action": "โอมจับมือพลอย ผมกลับมาดำ พลอยลุกขึ้นนั่ง",
+   "light": "ลานเมือง เย็นหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 5,
+   "file": "engine/episodes/unwanted_power/s5.js",
+   "start": 38.07,
+   "end": 40.12,
+   "duration": 2.05,
+   "framing": "กว้าง",
+   "camera": "ถอยออก สั่น",
+   "action": "เส้นพลังพุ่งขึ้นจากพื้นใส่ทุกคน",
+   "light": "ลานเมือง เย็นหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 5,
+   "file": "engine/episodes/unwanted_power/s5.js",
+   "start": 40.12,
+   "end": 42.87,
+   "duration": 2.75,
+   "framing": "กว้าง มุมสูง",
+   "camera": "ลอยขึ้น",
+   "action": "ผมขาวกันทั้งเมือง ทุกคนทรุดลงรอบโอมกับพลอย",
+   "light": "ลานเมือง เย็นหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 6,
+   "file": "engine/episodes/unwanted_power/s6.js",
+   "start": 42.87,
+   "end": 45.12,
+   "duration": 2.25,
+   "framing": "กว้าง ด้านหลังโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมเดินเข้าหาหัวใจ ยื่นมือค้างไว้",
+   "light": "หน้าหัวใจ แสงส้มม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 6,
+   "file": "engine/episodes/unwanted_power/s6.js",
+   "start": 45.12,
+   "end": 47.32,
+   "duration": 2.2,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้า",
+   "action": "พลอยลอยอยู่ข้างโอม แล้วร่อนลงพื้นเดินเข้ามาหา",
+   "light": "หน้าหัวใจ แสงส้มม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 6,
+   "file": "engine/episodes/unwanted_power/s6.js",
+   "start": 47.32,
+   "end": 48.82,
+   "duration": 1.5,
+   "framing": "ใกล้ มือสองคน",
+   "camera": "ดันเข้า",
+   "action": "พลอยบีบมือโอม",
+   "light": "หน้าหัวใจ แสงส้มม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 6,
+   "file": "engine/episodes/unwanted_power/s6.js",
+   "start": 48.82,
+   "end": 51.4,
+   "duration": 2.58,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "พลอยพยักหน้ายิ้ม โอมยิ้มตาม",
+   "light": "หน้าหัวใจ แสงส้มม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 7,
+   "file": "engine/episodes/unwanted_power/s7.js",
+   "start": 51.4,
+   "end": 53.3,
+   "duration": 1.9,
+   "framing": "กว้าง ด้านข้าง",
+   "camera": "ตามโอมขึ้นไป",
+   "action": "โอมวิ่งกระโดดเกาะหัวใจ หัวใจดับเป็นสีเทา",
+   "light": "หน้าหัวใจ และนอกเมือง แสงเย็น",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 7,
+   "file": "engine/episodes/unwanted_power/s7b.js",
+   "start": 53.3,
+   "end": 54.8,
+   "duration": 1.5,
+   "framing": "กว้างมาก นอกเมือง",
+   "camera": "ลอยตามเมืองที่ร่วง สั่น",
+   "action": "เมืองทั้งเมืองร่วงทะลุเมฆ คนลอยดิ้นกลางอากาศ",
+   "light": "หน้าหัวใจ และนอกเมือง แสงเย็น",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 7,
+   "file": "engine/episodes/unwanted_power/s7.js",
+   "start": 54.8,
+   "end": 56.8,
+   "duration": 2.0,
+   "framing": "กลาง ด้านข้าง",
+   "camera": "สั่นตามจังหวะปล่อย/จับ",
+   "action": "โอมปล่อยแล้วจับ ปล่อยแล้วจับ หัวใจสว่างสลับดับ",
+   "light": "หน้าหัวใจ และนอกเมือง แสงเย็น",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 7,
+   "file": "engine/episodes/unwanted_power/s7b.js",
+   "start": 56.8,
+   "end": 60.83,
+   "duration": 4.03,
+   "framing": "กว้างมาก",
+   "camera": "ลดลงตามเมือง",
+   "action": "เมืองลงมาทีละขั้น ลงหลุมเดิมกลางทุ่งพอดี ฝุ่นฟุ้ง",
+   "light": "หน้าหัวใจ และนอกเมือง แสงเย็น",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 8,
+   "file": "engine/episodes/unwanted_power/s8.js",
+   "start": 60.83,
+   "end": 63.28,
+   "duration": 2.45,
+   "framing": "กลาง มุมต่ำในหญ้า",
+   "camera": "ถอยและลอยขึ้น",
+   "action": "ชาวเมืองเหยียบหญ้า พลอยวิ่งกางแขน",
+   "light": "ทุ่งหญ้า แสงทองอ่อน",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 8,
+   "file": "engine/episodes/unwanted_power/s8.js",
+   "start": 63.28,
+   "end": 66.83,
+   "duration": 3.55,
+   "framing": "กลาง",
+   "camera": "เลื่อนข้าง",
+   "action": "คนเข้ามาจับมือโอมทีละคน พลอยกระโดดดีใจ",
+   "light": "ทุ่งหญ้า แสงทองอ่อน",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 9,
+   "file": "engine/episodes/unwanted_power/s9.js",
+   "start": 66.83,
+   "end": 69.18,
+   "duration": 2.35,
+   "framing": "กลาง ด้านหลังสองคน",
+   "camera": "เงยขึ้นฟ้า",
+   "action": "พลอยชี้ให้โอมดูดาวสีม่วง",
+   "light": "ทุ่งหญ้ากลางคืน แสงม่วง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 9,
+   "file": "engine/episodes/unwanted_power/s9.js",
+   "start": 69.18,
+   "end": 71.03,
+   "duration": 1.85,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมค่อย ๆ ตกใจเมื่อเห็นดาวเต้นพร้อมกัน",
+   "light": "ทุ่งหญ้ากลางคืน แสงม่วง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 9,
+   "file": "engine/episodes/unwanted_power/s9.js",
+   "start": 71.03,
+   "end": 73.68,
+   "duration": 2.65,
+   "framing": "ไกล ซูมแล้วถอย",
+   "camera": "ถอยออกเห็นทั้งฟ้า",
+   "action": "ดาวคือหัวใจใต้เมืองอื่น โผล่ขึ้นเต็มฟ้า",
+   "light": "ทุ่งหญ้ากลางคืน แสงม่วง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 9,
+   "file": "engine/episodes/unwanted_power/s9.js",
+   "start": 73.68,
+   "end": 77.43,
+   "duration": 3.75,
+   "framing": "กลาง มุมต่ำ",
+   "camera": "ถอยและเงยขึ้น",
+   "action": "โอมมองมือตัวเอง ยกขึ้นหาฟ้า แล้วหันมายิ้มให้คนดู",
+   "light": "ทุ่งหญ้ากลางคืน แสงม่วง",
+   "narration": [
+    "p9"
+   ]
+  }
+ ]
+}
