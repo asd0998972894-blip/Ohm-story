@@ -1,0 +1,8 @@
+// Cover plate: "just the porter", calm, with the chained bag on his back; behind him the Demon King, as big as a mountain, is scared to death.
+// node render_ep.mjs thumb.js ../../../episodes/2026-12-27_porter/thumbnail/plate.jpg --at 0 --cols 1
+import * as W from './world.js'; import { goldHall } from './s10.js'; const { rig, V } = W;
+export default { duration: 4, mood: 'day', setup(ctx) { const S = W.createHall(ctx, { boss: false, king: true }), G = goldHall(ctx), O = W.ohmActor(ctx, S), K = W.keeper(ctx.scene, { k: 22, color: 0xfff0dc }), R = W.bagRig(S, O, ctx.scene); S.hall.plug.visible = false; return { S, G, O, K, R }; },
+  update(_, { camera, actions: A }, { S, G, O, K, R }) { const t = 1; S.update(t, { look: 'gold', look2: 'red', k: 0.62, sun: 0, sw: 0.02, torch: 1, torchCol: 0xff5a5a }); G.day(0.05); S.L.focus(0, 6, 46); [S.hero, S.mage, S.tank, S.pim].forEach((P, j) => W.away(S, j + 1, P));
+    S.king.set(t, { size: 1, x: 0, y: -24, z: -30, jaw: 0.55, fear: 1, look: [0, -0.7], tall: 0, light: 0.2, pose: { head: [0.10, 0, 0.05], shoulderL: [-2.2, -0.5, 0.3], shoulderR: [-2.2, 0.5, -0.3], elbowL: [-1.5, 0, 0], elbowR: [-1.5, 0, 0] } });
+    O.place(t, 0, 20, 0.06, { ...A.POSES.relaxed, shoulderL: [-0.62, -0.10, 0.10], elbowL: [-1.75, 0, 0.22], shoulderR: [-0.62, 0.10, -0.10], elbowR: [-1.75, 0, -0.22], head: [-0.04, 0.05, 0.04] }, 'happy', { blink: false }); R.worn(); S.bag.set(t, { open: 0, light: 0, zip: 0, seal: 1, chains: true, eye: 0, shake: 0, squash: 0 });
+    rig(camera, [[0, { p: [0.4, 3.2, 30.0], l: [0.1, 13.6, 0], f: 60 }], [9, { p: [0.4, 3.2, 30.0], l: [0.1, 13.6, 0], f: 60 }]], 0, { life: 0 }); K.set(O.headAt(), camera, 0.9); } };

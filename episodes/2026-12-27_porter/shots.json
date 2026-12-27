@@ -1,0 +1,1166 @@
+{
+ "title": "คนแบกของของทีมผู้กล้า",
+ "duration": 139.93,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/porter/s1.js",
+   "start": 0,
+   "end": 2.48,
+   "duration": 2.48,
+   "framing": "กลาง ด้านข้าง",
+   "camera": "ดันเข้าแล้วสั่นตอนกระแทก",
+   "action": "กระเป๋ายักษ์หล่นลงมา โอมพุ่งเข้ารับทันก่อนแตะพื้น แต่พื้นร้าว",
+   "light": "หน้าดันเจี้ยน เย็นสีม่วงส้ม",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/porter/s1.js",
+   "start": 2.48,
+   "end": 3.72,
+   "duration": 1.24,
+   "framing": "กลาง หน้าทีม",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "ผู้กล้ากับแทงค์กอดอก ไม่พอใจ",
+   "light": "หน้าดันเจี้ยน เย็นสีม่วงส้ม",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/porter/s1.js",
+   "start": 3.72,
+   "end": 5.02,
+   "duration": 1.3,
+   "framing": "ใกล้ ผู้กล้า",
+   "camera": "ดันเข้า",
+   "action": "ผู้กล้าหัวเราะ ชี้ไล่โอม",
+   "light": "หน้าดันเจี้ยน เย็นสีม่วงส้ม",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 1,
+   "file": "engine/episodes/porter/s1.js",
+   "start": 5.02,
+   "end": 7.23,
+   "duration": 2.21,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ถอยช้า ๆ",
+   "action": "โอมยืนนิ่ง สะพายกระเป๋า หน้าเศร้า",
+   "light": "หน้าดันเจี้ยน เย็นสีม่วงส้ม",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "file": "engine/episodes/porter/s2.js",
+   "start": 7.23,
+   "end": 9.25,
+   "duration": 2.02,
+   "framing": "กว้าง หน้าทีม",
+   "camera": "ถอยนำหน้า",
+   "action": "ทีมผู้กล้าเดินโบกมือ คนโปรยกระดาษสี",
+   "light": "ลานเมืองหน้าปราสาท กลางวันสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/porter/s2.js",
+   "start": 9.25,
+   "end": 12.16,
+   "duration": 2.91,
+   "framing": "กลาง ข้ามไหล่ผู้กล้า",
+   "camera": "ดันเข้า",
+   "action": "ผู้กล้าฟันดาบทีเดียว ปีศาจล้มทุกตัว",
+   "light": "ลานเมืองหน้าปราสาท กลางวันสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/porter/s2.js",
+   "start": 12.16,
+   "end": 14.61,
+   "duration": 2.45,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมแบกกระเป๋าเดินตามหลังเงียบ ๆ",
+   "light": "ลานเมืองหน้าปราสาท กลางวันสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/porter/s2.js",
+   "start": 14.61,
+   "end": 18.87,
+   "duration": 4.25,
+   "framing": "ใกล้ ด้านข้าง สองคน",
+   "camera": "ดันเข้า",
+   "action": "พิมวิ่งมาหักขนมปังให้โอมครึ่งก้อน",
+   "light": "ลานเมืองหน้าปราสาท กลางวันสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 3,
+   "file": "engine/episodes/porter/s3.js",
+   "start": 18.87,
+   "end": 20.79,
+   "duration": 1.92,
+   "framing": "กว้าง หลังทีม",
+   "camera": "เลื่อนตาม",
+   "action": "ประตูหินเปิดออก",
+   "light": "ประตูดันเจี้ยน แสงอาทิตย์ใกล้ตก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 3,
+   "file": "engine/episodes/porter/s3.js",
+   "start": 20.79,
+   "end": 22.23,
+   "duration": 1.44,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้า",
+   "action": "ผู้กล้าไล่โอมกลับบ้าน",
+   "light": "ประตูดันเจี้ยน แสงอาทิตย์ใกล้ตก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 3,
+   "file": "engine/episodes/porter/s3.js",
+   "start": 22.23,
+   "end": 23.77,
+   "duration": 1.54,
+   "framing": "กว้าง",
+   "camera": "เลื่อนตามทีม",
+   "action": "ทุกคนเดินผ่านป้ายเข้าไปโดยไม่มอง",
+   "light": "ประตูดันเจี้ยน แสงอาทิตย์ใกล้ตก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 3,
+   "file": "engine/episodes/porter/s3.js",
+   "start": 23.77,
+   "end": 25.65,
+   "duration": 1.88,
+   "framing": "ใกล้ ป้าย",
+   "camera": "ดันเข้า",
+   "action": "ป้ายเตือน: ตะวันตกดินแล้วทุกคนจะกลายเป็นหิน",
+   "light": "ประตูดันเจี้ยน แสงอาทิตย์ใกล้ตก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 3,
+   "file": "engine/episodes/porter/s3.js",
+   "start": 25.65,
+   "end": 27.47,
+   "duration": 1.82,
+   "framing": "กลาง หลังโอม",
+   "camera": "ดันเข้าหาดวงอาทิตย์",
+   "action": "โอมหันไปมองตะวันที่เหลือครึ่งดวง",
+   "light": "ประตูดันเจี้ยน แสงอาทิตย์ใกล้ตก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 3,
+   "file": "engine/episodes/porter/s3.js",
+   "start": 27.47,
+   "end": 30.13,
+   "duration": 2.67,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ถอยเร็ว",
+   "action": "โอมตกใจ มีรูปปั้นหินอยู่ข้างหลัง",
+   "light": "ประตูดันเจี้ยน แสงอาทิตย์ใกล้ตก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 4,
+   "file": "engine/episodes/porter/s4a.js",
+   "start": 30.13,
+   "end": 31.75,
+   "duration": 1.62,
+   "framing": "ใกล้ผู้กล้า แล้วโอมในพุ่มไม้",
+   "camera": "ดันเข้า",
+   "action": "ผู้กล้าโม้ โอมแอบถือก้อนกรวดอยู่หลังพุ่มไม้",
+   "light": "ย้อนภาพ กลางวัน แล้วกลับมาหน้าประตู",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 4,
+   "file": "engine/episodes/porter/s4a.js",
+   "start": 31.75,
+   "end": 34.25,
+   "duration": 2.5,
+   "framing": "กลาง ผู้กล้า",
+   "camera": "วนรอบ",
+   "action": "ผู้กล้าฟันมั่วกลางวงปีศาจ ไม่โดนสักตัว",
+   "light": "ย้อนภาพ กลางวัน แล้วกลับมาหน้าประตู",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 4,
+   "file": "engine/episodes/porter/s4a.js",
+   "start": 34.25,
+   "end": 35.79,
+   "duration": 1.54,
+   "framing": "ใกล้ ผู้กล้า",
+   "camera": "ดันเข้า",
+   "action": "ผู้กล้าหลับตาฟัน",
+   "light": "ย้อนภาพ กลางวัน แล้วกลับมาหน้าประตู",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 4,
+   "file": "engine/episodes/porter/s4a.js",
+   "start": 35.79,
+   "end": 36.41,
+   "duration": 0.62,
+   "framing": "ใกล้ โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมดีดกรวด",
+   "light": "ย้อนภาพ กลางวัน แล้วกลับมาหน้าประตู",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 4,
+   "file": "engine/episodes/porter/s4a.js",
+   "start": 36.41,
+   "end": 37.9,
+   "duration": 1.49,
+   "framing": "กลาง ปีศาจ",
+   "camera": "ตามกรวด",
+   "action": "กรวดโดนปีศาจล้ม ผู้กล้านึกว่าฝีมือตัวเอง",
+   "light": "ย้อนภาพ กลางวัน แล้วกลับมาหน้าประตู",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 4,
+   "file": "engine/episodes/porter/s4b.js",
+   "start": 37.9,
+   "end": 40.2,
+   "duration": 2.3,
+   "framing": "ใกล้ โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมนึกได้ว่าในนั้นไม่มีใครสู้เป็น",
+   "light": "ย้อนภาพ กลางวัน แล้วกลับมาหน้าประตู",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 4,
+   "file": "engine/episodes/porter/s4b.js",
+   "start": 40.2,
+   "end": 41.27,
+   "duration": 1.07,
+   "framing": "กลาง หลังโอม",
+   "camera": "ตามโอม",
+   "action": "โอมวิ่งเข้าประตูไป",
+   "light": "ย้อนภาพ กลางวัน แล้วกลับมาหน้าประตู",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 41.27,
+   "end": 43.19,
+   "duration": 1.92,
+   "framing": "กลาง บันได",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมวิ่งลงบันได",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 43.19,
+   "end": 44.77,
+   "duration": 1.58,
+   "framing": "กว้าง ข้ามไหล่โอม",
+   "camera": "เงยขึ้น",
+   "action": "อัศวินหินตัวเท่าตึกยืนอยู่กลางโถง",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 44.77,
+   "end": 47.47,
+   "duration": 2.7,
+   "framing": "กลาง ทีม",
+   "camera": "ดันเข้า",
+   "action": "ทีมล้มกองกับพื้น ขาเริ่มเป็นหิน",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 47.47,
+   "end": 48.47,
+   "duration": 1.0,
+   "framing": "กลาง พิม",
+   "camera": "ดันเข้า",
+   "action": "พิมกางแขนบังเพื่อนคนเดียว",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 48.47,
+   "end": 49.63,
+   "duration": 1.16,
+   "framing": "มุมสูงหลังพิม",
+   "camera": "เลื่อนเข้า",
+   "action": "บอสยืนค้ำพิมตัวเล็ก",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 49.63,
+   "end": 51.13,
+   "duration": 1.5,
+   "framing": "ใกล้ โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมดีดกรวด",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 51.13,
+   "end": 52.37,
+   "duration": 1.24,
+   "framing": "กลาง อกบอส",
+   "camera": "ตามกรวด",
+   "action": "กรวดแตกเป็นผง",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 52.37,
+   "end": 53.33,
+   "duration": 0.96,
+   "framing": "ใกล้ หน้าบอส",
+   "camera": "ดันเข้า",
+   "action": "บอสหันมา ตาวาบ",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 5,
+   "file": "engine/episodes/porter/s5.js",
+   "start": 53.33,
+   "end": 54.37,
+   "duration": 1.04,
+   "framing": "มุมสูง โอม",
+   "camera": "ถอยขึ้น",
+   "action": "โอมถูกเห็นแล้ว",
+   "light": "โถงหินมืด ฟ้าอมม่วง ลำแสงตะวันเส้นเดียว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 6,
+   "file": "engine/episodes/porter/s6.js",
+   "start": 54.37,
+   "end": 56.57,
+   "duration": 2.2,
+   "framing": "กว้าง",
+   "camera": "เลื่อนช้า",
+   "action": "บอสยกดาบ ก้าวเข้ามา พื้นสั่น",
+   "light": "โถงเดิม แล้วแสงแดงจากตราผนึก",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 6,
+   "file": "engine/episodes/porter/s6.js",
+   "start": 56.57,
+   "end": 58.45,
+   "duration": 1.88,
+   "framing": "กว้าง หลังโอม",
+   "camera": "ดันเข้า",
+   "action": "บอสคุกเข่าลง",
+   "light": "โถงเดิม แล้วแสงแดงจากตราผนึก",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 6,
+   "file": "engine/episodes/porter/s6.js",
+   "start": 58.45,
+   "end": 59.95,
+   "duration": 1.5,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมงง ชี้ตัวเอง",
+   "light": "โถงเดิม แล้วแสงแดงจากตราผนึก",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 6,
+   "file": "engine/episodes/porter/s6.js",
+   "start": 59.95,
+   "end": 61.32,
+   "duration": 1.37,
+   "framing": "กลาง กระเป๋า",
+   "camera": "ดันเข้า",
+   "action": "บอสก้มหัวให้กระเป๋า",
+   "light": "โถงเดิม แล้วแสงแดงจากตราผนึก",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 6,
+   "file": "engine/episodes/porter/s6.js",
+   "start": 61.32,
+   "end": 63.87,
+   "duration": 2.55,
+   "framing": "ใกล้ หน้าบอส",
+   "camera": "ดันเข้า",
+   "action": "บอสพูด ตาสว่าง",
+   "light": "โถงเดิม แล้วแสงแดงจากตราผนึก",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 6,
+   "file": "engine/episodes/porter/s6.js",
+   "start": 63.87,
+   "end": 66.23,
+   "duration": 2.37,
+   "framing": "ใกล้ กระเป๋า",
+   "camera": "ดันเข้าแล้วสั่น",
+   "action": "ตราผนึกแดงวาบ มีดวงตาโผล่ในกระเป๋า",
+   "light": "โถงเดิม แล้วแสงแดงจากตราผนึก",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 7,
+   "file": "engine/episodes/porter/s7.js",
+   "start": 66.23,
+   "end": 68.13,
+   "duration": 1.9,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "โอมยืนต่อหน้าจอมมารยักษ์คนเดียว",
+   "light": "ทุ่งไฟ ฟ้าแดง แล้วภาพในใจโทนเศร้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 7,
+   "file": "engine/episodes/porter/s7.js",
+   "start": 68.13,
+   "end": 70.15,
+   "duration": 2.02,
+   "framing": "กว้าง",
+   "camera": "ตามหมัดแล้วสั่น",
+   "action": "โอมกระโดดต่อยจอมมาร",
+   "light": "ทุ่งไฟ ฟ้าแดง แล้วภาพในใจโทนเศร้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 7,
+   "file": "engine/episodes/porter/s7.js",
+   "start": 70.15,
+   "end": 71.63,
+   "duration": 1.48,
+   "framing": "กลาง",
+   "camera": "เลื่อนลง",
+   "action": "จอมมารถูกดูดลงกระเป๋า",
+   "light": "ทุ่งไฟ ฟ้าแดง แล้วภาพในใจโทนเศร้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 7,
+   "file": "engine/episodes/porter/s7.js",
+   "start": 71.63,
+   "end": 73.65,
+   "duration": 2.02,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมถ่ายพลังทั้งหมดลงตราผนึก",
+   "light": "ทุ่งไฟ ฟ้าแดง แล้วภาพในใจโทนเศร้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 7,
+   "file": "engine/episodes/porter/s7.js",
+   "start": 73.65,
+   "end": 75.59,
+   "duration": 1.94,
+   "framing": "กลาง",
+   "camera": "ถอย",
+   "action": "ถ้าวางลง พลังจะกลับมา",
+   "light": "ทุ่งไฟ ฟ้าแดง แล้วภาพในใจโทนเศร้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 7,
+   "file": "engine/episodes/porter/s7.js",
+   "start": 75.59,
+   "end": 76.57,
+   "duration": 0.98,
+   "framing": "กว้าง",
+   "camera": "เงยขึ้น",
+   "action": "จอมมารก็จะหลุดออกมา",
+   "light": "ทุ่งไฟ ฟ้าแดง แล้วภาพในใจโทนเศร้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 7,
+   "file": "engine/episodes/porter/s7.js",
+   "start": 76.57,
+   "end": 78.97,
+   "duration": 2.39,
+   "framing": "กลาง หลังโอม",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "ทุกคนมองโอมด้วยความกลัว ถอยหนี",
+   "light": "ทุ่งไฟ ฟ้าแดง แล้วภาพในใจโทนเศร้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 8,
+   "file": "engine/episodes/porter/s8.js",
+   "start": 78.97,
+   "end": 81.33,
+   "duration": 2.36,
+   "framing": "กว้าง",
+   "camera": "เลื่อนช้า",
+   "action": "บอสเงื้อดาบ",
+   "light": "โถงมืด บอสตาแดง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 8,
+   "file": "engine/episodes/porter/s8.js",
+   "start": 81.33,
+   "end": 83.07,
+   "duration": 1.74,
+   "framing": "กลาง ช่องแสง",
+   "camera": "แพนตามลำแสง",
+   "action": "แสงตะวันเหลือเส้นเดียว",
+   "light": "โถงมืด บอสตาแดง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 8,
+   "file": "engine/episodes/porter/s8.js",
+   "start": 83.07,
+   "end": 84.79,
+   "duration": 1.72,
+   "framing": "กลาง ทีม",
+   "camera": "เลื่อนข้าง",
+   "action": "หินขึ้นมาถึงคอทุกคน",
+   "light": "โถงมืด บอสตาแดง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 8,
+   "file": "engine/episodes/porter/s8.js",
+   "start": 84.79,
+   "end": 86.73,
+   "duration": 1.94,
+   "framing": "กลาง พิม",
+   "camera": "ดันเข้า",
+   "action": "พิมหันมาบอกให้หนี",
+   "light": "โถงมืด บอสตาแดง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 8,
+   "file": "engine/episodes/porter/s8.js",
+   "start": 86.73,
+   "end": 89.07,
+   "duration": 2.34,
+   "framing": "ใกล้ โอม",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "โอมส่ายหน้า ถอนหายใจ",
+   "light": "โถงมืด บอสตาแดง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 8,
+   "file": "engine/episodes/porter/s8.js",
+   "start": 89.07,
+   "end": 91.73,
+   "duration": 2.67,
+   "framing": "กลาง กระเป๋ากับโอม",
+   "camera": "ดันเข้าแล้วสั่น",
+   "action": "โอมวางกระเป๋าลง ตึง!",
+   "light": "โถงมืด บอสตาแดง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 91.73,
+   "end": 93.38,
+   "duration": 1.65,
+   "framing": "กว้าง",
+   "camera": "ถอยเร็ว",
+   "action": "พื้นแตก หินลอยขึ้นทั้งถ้ำ",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 93.38,
+   "end": 95.08,
+   "duration": 1.7,
+   "framing": "กลาง",
+   "camera": "วนรอบโอม",
+   "action": "โอมยืนนิ่งกลางหินที่ลอย",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 95.08,
+   "end": 96.44,
+   "duration": 1.36,
+   "framing": "กว้าง ข้ามไหล่โอม",
+   "camera": "ดันเข้า",
+   "action": "บอสฟันลงมาสุดแรง",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 96.44,
+   "end": 98.03,
+   "duration": 1.59,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมรับดาบด้วยนิ้วเดียว",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 98.03,
+   "end": 99.58,
+   "duration": 1.55,
+   "framing": "กลาง แล้วกว้าง",
+   "camera": "ดันเข้าแล้วสั่น",
+   "action": "โอมยิ้ม แล้วดีดเบา ๆ หนึ่งที",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 99.58,
+   "end": 101.98,
+   "duration": 2.4,
+   "framing": "มุมเงย ในปล่อง",
+   "camera": "พุ่งตามขึ้น",
+   "action": "บอสทะลุเพดานเก้าสิบเก้าชั้น",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 56,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 101.98,
+   "end": 102.78,
+   "duration": 0.8,
+   "framing": "กว้าง เหนือเมฆ",
+   "camera": "เงยตาม",
+   "action": "บอสโผล่พ้นก้อนเมฆ",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 57,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 102.78,
+   "end": 103.96,
+   "duration": 1.18,
+   "framing": "กว้าง",
+   "camera": "เลื่อนลงตามแสง",
+   "action": "แดดส่องลงมาถึงก้นถ้ำ",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 58,
+   "scene": 9,
+   "file": "engine/episodes/porter/s9.js",
+   "start": 103.96,
+   "end": 105.67,
+   "duration": 1.7,
+   "framing": "กลาง ทีม",
+   "camera": "ดันเข้า",
+   "action": "หินบนตัวทุกคนแตกออก",
+   "light": "พลังสีฟ้า แล้วแดดทองจากเพดาน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 59,
+   "scene": 10,
+   "file": "engine/episodes/porter/s10.js",
+   "start": 105.67,
+   "end": 107.39,
+   "duration": 1.72,
+   "framing": "กลาง กระเป๋า",
+   "camera": "ดันเข้า สั่น",
+   "action": "กระเป๋าเปิดเอง",
+   "light": "โถงแสงทองสลับแดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 60,
+   "scene": 10,
+   "file": "engine/episodes/porter/s10.js",
+   "start": 107.39,
+   "end": 109.97,
+   "duration": 2.58,
+   "framing": "มุมเงย",
+   "camera": "ถอยขึ้น",
+   "action": "จอมมารตัวเท่าภูเขาโผล่มาหัวเราะ",
+   "light": "โถงแสงทองสลับแดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 61,
+   "scene": 10,
+   "file": "engine/episodes/porter/s10.js",
+   "start": 109.97,
+   "end": 110.69,
+   "duration": 0.72,
+   "framing": "ใกล้ หน้าจอมมาร",
+   "camera": "ดันเข้า",
+   "action": "จอมมารหันมา",
+   "light": "โถงแสงทองสลับแดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 62,
+   "scene": 10,
+   "file": "engine/episodes/porter/s10.js",
+   "start": 110.69,
+   "end": 111.47,
+   "duration": 0.78,
+   "framing": "กลาง โอมกับพิม",
+   "camera": "ดันเข้า",
+   "action": "โอมโบกมือ พิมยืนยิ้มอยู่ข้างหลัง",
+   "light": "โถงแสงทองสลับแดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 63,
+   "scene": 10,
+   "file": "engine/episodes/porter/s10.js",
+   "start": 111.47,
+   "end": 112.29,
+   "duration": 0.82,
+   "framing": "ใกล้ หน้าจอมมาร",
+   "camera": "พุ่งเข้า",
+   "action": "จอมมารตาโต เหงื่อแตก",
+   "light": "โถงแสงทองสลับแดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 64,
+   "scene": 10,
+   "file": "engine/episodes/porter/s10.js",
+   "start": 112.29,
+   "end": 113.72,
+   "duration": 1.43,
+   "framing": "กว้าง",
+   "camera": "เลื่อนลงตาม",
+   "action": "จอมมารมุดกลับลงกระเป๋า",
+   "light": "โถงแสงทองสลับแดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 65,
+   "scene": 10,
+   "file": "engine/episodes/porter/s10.js",
+   "start": 113.72,
+   "end": 115.77,
+   "duration": 2.05,
+   "framing": "กลาง กระเป๋า",
+   "camera": "ถอยช้า ๆ",
+   "action": "ซิปรูดปิดเอง โซ่ล็อก",
+   "light": "โถงแสงทองสลับแดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 66,
+   "scene": 11,
+   "file": "engine/episodes/porter/s11a.js",
+   "start": 115.77,
+   "end": 117.49,
+   "duration": 1.72,
+   "framing": "กว้าง",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "ทั้งถ้ำเงียบ มีโอมยืนกับกระเป๋า",
+   "light": "โถงแสงทอง แล้วทางออกตอนค่ำ",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 67,
+   "scene": 11,
+   "file": "engine/episodes/porter/s11a.js",
+   "start": 117.49,
+   "end": 119.67,
+   "duration": 2.18,
+   "framing": "กลาง ทีม",
+   "camera": "ถอยตาม",
+   "action": "ทีมถอยหลังจนติดกำแพง",
+   "light": "โถงแสงทอง แล้วทางออกตอนค่ำ",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 68,
+   "scene": 11,
+   "file": "engine/episodes/porter/s11a.js",
+   "start": 119.67,
+   "end": 120.77,
+   "duration": 1.1,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ถอย",
+   "action": "โอมสะพายกระเป๋า เดินออก",
+   "light": "โถงแสงทอง แล้วทางออกตอนค่ำ",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 69,
+   "scene": 11,
+   "file": "engine/episodes/porter/s11b.js",
+   "start": 120.77,
+   "end": 121.75,
+   "duration": 0.98,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมเดินออกมาคนเดียว",
+   "light": "โถงแสงทอง แล้วทางออกตอนค่ำ",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 70,
+   "scene": 11,
+   "file": "engine/episodes/porter/s11b.js",
+   "start": 121.75,
+   "end": 123.07,
+   "duration": 1.32,
+   "framing": "กลาง สองคน",
+   "camera": "เลื่อนตาม",
+   "action": "พิมวิ่งตามมา",
+   "light": "โถงแสงทอง แล้วทางออกตอนค่ำ",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 71,
+   "scene": 11,
+   "file": "engine/episodes/porter/s11b.js",
+   "start": 123.07,
+   "end": 126.13,
+   "duration": 3.07,
+   "framing": "ใกล้ สองคน",
+   "camera": "ดันเข้า",
+   "action": "พิมยื่นขนมปังให้ครึ่งก้อน",
+   "light": "โถงแสงทอง แล้วทางออกตอนค่ำ",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 72,
+   "scene": 12,
+   "file": "engine/episodes/porter/s12.js",
+   "start": 126.13,
+   "end": 127.28,
+   "duration": 1.15,
+   "framing": "กว้าง",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "โอมนั่งข้างกองไฟกับกระเป๋า",
+   "light": "กองไฟกลางป่า กลางคืน",
+   "narration": [
+    "p12"
+   ]
+  },
+  {
+   "shot": 73,
+   "scene": 12,
+   "file": "engine/episodes/porter/s12.js",
+   "start": 127.28,
+   "end": 129.03,
+   "duration": 1.75,
+   "framing": "กลาง",
+   "camera": "ดันเข้าหากระเป๋า",
+   "action": "กระเป๋าขยับ มีดวงตาแดง",
+   "light": "กองไฟกลางป่า กลางคืน",
+   "narration": [
+    "p12"
+   ]
+  },
+  {
+   "shot": 74,
+   "scene": 12,
+   "file": "engine/episodes/porter/s12.js",
+   "start": 129.03,
+   "end": 131.33,
+   "duration": 2.3,
+   "framing": "ใกล้ กระเป๋า",
+   "camera": "ดันเข้า",
+   "action": "จอมมารกระซิบ",
+   "light": "กองไฟกลางป่า กลางคืน",
+   "narration": [
+    "p12"
+   ]
+  },
+  {
+   "shot": 75,
+   "scene": 12,
+   "file": "engine/episodes/porter/s12.js",
+   "start": 131.33,
+   "end": 132.58,
+   "duration": 1.25,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมฟัง ข้างหลังมีพิมยืนยิ้ม",
+   "light": "กองไฟกลางป่า กลางคืน",
+   "narration": [
+    "p12"
+   ]
+  },
+  {
+   "shot": 76,
+   "scene": 12,
+   "file": "engine/episodes/porter/s12.js",
+   "start": 132.58,
+   "end": 134.58,
+   "duration": 2.0,
+   "framing": "ใกล้",
+   "camera": "ดันเข้าหาพิม",
+   "action": "ตาพิมเรืองแสง",
+   "light": "กองไฟกลางป่า กลางคืน",
+   "narration": [
+    "p12"
+   ]
+  },
+  {
+   "shot": 77,
+   "scene": 12,
+   "file": "engine/episodes/porter/s12.js",
+   "start": 134.58,
+   "end": 139.93,
+   "duration": 5.35,
+   "framing": "กว้าง",
+   "camera": "เงยขึ้น",
+   "action": "เงายักษ์มีเขาลุกขึ้นหลังพิม โอมหันมามองคนดู",
+   "light": "กองไฟกลางป่า กลางคืน",
+   "narration": [
+    "p12"
+   ]
+  }
+ ]
+}
