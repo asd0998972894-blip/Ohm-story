@@ -1,0 +1,3 @@
+import * as W from './world.js'; const { V, rig, PI } = W;
+export default { duration: 6, mood: 'day', setup(ctx) { const S = W.createUnder(ctx), O = W.ohmActor(ctx, S), K = W.keeper(ctx.scene, { k: 16, color: 0xe0d0ff }); return { S, O, K }; },
+ update(t, { camera, actions: A }, { S, O, K }) { const v = t < 1 ? { p: [0, 6, 34], l: [0, 13, -20], f: 58 } : t < 2 ? { p: [10, 3, 18], l: [0, 12, -16], f: 60 } : { p: [-3, 5, -4], l: [0, 4.6, 8], f: 48 }; rig(camera, [[0, v], [9, v]], 0); S.L.focus(0, 6, 34); S.update(t, camera, { dusk: 0.6, look: 'crack', look2: 'gold', k: 0.35, lo: { dim: 0.5, sat: 1.1 } }); O.place(t, 0, 8, t < 2 ? PI : PI, A.addPose(A.POSES.shocked, A.idle(t)), 'surprised'); K.set(O.headAt(), camera, 0.6); } };
