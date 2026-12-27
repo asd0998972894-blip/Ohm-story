@@ -1,0 +1,48 @@
+// Scene 6 (p6): the last minute.  Pao is down, and the substitute stops pretending.
+import * as W from './world.js'; import { LEN } from './vo_cues.js';
+const { V, PI, ramp, mix, E } = W, C = W.cut(1.2, 2.5, 3.42, 4.72, 5.8, 7.08, 7.96, 9.12, 10.36);
+const SHOT = W.path([[1.0, [0, 0.8, 72]], [1.62, [0, 0.8, 72]], [1.68, [0, 2, 75]], [2.86, [6.6, 5.6, 115.4], { h: 2.5 }], [3.5, [17, 0.8, 101], { h: 3 }], [4.9, [3.8, 0.8, 97], { e: E.out }], [5.2, [2.2, 0.8, 97]], [20, [2.2, 0.8, 97]]]);
+// the run: right past the first, straight through the second's legs, a full turn round the third
+const RUN = W.runner([[5.9, 2.4, 100], [6.6, 2.4, 98.6], [7.0, 1.2, 92], [7.5, -4.6, 80], [8.0, -3.6, 67], [8.45, -5.2, 55], [9.1, -1.6, 39], [9.6, -3.6, 27], [10.0, 0.6, 18], [10.5, 1.2, 6], [11.4, 0.6, -16], [12.5, 0, -42], [13.2, 0, -58]], { ry0: PI, turn: 9 });
+const FOES = [[1.9, 81.5], [-1.2, 55], [-0.6, 23]];
+const CAM = [
+  [[0, { p: [13, 2.2, 98], l: [0, 13, 66], f: 56 }], [1.25, { p: [11, 2.0, 96], l: [0, 13.5, 66], f: 53 }]],
+  [[1.15, { p: [-13, 3.4, 96], l: [1, 8, 72], f: 54 }], [1.62, { p: [-12, 3.4, 97], l: [1, 8, 74], f: 52 }], [2.55, { p: [-7, 4.6, 119], l: [2, 6.5, 96], f: 56 }]],
+  [[2.45, { p: [3.0, 3.2, 100], l: [4.6, 5.0, 115], f: 44 }], [3.45, { p: [5.4, 3.0, 99], l: [6.2, 3.8, 114], f: 47 }]],
+  [[3.4, { p: [1.0, 2.2, 99.4], l: [5.8, 1.5, 109.6], f: 40 }], [4.75, { p: [1.8, 2.0, 100.4], l: [5.7, 1.6, 109.6], f: 37 }]],
+  [[4.68, { p: [3.4, 1.0, 90.4], l: [2.4, 0.9, 98.4], f: 36 }], [5.24, { p: [3.2, 1.1, 91], l: [2.4, 1.3, 98.4], f: 36 }], [5.84, { p: [2.8, 4.3, 91.6], l: [2.4, 4.7, 99.4], f: 33 }]],
+  [[5.78, { p: [7.4, 7.2, 111], l: [1.0, 3.8, 88], f: 46 }], [7.1, { p: [5.6, 6.4, 107], l: [-0.6, 3.6, 84], f: 46 }]],
+  [[7.06, { p: [-13, 3.4, 71], l: [-1.6, 3.2, 84], f: 46 }], [8.0, { p: [-13, 3.2, 59], l: [-3.0, 3.2, 70], f: 46 }]],
+  [[7.94, { p: [1.4, 0.9, 43.6], l: [-2.0, 2.5, 57], f: 50 }], [8.5, { p: [2.8, 1.1, 40], l: [-2.0, 2.5, 53], f: 50 }], [9.16, { p: [6.6, 1.8, 30], l: [-1.4, 2.8, 42], f: 50 }]],
+  [[9.1, { p: [11, 4.4, 12], l: [-1.4, 3.1, 30], f: 46 }], [10.4, { p: [12.5, 4.0, -1], l: [0.4, 3.1, 12.5], f: 48 }]],
+  [[10.3, { p: [-4, 5.0, -18], l: [0.5, 3.6, 8], f: 48 }], [11.4, { p: [-12, 15, -58], l: [0, 2, -4], f: 54 }], [12.5, { p: [-20, 34, -92], l: [0, 0, -6], f: 58 }]],
+];
+export default { duration: LEN.s6, mood: 'day', bloom: 0.4,
+  setup(ctx) { const dur = LEN.s6, sc = ctx.scene, M = W.createMatch(ctx, { dur, ballAt: (t) => { const p = t < 5.9 ? SHOT(t) : V(RUN(t).x, 0, RUN(t).z); return [p.x, p.z]; }, kdir: [-66, 34, -46], follow: 0.22, sky: { top: 0x3f62c8, horizon: 0xff9a5a, cloud: 0xffd0a8, cloudDark: 0x9a6a9a, cover: 0.46 } }), rh = W.FB.stoneRhino(sc), S = W.shadowOwl(sc), dust = [0, 1, 2, 3].map((i) => W.dustRing(sc, { color: 0x9fc068, reach: 6, size: 0.6, seed: 3 + i })), sp = W.sparkBurst(sc, { count: 80, color: 0xff8a30, speed: 36, size: 0.7, intensity: 2, life: 0.8 }), sp2 = W.sparkBurst(sc, { count: 50, color: 0xfff0c0, speed: 20, size: 0.45, intensity: 2, life: 0.6 }); return { M, rh, S, dust, sp, sp2 }; },
+  update(t, { camera }, { M, rh, S, dust, sp, sp2 }) {
+    const i = C(t), hush = ramp(t, 9.9, 10.5), hot = t > 1.62 && t < 2.86, B = M.B;
+    M.update(t, { look: 'orange', sky: { sun: 0.7 }, crowd: { cheer: mix(0.9, 0.0, hush), speed: mix(8, 0.4, hush), arms: mix(0.8, 0, hush) }, score: [2, 2, t < 0.9 ? 'เหลือ 1:00' : `0:${Math.max(18, Math.round(58 - t * 3.4))}`, 0] });
+    // rhino and striker
+    const hd = W.num([[1.15, 0], [1.5, -1], [1.68, 1.1, E.in], [2.1, 0.3], [2.6, 0]], t); rh.set(t, { show: i < 2, x: 0, y: 0, z: 52 + 6 * W.clamp01((t - 1.5) / 0.2), ry: 0, head: [0.65 * hd - 0.12 + 0.05 * Math.sin(t * 3), 0, 0], rear: Math.max(0, -hd) * 0.45, heat: 1 + 0.8 * W.kick(t, 1.64, 1, 3), phase: t * 0.5, amp: i === 0 ? 0.25 : 0 }); if (i >= 2) rh.root.visible = false;
+    const ku = (t - 1.38) / 0.6; M.star(-0.4, i < 2 ? 70 + 1.4 * W.clamp01(ku) : 60, 0, ku > 0 && ku < 1 ? W.KICK(ku) : W.addPose(W.POSES.alert, W.idle(t)), 'neutral'); if (i > 4) M.X.root.visible = false; sp.set(t - 1.66, V(0, 2, 74));
+    // Pao: full stretch, one hand on the ball, then he cannot get up
+    const dv = W.clamp01((t - 2.36) / 0.5), fa = W.clamp01((t - 2.9) / 0.42), ly = t > 3.3; if (t < 2.36) M.keep(0, 114.5, PI, W.READY(t), 'neutral'); else if (!ly) M.keep(mix(0, 3.8, W.E.out(dv)) + 1.6 * fa, 115.2, PI, W.DIVE, 'wow', { y: 2.7 * Math.sin(dv * PI / 2) * (1 - fa * fa) + 0.55 * fa, rz: 1.45 * W.smooth(dv * 1.3) }); else { const tr = Math.max(0, Math.sin((t - 3.5) * 2.6)) * (t < 4.62 ? 1 : 0); M.keep(8.2, 113.0, -2.5, W.addPose(W.FLAT, { head: [-0.75 - 0.25 * tr, 0.1, 0], shoulderL: [1.1 * tr, 0, 0], elbowL: [-0.8 * tr, 0, 0], torso: [-0.28 * tr, 0, 0.02 * Math.sin(t * 30) * tr] }), 'sad', { y: 0.56 + 0.32 * tr, rx: PI / 2 }); } dust[3].set(t - 3.3, V(5.4, 0.2, 115), 1); sp2.set(t - 2.86, V(6.6, 5.6, 115.4));
+    // Ohm
+    const r = RUN(t); let bf = SHOT;
+    if (i <= 3) { M.ohm(t, -15, 96, 0.9, W.addPose(W.POSES.alert, W.idle(t)), 'surprised'); }
+    else if (t < 5.95) { const st = ramp(t, 5.0, 5.18), ln = 1 - st; M.ohm(t, 2.5, 99.2 - 0.6 * st, PI, W.addPose(W.addPose(W.POSES.relaxed, W.idle(t)), { hipR: [-0.62 * ramp(t, 4.8, 5.1) + 0.0 * ln, 0, 0], kneeR: [0.42 * ramp(t, 4.8, 5.1), 0, 0], footR: [-0.12, 0, 0], head: [0.30 * (1 - ramp(t, 5.3, 5.6)) - 0.04, 0, 0] }), t < 5.35 ? 'serious' : 'determined', { blink: false }); }
+    else { const turn = W.smooth((t - 9.42) / 0.62), sp3 = t > 9.42 && t < 10.04, low = W.kick(Math.max(0, 7.5 - Math.abs(t - 7.42)), 7.2, 0, 1); void low; M.ohm(t, r.x, r.z, r.ry + (t > 9.42 ? 2 * PI * turn : 0), sp3 ? W.blendPose(W.moving(r, t), { torso: [0.15, 0, 0], shoulderL: [-0.4, 0, 1.4], shoulderR: [-0.4, 0, -1.4], hipL: [0.1, 0, 0.1], hipR: [-0.7, 0, 0], kneeR: [0.6, 0, 0] }, Math.sin(turn * PI)) : W.moving(r, t), 'determined', { rz: 0.26 * Math.sin(W.clamp01((t - 7.0) / 0.9) * 2 * PI) }); }
+    if (t > 6.55) bf = (q) => { const a = RUN(q), n = RUN(q + 0.05), h = Math.atan2(n.x - a.x, n.z - a.z), k = 2.2 + 1.5 * Math.abs(Math.sin(q * 6.2)); const p = V(a.x + Math.sin(h) * k, 0.8, a.z + Math.cos(h) * k); if (q > 7.98 && q < 9.0) { const u = (q - 7.98) / 1.02, z0 = 64.6, z1 = 37.4; const e = 1 - (1 - u) ** 1.5; p.set(mix(-2.2, 0.6, e), 0.8, mix(z0, z1, e)); } return p; };
+    B.set(t, bf, { trail: hot ? 1 : t > 6.6 && i < 9 ? 0.2 : 0, gain: hot ? 0.3 : 0.4, dt: 0.011, colors: hot ? [0xffc060, 0xff3a08] : [0xffe8c0, 0xc0b0ff], width: hot ? 1.5 : 0.8, glow: hot ? 5 : 0, scale: hot ? 1.3 : 1 });
+    S.set(2.5, 95.6, 0, 9 + 0.4 * Math.sin(t * 5), i === 4 ? 0.72 * ramp(t, 4.9, 5.4) : 0, i === 4 ? 0.8 * ramp(t, 5.35, 5.5) : 0);
+    // the three he beats, everybody else stands and stares at the end
+    M.teams(t, (k, j, rr) => { if (k === 'a' && j < 3) { const [x, z] = FOES[j], tp = [7.42, 8.46, 9.78][j], u = t - tp; if (t < 5.8) return i < 4 ? { hide: true } : { x, z: z - 6, ry: 0 }; const dd = Math.max(0, tp - t), zz = z - 8 * W.clamp01(dd / 1.2);
+        if (j === 0) { const sl = W.clamp01((u + 0.34) / 0.7); return u > -0.34 ? { x: mix(x, x - 3.6, W.E.out(sl)), z: z + 1.6 * W.E.out(sl), ry: -0.7, rx: -0.95 * W.smooth(sl * 2), y: 0.2, pose: { ...W.POSES.sitGround, hipsY: -0.6, hipR: [-1.2, 0, 0], kneeR: [0.1, 0, 0], shoulderL: [0.6, 0, 0.8], shoulderR: [0.6, 0, -0.8] }, ex: 'wow' } : { x, z: zz, ry: 0, pose: W.steps((8 - (z - zz)) * 1.2, { run: true }), ex: 'neutral' }; }
+        if (j === 1) return { x, z: zz, ry: 0, pose: dd > 0.5 ? W.steps((z - zz) * 1.2 + 3, { run: true }) : W.blendPose(W.READY(t), { torso: [u > 0 ? 0.7 : 0.35, 0, 0], head: [u > 0 ? 0.55 : -0.1, 0, 0], hipL: [-0.1, 0, 0.48], hipR: [-0.1, 0, -0.48], shoulderL: [-0.4, 0, 0.9], shoulderR: [-0.4, 0, -0.9], hipsY: -0.24 }, ramp(t, tp - 0.45, tp - 0.15)), ex: u > -0.05 ? 'wow' : 'neutral' };
+        const f = W.clamp01((u - 0.1) / 0.5); return { x: x + 1.5 * f, z: dd > 0 ? zz : z, ry: 0.0 + 1.9 * f, rx: -1.35 * W.smooth(f), y: 0.5 * f, pose: f > 0 ? W.blendPose(W.POSES.alert, { ...W.POSES.sitGround, hipsY: -0.3, shoulderL: [-1.8, 0, 0.9], shoulderR: [-1.8, 0, -0.9] }, f) : dd > 0.4 ? W.steps((z - zz) * 1.2, { run: true }) : W.READY(t), ex: u > 0 ? 'wow' : 'neutral' }; }
+      if (i < 4) return rr.z > 58 ? { hide: true } : null; if (i < 9) return Math.abs(rr.x - r.x) < 9 && Math.abs(rr.z - r.z) < 22 ? { x: rr.x + (rr.x > r.x ? 13 : -13), ex: hush > 0.3 ? 'wow' : 'neutral' } : { ex: hush > 0.3 ? 'wow' : 'neutral' };
+      const f = [r.x, r.z]; return { x: rr.x + (Math.abs(rr.x) < 7 ? (rr.x > 0 ? 9 : -9) : 0), ry: W.ang([rr.x, rr.z], f), pose: W.addPose(W.POSES.relaxed, W.idle(t + j)), ex: 'wow' }; });
+    dust[0].set(t - 7.4, V(FOES[0][0] - 2, 0.2, FOES[0][1] + 1), 0.9); dust[1].set(t - 8.4, V(FOES[1][0], 0.2, FOES[1][1]), 0.5); dust[2].set(t - 10.3, V(FOES[2][0] + 2.4, 0.2, FOES[2][1] - 3), 0.9);
+    const sh = W.kick(t, 1.64, 0.6, 5) + W.kick(t, 2.86, 0.3, 7) + W.kick(t, 3.3, 0.2, 8) + (i === 0 ? 0.08 : 0) + (i > 5 && i < 9 ? 0.05 : 0); W.shot(camera, CAM, i, t, { shake: sh });
+    M.clear(camera, [[V(0, 10, 62)], [V(0, 6, 72), V(2, 5, 100)], [V(5, 5, 115)], [V(7, 2, 113)], [V(2.5, 3, 99)], [V(r.x, 3, r.z)], [V(r.x, 3, r.z), V(1.9, 3, 81)], [V(-1, 3, 55), V(r.x, 3, r.z)], [V(r.x, 3, r.z), V(-0.6, 3, 23)], []][i], 3.4, [M.X, M.pao, M.A[0], M.A[1], M.A[2]]);
+    const fz = [66, 84, 113, 109, 98, 94, r.z, r.z, r.z, 0][i]; M.L.focus([0, 0, 5, 6, 2, 0, -2, -1, 0, 0][i], fz, i === 9 ? 80 : i < 2 ? 50 : 26); M.post.dof(camera.position.distanceTo(V([0, 0, 5, 5.2, 2.4, r.x, r.x, r.x, r.x, 0][i], 3, fz)), [0, 0, 0.3, 0.7, 0.8, 0.3, 0.3, 0.3, 0.3, 0][i], 9, 0.16); M.post.flash(0.35 * W.kick(t, 1.65, 1, 14), [1, 0.8, 0.55]); } };
