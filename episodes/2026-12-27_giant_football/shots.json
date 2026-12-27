@@ -1,0 +1,1196 @@
+{
+ "title": "ตัวสำรองเบอร์ 99",
+ "duration": 133.7,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/giant_football/s1.js",
+   "start": 0,
+   "end": 1.36,
+   "duration": 1.36,
+   "framing": "กลาง ด้านหน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมนั่งก้มหน้าบนม้านั่ง คนดูหัวเราะและปาก้อนกระดาษใส่",
+   "light": "ม้านั่งสำรอง บ่าย แล้วมืดวูบ",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/giant_football/s1.js",
+   "start": 1.36,
+   "end": 2.2,
+   "duration": 0.84,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้าช้า",
+   "action": "ก้อนกระดาษโดนหัว โอมนิ่ง",
+   "light": "ม้านั่งสำรอง บ่าย แล้วมืดวูบ",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/giant_football/s1.js",
+   "start": 2.2,
+   "end": 4.42,
+   "duration": 2.22,
+   "framing": "มุมเงยจากพื้น",
+   "camera": "ถอยและเงยขึ้น",
+   "action": "ฟ้ามืด นกฮูกยักษ์สีดำลืมตาสีเงินข้างหลังโอม",
+   "light": "ม้านั่งสำรอง บ่าย แล้วมืดวูบ",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 1,
+   "file": "engine/episodes/giant_football/s1.js",
+   "start": 4.42,
+   "end": 6.12,
+   "duration": 1.7,
+   "framing": "กว้าง ข้างสนาม",
+   "camera": "ดันเข้า",
+   "action": "ทุกอย่างกลับเป็นปกติ คนยังหัวเราะอยู่",
+   "light": "ม้านั่งสำรอง บ่าย แล้วมืดวูบ",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 1,
+   "file": "engine/episodes/giant_football/s1.js",
+   "start": 6.12,
+   "end": 7.47,
+   "duration": 1.35,
+   "framing": "มุมสูง มองลงพื้น",
+   "camera": "นิ่ง สั่นนิด ๆ",
+   "action": "เงาของโอมเป็นรูปนกฮูก มีตาลืมขึ้น โอมเหยียบเงาให้หดกลับ",
+   "light": "ม้านั่งสำรอง บ่าย แล้วมืดวูบ",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/giant_football/s2.js",
+   "start": 7.47,
+   "end": 8.92,
+   "duration": 1.45,
+   "framing": "กว้าง ตามคนตก",
+   "camera": "ตามลงมา",
+   "action": "โอมร่วงจากวังวนบนฟ้าลงกลางสนาม",
+   "light": "สนามแข่ง บ่ายสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/giant_football/s2.js",
+   "start": 8.92,
+   "end": 10.89,
+   "duration": 1.97,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ถอยออก",
+   "action": "นักเตะเรียกแรดหินและวาฬแก้วออกมาเล่นบอล",
+   "light": "สนามแข่ง บ่ายสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/giant_football/s2.js",
+   "start": 10.89,
+   "end": 12.87,
+   "duration": 1.98,
+   "framing": "กลาง เห็นสองคน",
+   "camera": "ดันเข้า",
+   "action": "คนอื่นเดินหนี เปาเดินเข้ามาหาโอม",
+   "light": "สนามแข่ง บ่ายสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 2,
+   "file": "engine/episodes/giant_football/s2.js",
+   "start": 12.87,
+   "end": 15.31,
+   "duration": 2.44,
+   "framing": "ใกล้ เสื้อเบอร์ 99",
+   "camera": "ดันเข้าหาเสื้อ",
+   "action": "เปายื่นเสื้อเบอร์ 99 ให้",
+   "light": "สนามแข่ง บ่ายสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 2,
+   "file": "engine/episodes/giant_football/s2.js",
+   "start": 15.31,
+   "end": 17.91,
+   "duration": 2.6,
+   "framing": "กลาง ทั้งทีม",
+   "camera": "ดันเข้า",
+   "action": "ป้ายคำสั่งถูกประทับตรา ยุบทีม",
+   "light": "สนามแข่ง บ่ายสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 2,
+   "file": "engine/episodes/giant_football/s2.js",
+   "start": 17.91,
+   "end": 21.13,
+   "duration": 3.22,
+   "framing": "กว้าง ป้ายคะแนน",
+   "camera": "เลื่อนลง",
+   "action": "ป้าย 2-2 เหลือ 10:00",
+   "light": "สนามแข่ง บ่ายสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 3,
+   "file": "engine/episodes/giant_football/s3.js",
+   "start": 21.13,
+   "end": 22.73,
+   "duration": 1.6,
+   "framing": "กว้าง ตามบอล",
+   "camera": "วิ่งตามลูกบอล",
+   "action": "คู่แข่งต่อบอลสามจังหวะ",
+   "light": "หน้าประตูทีมโอม บ่าย",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 3,
+   "file": "engine/episodes/giant_football/s3.js",
+   "start": 22.73,
+   "end": 24.93,
+   "duration": 2.2,
+   "framing": "หลังกองหน้า",
+   "camera": "ตามเข้าเขตโทษ",
+   "action": "จ่ายทะลุช่อง กองหน้าหลุดเดี่ยว",
+   "light": "หน้าประตูทีมโอม บ่าย",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 3,
+   "file": "engine/episodes/giant_football/s3.js",
+   "start": 24.93,
+   "end": 26.15,
+   "duration": 1.22,
+   "framing": "มุมเงย",
+   "camera": "ถอยและเงยขึ้น",
+   "action": "แรดหินประกอบตัวขึ้นจากพื้น",
+   "light": "หน้าประตูทีมโอม บ่าย",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 3,
+   "file": "engine/episodes/giant_football/s3.js",
+   "start": 26.15,
+   "end": 27.23,
+   "duration": 1.08,
+   "framing": "กลาง แล้วตามบอล",
+   "camera": "พุ่งตามลูกยิง",
+   "action": "แรดหินซัดบอลไฟเข้าหาประตู",
+   "light": "หน้าประตูทีมโอม บ่าย",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 3,
+   "file": "engine/episodes/giant_football/s3.js",
+   "start": 27.23,
+   "end": 28.43,
+   "duration": 1.2,
+   "framing": "กว้าง หน้าประตู",
+   "camera": "ถอยออก",
+   "action": "หญ้ากลายเป็นน้ำ วาฬแก้วพุ่งขึ้นมา",
+   "light": "หน้าประตูทีมโอม บ่าย",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 3,
+   "file": "engine/episodes/giant_football/s3.js",
+   "start": 28.43,
+   "end": 29.49,
+   "duration": 1.06,
+   "framing": "กลาง วาฬแก้ว",
+   "camera": "เลื่อนข้าง",
+   "action": "วาฬกลืนลูกบอลไว้ในตัว",
+   "light": "หน้าประตูทีมโอม บ่าย",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 3,
+   "file": "engine/episodes/giant_football/s3.js",
+   "start": 29.49,
+   "end": 31.7,
+   "duration": 2.21,
+   "framing": "กลาง เปากับวาฬ",
+   "camera": "ดันเข้า",
+   "action": "ตัววาฬร้าวไปครึ่งตัว เปาตกใจ",
+   "light": "หน้าประตูทีมโอม บ่าย",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 31.7,
+   "end": 33.32,
+   "duration": 1.62,
+   "framing": "กลาง ม้านั่ง",
+   "camera": "ดันเข้า",
+   "action": "โค้ชไม่เหลือใคร หันมาชี้โอม",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 33.32,
+   "end": 34.72,
+   "duration": 1.4,
+   "framing": "กลาง ด้านหน้า",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมวิ่งลงสนาม",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 34.72,
+   "end": 37.42,
+   "duration": 2.7,
+   "framing": "ต่ำ ด้านข้าง",
+   "camera": "ตามแล้วหยุด",
+   "action": "โอมสะดุดบอลล้มหน้าทิ่ม",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 37.42,
+   "end": 39.12,
+   "duration": 1.7,
+   "framing": "กลาง ด้านหน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมเตะวืดแล้วหงายหลัง",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 39.12,
+   "end": 40.7,
+   "duration": 1.58,
+   "framing": "กลาง คนหัวเราะ",
+   "camera": "ดันเข้า",
+   "action": "นักเตะและคนดูหัวเราะลั่น",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 40.7,
+   "end": 41.62,
+   "duration": 0.92,
+   "framing": "ใกล้มาก ระดับพื้น",
+   "camera": "ดันเข้า",
+   "action": "โอมนอนอยู่ แอบเหลือบตามองบอล",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 41.62,
+   "end": 43.1,
+   "duration": 1.48,
+   "framing": "มุมสูงจากฟ้า",
+   "camera": "ลดลง",
+   "action": "เส้นแสงโชว์ว่าบอลกลิ้งไปเข้าเท้าเพื่อนพอดี",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 43.1,
+   "end": 44.72,
+   "duration": 1.62,
+   "framing": "มุมสูงจากฟ้า",
+   "camera": "ลดลง",
+   "action": "ครั้งที่สองก็เข้าเท้าเพื่อนอีก",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 4,
+   "file": "engine/episodes/giant_football/s4.js",
+   "start": 44.72,
+   "end": 46.8,
+   "duration": 2.08,
+   "framing": "กลาง หน้าประตู",
+   "camera": "ตามลูกยิง",
+   "action": "เพื่อนยิงชนเสา",
+   "light": "กลางสนาม บ่าย",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 5,
+   "file": "engine/episodes/giant_football/s5.js",
+   "start": 46.8,
+   "end": 48.4,
+   "duration": 1.6,
+   "framing": "กลาง ด้านหน้า",
+   "camera": "ดันเข้า",
+   "action": "เปาเดินเข้ามาหาโอม",
+   "light": "หน้าประตู แดดเริ่มเย็น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 5,
+   "file": "engine/episodes/giant_football/s5.js",
+   "start": 48.4,
+   "end": 49.66,
+   "duration": 1.26,
+   "framing": "ใกล้ สองคน",
+   "camera": "ดันเข้า",
+   "action": "เปากระซิบถาม โอมตาโต",
+   "light": "หน้าประตู แดดเริ่มเย็น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 5,
+   "file": "engine/episodes/giant_football/s5.js",
+   "start": 49.66,
+   "end": 51.1,
+   "duration": 1.44,
+   "framing": "ใกล้ สองคน",
+   "camera": "ดันเข้า",
+   "action": "โอมจับอกตัวเอง ยอมบอกความจริง",
+   "light": "หน้าประตู แดดเริ่มเย็น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 5,
+   "file": "engine/episodes/giant_football/s5.js",
+   "start": 51.1,
+   "end": 54.4,
+   "duration": 3.3,
+   "framing": "กว้าง ภาพในหัว",
+   "camera": "ดันเข้าหานกฮูก",
+   "action": "แรดหินและวาฬแตกเป็นดาว ถูกดูดเข้าหาเงานกฮูก",
+   "light": "หน้าประตู แดดเริ่มเย็น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 5,
+   "file": "engine/episodes/giant_football/s5.js",
+   "start": 54.4,
+   "end": 55.54,
+   "duration": 1.14,
+   "framing": "กลาง เปากับวาฬ",
+   "camera": "ดันเข้า",
+   "action": "เปายิ้มจับหน้าวาฬแก้ว",
+   "light": "หน้าประตู แดดเริ่มเย็น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 5,
+   "file": "engine/episodes/giant_football/s5.js",
+   "start": 55.54,
+   "end": 59.0,
+   "duration": 3.46,
+   "framing": "กลาง ความทรงจำ",
+   "camera": "ดันเข้า",
+   "action": "ปู่ยื่นวาฬแก้วตัวจิ๋วให้เปาตอนเด็ก แล้วปู่หายไป",
+   "light": "หน้าประตู แดดเริ่มเย็น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 59,
+   "end": 60.2,
+   "duration": 1.2,
+   "framing": "มุมเงย",
+   "camera": "ดันเข้า",
+   "action": "แรดหินเดินเข้ามา ป้ายเหลือ 1:00",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 60.2,
+   "end": 61.5,
+   "duration": 1.3,
+   "framing": "กว้าง แล้วตามบอล",
+   "camera": "ถอยตามลูกยิง",
+   "action": "แรดหินซัดบอลไฟอีกลูก",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 61.5,
+   "end": 62.42,
+   "duration": 0.92,
+   "framing": "กลาง หน้าประตู",
+   "camera": "ถอยออก",
+   "action": "เปาพุ่งปัดบอลออก",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 62.42,
+   "end": 63.72,
+   "duration": 1.3,
+   "framing": "ใกล้ ระดับพื้น",
+   "camera": "ดันเข้า",
+   "action": "เปาพยายามลุก แต่ล้มลงไปอีก",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 63.72,
+   "end": 64.8,
+   "duration": 1.08,
+   "framing": "ใกล้มาก เท้า แล้วเงยขึ้น",
+   "camera": "เงยขึ้นหาหน้า",
+   "action": "โอมหยุดบอลใต้เท้า แววตาเปลี่ยน",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 64.8,
+   "end": 66.08,
+   "duration": 1.28,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ตามหลัง",
+   "action": "โอมเริ่มเลี้ยงบอล คู่แข่งวิ่งเข้าหา",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 66.08,
+   "end": 66.96,
+   "duration": 0.88,
+   "framing": "ข้าง วิ่งคู่กัน",
+   "camera": "วิ่งตาม",
+   "action": "หลบคนแรกที่สไลด์มา",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 66.96,
+   "end": 68.12,
+   "duration": 1.16,
+   "framing": "ต่ำ ลอดขา",
+   "camera": "ถอยนำหน้า",
+   "action": "แตะบอลลอดขาคนที่สอง",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 68.12,
+   "end": 69.36,
+   "duration": 1.24,
+   "framing": "กลาง วิ่งคู่กัน",
+   "camera": "วิ่งตาม",
+   "action": "หมุนตัวผ่านคนที่สาม",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 6,
+   "file": "engine/episodes/giant_football/s6.js",
+   "start": 69.36,
+   "end": 71.5,
+   "duration": 2.14,
+   "framing": "กว้าง แล้วลอยขึ้น",
+   "camera": "ถอยและลอยสูง",
+   "action": "ทุกคนยืนอึ้ง โอมวิ่งอยู่คนเดียว",
+   "light": "จากหน้าประตูถึงครึ่งสนาม แดดส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 7,
+   "file": "engine/episodes/giant_football/s7.js",
+   "start": 71.5,
+   "end": 72.5,
+   "duration": 1.0,
+   "framing": "ต่ำ ด้านหน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมง้างเท้า",
+   "light": "หน้าประตูคู่แข่ง ส้มแดง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 7,
+   "file": "engine/episodes/giant_football/s7.js",
+   "start": 72.5,
+   "end": 73.4,
+   "duration": 0.9,
+   "framing": "หลังลูกบอล",
+   "camera": "พุ่งตามลูกยิง",
+   "action": "ลูกยิงสีม่วงพุ่งเข้าหาประตู",
+   "light": "หน้าประตูคู่แข่ง ส้มแดง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 7,
+   "file": "engine/episodes/giant_football/s7.js",
+   "start": 73.4,
+   "end": 74.72,
+   "duration": 1.32,
+   "framing": "กว้าง หน้าประตู",
+   "camera": "เข้าแล้วถอย",
+   "action": "แรดหินกระโดดมาขวาง ชนกันระเบิด",
+   "light": "หน้าประตูคู่แข่ง ส้มแดง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 7,
+   "file": "engine/episodes/giant_football/s7.js",
+   "start": 74.72,
+   "end": 75.86,
+   "duration": 1.14,
+   "framing": "มุมเงย หลังโอม",
+   "camera": "เงยตามบอล",
+   "action": "บอลเด้งลอยขึ้นฟ้า",
+   "light": "หน้าประตูคู่แข่ง ส้มแดง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 7,
+   "file": "engine/episodes/giant_football/s7.js",
+   "start": 75.86,
+   "end": 77.45,
+   "duration": 1.59,
+   "framing": "กลาง ป้ายเวลา",
+   "camera": "ดันเข้า",
+   "action": "เวลานับถอยหลังจากสิบวินาที",
+   "light": "หน้าประตูคู่แข่ง ส้มแดง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 7,
+   "file": "engine/episodes/giant_football/s7.js",
+   "start": 77.45,
+   "end": 80.62,
+   "duration": 3.17,
+   "framing": "กว้าง แล้วลดลงหาคน",
+   "camera": "ลดลง ดันเข้า",
+   "action": "เส้นด้ายสีส้มโยงจากแรดมาที่ตัวกองหน้า",
+   "light": "หน้าประตูคู่แข่ง ส้มแดง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 7,
+   "file": "engine/episodes/giant_football/s7.js",
+   "start": 80.62,
+   "end": 82.48,
+   "duration": 1.86,
+   "framing": "ใกล้ หน้ากองหน้า",
+   "camera": "ดันเข้า",
+   "action": "กองหน้าร้องไห้ กระซิบขอให้ช่วย",
+   "light": "หน้าประตูคู่แข่ง ส้มแดง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 7,
+   "file": "engine/episodes/giant_football/s7.js",
+   "start": 82.48,
+   "end": 83.5,
+   "duration": 1.02,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมตกใจ",
+   "light": "หน้าประตูคู่แข่ง ส้มแดง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 8,
+   "file": "engine/episodes/giant_football/s8.js",
+   "start": 83.5,
+   "end": 85.4,
+   "duration": 1.9,
+   "framing": "กลาง หลังโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมหันกลับไปมองเปา",
+   "light": "กลางสนาม สีหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 8,
+   "file": "engine/episodes/giant_football/s8.js",
+   "start": 85.4,
+   "end": 86.86,
+   "duration": 1.46,
+   "framing": "กว้าง เพื่อนร่วมทีม",
+   "camera": "ดันเข้า",
+   "action": "ทั้งทีมหมดแรง ป้ายเหลือ 0:07",
+   "light": "กลางสนาม สีหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 8,
+   "file": "engine/episodes/giant_football/s8.js",
+   "start": 86.86,
+   "end": 88.84,
+   "duration": 1.98,
+   "framing": "กลาง เปา",
+   "camera": "ดันเข้า",
+   "action": "ภาพปู่จาง ๆ ยืนข้างเปากับวาฬ แล้วหายไป",
+   "light": "กลางสนาม สีหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 8,
+   "file": "engine/episodes/giant_football/s8.js",
+   "start": 88.84,
+   "end": 90.76,
+   "duration": 1.92,
+   "framing": "กลาง ด้านข้าง",
+   "camera": "ดันเข้า",
+   "action": "เปากอดวาฬแก้วเป็นครั้งสุดท้าย",
+   "light": "กลางสนาม สีหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 56,
+   "scene": 8,
+   "file": "engine/episodes/giant_football/s8.js",
+   "start": 90.76,
+   "end": 93.0,
+   "duration": 2.24,
+   "framing": "ใกล้ หน้าเปา",
+   "camera": "ดันเข้า",
+   "action": "เปาตะโกนทั้งน้ำตา",
+   "light": "กลางสนาม สีหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 57,
+   "scene": 8,
+   "file": "engine/episodes/giant_football/s8.js",
+   "start": 93.0,
+   "end": 95.1,
+   "duration": 2.1,
+   "framing": "ต่ำ วนรอบ",
+   "camera": "วนรอบโอม",
+   "action": "โอมอยู่คนเดียว บอลลอยค้างบนฟ้า",
+   "light": "กลางสนาม สีหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 58,
+   "scene": 8,
+   "file": "engine/episodes/giant_football/s8.js",
+   "start": 95.1,
+   "end": 97.24,
+   "duration": 2.14,
+   "framing": "ใกล้มาก หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมหลับตา",
+   "light": "กลางสนาม สีหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 59,
+   "scene": 8,
+   "file": "engine/episodes/giant_football/s8.js",
+   "start": 97.24,
+   "end": 99.07,
+   "duration": 1.83,
+   "framing": "มุมสูง มองลงพื้น",
+   "camera": "ลอยขึ้น",
+   "action": "เงานกฮูกแผ่ออกจากเท้าโอม แล้วลืมตา",
+   "light": "กลางสนาม สีหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 60,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 99.07,
+   "end": 101.75,
+   "duration": 2.68,
+   "framing": "มุมเงย",
+   "camera": "ถอยและเงยขึ้น",
+   "action": "นกฮูกราตรีลุกขึ้นและกางปีก",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 61,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 101.75,
+   "end": 103.07,
+   "duration": 1.32,
+   "framing": "กว้างจากฟ้า",
+   "camera": "ลอยเลื่อน",
+   "action": "ปีกคลุมทั้งสนาม กลางวันกลายเป็นกลางคืน",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 62,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 103.07,
+   "end": 104.57,
+   "duration": 1.5,
+   "framing": "กลาง มุมเงย",
+   "camera": "ถอยออก",
+   "action": "แรดหินแตกเป็นดาว เส้นด้ายบนตัวกองหน้าขาด",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 63,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 104.57,
+   "end": 106.07,
+   "duration": 1.5,
+   "framing": "กลาง เปา",
+   "camera": "เงยขึ้น",
+   "action": "วาฬแก้วสลายเป็นดาว เปายื่นมือตาม",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 64,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 106.07,
+   "end": 107.43,
+   "duration": 1.36,
+   "framing": "กลาง ตามคนกระโดด",
+   "camera": "ลอยขึ้นตาม",
+   "action": "โอมกระโดดขึ้นกลางฟ้า",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 65,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 107.43,
+   "end": 108.41,
+   "duration": 0.98,
+   "framing": "กลาง ด้านข้าง",
+   "camera": "ดันเข้า",
+   "action": "โอมตีลังกายิง",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 66,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 108.41,
+   "end": 109.71,
+   "duration": 1.3,
+   "framing": "หลังตาข่าย",
+   "camera": "นิ่ง แล้วถอย",
+   "action": "บอลพุ่งลงมาเหมือนดาวตก ชนตาข่าย",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 67,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 109.71,
+   "end": 110.57,
+   "duration": 0.86,
+   "framing": "ใกล้ กรรมการ",
+   "camera": "ดันเข้า",
+   "action": "กรรมการเป่านกหวีด",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 68,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 110.57,
+   "end": 111.79,
+   "duration": 1.22,
+   "framing": "กว้าง ป้ายคะแนน",
+   "camera": "ดันเข้า",
+   "action": "3-2 จบเกม คนดูเฮ",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 69,
+   "scene": 9,
+   "file": "engine/episodes/giant_football/s9.js",
+   "start": 111.79,
+   "end": 113.07,
+   "duration": 1.28,
+   "framing": "มุมเงย",
+   "camera": "ถอยออก",
+   "action": "โอมลงพื้น เพื่อนวิ่งเข้ามา นกฮูกยังอยู่ข้างหลัง",
+   "light": "ทั้งสนาม กลางคืนเต็มดาว",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 70,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 113.07,
+   "end": 115.21,
+   "duration": 2.14,
+   "framing": "กลาง คู่แข่ง",
+   "camera": "เลื่อนเข้า",
+   "action": "นักเตะฝั่งโน้นทรุดลงร้องไห้",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 71,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 115.21,
+   "end": 117.55,
+   "duration": 2.34,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้า",
+   "action": "กองหน้าจับมือขอบคุณโอม",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 72,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 117.55,
+   "end": 119.99,
+   "duration": 2.44,
+   "framing": "มุมเงย ย้อนอดีต",
+   "camera": "ถอยเข้าหา",
+   "action": "กองหน้าเรียกแรดหิน แล้วเส้นด้ายโผล่ขึ้นที่ตัวเขา",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 73,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 119.99,
+   "end": 121.69,
+   "duration": 1.7,
+   "framing": "กว้าง ย้อนอดีต",
+   "camera": "ดันเข้า",
+   "action": "ทั้งทีมถูกชักเหมือนหุ่นกระบอก",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 74,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 121.69,
+   "end": 123.17,
+   "duration": 1.48,
+   "framing": "กลาง ทุกคน",
+   "camera": "เลื่อนเข้า",
+   "action": "สองทีมฉลองด้วยกัน เปาโบกมือให้ดาวของวาฬ",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 75,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 123.17,
+   "end": 124.21,
+   "duration": 1.04,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมยิ้ม แล้วหน้าเสีย",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 76,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 124.21,
+   "end": 125.95,
+   "duration": 1.74,
+   "framing": "กว้าง หลังโอม",
+   "camera": "ดันเข้าช้า",
+   "action": "นกฮูกยังยืนอยู่ โอมโบกไล่",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 77,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 125.95,
+   "end": 127.53,
+   "duration": 1.58,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "นกฮูกก้มหัวลงมาข้างโอม",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 78,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 127.53,
+   "end": 129.43,
+   "duration": 1.9,
+   "framing": "ใกล้ โอมกับตานกฮูก",
+   "camera": "ดันเข้า",
+   "action": "เส้นด้ายสีเงินตกลงมาที่ข้อมือโอม แขนยกขึ้นเอง",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 79,
+   "scene": 10,
+   "file": "engine/episodes/giant_football/s10.js",
+   "start": 129.43,
+   "end": 133.7,
+   "duration": 4.27,
+   "framing": "กลาง ด้านหน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมมองกล้อง ถูกชักด้วยเส้นด้าย ตานกฮูกอยู่ข้างบน (ต่อกับฉากแรกได้)",
+   "light": "สนามหลังจบเกม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  }
+ ]
+}
