@@ -1,0 +1,851 @@
+{
+ "title": "โกหกแล้วเป็นจริง",
+ "duration": 119.5,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/lie_comes_true/s1a.js",
+   "start": 0,
+   "end": 2.28,
+   "duration": 2.28,
+   "framing": "กลางเต็มตัว มุมต่ำ",
+   "camera": "ถอยหลังนำหน้าโอม",
+   "action": "โอมวิ่งหนีหมายักษ์ที่คาบเมฆ หุ่นยนต์ และลูกชิ้นยักษ์ที่ตกลงมา",
+   "light": "ถนนกลางเมือง กลางวัน แล้วโรงอาหารสีน้ำตาลอุ่นในอดีต",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/lie_comes_true/s1a.js",
+   "start": 2.28,
+   "end": 3.83,
+   "duration": 1.55,
+   "framing": "มุมเงยจากพื้น",
+   "camera": "ค่อย ๆ เข้าใกล้",
+   "action": "ท้องฟ้าแตกเป็นรอยเหมือนกระจก โอมเงยหน้าตกใจ",
+   "light": "ถนนกลางเมือง กลางวัน แล้วโรงอาหารสีน้ำตาลอุ่นในอดีต",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/lie_comes_true/s1b.js",
+   "start": 3.83,
+   "end": 6.07,
+   "duration": 2.23,
+   "framing": "กว้าง ด้านหลังเด็ก",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "โอมตอนเจ็ดขวบนั่งกินข้าวคนเดียว มีเงาเมฆจาง ๆ ก่อตัวข้าง ๆ",
+   "light": "ถนนกลางเมือง กลางวัน แล้วโรงอาหารสีน้ำตาลอุ่นในอดีต",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 2,
+   "file": "engine/episodes/lie_comes_true/s2.js",
+   "start": 6.07,
+   "end": 8.4,
+   "duration": 2.33,
+   "framing": "กว้าง ข้ามไหล่ครู",
+   "camera": "เลื่อนเข้า",
+   "action": "ครูเช็กชื่อ เพื่อนยกมือทีละคน",
+   "light": "ห้องเรียน เช้าสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "file": "engine/episodes/lie_comes_true/s2.js",
+   "start": 8.4,
+   "end": 11.57,
+   "duration": 3.17,
+   "framing": "กลาง โอมกับเมฆ",
+   "camera": "ดันเข้าหาเมฆ",
+   "action": "เมฆยกมือโบก แต่ไม่มีใครเรียก เมฆก้มหน้า โอมหันมาปลอบ",
+   "light": "ห้องเรียน เช้าสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/lie_comes_true/s2.js",
+   "start": 11.57,
+   "end": 13.79,
+   "duration": 2.22,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้าหาครู",
+   "action": "ครูเดินมาทวงการบ้าน (บนกระดานไม่มีชื่อเมฆ)",
+   "light": "ห้องเรียน เช้าสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/lie_comes_true/s2.js",
+   "start": 13.79,
+   "end": 15.87,
+   "duration": 2.08,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมมองซ้ายขวา เกาหัว แล้วคิดออก",
+   "light": "ห้องเรียน เช้าสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/lie_comes_true/s2.js",
+   "start": 15.87,
+   "end": 17.43,
+   "duration": 1.57,
+   "framing": "กลาง มุมต่ำ",
+   "camera": "ดันเข้าแล้วสะดุ้งถอย",
+   "action": "โอมลุกขึ้นโม้ แล้วห้องมืดลงเพราะมีเงาใหญ่",
+   "light": "ห้องเรียน เช้าสดใส",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 3,
+   "file": "engine/episodes/lie_comes_true/s3a.js",
+   "start": 17.43,
+   "end": 19.85,
+   "duration": 2.42,
+   "framing": "มุมเงย",
+   "camera": "เงยตามหลังคา",
+   "action": "หลังคาเปิดออก หมายักษ์โผล่หัวเข้ามา",
+   "light": "ห้องเรียนไม่มีหลังคา แล้วถนนในเมือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 3,
+   "file": "engine/episodes/lie_comes_true/s3a.js",
+   "start": 19.85,
+   "end": 20.98,
+   "duration": 1.13,
+   "framing": "กว้าง",
+   "camera": "ก้มตามหัวหมา",
+   "action": "หมาก้มลงมาดมหาการบ้าน",
+   "light": "ห้องเรียนไม่มีหลังคา แล้วถนนในเมือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 3,
+   "file": "engine/episodes/lie_comes_true/s3a.js",
+   "start": 20.98,
+   "end": 22.13,
+   "duration": 1.15,
+   "framing": "ใกล้ โต๊ะเรียน",
+   "camera": "สั่นตามแรงงับ",
+   "action": "หมางับสมุดการบ้าน เศษกระดาษกระจาย",
+   "light": "ห้องเรียนไม่มีหลังคา แล้วถนนในเมือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 3,
+   "file": "engine/episodes/lie_comes_true/s3a.js",
+   "start": 22.13,
+   "end": 23.83,
+   "duration": 1.7,
+   "framing": "มุมเงย",
+   "camera": "เงยตาม",
+   "action": "หมาคาบเมฆลอยขึ้นไป",
+   "light": "ห้องเรียนไม่มีหลังคา แล้วถนนในเมือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 3,
+   "file": "engine/episodes/lie_comes_true/s3a.js",
+   "start": 23.83,
+   "end": 25.1,
+   "duration": 1.27,
+   "framing": "กลาง นาฬิกา",
+   "camera": "ดันเข้า สั่นตามฝีเท้า",
+   "action": "นาฬิกาชี้ 11:50 หมาเดินผ่านนอกห้อง",
+   "light": "ห้องเรียนไม่มีหลังคา แล้วถนนในเมือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 3,
+   "file": "engine/episodes/lie_comes_true/s3b.js",
+   "start": 25.1,
+   "end": 27.97,
+   "duration": 2.87,
+   "framing": "กว้างแล้วเข้าใกล้",
+   "camera": "ลอยขึ้นหาเมฆ",
+   "action": "หมาเดินข้ามเมือง คนวิ่งหนี เมฆดิ้นอยู่ในปาก",
+   "light": "ห้องเรียนไม่มีหลังคา แล้วถนนในเมือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 4,
+   "file": "engine/episodes/lie_comes_true/s4.js",
+   "start": 27.97,
+   "end": 29.87,
+   "duration": 1.9,
+   "framing": "เต็มตัว",
+   "camera": "วิ่งตาม",
+   "action": "โอมวิ่งตามหมา",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 4,
+   "file": "engine/episodes/lie_comes_true/s4.js",
+   "start": 29.87,
+   "end": 32.59,
+   "duration": 2.72,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมหยุดคิด แล้วยิ้มออก",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 4,
+   "file": "engine/episodes/lie_comes_true/s4.js",
+   "start": 32.59,
+   "end": 35.17,
+   "duration": 2.58,
+   "framing": "กลาง มุมต่ำ",
+   "camera": "โคจร",
+   "action": "โอมป้องปากตะโกน",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 4,
+   "file": "engine/episodes/lie_comes_true/s4.js",
+   "start": 35.17,
+   "end": 37.69,
+   "duration": 2.52,
+   "framing": "กว้างมาก",
+   "camera": "ก้มตามหุ่นยนต์",
+   "action": "หุ่นยนต์ยักษ์พุ่งลงจากฟ้า ลงพื้นอย่างเท่",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 4,
+   "file": "engine/episodes/lie_comes_true/s4.js",
+   "start": 37.69,
+   "end": 38.99,
+   "duration": 1.3,
+   "framing": "กลาง",
+   "camera": "สั่น",
+   "action": "หมาหันมาเห่า หุ่นยนต์ตัวสั่น",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 4,
+   "file": "engine/episodes/lie_comes_true/s4.js",
+   "start": 38.99,
+   "end": 41.77,
+   "duration": 2.78,
+   "framing": "กว้าง มุมสูง",
+   "camera": "ถอยตาม",
+   "action": "หุ่นยนต์วิ่งหนี เหยียบบ้านแบนทีละหลัง",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 5,
+   "file": "engine/episodes/lie_comes_true/s5.js",
+   "start": 41.77,
+   "end": 44.19,
+   "duration": 2.42,
+   "framing": "กลาง โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมชี้ฟ้าแล้วโกหกอีกครั้ง",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 5,
+   "file": "engine/episodes/lie_comes_true/s5.js",
+   "start": 44.19,
+   "end": 46.99,
+   "duration": 2.8,
+   "framing": "กว้าง",
+   "camera": "เลื่อนถอย",
+   "action": "ลูกชิ้นเท่ารถเมล์ตกเต็มเมือง เด้งไปมา",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 5,
+   "file": "engine/episodes/lie_comes_true/s5.js",
+   "start": 46.99,
+   "end": 48.39,
+   "duration": 1.4,
+   "framing": "กลาง หัวหมา",
+   "camera": "เงยตาม",
+   "action": "หมาอ้าปากงับลูกชิ้น เมฆหลุดจากปาก",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 5,
+   "file": "engine/episodes/lie_comes_true/s5.js",
+   "start": 48.39,
+   "end": 50.39,
+   "duration": 2.0,
+   "framing": "กว้าง มุมเงย",
+   "camera": "ตกตามเมฆ",
+   "action": "โอมวิ่งมารับเมฆได้พอดี",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 5,
+   "file": "engine/episodes/lie_comes_true/s5.js",
+   "start": 50.39,
+   "end": 51.77,
+   "duration": 1.38,
+   "framing": "ใกล้ สองคน",
+   "camera": "ดันเข้า",
+   "action": "โอมอุ้มเมฆ แล้วเงยหน้าขึ้นมอง",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 5,
+   "file": "engine/episodes/lie_comes_true/s5.js",
+   "start": 51.77,
+   "end": 54.33,
+   "duration": 2.57,
+   "framing": "กว้าง มุมเงย",
+   "camera": "เงยขึ้นฟ้า สั่น",
+   "action": "ท้องฟ้าแตกเป็นรอยกระจก",
+   "light": "กลางเมือง กลางวัน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 54.33,
+   "end": 56.65,
+   "duration": 2.32,
+   "framing": "กว้าง มุมเงย",
+   "camera": "เงยตามรอยแตก",
+   "action": "รอยแตกลามไปทั่วฟ้า",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 56.65,
+   "end": 57.93,
+   "duration": 1.28,
+   "framing": "กลาง โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมพนมมือสารภาพ",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 57.93,
+   "end": 59.05,
+   "duration": 1.12,
+   "framing": "กว้าง หุ่นยนต์",
+   "camera": "นิ่งแล้วสะดุ้ง",
+   "action": "หุ่นยนต์หายกลายเป็นควัน",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 59.05,
+   "end": 59.99,
+   "duration": 0.94,
+   "framing": "กว้าง ลูกชิ้น",
+   "camera": "เลื่อนข้าง",
+   "action": "ลูกชิ้นหายทีละลูก",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 59.99,
+   "end": 60.77,
+   "duration": 0.78,
+   "framing": "กว้าง หมา",
+   "camera": "นิ่ง",
+   "action": "หมายักษ์หายไป",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 60.77,
+   "end": 62.01,
+   "duration": 1.24,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมยอมรับว่าลืมทำการบ้าน",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 62.01,
+   "end": 63.43,
+   "duration": 1.42,
+   "framing": "กว้าง",
+   "camera": "ยกขึ้น",
+   "action": "บ้านที่แบนเด้งกลับมา เมืองเหมือนเดิม",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 63.43,
+   "end": 64.95,
+   "duration": 1.52,
+   "framing": "มุมเงย",
+   "camera": "เงย",
+   "action": "รอยแตกยังลามต่อ",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 6,
+   "file": "engine/episodes/lie_comes_true/s6.js",
+   "start": 64.95,
+   "end": 68.37,
+   "duration": 3.41,
+   "framing": "กลาง โฟกัสสลับ",
+   "camera": "เลื่อนโฟกัสจากโอมไปเมฆ",
+   "action": "โอมนับคำโกหกบนนิ้ว แล้วหันมามองเมฆ",
+   "light": "กลางเมือง ใต้ฟ้าที่แตก แสงม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 7,
+   "file": "engine/episodes/lie_comes_true/s7a.js",
+   "start": 68.37,
+   "end": 71.37,
+   "duration": 3.0,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้า",
+   "action": "เมฆดึงแขนเสื้อโอมแล้วยิ้มเศร้า ๆ",
+   "light": "ถนน แล้วโรงอาหารในอดีต แล้วโต๊ะกินข้าวที่บ้าน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 7,
+   "file": "engine/episodes/lie_comes_true/s7b.js",
+   "start": 71.37,
+   "end": 74.12,
+   "duration": 2.75,
+   "framing": "กว้าง",
+   "camera": "เลื่อนช้า",
+   "action": "โอมตอนเจ็ดขวบกินข้าวคนเดียว",
+   "light": "ถนน แล้วโรงอาหารในอดีต แล้วโต๊ะกินข้าวที่บ้าน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 7,
+   "file": "engine/episodes/lie_comes_true/s7c.js",
+   "start": 74.12,
+   "end": 75.77,
+   "duration": 1.65,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้าหาแม่",
+   "action": "แม่ถามว่ามีเพื่อนหรือยัง",
+   "light": "ถนน แล้วโรงอาหารในอดีต แล้วโต๊ะกินข้าวที่บ้าน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 7,
+   "file": "engine/episodes/lie_comes_true/s7c.js",
+   "start": 75.77,
+   "end": 78.92,
+   "duration": 3.15,
+   "framing": "ใกล้ หน้าโอมตัวน้อย",
+   "camera": "ดันเข้า",
+   "action": "โอมลังเล แล้วฝืนยิ้มตอบ",
+   "light": "ถนน แล้วโรงอาหารในอดีต แล้วโต๊ะกินข้าวที่บ้าน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 7,
+   "file": "engine/episodes/lie_comes_true/s7c.js",
+   "start": 78.92,
+   "end": 80.47,
+   "duration": 1.55,
+   "framing": "กว้าง โต๊ะ",
+   "camera": "ดันเข้า",
+   "action": "ก้อนควันก่อตัวเป็นเมฆบนเก้าอี้ที่ว่าง",
+   "light": "ถนน แล้วโรงอาหารในอดีต แล้วโต๊ะกินข้าวที่บ้าน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 8,
+   "file": "engine/episodes/lie_comes_true/s8.js",
+   "start": 80.47,
+   "end": 82.65,
+   "duration": 2.18,
+   "framing": "กว้าง",
+   "camera": "สั่น",
+   "action": "เศษฟ้าตกปักถนน คนวิ่งหลบ",
+   "light": "กลางเมือง ฟ้าร่วงเป็นชิ้น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 8,
+   "file": "engine/episodes/lie_comes_true/s8.js",
+   "start": 82.65,
+   "end": 83.75,
+   "duration": 1.1,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมกำลังจะพูดความจริง",
+   "light": "กลางเมือง ฟ้าร่วงเป็นชิ้น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 8,
+   "file": "engine/episodes/lie_comes_true/s8.js",
+   "start": 83.75,
+   "end": 84.69,
+   "duration": 0.94,
+   "framing": "กว้าง",
+   "camera": "เลื่อน",
+   "action": "เมืองที่กำลังจะพัง",
+   "light": "กลางเมือง ฟ้าร่วงเป็นชิ้น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 8,
+   "file": "engine/episodes/lie_comes_true/s8.js",
+   "start": 84.69,
+   "end": 86.59,
+   "duration": 1.9,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้า",
+   "action": "เมฆเริ่มจางเป็นไอเมฆ",
+   "light": "กลางเมือง ฟ้าร่วงเป็นชิ้น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 8,
+   "file": "engine/episodes/lie_comes_true/s8.js",
+   "start": 86.59,
+   "end": 88.02,
+   "duration": 1.43,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมส่ายหน้า ไม่ยอมพูด",
+   "light": "กลางเมือง ฟ้าร่วงเป็นชิ้น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 8,
+   "file": "engine/episodes/lie_comes_true/s8.js",
+   "start": 88.02,
+   "end": 91.67,
+   "duration": 3.65,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "เงยตามเศษฟ้า",
+   "action": "เมฆกางแขนบังโอมจากเศษฟ้าชิ้นยักษ์",
+   "light": "กลางเมือง ฟ้าร่วงเป็นชิ้น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 9,
+   "file": "engine/episodes/lie_comes_true/s9.js",
+   "start": 91.67,
+   "end": 94.89,
+   "duration": 3.22,
+   "framing": "กลาง",
+   "camera": "โคจร",
+   "action": "เศษฟ้าหยุดกลางอากาศ โอมคุกเข่ากอดเมฆ",
+   "light": "กลางเมือง ฟ้าแตก แล้วสว่างเป็นสีทอง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 9,
+   "file": "engine/episodes/lie_comes_true/s9.js",
+   "start": 94.89,
+   "end": 97.13,
+   "duration": 2.24,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมพูดความจริงทั้งน้ำตา",
+   "light": "กลางเมือง ฟ้าแตก แล้วสว่างเป็นสีทอง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 9,
+   "file": "engine/episodes/lie_comes_true/s9.js",
+   "start": 97.13,
+   "end": 99.89,
+   "duration": 2.76,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้าหาเมฆ",
+   "action": "เมฆยิ้มกว้าง",
+   "light": "กลางเมือง ฟ้าแตก แล้วสว่างเป็นสีทอง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 9,
+   "file": "engine/episodes/lie_comes_true/s9.js",
+   "start": 99.89,
+   "end": 101.89,
+   "duration": 2.0,
+   "framing": "กลาง",
+   "camera": "ถอยแล้วเงย",
+   "action": "ตัวเมฆกลายเป็นก้อนเมฆในอ้อมกอด",
+   "light": "กลางเมือง ฟ้าแตก แล้วสว่างเป็นสีทอง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 9,
+   "file": "engine/episodes/lie_comes_true/s9.js",
+   "start": 101.89,
+   "end": 105.57,
+   "duration": 3.68,
+   "framing": "กว้าง มุมเงย",
+   "camera": "เงยตามเมฆ",
+   "action": "ก้อนเมฆยิ้มลอยขึ้นไปปิดรอยแตก โอมโบกมือ",
+   "light": "กลางเมือง ฟ้าแตก แล้วสว่างเป็นสีทอง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 10,
+   "file": "engine/episodes/lie_comes_true/s10.js",
+   "start": 105.57,
+   "end": 108.39,
+   "duration": 2.82,
+   "framing": "กลาง โอมบนพื้น",
+   "camera": "ดันเข้า",
+   "action": "โอมหยิบรูปเก่าจากกล่อง",
+   "light": "ห้องนอนโอม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 10,
+   "file": "engine/episodes/lie_comes_true/s10.js",
+   "start": 108.39,
+   "end": 110.99,
+   "duration": 2.6,
+   "framing": "มุมมองโอม",
+   "camera": "ดันเข้าหารูป",
+   "action": "ในรูปมีเมฆนั่งอยู่คนเดียว",
+   "light": "ห้องนอนโอม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 10,
+   "file": "engine/episodes/lie_comes_true/s10.js",
+   "start": 110.99,
+   "end": 115.12,
+   "duration": 4.13,
+   "framing": "มุมมองโอม",
+   "camera": "ดันเข้าหาลายมือ",
+   "action": "พลิกหลังรูป มือบังชื่อไว้ แล้วเลื่อนออกเห็นคำว่า โอม!",
+   "light": "ห้องนอนโอม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 10,
+   "file": "engine/episodes/lie_comes_true/s10.js",
+   "start": 115.12,
+   "end": 117.07,
+   "duration": 1.95,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "ปลายนิ้วโอมเริ่มกลายเป็นไอเมฆ",
+   "light": "ห้องนอนโอม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 56,
+   "scene": 10,
+   "file": "engine/episodes/lie_comes_true/s10.js",
+   "start": 117.07,
+   "end": 119.5,
+   "duration": 2.43,
+   "framing": "หลังโอม มองหน้าต่าง",
+   "camera": "ดันเข้า",
+   "action": "ก้อนเมฆยิ้มลอยผ่าน ฟ้ายังมีรอยแตกบาง ๆ โอมโบกมือ",
+   "light": "ห้องนอนโอม กลางคืน",
+   "narration": [
+    "p10"
+   ]
+  }
+ ]
+}

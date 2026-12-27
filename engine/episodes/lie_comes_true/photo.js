@@ -1,0 +1,4 @@
+// The old photo for scene 10: Mek has lunch alone. Rendered once with render_ep.mjs and saved as photo.jpg.
+import * as W from './world.js'; const { rig, PI } = W;
+export default { duration: 1, mood: 'day', setup(ctx) { const S = W.createCanteen(ctx), M = W.boy(ctx.scene), K = W.keeper(ctx.scene, { k: 16, color: 0xffe0b0 }); S.tray(-1.6, -0.9); return { S, M, K }; },
+  update(t, { camera, actions: A }, { S, M, K }) { S.update(3, { ray: 0.24, look: 'past', look2: 'room', k: 0.45 }); S.kids.forEach((p) => (p.root.visible = false)); S.sit(M, -1.6, -2.95, 0, { shoulderR: [-0.95, 0, -0.1], elbowR: [-1.15, 0, 0], shoulderL: [-0.7, 0, 0.1], elbowL: [-0.7, 0, 0], head: [0.02, 0.06, 0.05], hipsY: 0.42 }, 'smile'); rig(camera, [[0, { p: [1.7, 5.0, 8.4], l: [-0.1, 3.0, -3], f: 32 }]], 0, { life: 0 }); K.set(W.V(-1.6, 3.4, -2.9), camera, 1.3); } };

@@ -1,0 +1,5 @@
+// Scene 1b (3.85 - 6.07 of scene 1): the scariest lie was told at seven.
+import * as W from './world.js'; const { V, rig, E, PI, ramp, wob, LS } = W;
+export default { duration: 2.2333, mood: 'day', setup(ctx) { const S = W.createCanteen(ctx), O = W.littleOhm(ctx, S), tr = S.tray(-1.6, 1.0), C = LS.cloudBoy(ctx.scene, { seed: 3 }); return { S, O, tr, C }; },
+  update(t, { camera, actions: A }, { S, O, C }) { S.update(t, { ray: 0.32 }); S.kids.forEach((p, j) => (p.root.visible = false)); O.place(t, -1.6, 2.95, PI, A.addPose({ ...W.SIT, hipsY: -0.42, head: [0.30, 0, 0], torso: [0.1, 0, 0], shoulderR: [-0.9, 0, -0.1], elbowR: [-0.9 - 0.25 * Math.sin(t * 3), 0, 0], shoulderL: [-0.6, 0, 0.1], elbowL: [-0.7, 0, 0] }, A.idle(t, 1)), 'sad');
+    C.set(t, 0.2 + 0.03 * Math.sin(t * 2), { base: new W.THREE.Matrix4().makeTranslation(2.2, 0.9, 2.95), alpha: 0.42 * ramp(t, 0.9, 1.9), smile: 0 }); C.mesh.visible = t > 0.9; rig(camera, [[0, { p: [1.0, 6.2, 15.5], l: [0.2, 2.9, -2], f: 44 }], [2.22, { p: [0.7, 5.2, 13.2], l: [0.3, 2.8, -2], f: 43 }]], t); S.post.dof(12, 0.6); } };
