@@ -6,7 +6,7 @@ import json, re, subprocess, sys
 from pathlib import Path
 D = Path(__file__).resolve().parent; ROOT = D.parents[2]
 # scene: (its narration passage, seconds before the voice starts, seconds after it ends)
-PLAN = [('s1', 'p1', 0.15, 0.30), ('s2', 'p2', 0.25, 0.40), ('s3', 'p3', 0.35, 0.60), ('s4', 'p4', 0.90, 0.60), ('s5', 'p5', 0.20, 0.70), ('s6', 'p6', 0.50, 0.90), ('s7', 'p7', 0.10, 1.90), ('s8', 'p8', 0.90, 0.60), ('s9', 'p9', 0.70, 1.60)]
+PLAN = [('s1', 'p1', 0.15, 0.30), ('s2', 'p2', 0.25, 0.40), ('s3', 'p3', 0.35, 0.60), ('s4', 'p4', 0.90, 1.10), ('s5', 'p5', 0.20, 0.70), ('s6', 'p6', 0.50, 0.90), ('s7', 'p7', 0.10, 1.90), ('s8', 'p8', 0.90, 0.60), ('s9', 'p9', 0.70, 1.60)]
 GUESS = {'p4': 11.6, 'p5': 8.2, 'p6': 8.6, 'p7': 10.6, 'p8': 5.4, 'p9': 10.6}         # lengths used until the voice exists
 L = json.loads((D / 'lines.json').read_text()); t, S, C = 0.0, [], []
 for s, p, a, b in PLAN:
