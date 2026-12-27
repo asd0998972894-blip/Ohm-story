@@ -1,0 +1,822 @@
+{
+ "title": "พระจันทร์ที่ไม่มีเงา",
+ "duration": 120.6,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/dragon_moon/s1.js",
+   "start": 0,
+   "end": 1.95,
+   "duration": 1.95,
+   "framing": "กว้างมาก มองจากท่าน้ำ",
+   "camera": "ตามมังกรผ่านเหนือหัว",
+   "action": "มังกรดำโฉบผ่าน ไฟดับไล่มาจนถึงโอม",
+   "light": "ท่าน้ำ กลางคืน ส้มแล้วมืดวูบ",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/dragon_moon/s1.js",
+   "start": 1.95,
+   "end": 3.55,
+   "duration": 1.6,
+   "framing": "เต็มตัวโอม",
+   "camera": "วิ่งตาม",
+   "action": "โอมคว้าไม้พาย วิ่งแล้วกระโดดลงเรือ",
+   "light": "ท่าน้ำ กลางคืน ส้มแล้วมืดวูบ",
+   "narration": []
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/dragon_moon/s1.js",
+   "start": 3.55,
+   "end": 5.9,
+   "duration": 2.35,
+   "framing": "หลังโอม",
+   "camera": "ลอยตามเรือ",
+   "action": "โอมพายออกไปหามังกรใต้พระจันทร์ดวงใหญ่",
+   "light": "ท่าน้ำ กลางคืน ส้มแล้วมืดวูบ",
+   "narration": []
+  },
+  {
+   "shot": 4,
+   "scene": 2,
+   "file": "engine/episodes/dragon_moon/s2.js",
+   "start": 5.9,
+   "end": 8.25,
+   "duration": 2.35,
+   "framing": "กว้างทั้งหมู่บ้าน",
+   "camera": "เลื่อนลงมาที่ท่าน้ำ",
+   "action": "คนเดินเที่ยว โคมลอยเต็มฟ้า",
+   "light": "หมู่บ้านริมทะเลสาบ ทองอุ่นแล้วน้ำเงินมืด",
+   "narration": [
+    "p2a"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "file": "engine/episodes/dragon_moon/s2.js",
+   "start": 8.25,
+   "end": 9.75,
+   "duration": 1.5,
+   "framing": "หลังโอมกับน้อง",
+   "camera": "เงยขึ้น",
+   "action": "สองคนมองพระจันทร์",
+   "light": "หมู่บ้านริมทะเลสาบ ทองอุ่นแล้วน้ำเงินมืด",
+   "narration": []
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/dragon_moon/s2.js",
+   "start": 9.75,
+   "end": 11.5,
+   "duration": 1.75,
+   "framing": "มุมต่ำ",
+   "camera": "ถอยหนี",
+   "action": "มังกรดิ่งเข้าหากล้อง",
+   "light": "หมู่บ้านริมทะเลสาบ ทองอุ่นแล้วน้ำเงินมืด",
+   "narration": []
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/dragon_moon/s2.js",
+   "start": 11.5,
+   "end": 12.9,
+   "duration": 1.4,
+   "framing": "กว้าง",
+   "camera": "เลื่อนข้างตามมังกร",
+   "action": "ไฟดับทีละบ้าน",
+   "light": "หมู่บ้านริมทะเลสาบ ทองอุ่นแล้วน้ำเงินมืด",
+   "narration": []
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/dragon_moon/s2.js",
+   "start": 12.9,
+   "end": 14.5,
+   "duration": 1.6,
+   "framing": "น้องใบข้าว",
+   "camera": "ถอยตาม",
+   "action": "มังกรคว้าโคมไปพร้อมน้อง",
+   "light": "หมู่บ้านริมทะเลสาบ ทองอุ่นแล้วน้ำเงินมืด",
+   "narration": [
+    "p2b"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 2,
+   "file": "engine/episodes/dragon_moon/s2.js",
+   "start": 14.5,
+   "end": 16.35,
+   "duration": 1.85,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "เงยตาม",
+   "action": "น้องห้อยไปกับโคม โอมเอื้อมไม่ทัน",
+   "light": "หมู่บ้านริมทะเลสาบ ทองอุ่นแล้วน้ำเงินมืด",
+   "narration": []
+  },
+  {
+   "shot": 10,
+   "scene": 2,
+   "file": "engine/episodes/dragon_moon/s2.js",
+   "start": 16.35,
+   "end": 17.9,
+   "duration": 1.55,
+   "framing": "ครึ่งตัวโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมตัดสินใจ คว้าไม้พาย",
+   "light": "หมู่บ้านริมทะเลสาบ ทองอุ่นแล้วน้ำเงินมืด",
+   "narration": [
+    "p2c"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 2,
+   "file": "engine/episodes/dragon_moon/s2b.js",
+   "start": 17.9,
+   "end": 20.1,
+   "duration": 2.2,
+   "framing": "ในถ้ำ",
+   "camera": "เลื่อนเข้า",
+   "action": "น้องอยู่กลางกองโคม น้ำขึ้นรอบเกาะ",
+   "light": "หมู่บ้านริมทะเลสาบ ทองอุ่นแล้วน้ำเงินมืด",
+   "narration": []
+  },
+  {
+   "shot": 12,
+   "scene": 3,
+   "file": "engine/episodes/dragon_moon/s3.js",
+   "start": 20.1,
+   "end": 22.98,
+   "duration": 2.88,
+   "framing": "ข้างเรือ",
+   "camera": "ลอยไปกับเรือ",
+   "action": "โอมพายเรือคนเดียว",
+   "light": "กลางทะเลสาบ แสงจันทร์นิ่ง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 3,
+   "file": "engine/episodes/dragon_moon/s3.js",
+   "start": 22.98,
+   "end": 25.5,
+   "duration": 2.52,
+   "framing": "มองลงจากฟ้า",
+   "camera": "ลอยขึ้น",
+   "action": "ดาวทุกดวงอยู่ใต้เรือ",
+   "light": "กลางทะเลสาบ แสงจันทร์นิ่ง",
+   "narration": []
+  },
+  {
+   "shot": 14,
+   "scene": 3,
+   "file": "engine/episodes/dragon_moon/s3.js",
+   "start": 25.5,
+   "end": 27.25,
+   "duration": 1.75,
+   "framing": "ใกล้โอมที่ขอบเรือ",
+   "camera": "ดันเข้า",
+   "action": "โอมชะโงกมองหาเงาพระจันทร์",
+   "light": "กลางทะเลสาบ แสงจันทร์นิ่ง",
+   "narration": []
+  },
+  {
+   "shot": 15,
+   "scene": 3,
+   "file": "engine/episodes/dragon_moon/s3.js",
+   "start": 27.25,
+   "end": 28.9,
+   "duration": 1.65,
+   "framing": "หลังโอม เห็นพระจันทร์กับน้ำ",
+   "camera": "เลื่อนเข้า",
+   "action": "พระจันทร์อยู่บนฟ้า แต่ไม่มีในน้ำ",
+   "light": "กลางทะเลสาบ แสงจันทร์นิ่ง",
+   "narration": []
+  },
+  {
+   "shot": 16,
+   "scene": 4,
+   "file": "engine/episodes/dragon_moon/s4a.js",
+   "start": 28.9,
+   "end": 32.95,
+   "duration": 4.05,
+   "framing": "กว้างในถ้ำ",
+   "camera": "วนเข้าหาน้อง",
+   "action": "มังกรขดตัวหลับล้อมน้องกับกองโคม",
+   "light": "ถ้ำริมน้ำ แล้วกลับหมู่บ้าน",
+   "narration": [
+    "p4a"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 4,
+   "file": "engine/episodes/dragon_moon/s4a.js",
+   "start": 32.95,
+   "end": 34.35,
+   "duration": 1.4,
+   "framing": "กลาง",
+   "camera": "เลื่อนตาม",
+   "action": "โอมย่องมาจูงน้องออกไป",
+   "light": "ถ้ำริมน้ำ แล้วกลับหมู่บ้าน",
+   "narration": []
+  },
+  {
+   "shot": 18,
+   "scene": 4,
+   "file": "engine/episodes/dragon_moon/s4a.js",
+   "start": 34.35,
+   "end": 35.2,
+   "duration": 0.85,
+   "framing": "ใกล้ตามังกร",
+   "camera": "ดันเข้า",
+   "action": "มังกรลืมตามองตาม แต่ไม่ขยับ",
+   "light": "ถ้ำริมน้ำ แล้วกลับหมู่บ้าน",
+   "narration": []
+  },
+  {
+   "shot": 19,
+   "scene": 4,
+   "file": "engine/episodes/dragon_moon/s4b.js",
+   "start": 35.2,
+   "end": 37.55,
+   "duration": 2.35,
+   "framing": "กว้าง",
+   "camera": "ลอยขึ้นตามไฟ",
+   "action": "ไฟติดคืนทีละบ้าน",
+   "light": "ถ้ำริมน้ำ แล้วกลับหมู่บ้าน",
+   "narration": [
+    "p4b"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 4,
+   "file": "engine/episodes/dragon_moon/s4b.js",
+   "start": 37.55,
+   "end": 39.05,
+   "duration": 1.5,
+   "framing": "กลางบนท่าน้ำ",
+   "camera": "เลื่อนข้าง",
+   "action": "ทุกคนกระโดดดีใจ",
+   "light": "ถ้ำริมน้ำ แล้วกลับหมู่บ้าน",
+   "narration": []
+  },
+  {
+   "shot": 21,
+   "scene": 4,
+   "file": "engine/episodes/dragon_moon/s4b.js",
+   "start": 39.05,
+   "end": 43.0,
+   "duration": 3.95,
+   "framing": "หลังทุกคน",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "พระจันทร์ใหญ่ขึ้นสองจังหวะ คนหยุดนิ่ง",
+   "light": "ถ้ำริมน้ำ แล้วกลับหมู่บ้าน",
+   "narration": [
+    "p4c"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 43.0,
+   "end": 46.0,
+   "duration": 3.0,
+   "framing": "พระจันทร์เต็มจอ",
+   "camera": "ซูมเข้า",
+   "action": "เปลือกตาปิดแล้วเปิดเป็นตา กลอกมองหา",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": [
+    "p5a"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 46.0,
+   "end": 49.65,
+   "duration": 3.65,
+   "framing": "กว้างมากจากหลังหมู่บ้าน",
+   "camera": "ถอยออก",
+   "action": "ร่างยักษ์ค่อย ๆ โผล่ออกมา",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": [
+    "p5b"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 49.65,
+   "end": 51.2,
+   "duration": 1.55,
+   "framing": "ปากยักษ์",
+   "camera": "ถอย สั่น",
+   "action": "โคมลอยถูกดูดเข้าปาก",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": []
+  },
+  {
+   "shot": 25,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 51.2,
+   "end": 53.45,
+   "duration": 2.25,
+   "framing": "หลังคนบนท่าน้ำ",
+   "camera": "แพนตามมังกร",
+   "action": "มังกรบินเข้ามากลางระหว่างยักษ์กับหมู่บ้าน",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": []
+  },
+  {
+   "shot": 26,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 53.45,
+   "end": 55.75,
+   "duration": 2.3,
+   "framing": "หน้าโอมกับน้อง มังกรอยู่เหนือหัว",
+   "camera": "ดันเข้า",
+   "action": "มังกรกางปีกบังหมู่บ้านไว้",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": []
+  },
+  {
+   "shot": 27,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 55.75,
+   "end": 58.45,
+   "duration": 2.7,
+   "framing": "กว้างลานหมู่บ้าน",
+   "camera": "เลื่อนตาม สั่น",
+   "action": "หลังคาปลิวขึ้นฟ้าทีละหลัง คนวิ่ง",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": [
+    "p6a"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 58.45,
+   "end": 61.0,
+   "duration": 2.55,
+   "framing": "หลังมังกร เห็นตายักษ์",
+   "camera": "ดันเข้า สั่นแรง",
+   "action": "มังกรขวางจนปีกฉีกแล้วร่วง",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": []
+  },
+  {
+   "shot": 29,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 61.0,
+   "end": 62.75,
+   "duration": 1.75,
+   "framing": "ครึ่งตัวโอม ตายักษ์ข้างหลัง",
+   "camera": "ดันเข้า",
+   "action": "โอมตะโกนให้ดับไฟ",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": [
+    "p6b"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 5,
+   "file": "engine/episodes/dragon_moon/s5.js",
+   "start": 62.75,
+   "end": 64.4,
+   "duration": 1.65,
+   "framing": "กว้างลานหมู่บ้าน",
+   "camera": "เลื่อนข้าง",
+   "action": "คนรีบดับไฟ แต่หลังคายังปลิว",
+   "light": "หมู่บ้านใต้ฟ้ายักษ์ ขาวซีด",
+   "narration": []
+  },
+  {
+   "shot": 31,
+   "scene": 6,
+   "file": "engine/episodes/dragon_moon/s6.js",
+   "start": 64.4,
+   "end": 68.0,
+   "duration": 3.6,
+   "framing": "กว้างจากฟ้า",
+   "camera": "ลงมาหาโอม",
+   "action": "ทั้งหมู่บ้านมืด เหลือโคมในมือโอม",
+   "light": "ปลายท่าน้ำ มืด เหลือไฟดวงเดียว",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 6,
+   "file": "engine/episodes/dragon_moon/s6.js",
+   "start": 68.0,
+   "end": 69.8,
+   "duration": 1.8,
+   "framing": "ใกล้โคมเหนือน้ำ",
+   "camera": "ดันเข้า",
+   "action": "โอมหย่อนโคมเกือบถึงน้ำ",
+   "light": "ปลายท่าน้ำ มืด เหลือไฟดวงเดียว",
+   "narration": []
+  },
+  {
+   "shot": 33,
+   "scene": 6,
+   "file": "engine/episodes/dragon_moon/s6.js",
+   "start": 69.8,
+   "end": 72.0,
+   "duration": 2.2,
+   "framing": "น้องกับชาวบ้าน",
+   "camera": "ดันเข้า",
+   "action": "น้องส่ายหน้า คนกอดกันกลัว",
+   "light": "ปลายท่าน้ำ มืด เหลือไฟดวงเดียว",
+   "narration": []
+  },
+  {
+   "shot": 34,
+   "scene": 6,
+   "file": "engine/episodes/dragon_moon/s6.js",
+   "start": 72.0,
+   "end": 73.05,
+   "duration": 1.05,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "หน้าโอมเปลี่ยนจากเศร้าเป็นตัดสินใจ",
+   "light": "ปลายท่าน้ำ มืด เหลือไฟดวงเดียว",
+   "narration": []
+  },
+  {
+   "shot": 35,
+   "scene": 6,
+   "file": "engine/episodes/dragon_moon/s6.js",
+   "start": 73.05,
+   "end": 74.35,
+   "duration": 1.3,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "เลื่อนช้า",
+   "action": "ตายักษ์ยังมองหา",
+   "light": "ปลายท่าน้ำ มืด เหลือไฟดวงเดียว",
+   "narration": []
+  },
+  {
+   "shot": 36,
+   "scene": 6,
+   "file": "engine/episodes/dragon_moon/s6.js",
+   "start": 74.35,
+   "end": 76.2,
+   "duration": 1.85,
+   "framing": "มุมต่ำหลังโอม",
+   "camera": "เงยขึ้น",
+   "action": "โอมชูโคม ตายักษ์หันมา",
+   "light": "ปลายท่าน้ำ มืด เหลือไฟดวงเดียว",
+   "narration": []
+  },
+  {
+   "shot": 37,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7a.js",
+   "start": 76.2,
+   "end": 77.0,
+   "duration": 0.8,
+   "framing": "หน้าโอม",
+   "camera": "ถอย เงยตาม",
+   "action": "โอมวิ่งแล้วกระโดดจากท่าน้ำ",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": [
+    "p8a"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7a.js",
+   "start": 77.0,
+   "end": 78.05,
+   "duration": 1.05,
+   "framing": "หน้ามังกร",
+   "camera": "บินนำหน้า",
+   "action": "โอมลงบนหลังมังกรที่บินเลียบน้ำ",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": []
+  },
+  {
+   "shot": 39,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7a.js",
+   "start": 78.05,
+   "end": 79.75,
+   "duration": 1.7,
+   "framing": "หลังโอม",
+   "camera": "ลอยตาม",
+   "action": "มังกรหันคอกลับมาพ่นไฟใส่โคม",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": []
+  },
+  {
+   "shot": 40,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7a.js",
+   "start": 79.75,
+   "end": 82.2,
+   "duration": 2.45,
+   "framing": "ด้านข้าง",
+   "camera": "ดันเข้า",
+   "action": "โคมสว่างจ้าจนขาวทั้งจอ",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": []
+  },
+  {
+   "shot": 41,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7b.js",
+   "start": 82.2,
+   "end": 83.12,
+   "duration": 0.92,
+   "framing": "ตาเต็มจอ",
+   "camera": "ดันเข้า สั่น",
+   "action": "ตายักษ์หันขวับ",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": [
+    "p8b"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7b.js",
+   "start": 83.12,
+   "end": 84.85,
+   "duration": 1.73,
+   "framing": "หน้ามังกร ยักษ์ข้างหลัง",
+   "camera": "ถอยหนี",
+   "action": "ยักษ์ไล่ตามเหนือเมฆ",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": []
+  },
+  {
+   "shot": 43,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7b.js",
+   "start": 84.85,
+   "end": 87.35,
+   "duration": 2.5,
+   "framing": "ด้านข้าง บินดิ่งขึ้น",
+   "camera": "ตาม แล้วดันเข้า",
+   "action": "ทะลุเมฆขึ้นไปจนโคมดับ",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": []
+  },
+  {
+   "shot": 44,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7b.js",
+   "start": 87.35,
+   "end": 88.38,
+   "duration": 1.03,
+   "framing": "ใกล้โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมหันไปเห็นตาอยู่ข้างหลัง",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": [
+    "p8c"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7b.js",
+   "start": 88.38,
+   "end": 89.12,
+   "duration": 0.74,
+   "framing": "กว้างด้านข้าง",
+   "camera": "สั่นแรง",
+   "action": "ปากยักษ์งับ",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": []
+  },
+  {
+   "shot": 46,
+   "scene": 7,
+   "file": "engine/episodes/dragon_moon/s7b.js",
+   "start": 89.12,
+   "end": 91.8,
+   "duration": 2.68,
+   "framing": "มืดสนิท",
+   "camera": "ถอยช้า",
+   "action": "โคมเหลือแสงริบหรี่แล้วดับ",
+   "light": "เหนือน้ำ แล้วทะลุเมฆ",
+   "narration": []
+  },
+  {
+   "shot": 47,
+   "scene": 8,
+   "file": "engine/episodes/dragon_moon/s8.js",
+   "start": 91.8,
+   "end": 93.2,
+   "duration": 1.4,
+   "framing": "ใกล้หน้าโอมในปากยักษ์",
+   "camera": "ดันเข้า",
+   "action": "แสงลอดซี่ฟัน โอมยิ้ม",
+   "light": "เหนือทะเลเมฆ แล้วท่าน้ำตอนเช้า",
+   "narration": [
+    "p9a"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 8,
+   "file": "engine/episodes/dragon_moon/s8.js",
+   "start": 93.2,
+   "end": 96.05,
+   "duration": 2.85,
+   "framing": "กว้างเหนือเมฆ",
+   "camera": "เลื่อนเข้า",
+   "action": "พระอาทิตย์โผล่หลังยักษ์",
+   "light": "เหนือทะเลเมฆ แล้วท่าน้ำตอนเช้า",
+   "narration": []
+  },
+  {
+   "shot": 49,
+   "scene": 8,
+   "file": "engine/episodes/dragon_moon/s8.js",
+   "start": 96.05,
+   "end": 99.88,
+   "duration": 3.83,
+   "framing": "หน้ายักษ์",
+   "camera": "ดันเข้า สั่น",
+   "action": "แสงทะลุ ตัวแตกเป็นรอยทอง",
+   "light": "เหนือทะเลเมฆ แล้วท่าน้ำตอนเช้า",
+   "narration": [
+    "p9b"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 8,
+   "file": "engine/episodes/dragon_moon/s8.js",
+   "start": 99.88,
+   "end": 102.05,
+   "duration": 2.17,
+   "framing": "กว้าง",
+   "camera": "ถอยรับมังกร",
+   "action": "ยักษ์แตกเป็นดาว มังกรพุ่งออกมา",
+   "light": "เหนือทะเลเมฆ แล้วท่าน้ำตอนเช้า",
+   "narration": []
+  },
+  {
+   "shot": 51,
+   "scene": 8,
+   "file": "engine/episodes/dragon_moon/s8.js",
+   "start": 102.05,
+   "end": 103.9,
+   "duration": 1.85,
+   "framing": "ครึ่งตัวโอมบนหลังมังกร",
+   "camera": "บินข้าง",
+   "action": "มังกรร่อนด้วยปีกที่ฉีก โอมกางแขน",
+   "light": "เหนือทะเลเมฆ แล้วท่าน้ำตอนเช้า",
+   "narration": [
+    "p9c"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 8,
+   "file": "engine/episodes/dragon_moon/s8b.js",
+   "start": 103.9,
+   "end": 105.25,
+   "duration": 1.35,
+   "framing": "หลังน้องบนท่าน้ำ",
+   "camera": "ดันเข้า",
+   "action": "มังกรร่อนลง น้องวิ่งไปหา",
+   "light": "เหนือทะเลเมฆ แล้วท่าน้ำตอนเช้า",
+   "narration": []
+  },
+  {
+   "shot": 53,
+   "scene": 8,
+   "file": "engine/episodes/dragon_moon/s8b.js",
+   "start": 105.25,
+   "end": 107.2,
+   "duration": 1.95,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมคุกเข่ากอดน้อง",
+   "light": "เหนือทะเลเมฆ แล้วท่าน้ำตอนเช้า",
+   "narration": []
+  },
+  {
+   "shot": 54,
+   "scene": 9,
+   "file": "engine/episodes/dragon_moon/s9.js",
+   "start": 107.2,
+   "end": 110.35,
+   "duration": 3.15,
+   "framing": "จากมังกรขึ้นไปกว้าง",
+   "camera": "ลอยขึ้น",
+   "action": "ลอยโคมกันอีกครั้ง มังกรนอนอยู่ริมฝั่ง",
+   "light": "ท่าน้ำ ทองอุ่นแล้วเย็นวาบ",
+   "narration": [
+    "p10a"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 9,
+   "file": "engine/episodes/dragon_moon/s9.js",
+   "start": 110.35,
+   "end": 112.15,
+   "duration": 1.8,
+   "framing": "หลังโอมกับน้อง",
+   "camera": "เลื่อนเข้า",
+   "action": "สองคนมองพระจันทร์",
+   "light": "ท่าน้ำ ทองอุ่นแล้วเย็นวาบ",
+   "narration": []
+  },
+  {
+   "shot": 56,
+   "scene": 9,
+   "file": "engine/episodes/dragon_moon/s9.js",
+   "start": 112.15,
+   "end": 113.95,
+   "duration": 1.8,
+   "framing": "ด้านข้างท่าน้ำ",
+   "camera": "ดันเข้า",
+   "action": "น้องชี้ลงไปในน้ำ",
+   "light": "ท่าน้ำ ทองอุ่นแล้วเย็นวาบ",
+   "narration": []
+  },
+  {
+   "shot": 57,
+   "scene": 9,
+   "file": "engine/episodes/dragon_moon/s9.js",
+   "start": 113.95,
+   "end": 116.45,
+   "duration": 2.5,
+   "framing": "ผิวน้ำ แล้วเงยถึงฟ้า",
+   "camera": "เงยขึ้น",
+   "action": "น้ำมีเงาโคมกับดาว แต่ไม่มีพระจันทร์",
+   "light": "ท่าน้ำ ทองอุ่นแล้วเย็นวาบ",
+   "narration": [
+    "p10b"
+   ]
+  },
+  {
+   "shot": 58,
+   "scene": 9,
+   "file": "engine/episodes/dragon_moon/s9.js",
+   "start": 116.45,
+   "end": 117.45,
+   "duration": 1.0,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมเงยหน้าขึ้นช้า ๆ",
+   "light": "ท่าน้ำ ทองอุ่นแล้วเย็นวาบ",
+   "narration": []
+  },
+  {
+   "shot": 59,
+   "scene": 9,
+   "file": "engine/episodes/dragon_moon/s9.js",
+   "start": 117.45,
+   "end": 120.6,
+   "duration": 3.15,
+   "framing": "ข้ามไหล่โอมไปที่พระจันทร์",
+   "camera": "ดันเข้า",
+   "action": "เปลือกตาเริ่มปิด แล้วตัดจบ",
+   "light": "ท่าน้ำ ทองอุ่นแล้วเย็นวาบ",
+   "narration": [
+    "p10c"
+   ]
+  }
+ ]
+}
