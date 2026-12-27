@@ -5,7 +5,7 @@ import subprocess, wave
 from pathlib import Path
 import numpy as np
 SR = 48000; LONG, KEEP, SHORT = 0.40, 0.26, 0.15
-REVEAL = {}            # p10 (the owl's whisper) is set once that passage exists
+REVEAL = {'p10': (14.0, 15.4), 'p8': (13.9, 14.7)}            # seconds in the vo_prep file: the owl's whisper and the word that calls it keep their gaps
 SPLIT = {}
 D = Path(__file__).resolve().parent / 'vo_proc'
 def load(p): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-ac','1','-ar',str(SR),'-f','f32le','-']), np.float32).astype(float)
