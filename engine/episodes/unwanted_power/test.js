@@ -1,4 +1,0 @@
-import * as W from './world.js'; const { V, rig, PI } = W;
-export default { duration: 6, mood: 'day', setup(ctx) { const S = W.createCity(ctx, { heart: true }), O = W.ohmActor(ctx, S), P = W.person(ctx.scene, W.PLOY), K = W.keeper(ctx.scene, { k: 14, color: 0xfff0dc }); return { S, O, P, K }; },
- update(t, { camera, actions: A }, { S, O, P, K }) { S.update(t, { dusk: t > 4 ? 1 : 0 }); S.folk(t, W.market(t)); S.L.focus(0, 0, t < 2 ? 110 : 40); O.place(t, 0, 4, 0, A.addPose(A.POSES.relaxed, A.idle(t)), 'neutral'); W.stand(P, 2.6, 4, 0, A.addPose(A.POSES.relaxed, A.idle(t)), 'smile'); P.white(t > 3 ? 1 : 0); W.holdHands(O, P);
-  const v = t < 1 ? { p: [150, 30, 260], l: [0, -40, 0], f: 50 } : t < 2 ? { p: [0, 60, 150], l: [0, 0, 0], f: 50 } : t < 3 ? { p: [3, 5, 22], l: [1, 4, 0], f: 50 } : t < 4 ? { p: [3, 4, 14], l: [1.2, 3.5, 4], f: 40 } : { p: [-6, 5, 30], l: [-4, 8, -20], f: 55 }; rig(camera, [[0, v], [9, v]], 0); K.set(O.headAt(), camera, t > 2 ? 0.6 : 0); } };

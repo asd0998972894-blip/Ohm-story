@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import * as B from '../lie_comes_true/world.js'; import * as C from '../../lib/skycity.js';
 import { contactShadows } from '../../lib/townsfolk.js';
 export * from '../lie_comes_true/world.js'; export { C };
-import { createPost } from '../dragon_fire/post.js'; import { beat } from '../dragon_fire/world.js';
+import { createPost } from '../dragon_fire/post.js'; import { beat, flame } from '../dragon_fire/world.js';
 export { beat };
 const { V, PI, F, T, mix, makePerson, stand, addPose, idle, POSES, rng } = B, { part, mesh } = F;
 
@@ -63,3 +63,8 @@ export function createUnder(ctx, { threads = 34, dusk = true, size = 8.5, people
   const TH = C.lifeThreads(scene, threads, { width: 0.12 }), ends = Array.from({ length: threads }, (_, i) => { const a = i * 2.39996, d = 8 + 34 * Math.sqrt((i + 0.5) / threads); return V(Math.cos(a) * d, 44 + d * 0.25, -16 + Math.sin(a) * d * 0.8); }), cs = contactShadows(scene, 4, { y: 0.32, opacity: 0.5 }), up = V(0, 6.4, 0).add(HEART);
   return { ...S, H, threads: TH, cs, ends, up, groundAt: () => 0.24, update(t, camera, { k = 1, th = 1, beat: bt = beat(t), ...o } = {}) { S.set(t, o); H.set(t, { k, beat: bt }); ends.forEach((e, i) => TH.set(i, e, V(up.x + 3.4 * Math.sin(i * 1.7), up.y - 1 + Math.cos(i * 2.1), up.z + 2.0 * Math.cos(i * 1.7)), camera, t, { k: typeof th === 'function' ? th(i) : th, bow: 2.6 })); } };
 }
+// ---------- things ----------
+
+export const flameAt = (scene, o = {}) => flame(scene, { light: 14, reach: 22, ...o });
+export function crate(color = 0xe8b04a) { return mesh([part(new THREE.BoxGeometry(1.5, 1.2, 1.2), color), part(new THREE.BoxGeometry(1.56, 0.18, 1.26), 0xffffff, 0, 0.12, 0), part(new THREE.BoxGeometry(0.2, 1.24, 1.26), 0xffffff)]); }
+export function bench(scene) { const L = [part(new THREE.BoxGeometry(7.2, 0.3, 1.9), 0xb8804a, 0, 1.75, 0), part(new THREE.BoxGeometry(7.2, 1.0, 0.25), 0xc8905a, 0, 3.0, -1.0)]; for (const s of [-1, 1]) L.push(part(new THREE.BoxGeometry(0.4, 1.7, 1.7), 0x5a5a72, s * 3, 0.85, 0), part(new THREE.BoxGeometry(0.3, 1.9, 0.25), 0x5a5a72, s * 3, 2.4, -1.0)); const m = mesh(L); m.position.set(0.2, 0, 2.6); scene.add(m); return m; }
