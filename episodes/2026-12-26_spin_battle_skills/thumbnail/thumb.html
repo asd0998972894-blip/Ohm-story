@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover for the 60-skills clip (1080x1920). plate.png: engine/shots/skills_cover.js. Small pictures: stills of the clip. Screenshot with: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #120c1e; font-family: "Loma", "Noto Color Emoji", sans-serif; font-weight: bold; }
+  .plate { position: absolute; left: 0; top: 0; width: 1080px; }
+  .sky { position: absolute; left: 0; top: 0; width: 1080px; height: 460px; background: linear-gradient(rgba(26,10,34,.85) 0%, rgba(26,10,34,.5) 50%, rgba(26,10,34,0) 100%); }
+  .low { position: absolute; left: 0; bottom: 0; width: 1080px; height: 700px; background: linear-gradient(rgba(18,8,24,0), rgba(18,8,24,.92) 60%); }
+  .t { position: absolute; left: 0; width: 1080px; text-align: center; paint-order: stroke fill; line-height: 1.1; transform: rotate(-3deg); }
+  .t1 { top: 60px; font-size: 210px; color: #ffe14a; -webkit-text-stroke: 28px #3a0a00; text-shadow: 0 14px 0 #3a0a00, 0 22px 44px rgba(0,0,0,.6); }
+  .t2 { top: 300px; font-size: 100px; color: #fff; -webkit-text-stroke: 20px #1a0a2a; text-shadow: 0 10px 0 #1a0a2a; }
+  .t2 b { color: #ff5a3a; }
+  .c { position: absolute; top: 1330px; width: 316px; height: 400px; overflow: hidden; border: 9px solid #ffc94a; border-radius: 30px; box-shadow: 0 12px 34px rgba(0,0,0,.7); }
+  .c img { position: absolute; left: -5px; top: 0; height: 400px; }
+  .c1 { left: 34px; transform: rotate(-4deg); } .c2 { left: 382px; top: 1310px; } .c3 { left: 730px; transform: rotate(4deg); }
+</style></head>
+<body>
+  <img class="plate" src="plate.png"><div class="sky"></div><div class="low"></div>
+  <div class="t t1">60 ท่า!</div>
+  <div class="t t2">ท่าไหน<b>โหดสุด</b>?</div>
+  <div class="c c1"><img src="t_reaper.jpg"></div><div class="c c2"><img src="t_meteor.jpg"></div><div class="c c3"><img src="t_wave.jpg"></div>
+</body></html>
