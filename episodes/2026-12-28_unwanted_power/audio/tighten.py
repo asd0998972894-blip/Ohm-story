@@ -5,7 +5,7 @@ import subprocess, wave
 from pathlib import Path
 import numpy as np
 SR = 48000; LONG, KEEP, SHORT = 0.40, 0.26, 0.15
-REVEAL = {'p4': (7.0, 8.3)}            # seconds in the vo_prep file: the gap before the big reveal stays
+REVEAL = {'p4': (7.0, 8.3), 'p9': (5.05, 5.25)}            # seconds in the vo_prep file: the gap before the big reveal stays
 SPLIT = {}
 D = Path(__file__).resolve().parent / 'vo_proc'
 def load(p): return np.frombuffer(subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-ac','1','-ar',str(SR),'-f','f32le','-']), np.float32).astype(float)
