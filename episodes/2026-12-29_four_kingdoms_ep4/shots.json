@@ -1,6 +1,6 @@
 {
  "title": "สงครามสี่อาณาจักร EP.4",
- "duration": 136.0,
+ "duration": 135.4,
  "fps": 30,
  "size": [
   1080,
@@ -1122,8 +1122,8 @@
    "scene": 10,
    "file": "engine/episodes/four_kingdoms_ep4/s10.js",
    "start": 133.5,
-   "end": 136.0,
-   "duration": 2.5,
+   "end": 135.4,
+   "duration": 1.9,
    "framing": "ใกล้มาก ฝ่ามือ → หน้า",
    "camera": "ดันเข้า",
    "action": "ฝ่ามือว่างเปล่า โอมมองคนดู",

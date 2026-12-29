@@ -8,4 +8,4 @@ export const K6 = { len: 11.6333, wait: 2.05, door: 3.95, hand: 6.75, close: 8.7
 export const K7 = { len: 12.0667, hand: 1.9333, power: 3.05, king: 4.7, fire: 6.4333, gone: 7.8, alone: 9.3, eyes: 10.7 };
 export const K8 = { len: 13.3333, slam: 2.2, hit: 2.95, up: 3.7, out: 4.4667, burst: 4.7, wave: 5.75, flee: 7.8, bell: 10.1, ring: 11.1 };
 export const K9 = { len: 10.8667, ohm: 2.45, say: 3.95, fire: 6.3, go: 7.9, smoke: 8.4 };
-export const K10 = { len: 22.8, wake: 1.23, past: 3.7667, man: 7.2, kings: 8.05, steal: 8.9, tear: 10.44, two: 11.3, silver: 12.3, other: 13.26, you: 14.2, who: 14.9, side: 17.3, man2: 19.2, end: 20.3 };
+export const K10 = { len: 22.2, wake: 1.23, past: 3.7667, man: 7.2, kings: 8.05, steal: 8.9, tear: 10.44, two: 11.3, silver: 12.3, other: 13.26, you: 14.2, who: 14.9, side: 17.3, man2: 19.2, end: 20.3 };

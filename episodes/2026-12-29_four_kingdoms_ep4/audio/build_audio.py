@@ -102,7 +102,7 @@ def music():
     march(w['kings'], w['tear'], 0.42, 0.75); pad([52, 55, 58, 64], w['kings'], w['steal'], 0.5, 1600, 0.2, 0.1, 6); pad([52, 53, 58, 64, 70], w['steal'], w['tear'] + 0.2, 0.55, 2500, 0.6, 0.03, 13); tune(w['kings'], 0.2, low, 0.55); A(Y.rise(1.2, 130, 5600), w['two'] - 1.3, 0.42, rv=0.2); hit(w['two'] - 0.1, ODD, 1.0, 1.3); A(Y.choir([58, 64, 67, 70], 1.6, 'a', 0.03, 0.5), w['two'] - 0.1, 0.62, rv=0.55)
     pad(ODD, w['silver'] - 0.3, w['other'], 0.42, 1200, 0.2, 0.1, 5); tune(w['silver'] - 0.2, 0.15, lambda n, d: Y.glass([n + 12], d + 0.4, 0.02, 0.4, 0.5), 0.6, MIRROR); A(Y.rise(0.9, 130, 6000), w['you'] - 0.95, 0.4, rv=0.2)
     hit(w['you'], EM, 1.1, 0.9); A(Y.braam(2.2, 40), w['you'], 1.0, rv=0.4); A(Y.choir([64, 67, 71, 76], 2.2, 'a', 0.03, 0.8), w['you'], 0.62, rv=0.55); A(Y.drone(28, w['side'] - w['you'], 0.1, 0.4), w['you'], 0.6); [A(Y.piano(n, 2.4, 0.55), w['who'] + t, 0.75, 0, 0.45) for n, t in ((64, 0.1), (67, 0.6), (71, 1.1), (70, 1.7))]; pad(FS, w['who'], w['side'], 0.42, 1100, 0.4)
-    pad(EM, w['side'], w['man2'], 0.44, 1300, 0.2); tune(w['side'] + 0.05, 0.24, horn, 0.42, FLAME); pad(ODD, w['man2'], w['end'], 0.46, 1400, 0.1, 0.1, 6); tune(w['man2'], 0.14, high, 0.40, MIRROR); hit(w['end'], EM, 0.75, 1.4); pad(EM + [71], w['end'], E + 0.1, 0.46, 1700, 0.2, 0.5, 7); tune(w['end'] + 0.35, 0.27, Y.box, 0.75, FLAME[:4] + [(4, 70, 3)], 12, 2.0); A(Y.taiko(40, 1.0), E - 0.75, 0.8, rv=0.35)
+    pad(EM, w['side'], w['man2'], 0.44, 1300, 0.2); tune(w['side'] + 0.05, 0.24, horn, 0.42, FLAME); pad(ODD, w['man2'], w['end'], 0.46, 1400, 0.1, 0.1, 6); tune(w['man2'], 0.14, high, 0.40, MIRROR); hit(w['end'], EM, 0.75, 1.4); pad(EM + [71], w['end'], E + 0.1, 0.46, 1700, 0.2, 0.5, 7); tune(w['end'] + 0.1, 0.24, Y.box, 0.75, FLAME[:4] + [(4, 70, 3)], 12, 2.0); A(Y.taiko(40, 1.0), E - 0.75, 0.8, rv=0.35)
     return m.out()
 
 
@@ -151,7 +151,7 @@ def sfx():
     # 10
     b.at('s10'); w = K10; E = TOTAL - SC['s10']; bed(Wi, 0, w['past'], -22); P(X.rustle(0.4, 3), w['wake'] - 0.1, -14); P(X.gulp(), w['wake'] + 0.05, -18, 0, 0.3); P(S.whoosh(0.7, 300, 2600), w['past'] - 0.4, -10, 0, 0.4); P(S.whoosh(0.5, 200, 1500), w['past'] + 0.08, -10, -.4, 0.3); P(S.water_blast(0.7), w['past'] + 0.58, -17, -.15, 0.3); P(S.whoosh(0.7, 700, 3000), w['past'] + 1.18, -13, .15, 0.35); P(S.thud(0.5), w['past'] + 1.68, -7, .4, 0.3); P(X.cracks(0.4, 3), w['past'] + 1.7, -14, .4, 0.3); P(S.shimmer(1.8, 900, 34, 8), w['man'] - 0.3, -14, 0, 0.5)
     steps(np.arange(w['kings'] + 0.05, w['steal'], 0.2), -10, 0, 0.35); P(Y.suck(1.4, True), w['steal'] - 0.1, -6, 0, 0.35); bed(S.shimmer(1.6, 800, 40, 6), w['steal'], w['tear'], -13, 0.2, 0.1); P(S.zap(1.1, 3), w['tear'] + 0.1, -8, 0, 0.3); P(X.tear(1.0, 1.0, 9), w['tear'] + 0.2, -7, 0, 0.3); P(S.impact(2.0, 1.1), w['two'] - 0.1, -1, 0, 0.45); P(X.swish(0.35), w['silver'] - 0.1, -12, -0.2, 0.3); P(Y.suck(0.7, True), w['you'] - 0.65, -8, 0, 0.35); P(S.impact(2.2, 1.2), w['you'], 1, 0, 0.45); hearts((w['you'] + 0.5, w['you'] + 1.2, w['you'] + 1.9, w['you'] + 2.6), -6); bed(Wi, w['who'], E, -20, 0.5, 0.4)
-    P(X.rustle(0.3, 4), w['side'] + 0.4, -16); P(X.swish(0.3), w['man2'] - 0.05, -11); hearts(np.arange(w['end'] + 0.1, E - 0.5, 0.8), -7); P(X.swish(0.25), w['end'] + 1.05, -14)
+    P(X.rustle(0.3, 4), w['side'] + 0.4, -16); P(X.swish(0.3), w['man2'] - 0.05, -11); hearts(np.arange(w['end'] + 0.1, E - 0.5, 0.8), -7); P(X.swish(0.25), w['end'] + 0.7, -14)
     return b.out()
 
 
