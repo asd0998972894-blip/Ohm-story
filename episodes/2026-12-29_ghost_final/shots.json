@@ -1,0 +1,956 @@
+{
+ "title": "นัดชิงกับผี (เป็ดย่าง 7–0 ผีดุ)",
+ "duration": 122.03,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/ghost_final/s1.js",
+   "start": 0,
+   "end": 2.12,
+   "duration": 2.12,
+   "framing": "กลางเต็มตัว",
+   "camera": "ถอยหลังนำหน้าทีม",
+   "action": "โอมอุ้มบอลเดินนำทีมออกมา เปรตยืนรออยู่ข้างหลัง",
+   "light": "สนามกลางคืนไฟสว่าง แล้วไฟหรี่เป็นม่วง",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/ghost_final/s1.js",
+   "start": 2.12,
+   "end": 3.45,
+   "duration": 1.33,
+   "framing": "ใกล้ ถ้วยแชมป์",
+   "camera": "หมุนรอบถ้วย",
+   "action": "ถ้วยทองส่องประกาย โอมกับเพื่อนมองอยู่ข้างหลัง",
+   "light": "สนามกลางคืนไฟสว่าง แล้วไฟหรี่เป็นม่วง",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/ghost_final/s1.js",
+   "start": 3.45,
+   "end": 4.72,
+   "duration": 1.27,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้าช้า",
+   "action": "ไฟหรี่ ผีตาแดงโผล่จากพื้น เปรตยืดตัวขึ้นข้างหลัง",
+   "light": "สนามกลางคืนไฟสว่าง แล้วไฟหรี่เป็นม่วง",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 1,
+   "file": "engine/episodes/ghost_final/s1.js",
+   "start": 4.72,
+   "end": 7.07,
+   "duration": 2.35,
+   "framing": "เต็มตัว → ครึ่งตัว",
+   "camera": "ดันเข้าหาหน้าโอม",
+   "action": "เพื่อนทุกคนกลายเป็นตัวใสลอยขึ้น โอมหันมองแล้วตกใจ",
+   "light": "สนามกลางคืนไฟสว่าง แล้วไฟหรี่เป็นม่วง",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "file": "engine/episodes/ghost_final/s2.js",
+   "start": 7.07,
+   "end": 10.09,
+   "duration": 3.02,
+   "framing": "กลาง",
+   "camera": "เลื่อนไปตามแถวผู้เล่น",
+   "action": "ทีมเป็ดย่างโพสท่าหน้าป้าย โอมเหยียบบอลอยู่ตรงกลาง",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → หมอกม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/ghost_final/s2.js",
+   "start": 10.09,
+   "end": 12.17,
+   "duration": 2.08,
+   "framing": "กว้างเห็นทั้งร้าน",
+   "camera": "ดันเข้าหาลุง",
+   "action": "ลุงโพกหัวแดงพัดเตาเป็ดย่างข้างสนาม",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → หมอกม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/ghost_final/s2.js",
+   "start": 12.17,
+   "end": 15.62,
+   "duration": 3.45,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้าช้า",
+   "action": "ลุงสอนโอม แล้วเป็ดพลิกตัวกลางอากาศกลับลงเตา",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → หมอกม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/ghost_final/s2.js",
+   "start": 15.62,
+   "end": 17.42,
+   "duration": 1.8,
+   "framing": "ใกล้",
+   "camera": "ถอยหลังช้า",
+   "action": "ตาแดงสว่างในความมืด แล้วผีดุค่อย ๆ โผล่เต็มตัว",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → หมอกม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 2,
+   "file": "engine/episodes/ghost_final/s2.js",
+   "start": 17.42,
+   "end": 20.33,
+   "duration": 2.92,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "เงยขึ้น",
+   "action": "ผีหกตัวกับเปรตชูแขนยาวเหนือสนาม",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → หมอกม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 3,
+   "file": "engine/episodes/ghost_final/s3.js",
+   "start": 20.33,
+   "end": 21.83,
+   "duration": 1.5,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้า",
+   "action": "กรรมการเป่านกหวีดชูแขน",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 3,
+   "file": "engine/episodes/ghost_final/s3.js",
+   "start": 21.83,
+   "end": 23.18,
+   "duration": 1.35,
+   "framing": "กลาง",
+   "camera": "ดันเข้าผ่านผี แล้วตัดมาหน้าโอม",
+   "action": "ผีหายตัวทีละตัวเป็นควัน โอมหันหาไม่เจอ",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 3,
+   "file": "engine/episodes/ghost_final/s3.js",
+   "start": 23.18,
+   "end": 24.63,
+   "duration": 1.45,
+   "framing": "ต่ำ เรียดพื้น",
+   "camera": "ถอยตามบอล",
+   "action": "ลูกบอลเลี้ยงตัวเองเลื้อยหลบเพื่อนโอม",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 3,
+   "file": "engine/episodes/ghost_final/s3.js",
+   "start": 24.63,
+   "end": 27.41,
+   "duration": 2.78,
+   "framing": "ด้านข้าง",
+   "camera": "ตามโอม",
+   "action": "โอมวิ่งพุ่งทะลุตัวผีแล้วหน้าทิ่มพื้น หญ้ากระจาย",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 3,
+   "file": "engine/episodes/ghost_final/s3.js",
+   "start": 27.41,
+   "end": 28.53,
+   "duration": 1.12,
+   "framing": "ต่ำ หน้าโอม",
+   "camera": "ถอยหลัง",
+   "action": "โอมซัดบอลเต็มแรง",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 3,
+   "file": "engine/episodes/ghost_final/s3.js",
+   "start": 28.53,
+   "end": 29.78,
+   "duration": 1.25,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้าประตู",
+   "action": "เปรตยื่นแขนออกไปรับบอลได้",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 3,
+   "file": "engine/episodes/ghost_final/s3.js",
+   "start": 29.78,
+   "end": 32,
+   "duration": 2.22,
+   "framing": "มุมเงย",
+   "camera": "เงยตามแขนขึ้นฟ้าแล้วกลับลง",
+   "action": "แขนเปรตยืดสูงเท่าเสาไฟ แล้วปล่อยบอลลงหัวโอม",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 4,
+   "file": "engine/episodes/ghost_final/s4.js",
+   "start": 32,
+   "end": 34.12,
+   "duration": 2.12,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "โอมนั่งกุมเข่าที่เจ็บ ป้าย 0–0 พักครึ่ง",
+   "light": "ฟ้าเย็น → ส้มจากเตา → หมอกควันอุ่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 4,
+   "file": "engine/episodes/ghost_final/s4.js",
+   "start": 34.12,
+   "end": 37.2,
+   "duration": 3.08,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้า",
+   "action": "หมูกรอบมองมือตัวเองที่เริ่มใส เพื่อนตัวใสทีละคน",
+   "light": "ฟ้าเย็น → ส้มจากเตา → หมอกควันอุ่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 4,
+   "file": "engine/episodes/ghost_final/s4.js",
+   "start": 37.2,
+   "end": 40.42,
+   "duration": 3.22,
+   "framing": "ร้านเป็ดย่าง",
+   "camera": "ถอยตามควัน",
+   "action": "ลมพัดควันจากเตาเข้ามาในสนาม",
+   "light": "ฟ้าเย็น → ส้มจากเตา → หมอกควันอุ่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 4,
+   "file": "engine/episodes/ghost_final/s4.js",
+   "start": 40.42,
+   "end": 42.2,
+   "duration": 1.78,
+   "framing": "กลาง",
+   "camera": "ถอยหลัง",
+   "action": "โอมลุกขึ้นในควัน ผีโผล่ข้าง ๆ ทีละตัว",
+   "light": "ฟ้าเย็น → ส้มจากเตา → หมอกควันอุ่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 4,
+   "file": "engine/episodes/ghost_final/s4.js",
+   "start": 42.2,
+   "end": 43.93,
+   "duration": 1.73,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ยกกล้องขึ้นสูง",
+   "action": "ผีเจ็ดตัวเห็นครบ พากันตกใจ",
+   "light": "ฟ้าเย็น → ส้มจากเตา → หมอกควันอุ่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 5,
+   "file": "engine/episodes/ghost_final/s5.js",
+   "start": 43.93,
+   "end": 45.21,
+   "duration": 1.28,
+   "framing": "ต่ำ หน้าโอม",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมเลี้ยงบอลฝ่าควัน",
+   "light": "ควันอุ่น → แสงทอง → ฟ้าเงียบ",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 5,
+   "file": "engine/episodes/ghost_final/s5.js",
+   "start": 45.21,
+   "end": 46.55,
+   "duration": 1.34,
+   "framing": "กว้าง",
+   "camera": "เลื่อนตามบอล",
+   "action": "โอมจ่ายให้หมูกรอบ (แอสซิสต์ 1)",
+   "light": "ควันอุ่น → แสงทอง → ฟ้าเงียบ",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 5,
+   "file": "engine/episodes/ghost_final/s5.js",
+   "start": 46.55,
+   "end": 47.23,
+   "duration": 0.68,
+   "framing": "หลังหมูกรอบ",
+   "camera": "ดันเข้า",
+   "action": "หมูกรอบยิง",
+   "light": "ควันอุ่น → แสงทอง → ฟ้าเงียบ",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 5,
+   "file": "engine/episodes/ghost_final/s5.js",
+   "start": 47.23,
+   "end": 48.15,
+   "duration": 0.92,
+   "framing": "หลังตาข่าย",
+   "camera": "ถอยช้า",
+   "action": "บอลเข้าตาข่าย 1–0",
+   "light": "ควันอุ่น → แสงทอง → ฟ้าเงียบ",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 5,
+   "file": "engine/episodes/ghost_final/s5.js",
+   "start": 48.15,
+   "end": 52.13,
+   "duration": 3.98,
+   "framing": "กลาง",
+   "camera": "เงยตามแสง",
+   "action": "ผีตัวหนึ่งยิ้ม กลายเป็นแสงลอยขึ้นฟ้า",
+   "light": "ควันอุ่น → แสงทอง → ฟ้าเงียบ",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 5,
+   "file": "engine/episodes/ghost_final/s5.js",
+   "start": 52.13,
+   "end": 55.08,
+   "duration": 2.95,
+   "framing": "กว้าง",
+   "camera": "ลดกล้องลงมา",
+   "action": "ผีที่เหลือมองตามเพื่อน แล้วหันมาหาโอมอย่างมีหวัง",
+   "light": "ควันอุ่น → แสงทอง → ฟ้าเงียบ",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 5,
+   "file": "engine/episodes/ghost_final/s5.js",
+   "start": 55.08,
+   "end": 58.17,
+   "duration": 3.08,
+   "framing": "ใกล้ โอม",
+   "camera": "ดันเข้าช้า",
+   "action": "โอมเข้าใจความจริง",
+   "light": "ควันอุ่น → แสงทอง → ฟ้าเงียบ",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 6,
+   "file": "engine/episodes/ghost_final/s6.js",
+   "start": 58.17,
+   "end": 60.43,
+   "duration": 2.26,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ก้มจากฟ้าลงมาที่ผี",
+   "action": "แสงดวงแรกลอยอยู่เหนือสนาม",
+   "light": "ทอง → ม่วง → ฟ้าหม่น → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 6,
+   "file": "engine/episodes/ghost_final/s6.js",
+   "start": 60.43,
+   "end": 62.67,
+   "duration": 2.24,
+   "framing": "มุมต่ำ",
+   "camera": "ดันเข้า",
+   "action": "ผีกลับมาตาแดงแล้วพุ่งเข้าหา",
+   "light": "ทอง → ม่วง → ฟ้าหม่น → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 6,
+   "file": "engine/episodes/ghost_final/s6.js",
+   "start": 62.67,
+   "end": 66.41,
+   "duration": 3.74,
+   "framing": "กลาง",
+   "camera": "เลื่อนจากถ้วยไปหาผี",
+   "action": "โอมมองถ้วยแชมป์ แล้วมองผีหกตัว",
+   "light": "ทอง → ม่วง → ฟ้าหม่น → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 6,
+   "file": "engine/episodes/ghost_final/s6.js",
+   "start": 66.41,
+   "end": 69.19,
+   "duration": 2.78,
+   "framing": "ใกล้ ขา",
+   "camera": "ถอยขึ้นหาหน้า",
+   "action": "ขาที่เจ็บแดงวาบ เพื่อนข้างหลังตัวใสลงเรื่อย ๆ",
+   "light": "ทอง → ม่วง → ฟ้าหม่น → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 6,
+   "file": "engine/episodes/ghost_final/s6.js",
+   "start": 69.19,
+   "end": 71.2,
+   "duration": 2.01,
+   "framing": "ใกล้",
+   "camera": "ดันเข้าแล้วกระแทกออก",
+   "action": "โอมเงยหน้าชูแขนตะโกน บุก! เพื่อนวิ่งผ่านไป",
+   "light": "ทอง → ม่วง → ฟ้าหม่น → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 71.2,
+   "end": 72.02,
+   "duration": 0.82,
+   "framing": "ต่ำ หน้าโอม",
+   "camera": "ถอยหลัง",
+   "action": "โอมซัดเอง (ประตู 1)",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 72.02,
+   "end": 72.92,
+   "duration": 0.9,
+   "framing": "หน้าประตู",
+   "camera": "ดันเข้า",
+   "action": "2–0 ผีตัวที่สองเป็นแสง",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 72.92,
+   "end": 73.5,
+   "duration": 0.58,
+   "framing": "ใกล้",
+   "camera": "ถอย",
+   "action": "โอมเปิดบอลจากริมเส้น (แอสซิสต์ 2)",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 73.5,
+   "end": 74.32,
+   "duration": 0.82,
+   "framing": "หน้าประตู",
+   "camera": "เลื่อน",
+   "action": "เพื่อนโหม่ง 3–0",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 74.32,
+   "end": 75.48,
+   "duration": 1.16,
+   "framing": "ข้างหลังโอม",
+   "camera": "ตามโอม",
+   "action": "โอมเลี้ยงหลบผีสามตัว",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 75.48,
+   "end": 76.52,
+   "duration": 1.04,
+   "framing": "หลังโอม",
+   "camera": "เลื่อน",
+   "action": "โอมยิง 4–0 (ประตู 2)",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 76.52,
+   "end": 77.18,
+   "duration": 0.66,
+   "framing": "ใกล้ → กว้าง",
+   "camera": "กวาดตามบอล",
+   "action": "โอมจ่าย (แอสซิสต์ 3)",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 77.18,
+   "end": 77.72,
+   "duration": 0.54,
+   "framing": "หลังเพื่อน",
+   "camera": "ดันเข้า",
+   "action": "เพื่อนยิง 5–0",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 77.72,
+   "end": 78.5,
+   "duration": 0.78,
+   "framing": "กว้าง",
+   "camera": "กวาดตามบอล",
+   "action": "โอมจ่าย (แอสซิสต์ 4) เพื่อนยิง 6–0",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 7,
+   "file": "engine/episodes/ghost_final/s7.js",
+   "start": 78.5,
+   "end": 80.63,
+   "duration": 2.13,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "เงยขึ้นฟ้า",
+   "action": "ทีมกระโดดดีใจ แสงหกดวงหมุนขึ้นฟ้า",
+   "light": "สนามไฟสว่าง แล้วแสงทองเต็มฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 8,
+   "file": "engine/episodes/ghost_final/s8.js",
+   "start": 80.63,
+   "end": 83.75,
+   "duration": 3.12,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้า",
+   "action": "เปรตยืนเฝ้าประตูคนเดียว นาฬิกาเหลือ 00:10",
+   "light": "ฟ้าหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 8,
+   "file": "engine/episodes/ghost_final/s8.js",
+   "start": 83.75,
+   "end": 86.75,
+   "duration": 3.0,
+   "framing": "กว้าง หน้าประตู",
+   "camera": "ก้มลง",
+   "action": "เปรตมองเพื่อนบนฟ้า แล้วแขนก็ยาวพันจนบังประตูมิด",
+   "light": "ฟ้าหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 8,
+   "file": "engine/episodes/ghost_final/s8.js",
+   "start": 86.75,
+   "end": 88.18,
+   "duration": 1.43,
+   "framing": "ด้านข้าง",
+   "camera": "ตามโอม",
+   "action": "โอมลากบอลเข้าไป ขาหมดแรงล้มลง",
+   "light": "ฟ้าหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 8,
+   "file": "engine/episodes/ghost_final/s8.js",
+   "start": 88.18,
+   "end": 89.87,
+   "duration": 1.68,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "เงยตามบอล",
+   "action": "บอลเด้งลอยขึ้นเหนือหัว",
+   "light": "ฟ้าหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 9,
+   "file": "engine/episodes/ghost_final/s9.js",
+   "start": 89.87,
+   "end": 91.25,
+   "duration": 1.38,
+   "framing": "มุมเงย",
+   "camera": "ดันเข้าช้า",
+   "action": "บอลลอยช้า ๆ เหนือหัวโอม",
+   "light": "กลางคืน → ความทรงจำสีส้ม → ไฟลุก → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 9,
+   "file": "engine/episodes/ghost_final/s9.js",
+   "start": 91.25,
+   "end": 92.93,
+   "duration": 1.68,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "นึกถึงลุงพลิกเป็ดกลางอากาศ",
+   "light": "กลางคืน → ความทรงจำสีส้ม → ไฟลุก → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 9,
+   "file": "engine/episodes/ghost_final/s9.js",
+   "start": 92.93,
+   "end": 93.79,
+   "duration": 0.86,
+   "framing": "ใกล้",
+   "camera": "ถอยออก",
+   "action": "โอมลืมตา ย่อตัวแล้วกระโดด",
+   "light": "กลางคืน → ความทรงจำสีส้ม → ไฟลุก → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 9,
+   "file": "engine/episodes/ghost_final/s9.js",
+   "start": 93.79,
+   "end": 95.47,
+   "duration": 1.68,
+   "framing": "ด้านข้าง",
+   "camera": "หมุนรอบตัว",
+   "action": "โอมตีลังกาเตะกลางอากาศ ลูกบอลติดไฟ",
+   "light": "กลางคืน → ความทรงจำสีส้ม → ไฟลุก → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 9,
+   "file": "engine/episodes/ghost_final/s9.js",
+   "start": 95.47,
+   "end": 97.71,
+   "duration": 2.24,
+   "framing": "หลังบอล",
+   "camera": "ตามบอล",
+   "action": "บอลไฟพุ่งลอดหว่างขาเปรต",
+   "light": "กลางคืน → ความทรงจำสีส้ม → ไฟลุก → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 9,
+   "file": "engine/episodes/ghost_final/s9.js",
+   "start": 97.71,
+   "end": 98.32,
+   "duration": 0.61,
+   "framing": "ใกล้ เส้นประตู",
+   "camera": "ดันเข้าช้า",
+   "action": "บอลไฟหมุนอยู่ตรงเส้นประตู",
+   "light": "กลางคืน → ความทรงจำสีส้ม → ไฟลุก → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 9,
+   "file": "engine/episodes/ghost_final/s9.js",
+   "start": 98.32,
+   "end": 99.42,
+   "duration": 1.1,
+   "framing": "หลังตาข่าย",
+   "camera": "ถอย",
+   "action": "บอลเข้าตาข่าย 7–0",
+   "light": "กลางคืน → ความทรงจำสีส้ม → ไฟลุก → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 9,
+   "file": "engine/episodes/ghost_final/s9.js",
+   "start": 99.42,
+   "end": 101.13,
+   "duration": 1.72,
+   "framing": "กว้าง",
+   "camera": "ถอยหลัง",
+   "action": "โอมกระโดดดีใจ เพื่อนวิ่งเข้ามา",
+   "light": "กลางคืน → ความทรงจำสีส้ม → ไฟลุก → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 56,
+   "scene": 10,
+   "file": "engine/episodes/ghost_final/s10.js",
+   "start": 101.13,
+   "end": 103.91,
+   "duration": 2.78,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "เงยตามเปรต",
+   "action": "เปรตยิ้มก้มหัวขอบคุณ แล้วเป็นแสงลอยขึ้น",
+   "light": "แสงทองอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 57,
+   "scene": 10,
+   "file": "engine/episodes/ghost_final/s10.js",
+   "start": 103.91,
+   "end": 108.75,
+   "duration": 4.84,
+   "framing": "กลาง → ใกล้มาก",
+   "camera": "ดันเข้ารูปบนถ้วย",
+   "action": "โอมหมุนถ้วย เห็นรูปทีมผีดุ แล้วซูมไปที่โค้ชซึ่งก็คือลุง",
+   "light": "แสงทองอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 58,
+   "scene": 10,
+   "file": "engine/episodes/ghost_final/s10.js",
+   "start": 108.75,
+   "end": 109.65,
+   "duration": 0.9,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมหันไปมอง",
+   "light": "แสงทองอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 59,
+   "scene": 10,
+   "file": "engine/episodes/ghost_final/s10.js",
+   "start": 109.65,
+   "end": 110.85,
+   "duration": 1.2,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ลุงตัวใสยืนยิ้มโบกมือ",
+   "light": "แสงทองอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 60,
+   "scene": 10,
+   "file": "engine/episodes/ghost_final/s10.js",
+   "start": 110.85,
+   "end": 113.2,
+   "duration": 2.35,
+   "framing": "กว้าง",
+   "camera": "เงยขึ้นฟ้า",
+   "action": "ลุงลอยขึ้นไปหาแสงเจ็ดดวง โอมโบกมือกลับ",
+   "light": "แสงทองอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 61,
+   "scene": 11,
+   "file": "engine/episodes/ghost_final/s11.js",
+   "start": 113.2,
+   "end": 115.82,
+   "duration": 2.62,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "โอมชูถ้วย เพื่อนกระโดด ป้ายใหญ่ เป็ดย่าง 7–0 ผีดุ",
+   "light": "แสงแชมป์ กระดาษสี",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 62,
+   "scene": 11,
+   "file": "engine/episodes/ghost_final/s11.js",
+   "start": 115.82,
+   "end": 117.75,
+   "duration": 1.93,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ตัวเลขเด้งขึ้น: ยิง 3 ประตู, 4 แอสซิสต์",
+   "light": "แสงแชมป์ กระดาษสี",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 63,
+   "scene": 11,
+   "file": "engine/episodes/ghost_final/s11.js",
+   "start": 117.75,
+   "end": 122.03,
+   "duration": 4.28,
+   "framing": "กลาง",
+   "camera": "ดันเข้าช้า",
+   "action": "โอมชวนคนดูคอมเมนต์ ป้าย 7–0 อยู่ข้างหลังจนจบ",
+   "light": "แสงแชมป์ กระดาษสี",
+   "narration": [
+    "p11"
+   ]
+  }
+ ]
+}
