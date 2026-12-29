@@ -10,7 +10,7 @@ const CAM = [
   [[8.0, { p: [70, 10, 30], l: [0, 44, -130], f: 62 }], [10.0, { p: [54, 8, 6], l: [0, 60, -130], f: 68 }]],
   [[9.85, { p: [-330, 24, 10], l: [0, 66, -138], f: 54 }], [10.8, { p: [-360, 30, 10], l: [0, 64, -150], f: 58 }], [11.75, { p: [-350, 28, 0], l: [0, 62, -152], f: 58 }]],
   [[11.6, { p: [5.6, TY + 4.4, 186.5], l: [0.2, TY + 2.6, 173], f: 46 }], [14.4, { p: [3.6, TY + 3.8, 184.5], l: [0.2, TY + 2.7, 173], f: 42 }]],
-  [[14.2, { p: [4, Y + 3.2, SZ - 17], l: [0.2, Y + 5, SZ - 2], f: 50 }], [15.3, { p: [16, 14, -62], l: [0, 14, 4], f: 62 }, E.io], [16.5, { p: [12, 50, -236], l: [0, 50, 10], f: 62 }, E.io]],
+  [[14.2, { p: [4, Y + 3.2, SZ - 17], l: [0.2, Y + 5, SZ - 2], f: 50 }], [15.2, { p: [16, 18, -66], l: [0, 1, -8], f: 62 }, E.io], [16.35, { p: [10, 86, -236], l: [0, 46, 10], f: 62 }, E.io], [16.5, { p: [10, 86, -238], l: [0, 46, 10], f: 62 }]],
 ];
 export default { duration: LEN.s10, mood: 'day', bloom: 0.4,
   setup(ctx) { const S = W.createBay(ctx, { dur: LEN.s10, bro: true, sky: 'gold', sky2: 'night', night: 1, wave: true, waveOpt: { width: 2400, foam: 420, spray: 600 }, kdir: [-70, 130, -120], town: true }), LH = B.lighthouse(); ctx.scene.add(LH.group); return { S, LH, lan: B.lantern(ctx.scene), cry: W.tears(S.P.miin), wk: W.wakes(ctx.scene, 3), bu: [0, 1, 2].map((k) => B.burst(ctx.scene, { count: 150, seed: 3 + k })), sp: W.sparkBurst(ctx.scene, { count: 120, color: 0xffd888, speed: 7, size: 0.16, life: 2.2, gravity: -1 }) }; },
