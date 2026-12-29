@@ -8,7 +8,7 @@
 //  'ep1': the first look (black hair, red bomber, white headband, dark jeans), kept so EP1 can be rendered again.
 import * as THREE from 'three';
 import { V, PI, mix, smooth, loft, shell, sweep, bevel, splineRings, folds, lumps, both, rbox, chip, put, bar, tube, ringGeo, stitches, seam, piping, onSurface, shade, tone, occlude, merge, material, Part, mirrored, meshes, paint, grid } from './sculpt.js';
-import { EXPRESSIONS as BASE, LOOK, createFace, headGeometry, spikyHair, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, knit } from './bodykit.js';
+import { EXPRESSIONS as BASE, LOOK, createFace, headGeometry, spikyHair, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, knit } from './bodykit.js';
 
 export const RED_STYLES = {
   ep1: {
@@ -16,7 +16,7 @@ export const RED_STYLES = {
     tee: 0x18181b, pants: 0x2a3142, shoe: 0xc8262a, sole: 0xf4f4f4, band: 0xf4f4f4, metal: 0xc9ccd4, seam: 0xe0868a, dark: true,
   },
   white: {
-    skin: 0xe9b48c, hair: 0xdfe2ea, hairHi: 0xffffff, hairTip: 0xd0222a, jacket: 0xeeeff2, jacketDark: 0xb9bcc6, stripe: 0xc8262a,
+    skin: 0xe9b48c, hair: 0xe4e6ec, hairHi: 0xffffff, hairTip: 0xd0222a, jacket: 0xeeeff2, jacketDark: 0xb9bcc6, stripe: 0xc8262a,
     tee: 0x26262c, pants: 0xdcdee4, shoe: 0xc8262a, sole: 0xf4f4f4, band: 0xc8262a, metal: 0xc9ccd4, seam: 0xa9acb8, dark: false,
   },
 };
@@ -33,7 +33,7 @@ function shapes(style) {
   const ao = (at, names, opt = {}) => (g) => occlude(g, names.map((n) => B[n]), { at: REST[at], ...opt }), R = (y, w, d, r = 0.2, z = 0) => ({ y, w, d, r, x: 0, z });
 
   // ---- torso: tee, open bomber, knitted hem and collar, bolt on the back ----
-  { const P = new Part(), tee = loft(splineRings([R(-0.06, 1.95, 1.03), R(0.6, 1.88, 0.98), R(1.2, 1.88, 0.99), R(1.7, 1.84, 0.95), R(2.04, 1.44, 0.72)], 22), { cs: 4, ss: 14, color: C.tee, disp: both(lumps(0.012, 1, 2), folds([{ a: [-0.09, 1.42], b: [0.03, 1.12], w: 0.10, h: 0.030 }, { a: [0.10, 1.00], b: [-0.02, 0.76], w: 0.10, h: 0.028 }, { a: [-0.10, 0.50], b: [0.04, 0.36], w: 0.09, h: 0.026 }])) }); shade(tee, LOOK.dark); P.add('cloth', tee, put(ringGeo(0.40, 0.080, { color: C.tee, n: 22, m: 8 }), 0, 2.06, 0.02, PI / 2));
+  { const P = new Part(), tee = loft(splineRings([R(-0.135, 1.96, 1.04), R(0.10, 1.95, 1.03), R(0.6, 1.88, 0.98), R(1.2, 1.88, 0.99), R(1.7, 1.84, 0.95), R(2.04, 1.44, 0.72)], 22), { cs: 4, ss: 14, color: C.tee, disp: both(lumps(0.012, 1, 2), folds([{ a: [-0.09, 1.42], b: [0.03, 1.12], w: 0.10, h: 0.030 }, { a: [0.10, 1.00], b: [-0.02, 0.76], w: 0.10, h: 0.028 }, { a: [-0.10, 0.50], b: [0.04, 0.36], w: 0.09, h: 0.026 }])) }); shade(tee, LOOK.dark); P.add('cloth', tee, put(ringGeo(0.40, 0.080, { color: C.tee, n: 22, m: 8 }), 0, 2.06, 0.02, PI / 2));
     const gap = (q) => 0.345 + 0.05 * smooth(0.9, 0.1, q.y) + 0.12 * smooth(1.45, 2.02, q.y), jf = [{ a: [0.17, 1.42], b: [0.03, 1.10], w: 0.11, h: 0.045 }, { a: [0.34, 0.98], b: [0.12, 0.74], w: 0.11, h: 0.045 }, { a: [0.27, 0.62], b: [0.03, 0.42], w: 0.10, h: 0.050 }, { a: [0.42, 0.46], b: [0.20, 0.32], w: 0.09, h: 0.045 }];
     const jacket = shell(splineRings([R(0.17, 2.06, 1.14), R(0.34, 2.20, 1.26, 0.27), R(0.78, 2.16, 1.22, 0.26), R(1.30, 2.13, 1.19, 0.25), R(1.72, 2.10, 1.15, 0.25), R(1.93, 2.04, 1.08, 0.27), R(2.05, 1.86, 0.94, 0.29), R(2.11, 1.52, 0.72, 0.29)], 26), { cs: 6, ss: 12, gap, t: 0.075, color: C.jacket, disp: both(lumps(0.015, 1, 5), folds([...jf, ...jf.map((f) => ({ ...f, a: [-f.a[0], f.a[1]], b: [-f.b[0], f.b[1]] }))])) }); shade(jacket, body); P.add('nylon', jacket);
     // knitted hem, open at the front
@@ -54,7 +54,7 @@ function shapes(style) {
   o.hand = { skin: fist({ skin: C.skin, side: 1 }).clone().translate(0.045, 0, 0) };
 
   // ---- hips and legs: cargo trousers ----
-  { const P = new Part(), seat = trouserSeat({ color: C.pants, look: legs }); P.add('cloth', seat); const belt = loft(bevel([R(-0.215, 1.965, 1.07, 0.22), R(-0.135, 1.965, 1.07, 0.22)], { start: 0.02, end: 0.02, n: 2 }), { cs: 4, ss: 6, color: C.tee }); shade(belt, LOOK.dark); P.add('nylon', belt); P.add('metal', put(rbox(0.24, 0.16, 0.05, 0.03, { color: C.metal }), 0, -0.175, 0.555)); P.add('nylon', put(rbox(0.15, 0.085, 0.055, 0.015, { seg: 1, color: C.tee }), 0, -0.175, 0.558)); o.hips = P.done(ao('hips', ['armD', 'armD2'], { reach: 0.4, k: 0.5 })); }
+  { const P = new Part(), seat = trouserSeat({ color: C.pants, look: legs }); P.add('cloth', seat, ...hipFill(C.pants)); const belt = loft(bevel([R(-0.215, 1.965, 1.07, 0.22), R(-0.135, 1.965, 1.07, 0.22)], { start: 0.02, end: 0.02, n: 2 }), { cs: 4, ss: 6, color: C.tee }); shade(belt, LOOK.dark); P.add('nylon', belt); P.add('metal', put(rbox(0.24, 0.16, 0.05, 0.03, { color: C.metal }), 0, -0.175, 0.555)); P.add('nylon', put(rbox(0.15, 0.085, 0.055, 0.015, { seg: 1, color: C.tee }), 0, -0.175, 0.558)); o.hips = P.done(ao('hips', ['armD', 'armD2'], { reach: 0.4, k: 0.5 })); }
   const pk = (C.dark ? new THREE.Color(C.pants).multiplyScalar(1.15) : new THREE.Color(C.pants).multiplyScalar(0.94)).getHex();
   { const P = new Part(), th = trouserTop({ color: C.pants, look: legs }); P.add('cloth', th, ...legFill(C.pants), seam(th, [[0.25, 0.0], [0.25, -1.0]], { color: C.seam, w: 0.013 }), seam(th, [[0.06, 0.02], [0.13, -0.10], [0.20, -0.22]], { color: C.seam, w: 0.013 }));
     const pocket = put(rbox(0.12, 0.54, 0.60, 0.05, { seg: 3, color: pk }), 0.540, -0.66, 0.02), flap = put(rbox(0.16, 0.18, 0.65, 0.04, { seg: 3, color: C.pants }), 0.548, -0.415, 0.02, 0, 0, 0.04); shade(pocket, soft); shade(flap, soft); P.add('cloth', pocket, flap, stitches([V(0.632, -0.485, -0.27), V(0.632, -0.485, 0.31)], () => V(1, 0, 0), { color: C.seam, w: 0.013 }), stitches([V(0.603, -0.89, -0.22), V(0.603, -0.89, 0.26)], () => V(1, 0, 0), { color: C.seam, w: 0.013 })); P.add('metal', put(rbox(0.035, 0.075, 0.075, 0.016, { color: C.metal }), 0.640, -0.42, 0.02));

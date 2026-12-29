@@ -6,11 +6,11 @@
 // Locked look: formats/spin_battle/characters/viewer/viewer_character_bible.md
 import * as THREE from 'three';
 import { V, PI, mix, smooth, loft, sweep, patch, bevel, splineRings, folds, lumps, both, circle, rbox, put, tube, seam, onSurface, shade, tone, occlude, invert, lock, merge, grid, material, SculptMaterial, Part, mirrored, meshes } from './sculpt.js';
-import { EXPRESSIONS as BASE, LOOK, createFace, headGeometry, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, knit, decal } from './bodykit.js';
+import { EXPRESSIONS as BASE, LOOK, createFace, headGeometry, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, knit, decal } from './bodykit.js';
 
 export const VIEWER_ACCENTS = { cyan: 0x22d3ff, green: 0x39ff88, purple: 0xa060ff, pink: 0xff4fa3, yellow: 0xffd23a, orange: 0xff8a2a };
 export const VIEWER_SKINS = { light: 0xf1c7a5, medium: 0xe0a47e, tan: 0xc98a5e, dark: 0x8d5a3b };
-export const VIEWER_BASE = { hoodie: 0x2e3650, hoodieDark: 0x1e2436, pocket: 0x2a3148, pants: 0x313850, shoe: 0x202026, eye: 0x4a2c16 };
+export const VIEWER_BASE = { hoodie: 0x1d2130, hoodieDark: 0x141722, pocket: 0x171a26, pants: 0x262a36, shoe: 0x17171b, eye: 0x4a2c16 };
 const hex = (c) => '#' + new THREE.Color(c).getHexString(), EXPRESSIONS = [...BASE, 'smirk'];
 
 function playEmblem(accent) {
@@ -51,8 +51,8 @@ function shapes() {
     const loop = (w, d, y, z, h) => Array.from({ length: 16 }, (_, i) => { const a = i / 16 * PI * 2; return V(Math.sin(a) * w * (1 - 0.06 * Math.cos(2 * a)), y + h * Math.cos(a) + 0.018 * Math.sin(a * 5), z + Math.cos(a) * d); });
     for (const [w, d, y, z, h, a, b, k] of [[0.76, 0.53, 2.10, 0.02, -0.075, 0.16, 0.15, 1], [0.66, 0.50, 2.27, 0.0, -0.075, 0.13, 0.14, 0.92]]) { const g = sweep(loop(w, d, y, z, h), { n: 48, closed: true, sec: circle(10, a, b), normal: (p) => V(p.x, 0, p.z).normalize(), color: C.hoodie }); shade(g, dark); P.add('cloth', tone(g, () => k)); }
     P.add('tint', tone(put(tube(0.29, 0.33, 0.46, { color: W, n: 14 }), 0, 2.16, 0.0), () => 0.5));
-    for (const s of [1, -1]) { P.add('accent', sweep([V(s * 0.20, 2.02, 0.660), V(s * 0.225, 1.90, 0.690), V(s * 0.235, 1.70, 0.640), V(s * 0.245, 1.44, 0.618)], { n: 12, sec: circle(7, 0.028, 0.028), color: W }), put(tube(0.034, 0.040, 0.12, { color: W, n: 9 }), s * 0.246, 1.385, 0.618)); }
-    o.torso = P.done(ao('torso', ['armU', 'armU2', 'armD', 'armD2', 'hood'], { reach: 0.6, k: 0.7, min: 0.45 })); o.logo = decal(body, 0, 1.24, 0.60, 0.60, { lift: 0.016 }); o.logoBack = decal(body, 0.5, 1.12, 1.06, 1.06, { lift: 0.016, nu: 12, nv: 12 }); }
+    for (const s of [1, -1]) { P.add('accent', sweep([V(s * 0.20, 2.02, 0.660), V(s * 0.250, 1.92, 0.690), V(s * 0.300, 1.78, 0.655), V(s * 0.335, 1.66, 0.632)], { n: 12, sec: circle(7, 0.028, 0.028), color: W }), put(tube(0.034, 0.040, 0.12, { color: W, n: 9 }), s * 0.340, 1.605, 0.630)); }
+    o.torso = P.done(ao('torso', ['armU', 'armU2', 'armD', 'armD2', 'hood'], { reach: 0.6, k: 0.7, min: 0.45 })); o.logo = decal(body, 0, 1.20, 0.56, 0.56, { lift: 0.016 }); o.logoBack = decal(body, 0.5, 1.12, 1.06, 1.06, { lift: 0.016, nu: 12, nv: 12 }); }
 
   // ---- arm ----
   { const P = new Part(), up = sleeveTop({ color: C.hoodie }); P.add('cloth', up, elbowFill(C.hoodie), seam(up, [[-0.16, -0.05], [0.02, -0.12], [0.25, -0.155], [0.48, -0.12], [0.66, -0.05]], { color: stitch, w: 0.013 })); o.shoulder = P.done(ao('shoulder', ['torso', 'hood', 'armD'], { reach: 0.5, k: 0.75, min: 0.45 })); }
@@ -60,7 +60,7 @@ function shapes() {
   o.hand = { tint: fist({ skin: W, side: 1 }).clone().translate(0.045, 0, 0) };
 
   // ---- joggers ----
-  { const P = new Part(); P.add('cloth', trouserSeat({ color: C.pants }), knit([R(-0.22, 1.97, 1.07, 0.22), R(-0.13, 1.97, 1.07, 0.22)], { cs: 4, ss: 14, start: 0.02, end: 0.02, color: C.hoodieDark })); o.hips = P.done(ao('hips', ['armD', 'armD2'], { reach: 0.4, k: 0.55 })); }
+  { const P = new Part(); P.add('cloth', trouserSeat({ color: C.pants }), ...hipFill(C.pants), knit([R(-0.22, 1.97, 1.07, 0.22), R(-0.13, 1.97, 1.07, 0.22)], { cs: 4, ss: 14, start: 0.02, end: 0.02, color: C.hoodieDark })); o.hips = P.done(ao('hips', ['armD', 'armD2'], { reach: 0.4, k: 0.55 })); }
   { const P = new Part(), th = trouserTop({ color: C.pants }); P.add('cloth', th, ...legFill(C.pants)); P.add('accent', strip(th, 0.25, 0.20, 0.03, -1.06)); o.hip = P.done(ao('hip', ['legU2', 'legD', 'armD'], { reach: 0.4, k: 0.75, min: 0.45 })); }
   { const P = new Part(), sh = trouserEnd({ color: C.pants, slim: true }), r = (y, w, d) => ({ y, w, d, r: 0.2, x: 0.045, z: 0 }); P.add('cloth', sh, knit([r(-0.80, 0.90, 0.94), r(-0.96, 0.89, 0.93)], { color: C.hoodieDark })); P.add('accent', strip(sh, 0.25, 0.20, 0.02, -0.76)); o.knee = P.done(ao('knee', ['legD2'], { reach: 0.4, k: 0.75, min: 0.45 })); }
   { const s = sneaker({ upper: C.shoe, sole: W, toe: 0x26262d, lace: 0x5a6078, trim: 0x33343d, split: true }), g = {}; for (const k in s) { s[k].translate(0.045, 0, 0); if (k !== 'sole') occlude(s[k], [B.legD, B.legD2], { at: REST.foot, reach: 0.4, k: 0.7, min: 0.5 }); g[k === 'sole' ? 'glow' : k] = s[k]; } o.foot = g; }

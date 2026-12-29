@@ -12,6 +12,8 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { rng } from './stage.js';
 import { toonGround, mountains, toonTrees, bushes, rocks, grassField } from './flora.js';
 export { toonGround, mountains, toonTrees, bushes, rocks, grassField, GRASS } from './flora.js';
+import { car } from './cars.js';
+export { car } from './cars.js';
 import { Batch, Painter, M4, paveRect } from './masonry.js';
 export { Painter, paveRing, paveRect, kerbRing, stonePillar, stoneArch } from './masonry.js';
 import { roads, plaza, lampPosts, castle, village, housePlan, buildHouses, houseBoxes, Detail } from './buildings.js';
@@ -487,52 +489,6 @@ export function kingdom(scene, { mode = 'night', seed = 1, castleZ = -62, houses
     avoid: (x, z) => avoid(x / scale, z / scale), plazaRadius: 16 * scale };
 }
 
-// ---------- vehicles ----------
-// Toy-like low-poly cars in metres (place them inside a WORLD-scaled set, or pass scale: WORLD on their own).
-// type: 'sedan' | 'hatch' | 'pickup' | 'van' | 'taxi' | 'police'. Returns { group, wheels, update(t, { speed }) } -
-// update spins the wheels; move car.group yourself (it faces +z).
-const CAR_COLORS = [0xd83a3a, 0x3a6ad8, 0xf2c23a, 0x3ab86a, 0xf2f2f2, 0x2a2a34, 0xff8a3a, 0x8a5ad8];
-export function car(scene, { x = 0, z = 0, ry = 0, type = 'sedan', color, mode = 'day', scale = 1, seed = 1 } = {}) {
-  const r = rng(seed);
-  color = color ?? (type === 'taxi' ? 0xf2c23a : type === 'police' ? 0xf4f4f4 : CAR_COLORS[Math.floor(r() * CAR_COLORS.length)]);
-  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; g.scale.setScalar(scale);
-  const paint = new THREE.MeshStandardMaterial({ color, roughness: 0.35, metalness: 0.2 });
-  const glass = new THREE.MeshStandardMaterial({ color: 0x1c2a40, roughness: 0.1, metalness: 0.5 });
-  const dark = mat(0x1a1a20, { rough: 0.7 }), chrome = mat(0xc8ccd4, { rough: 0.25 });
-  const night = mode === 'night';
-  const head = mat(0x222222, { emissive: 0xfff2c8, ei: night ? 3 : 0.4 }), tail = mat(0x330000, { emissive: 0xff2020, ei: night ? 2.5 : 0.6 });
-  const L = type === 'van' ? 4.8 : type === 'pickup' ? 5.0 : type === 'hatch' ? 3.7 : 4.4, W = 1.85;
-  const add = (geo, m, px, py, pz) => { const o = new THREE.Mesh(geo, m); o.position.set(px, py, pz); o.castShadow = true; o.receiveShadow = true; g.add(o); return o; };
-  const RB = (w, h, d, rad = 0.18) => new THREE.BoxGeometry(w, h, d).toNonIndexed();
-  add(RB(W, 0.75, L), paint, 0, 0.75, 0);                                               // body
-  add(RB(W + 0.04, 0.18, L + 0.08), dark, 0, 0.42, 0);                                  // bumper line
-  if (type === 'van') add(RB(W - 0.05, 1.1, L * 0.82), paint, 0, 1.65, -L * 0.06);
-  else if (type === 'pickup') { add(RB(W - 0.1, 0.8, L * 0.38), paint, 0, 1.5, L * 0.08); add(RB(W, 0.3, L * 0.42), paint, 0, 1.25, -L * 0.28); }
-  else add(RB(W - 0.15, 0.7, type === 'hatch' ? L * 0.6 : L * 0.5), paint, 0, 1.45, type === 'hatch' ? -L * 0.1 : -L * 0.05);
-  // windows
-  const cabZ = type === 'van' ? -L * 0.06 : type === 'pickup' ? L * 0.08 : type === 'hatch' ? -L * 0.1 : -L * 0.05;
-  const cabL = type === 'van' ? L * 0.82 : type === 'pickup' ? L * 0.38 : type === 'hatch' ? L * 0.6 : L * 0.5;
-  const cabY = type === 'van' ? 1.75 : 1.48, cabH = type === 'van' ? 0.7 : 0.5;
-  add(new THREE.PlaneGeometry(W - 0.35, cabH), glass, 0, cabY, cabZ + cabL / 2 + 0.01);
-  const back = add(new THREE.PlaneGeometry(W - 0.35, cabH), glass, 0, cabY, cabZ - cabL / 2 - 0.01); back.rotation.y = Math.PI;
-  for (const sx of [-1, 1]) { const w = add(new THREE.PlaneGeometry(cabL - 0.3, cabH), glass, sx * ((W - 0.15) / 2 + 0.01), cabY, cabZ); w.rotation.y = sx * Math.PI / 2; }
-  // lights, grille, plates, mirrors
-  for (const sx of [-0.62, 0.62]) { add(RB(0.42, 0.2, 0.06), head, sx, 0.88, L / 2 + 0.01); add(RB(0.38, 0.18, 0.06), tail, sx, 0.88, -L / 2 - 0.01); add(RB(0.12, 0.1, 0.3), paint, sx * 1.55, 1.25, cabZ + cabL / 2 - 0.2); }
-  add(RB(0.8, 0.2, 0.05), dark, 0, 0.7, L / 2 + 0.02); add(RB(0.5, 0.14, 0.04), chrome, 0, 0.5, L / 2 + 0.05);
-  if (type === 'taxi') add(RB(0.6, 0.22, 0.3), mat(0xffee88, { emissive: 0xffd040, ei: night ? 2 : 0.5 }), 0, cabY + cabH / 2 + 0.12, cabZ);
-  if (type === 'police') { add(RB(0.5, 0.18, 0.3), mat(0x200000, { emissive: 0xff2020, ei: 2.5 }), -0.3, cabY + cabH / 2 + 0.1, cabZ); add(RB(0.5, 0.18, 0.3), mat(0x000020, { emissive: 0x2060ff, ei: 2.5 }), 0.3, cabY + cabH / 2 + 0.1, cabZ); add(RB(W + 0.02, 0.3, L * 0.5), mat(0x1a1a2a, { rough: 0.4 }), 0, 0.8, 0); }
-  // wheels
-  const wheels = [];
-  const tyre = new THREE.CylinderGeometry(0.38, 0.38, 0.28, 14); tyre.rotateZ(Math.PI / 2);
-  const hub = new THREE.CylinderGeometry(0.2, 0.2, 0.3, 8); hub.rotateZ(Math.PI / 2);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
-    const wg = new THREE.Group(); wg.position.set(sx * (W / 2 - 0.08), 0.38, sz * L * 0.32); g.add(wg);
-    const t1 = new THREE.Mesh(tyre, dark); t1.castShadow = true; wg.add(t1); wg.add(new THREE.Mesh(hub, chrome)); wheels.push(wg);
-  }
-  scene.add(g);
-  return { group: g, wheels, length: L, update(t, { speed = 0 } = {}) { for (const w of wheels) w.rotation.x = (t * speed) / 0.38; } };
-}
-
 // ---------- modern street set ----------
 // Asphalt with lane markings, raised sidewalks with curbs, lamps, trees, houses on both sides, parked cars,
 // mountains and sky. The road runs along z through the origin; Ohm can stand on a sidewalk (x = ±sidewalk centre).
@@ -556,10 +512,10 @@ export function street(scene, { mode = 'day', length = 260, lane = 3.6, lanes = 
   for (let zz = -length / 2 + 2; zz < length / 2; zz += 6) B.add(new THREE.BoxGeometry(0.15, 0.02, 3), lanes > 1 ? yellow : paint, M4(0, 0.03, zz));   // centre dashes
   for (const sx of [-1, 1]) B.add(new THREE.BoxGeometry(0.14, 0.02, length), paint, M4(sx * (half - 0.3), 0.03, 0));        // edge lines
   for (let k = 0; k < 7; k++) B.add(new THREE.BoxGeometry(0.5, 0.02, 3), paint, M4(-half + 0.6 + k * (roadW - 1.2) / 6, 0.03, 12));   // zebra crossing
-  const seg = 10, swM = cobbleMat(P.plaza, sidewalk / 3.2, seg / 3.2), curb = mat(P.stoneDark, { rough: 0.9 });
+  const walk = new THREE.Color(P.plaza).multiplyScalar(0.80).getHex(), seg = 10, swM = cobbleMat(walk, sidewalk / 3.2, seg / 3.2), curb = mat(P.stoneDark, { rough: 0.9 });
   for (const sx of [-1, 1]) for (let i = 0; i < length / seg; i++) {   // sidewalks: real slabs and kerb stones near the camera, a painted strip further away
     const z = -length / 2 + (i + 0.5) * seg, x = sx * (half + sidewalk / 2), far = new THREE.Group(), FB = new Batch(); FB.add(new THREE.BoxGeometry(sidewalk, 0.18, seg), swM, M4(x, 0.09, z)); FB.add(new THREE.BoxGeometry(0.25, 0.22, seg), curb, M4(sx * (half + 0.12), 0.11, z)); FB.build(far);
-    scene.add(new Detail({ x, z, radius: 5.5, px: 62, far, near: (S) => { const o = { z, l: seg, bevel: 0.026, gap: 0.014, seed: seed * 50 + i * 2 + (sx > 0 ? 1 : 0), wobble: 0.004 }; paveRect(S, { ...o, x: x + sx * 0.125, w: sidewalk - 0.25, size: 1.0, y: 0.18, h: 0.18, color: P.plaza }); paveRect(S, { ...o, x: sx * (half + 0.125), w: 0.25, size: 1.25, y: 0.22, h: 0.22, bevel: 0.035, color: P.stoneDark }); } }));
+    scene.add(new Detail({ x, z, radius: 5.5, px: 62, far, near: (S) => { const o = { z, l: seg, bevel: 0.026, gap: 0.014, seed: seed * 50 + i * 2 + (sx > 0 ? 1 : 0), wobble: 0.004 }; paveRect(S, { ...o, x: x + sx * 0.125, w: sidewalk - 0.25, size: 1.0, y: 0.18, h: 0.18, color: walk }); paveRect(S, { ...o, x: sx * (half + 0.125), w: 0.25, size: 1.25, y: 0.22, h: 0.22, bevel: 0.035, color: P.stoneDark }); } }));
   }
   B.build(scene);
   const lamps = [], treesP = [], bushP = [], homes = [];

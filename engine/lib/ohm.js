@@ -5,7 +5,7 @@
 // All angles in radians.  Units: 1 = one Roblox "stud"-ish block; Ohm is about 5.7 tall without the hair.
 import * as THREE from 'three';
 import { V, PI, mix, smooth, loft, shell, sweep, patch, bevel, splineRings, folds, lumps, both, rbox, chip, put, invert, circle, bar, beads, tube, ringGeo, stitches, seam, piping, onSurface, shade, tone, occlude, merge, material, Part, mirrored, meshes } from './sculpt.js';
-import { EXPRESSIONS, LOOK, createFace, headGeometry, messyHair, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill } from './bodykit.js';
+import { EXPRESSIONS, LOOK, createFace, headGeometry, messyHair, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill } from './bodykit.js';
 
 export const OHM_COLORS = {
   skin: 0xf2c6a0,
@@ -90,7 +90,7 @@ function shapes() {
   o.hand = { skin: fist({ skin: C.skin, side: 1 }).clone().translate(0.045, 0, 0) };
 
   // ---- hips: seat of the trousers, belt ----
-  { const P = new Part(), R = (y, w, d, r = 0.22) => ({ y, w, d, r }), seat = trouserSeat({ color: C.pants }); P.add('cloth', seat); const belt = loft(bevel([R(-0.215, 1.965, 1.07), R(-0.135, 1.965, 1.07)], { start: 0.02, end: 0.02, n: 2 }), { cs: 4, ss: 6, color: 0x17171b }); shade(belt, dark); P.add('nylon', belt); P.add('metal', put(rbox(0.24, 0.16, 0.05, 0.03, { color: C.silver }), 0, -0.175, 0.555)); P.add('nylon', put(rbox(0.15, 0.085, 0.055, 0.015, { seg: 1, color: 0x101014 }), 0, -0.175, 0.558)); for (const x of [-0.62, -0.32, 0.32, 0.62]) P.add('cloth', put(rbox(0.055, 0.15, 0.035, 0.012, { seg: 1, color: C.pants }), x, -0.175, 0.548));
+  { const P = new Part(), R = (y, w, d, r = 0.22) => ({ y, w, d, r }), seat = trouserSeat({ color: C.pants }); P.add('cloth', seat, ...hipFill(C.pants)); const belt = loft(bevel([R(-0.215, 1.965, 1.07), R(-0.135, 1.965, 1.07)], { start: 0.02, end: 0.02, n: 2 }), { cs: 4, ss: 6, color: 0x17171b }); shade(belt, dark); P.add('nylon', belt); P.add('metal', put(rbox(0.24, 0.16, 0.05, 0.03, { color: C.silver }), 0, -0.175, 0.555)); P.add('nylon', put(rbox(0.15, 0.085, 0.055, 0.015, { seg: 1, color: 0x101014 }), 0, -0.175, 0.558)); for (const x of [-0.62, -0.32, 0.32, 0.62]) P.add('cloth', put(rbox(0.055, 0.15, 0.035, 0.012, { seg: 1, color: C.pants }), x, -0.175, 0.548));
     o.hips = P.done(ao('hips', ['armD', 'armD2'], { reach: 0.4, k: 0.6 })); }
 
   // ---- leg (left): wide cargo trousers ----

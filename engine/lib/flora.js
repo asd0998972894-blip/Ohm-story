@@ -21,8 +21,8 @@ export const GRASS = {
 const ROCK = {
   day: { stone: 0xb4aca0, shade: 0x6e6a76, moss: 0x6fae3c }, dusk: { stone: 0xb09a92, shade: 0x574a62, moss: 0x7a7c36 }, night: { stone: 0x8482a4, shade: 0x34345c, moss: 0x2f6a4a },
 };
-const PEAK = {   // rock in the light, rock in the shade, light tips, haze at the foot
-  day: { rock: 0x4a72b8, dark: 0x1c3a7c, cap: 0xd6e6f8, haze: 0x7aa6d8, hill: 0x3f7c4c },
+const PEAK = {   // rock in the light, rock in the shade, light tips, haze at the foot, air = what the far range fades to (default: the fog)
+  day: { rock: 0x4a72b8, dark: 0x1c3a7c, cap: 0xd6e6f8, haze: 0x7aa6d8, hill: 0x3f7c4c, air: 0x7ba4da },
   dusk: { rock: 0x7a5c86, dark: 0x2e2654, cap: 0xffb878, haze: 0xa86a7e, hill: 0x4a4e4a },
   night: { rock: 0x4a5290, dark: 0x22264e, cap: 0xaab8ee, haze: 0x3c4080, hill: 0x23404a },
 };
@@ -247,7 +247,7 @@ function peak(F, r, x, z, R, H, col, { cap = 0.6, foot = -8, n = 28, sharp = 1.2
   for (let j = 1; j < last; j++) for (let i = 0; i < n; i++) { const q = (i + 1) % n; if (j % 2) { face(P[j][i], P[j][q], P[j + 1][q]); face(P[j][i], P[j + 1][q], P[j + 1][i]); } else { face(P[j][i], P[j][q], P[j + 1][i]); face(P[j][q], P[j + 1][q], P[j + 1][i]); } }
 }
 export function mountains(scene, { mode = 'night', radius = 360, count = 18, height = [38, 85], seed = 6, layers = true } = {}) {
-  const K = PEAK[mode] || PEAK.night, col = Object.fromEntries(Object.entries(K).map(([k, v]) => [k, C(v)])), r = rng(seed), F = new Facets(), fogC = C(PALETTE[mode]?.fog ?? 0xffffff);
+  const K = PEAK[mode] || PEAK.night, col = Object.fromEntries(Object.entries(K).map(([k, v]) => [k, C(v)])), r = rng(seed), F = new Facets(), fogC = C(K.air ?? PALETTE[mode]?.fog ?? 0xffffff);
   const far = { rock: col.rock.clone().lerp(fogC, 0.52), dark: col.dark.clone().lerp(fogC, 0.50), cap: col.cap.clone().lerp(fogC, 0.25), haze: col.haze.clone().lerp(fogC, 0.6) }, hill = { rock: col.hill.clone().lerp(col.haze, 0.12), dark: col.hill.clone().lerp(col.dark, 0.5), cap: col.hill, haze: col.hill.clone().lerp(col.haze, 0.35) };
   for (let i = 0; i < count; i++) {
     const a = (i / count) * PI * 2 + r() * 0.3, d = radius + r() * 40, H = mix(height[0], height[1], r()), R = H * (0.72 + r() * 0.34); peak(F, r, Math.cos(a) * d, Math.sin(a) * d, R, H + 8, col, { cap: 0.72 + r() * 0.12 });
