@@ -462,11 +462,11 @@
    "scene": 5,
    "file": "engine/episodes/final_7_0/s5.js",
    "start": 54.35,
-   "end": 58.97,
-   "duration": 4.62,
+   "end": 55.89,
+   "duration": 1.54,
    "framing": "ใกล้มาก สัญญา",
    "camera": "ซูมหาตัวหนังสือเล็ก",
-   "action": "นิ้วเลื่อนออก เห็นคำว่า 7 ประตู",
+   "action": "เจ้าหนี้ชูสัญญา นิ้วบังตัวหนังสือท้ายบรรทัดไว้",
    "light": "สนามสว่าง → ฟ้าหม่น",
    "narration": [
     "p5"
@@ -474,6 +474,36 @@
   },
   {
    "shot": 32,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 55.89,
+   "end": 57.43,
+   "duration": 1.54,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้าช้า",
+   "action": "โอมกับลุงก้มลงอ่านตัวหนังสือเล็ก",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 57.43,
+   "end": 58.97,
+   "duration": 1.54,
+   "framing": "ใกล้มาก สัญญา",
+   "camera": "ซูมกระแทก",
+   "action": "นิ้วเลื่อนออก เห็นคำว่า 7 ประตู",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 34,
    "scene": 5,
    "file": "engine/episodes/final_7_0/s5.js",
    "start": 58.97,
@@ -488,7 +518,7 @@
    ]
   },
   {
-   "shot": 33,
+   "shot": 35,
    "scene": 6,
    "file": "engine/episodes/final_7_0/s6.js",
    "start": 59.7,
@@ -503,7 +533,7 @@
    ]
   },
   {
-   "shot": 34,
+   "shot": 36,
    "scene": 6,
    "file": "engine/episodes/final_7_0/s6.js",
    "start": 61.95,
@@ -518,7 +548,7 @@
    ]
   },
   {
-   "shot": 35,
+   "shot": 37,
    "scene": 6,
    "file": "engine/episodes/final_7_0/s6.js",
    "start": 63.12,
@@ -533,7 +563,7 @@
    ]
   },
   {
-   "shot": 36,
+   "shot": 38,
    "scene": 6,
    "file": "engine/episodes/final_7_0/s6.js",
    "start": 66.22,
@@ -548,7 +578,7 @@
    ]
   },
   {
-   "shot": 37,
+   "shot": 39,
    "scene": 6,
    "file": "engine/episodes/final_7_0/s6.js",
    "start": 68.7,
@@ -563,7 +593,7 @@
    ]
   },
   {
-   "shot": 38,
+   "shot": 40,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 70.93,
@@ -578,7 +608,7 @@
    ]
   },
   {
-   "shot": 39,
+   "shot": 41,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 71.75,
@@ -593,7 +623,7 @@
    ]
   },
   {
-   "shot": 40,
+   "shot": 42,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 72.65,
@@ -608,7 +638,7 @@
    ]
   },
   {
-   "shot": 41,
+   "shot": 43,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 73.23,
@@ -623,7 +653,7 @@
    ]
   },
   {
-   "shot": 42,
+   "shot": 44,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 74.05,
@@ -638,7 +668,7 @@
    ]
   },
   {
-   "shot": 43,
+   "shot": 45,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 75.21,
@@ -653,7 +683,7 @@
    ]
   },
   {
-   "shot": 44,
+   "shot": 46,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 76.25,
@@ -668,7 +698,7 @@
    ]
   },
   {
-   "shot": 45,
+   "shot": 47,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 76.91,
@@ -683,7 +713,7 @@
    ]
   },
   {
-   "shot": 46,
+   "shot": 48,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 77.45,
@@ -698,7 +728,7 @@
    ]
   },
   {
-   "shot": 47,
+   "shot": 49,
    "scene": 7,
    "file": "engine/episodes/final_7_0/s7.js",
    "start": 78.35,
@@ -713,7 +743,7 @@
    ]
   },
   {
-   "shot": 48,
+   "shot": 50,
    "scene": 8,
    "file": "engine/episodes/final_7_0/s8.js",
    "start": 79.9,
@@ -728,7 +758,7 @@
    ]
   },
   {
-   "shot": 49,
+   "shot": 51,
    "scene": 8,
    "file": "engine/episodes/final_7_0/s8.js",
    "start": 82.8,
@@ -743,7 +773,7 @@
    ]
   },
   {
-   "shot": 50,
+   "shot": 52,
    "scene": 8,
    "file": "engine/episodes/final_7_0/s8.js",
    "start": 85.9,
@@ -758,7 +788,7 @@
    ]
   },
   {
-   "shot": 51,
+   "shot": 53,
    "scene": 8,
    "file": "engine/episodes/final_7_0/s8.js",
    "start": 87.8,
@@ -773,7 +803,7 @@
    ]
   },
   {
-   "shot": 52,
+   "shot": 54,
    "scene": 9,
    "file": "engine/episodes/final_7_0/s9.js",
    "start": 89.23,
@@ -788,7 +818,7 @@
    ]
   },
   {
-   "shot": 53,
+   "shot": 55,
    "scene": 9,
    "file": "engine/episodes/final_7_0/s9.js",
    "start": 91.03,
@@ -803,7 +833,7 @@
    ]
   },
   {
-   "shot": 54,
+   "shot": 56,
    "scene": 9,
    "file": "engine/episodes/final_7_0/s9.js",
    "start": 93.13,
@@ -818,7 +848,7 @@
    ]
   },
   {
-   "shot": 55,
+   "shot": 57,
    "scene": 9,
    "file": "engine/episodes/final_7_0/s9.js",
    "start": 93.93,
@@ -833,7 +863,7 @@
    ]
   },
   {
-   "shot": 56,
+   "shot": 58,
    "scene": 9,
    "file": "engine/episodes/final_7_0/s9.js",
    "start": 95.33,
@@ -848,7 +878,7 @@
    ]
   },
   {
-   "shot": 57,
+   "shot": 59,
    "scene": 9,
    "file": "engine/episodes/final_7_0/s9.js",
    "start": 97.53,
@@ -863,7 +893,7 @@
    ]
   },
   {
-   "shot": 58,
+   "shot": 60,
    "scene": 9,
    "file": "engine/episodes/final_7_0/s9.js",
    "start": 98.65,
@@ -878,7 +908,7 @@
    ]
   },
   {
-   "shot": 59,
+   "shot": 61,
    "scene": 9,
    "file": "engine/episodes/final_7_0/s9.js",
    "start": 99.73,
@@ -893,7 +923,7 @@
    ]
   },
   {
-   "shot": 60,
+   "shot": 62,
    "scene": 10,
    "file": "engine/episodes/final_7_0/s10.js",
    "start": 101.2,
@@ -908,7 +938,7 @@
    ]
   },
   {
-   "shot": 61,
+   "shot": 63,
    "scene": 10,
    "file": "engine/episodes/final_7_0/s10.js",
    "start": 102.62,
@@ -923,7 +953,7 @@
    ]
   },
   {
-   "shot": 62,
+   "shot": 64,
    "scene": 10,
    "file": "engine/episodes/final_7_0/s10.js",
    "start": 104.32,
@@ -938,7 +968,7 @@
    ]
   },
   {
-   "shot": 63,
+   "shot": 65,
    "scene": 10,
    "file": "engine/episodes/final_7_0/s10.js",
    "start": 105.62,
@@ -953,7 +983,7 @@
    ]
   },
   {
-   "shot": 64,
+   "shot": 66,
    "scene": 10,
    "file": "engine/episodes/final_7_0/s10.js",
    "start": 111.06,
@@ -968,7 +998,7 @@
    ]
   },
   {
-   "shot": 65,
+   "shot": 67,
    "scene": 11,
    "file": "engine/episodes/final_7_0/s11.js",
    "start": 114.77,
@@ -983,7 +1013,7 @@
    ]
   },
   {
-   "shot": 66,
+   "shot": 68,
    "scene": 11,
    "file": "engine/episodes/final_7_0/s11.js",
    "start": 117.39,
@@ -998,7 +1028,7 @@
    ]
   },
   {
-   "shot": 67,
+   "shot": 69,
    "scene": 11,
    "file": "engine/episodes/final_7_0/s11.js",
    "start": 119.32,
