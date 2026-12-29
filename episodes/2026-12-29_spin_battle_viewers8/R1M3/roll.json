@@ -1,0 +1,712 @@
+{
+ "seed": "403d99c0258acd057719363c0a71abbc",
+ "trial": false,
+ "rolledAt": "2026-12-29T12:55:43.718Z",
+ "names": [
+  "พอร์ชโตโต้",
+  "เอวา"
+ ],
+ "rules": 3,
+ "baseHp": 200,
+ "viewer": null,
+ "viewerDmgBonus": 1,
+ "fighters": [
+  {
+   "name": "พอร์ชโตโต้",
+   "pity": true,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โกเลม",
+     "icon": "🗿",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ธนู",
+     "icon": "🏹",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมงป่องยักษ์",
+     "icon": "🦂",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "เอวา",
+   "pity": false,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โกเลม",
+     "icon": "🗿",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ลาวา",
+     "icon": "🌋",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "ยูนิคอร์น",
+     "icon": "🦄",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เอวา",
+  "byDecision": false,
+  "rounds": 16,
+  "final": {
+   "พอร์ชโตโต้": 0,
+   "เอวา": 18
+  },
+  "maxHp": {
+   "พอร์ชโตโต้": 232,
+   "เอวา": 232
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "พอร์ชโตโต้"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 219
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 225
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "power",
+    "dmg": 14,
+    "el": "lava",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 211
+   },
+   {
+    "t": "burning",
+    "who": "พอร์ชโตโต้"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 25,
+    "el": "water",
+    "mult": 1.95,
+    "crit": false,
+    "hpLeft": 194
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "pet",
+    "dmg": 2,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 192
+   },
+   {
+    "t": "burn",
+    "who": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 203
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 197
+   },
+   {
+    "t": "heal",
+    "who": "เอวา",
+    "amount": 42,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 221
+   },
+   {
+    "t": "burn",
+    "who": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 189
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เอวา"
+   },
+   {
+    "t": "clash",
+    "a": "พอร์ชโตโต้",
+    "b": "เอวา",
+    "who": "พอร์ชโตโต้",
+    "name": "น้ำ"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 40,
+    "el": "water",
+    "mult": 1.95,
+    "crit": false,
+    "hpLeft": 181
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "พอร์ชโตโต้"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 164
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "weapon",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 183
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "พอร์ชโตโต้"
+   },
+   {
+    "t": "clash",
+    "a": "พอร์ชโตโต้",
+    "b": "เอวา",
+    "who": "พอร์ชโตโต้",
+    "name": "น้ำ"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 35,
+    "el": "water",
+    "mult": 1.95,
+    "crit": false,
+    "hpLeft": 129
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "พอร์ชโตโต้"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 119
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "weapon",
+    "dmg": 14,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 169
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "power",
+    "dmg": 13,
+    "el": "lava",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 156
+   },
+   {
+    "t": "burning",
+    "who": "พอร์ชโตโต้"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 33,
+    "el": "water",
+    "mult": 1.95,
+    "crit": false,
+    "hpLeft": 86
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 83
+   },
+   {
+    "t": "burn",
+    "who": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 148
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เอวา"
+   },
+   {
+    "t": "ult",
+    "who": "เอวา",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "ult",
+    "dmg": 49,
+    "el": "lava",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 99
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 71
+   },
+   {
+    "t": "burn",
+    "who": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 91
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "power",
+    "dmg": 14,
+    "el": "lava",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 77
+   },
+   {
+    "t": "burning",
+    "who": "พอร์ชโตโต้"
+   },
+   {
+    "t": "ult",
+    "who": "พอร์ชโตโต้",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "block",
+    "who": "เอวา",
+    "from": "พอร์ชโตโต้",
+    "kind": "ult"
+   },
+   {
+    "t": "reflect",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "dmg": 9,
+    "hpLeft": 68
+   },
+   {
+    "t": "burn",
+    "who": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 60
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "weapon",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 55
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 59
+   },
+   {
+    "t": "burn",
+    "who": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 47
+   },
+   {
+    "t": "round",
+    "n": 12,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "power",
+    "dmg": 14,
+    "el": "lava",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 33
+   },
+   {
+    "t": "burning",
+    "who": "พอร์ชโตโต้"
+   },
+   {
+    "t": "heal",
+    "who": "เอวา",
+    "amount": 42,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 29,
+    "el": "water",
+    "mult": 1.95,
+    "crit": false,
+    "hpLeft": 72
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 68
+   },
+   {
+    "t": "burn",
+    "who": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 25
+   },
+   {
+    "t": "round",
+    "n": 13,
+    "first": "พอร์ชโตโต้"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 55
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 17
+   },
+   {
+    "t": "burn",
+    "who": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 9
+   },
+   {
+    "t": "round",
+    "n": 14,
+    "first": "เอวา"
+   },
+   {
+    "t": "clash",
+    "a": "พอร์ชโตโต้",
+    "b": "เอวา",
+    "who": "พอร์ชโตโต้",
+    "name": "น้ำ"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 42,
+    "el": "water",
+    "mult": 1.95,
+    "crit": false,
+    "hpLeft": 13
+   },
+   {
+    "t": "round",
+    "n": 15,
+    "first": "พอร์ชโตโต้"
+   },
+   {
+    "t": "block",
+    "who": "เอวา",
+    "from": "พอร์ชโตโต้",
+    "kind": "weapon"
+   },
+   {
+    "t": "reflect",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "dmg": 8,
+    "hpLeft": 1
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "laststand",
+    "who": "พอร์ชโตโต้"
+   },
+   {
+    "t": "heal",
+    "who": "เอวา",
+    "amount": 42,
+    "why": "ยูนิคอร์น"
+   },
+   {
+    "t": "round",
+    "n": 16,
+    "first": "พอร์ชโตโต้"
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 34,
+    "el": "water",
+    "mult": 1.95,
+    "crit": false,
+    "hpLeft": 21
+   },
+   {
+    "t": "hit",
+    "who": "พอร์ชโตโต้",
+    "to": "เอวา",
+    "kind": "pet",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 18
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พอร์ชโตโต้",
+    "kind": "power",
+    "dmg": 16,
+    "el": "lava",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "พอร์ชโตโต้"
+   }
+  ]
+ }
+}
