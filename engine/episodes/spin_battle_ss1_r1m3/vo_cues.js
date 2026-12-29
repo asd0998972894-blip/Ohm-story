@@ -54,7 +54,7 @@ export const CUES = {
   ],
 };
 export const LEN = { open: 10.7, wheel: 41.6, end: 22.65 };
-// words of the fight that get a big number on screen: [cue, offset of the word, health]
-export const LOW = [['f11', 1.95, 'HP 13', 1], ['f12', 1.7, 'HP 1', 0], ['f14', 1.55, 'HP 18', 1]];
+// words of the fight that get a big number on screen: [cue, offset of the word, text, who, how long, x]
+export const LOW = [['f11', 1.95, 'HP 13', 1], ['f12', 1.7, 'HP 1', 0], ['f14', 1.3, 'HP 18', 1, 0.42, 540]];
 // the long last line is shown in three parts, split at its pauses
 export const subCues = (list) => list.flatMap((c) => c.id !== 'e3' ? [c] : [[0, 1.95, 'ใครอยากเข้ามาอยู่ในคลิป ทุกวันอังคาร'], [2.21, 1.6, 'รอมาคอมเมนต์ที่โพสต์หน้าช่องได้เลย'], [4.27, 1.11, 'แล้วจะได้เข้ามาสู้!']].map(([o, d, text]) => ({ ...c, t: c.t + o, d, text })));
