@@ -1,0 +1,1136 @@
+{
+ "title": "สงครามสี่อาณาจักร EP.4",
+ "duration": 135.4,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/four_kingdoms_ep4/s1.js",
+   "start": 0,
+   "end": 1.15,
+   "duration": 1.15,
+   "framing": "กว้าง",
+   "camera": "ดันเข้าหาปราสาท",
+   "action": "นครไฟกลางคืน เปลวไฟทุกหอคอย",
+   "light": "ม่วงน้ำเงิน ไฟส้ม",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/four_kingdoms_ep4/s1.js",
+   "start": 1.15,
+   "end": 2.2,
+   "duration": 1.05,
+   "framing": "ใกล้หอคอยไฟ",
+   "camera": "ดันเข้า",
+   "action": "เปลวไฟเต้นบนหอคอย",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/four_kingdoms_ep4/s1.js",
+   "start": 2.2,
+   "end": 3.45,
+   "duration": 1.25,
+   "framing": "กลาง",
+   "camera": "ถอยตาม",
+   "action": "ชายสวมผ้าคลุมเดินนำกองทัพตาแดง",
+   "light": "มืด ตาแดง",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 1,
+   "file": "engine/episodes/four_kingdoms_ep4/s1.js",
+   "start": 3.45,
+   "end": 4.7,
+   "duration": 1.25,
+   "framing": "ใกล้หน้า",
+   "camera": "ดันเข้า",
+   "action": "ผ้าคลุมหลุด ผมเงิน ตาแดง",
+   "light": "มืด",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 1,
+   "file": "engine/episodes/four_kingdoms_ep4/s1.js",
+   "start": 4.7,
+   "end": 5.3,
+   "duration": 0.6,
+   "framing": "ใกล้มาก",
+   "camera": "นิ่ง สั่นเบา",
+   "action": "หน้าโอมตกใจ",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 1,
+   "file": "engine/episodes/four_kingdoms_ep4/s1.js",
+   "start": 5.3,
+   "end": 6.1,
+   "duration": 0.8,
+   "framing": "ใกล้มาก",
+   "camera": "ดันเข้า",
+   "action": "หน้าชายผมเงินยิ้ม",
+   "light": "มืด",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/four_kingdoms_ep4/s2.js",
+   "start": 6.1,
+   "end": 8.33,
+   "duration": 2.23,
+   "framing": "กลาง",
+   "camera": "ไหลข้าง",
+   "action": "สองคนมองกันข้ามกำแพง",
+   "light": "มืด",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/four_kingdoms_ep4/s2b.js",
+   "start": 8.33,
+   "end": 10.53,
+   "duration": 2.2,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมส่องกระจกตอนเช้า",
+   "light": "แดดเช้า",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 2,
+   "file": "engine/episodes/four_kingdoms_ep4/s2.js",
+   "start": 10.53,
+   "end": 12.2,
+   "duration": 1.67,
+   "framing": "กลางหมู่",
+   "camera": "แพน",
+   "action": "ทหารตกใจ",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 2,
+   "file": "engine/episodes/four_kingdoms_ep4/s2.js",
+   "start": 12.2,
+   "end": 14.0,
+   "duration": 1.8,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ราชาหลบตา",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 2,
+   "file": "engine/episodes/four_kingdoms_ep4/s2.js",
+   "start": 14.0,
+   "end": 16.45,
+   "duration": 2.45,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ชายผมเงินตะโกนแล้วชี้มา",
+   "light": "มืด ตาแดง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 2,
+   "file": "engine/episodes/four_kingdoms_ep4/s2.js",
+   "start": 16.45,
+   "end": 18.0,
+   "duration": 1.55,
+   "framing": "ใกล้ระฆัง",
+   "camera": "ดันเข้า สั่น",
+   "action": "ระฆังครั้งที่หนึ่ง",
+   "light": "ฟ้าม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 2,
+   "file": "engine/episodes/four_kingdoms_ep4/s2.js",
+   "start": 18.0,
+   "end": 19.7,
+   "duration": 1.7,
+   "framing": "ใกล้",
+   "camera": "ดันเข้า",
+   "action": "ไฟดำลุกในมือ",
+   "light": "ม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 2,
+   "file": "engine/episodes/four_kingdoms_ep4/s2.js",
+   "start": 19.7,
+   "end": 21.5,
+   "duration": 1.8,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ราชาก้มหน้า โอมหันมอง",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 3,
+   "file": "engine/episodes/four_kingdoms_ep4/s3.js",
+   "start": 21.5,
+   "end": 23.3,
+   "duration": 1.8,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมมองมือตัวเอง",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 3,
+   "file": "engine/episodes/four_kingdoms_ep4/s3.js",
+   "start": 23.3,
+   "end": 26.0,
+   "duration": 2.7,
+   "framing": "ใกล้มาก ฝ่ามือ",
+   "camera": "ดันเข้า",
+   "action": "แสงธาตุที่ห้าในฝ่ามือ",
+   "light": "ขาวทอง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 3,
+   "file": "engine/episodes/four_kingdoms_ep4/s3.js",
+   "start": 26.0,
+   "end": 29.15,
+   "duration": 3.15,
+   "framing": "กลางสองคน",
+   "camera": "ไหลข้าง",
+   "action": "ราชาก้าวมายืนข้างโอม",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 3,
+   "file": "engine/episodes/four_kingdoms_ep4/s3.js",
+   "start": 29.15,
+   "end": 30.55,
+   "duration": 1.4,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมก้าวบังราชา",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 3,
+   "file": "engine/episodes/four_kingdoms_ep4/s3.js",
+   "start": 30.55,
+   "end": 32.05,
+   "duration": 1.5,
+   "framing": "ใกล้ระฆัง",
+   "camera": "สั่น",
+   "action": "ระฆังครั้งที่สาม",
+   "light": "ฟ้าม่วง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 3,
+   "file": "engine/episodes/four_kingdoms_ep4/s3.js",
+   "start": 32.05,
+   "end": 33.65,
+   "duration": 1.6,
+   "framing": "กว้างมาก",
+   "camera": "เงยขึ้น",
+   "action": "ลูกไฟดำถล่มทั้งฟ้า",
+   "light": "ม่วงเข้ม",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 3,
+   "file": "engine/episodes/four_kingdoms_ep4/s3.js",
+   "start": 33.65,
+   "end": 34.85,
+   "duration": 1.2,
+   "framing": "มุมต่ำ",
+   "camera": "ดันเข้า",
+   "action": "โอมชูฝ่ามือ วังวนขาวเปิด",
+   "light": "ขาวจ้า",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 3,
+   "file": "engine/episodes/four_kingdoms_ep4/s3.js",
+   "start": 34.85,
+   "end": 37.3,
+   "duration": 2.45,
+   "framing": "กว้าง",
+   "camera": "ถอยออก",
+   "action": "วังวนกลืนไฟดำหมด",
+   "light": "ขาว",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 4,
+   "file": "engine/episodes/four_kingdoms_ep4/s4.js",
+   "start": 37.3,
+   "end": 38.8,
+   "duration": 1.5,
+   "framing": "กลางหมู่",
+   "camera": "ไหลข้าง",
+   "action": "ทหารกับราชาเฮ",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 4,
+   "file": "engine/episodes/four_kingdoms_ep4/s4.js",
+   "start": 38.8,
+   "end": 41.25,
+   "duration": 2.45,
+   "framing": "กลางสองคน",
+   "camera": "ดันเข้า",
+   "action": "โอมดับอีกสองลูก ไฟหอคอยข้างหลังดับ",
+   "light": "ขาวสลับส้ม",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 4,
+   "file": "engine/episodes/four_kingdoms_ep4/s4.js",
+   "start": 41.25,
+   "end": 43.5,
+   "duration": 2.25,
+   "framing": "กว้างมาก",
+   "camera": "ลอยถอย",
+   "action": "หอคอยดับทีละดวง ทั้งเมืองมืด",
+   "light": "มืดลงเรื่อย ๆ",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 4,
+   "file": "engine/episodes/four_kingdoms_ep4/s4.js",
+   "start": 43.5,
+   "end": 44.7,
+   "duration": 1.2,
+   "framing": "ใกล้ระฆัง",
+   "camera": "ดันเข้า สั่น",
+   "action": "ระฆังครั้งที่หก",
+   "light": "มืด",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 4,
+   "file": "engine/episodes/four_kingdoms_ep4/s4.js",
+   "start": 44.7,
+   "end": 46.95,
+   "duration": 2.25,
+   "framing": "กลางสองคน",
+   "camera": "ดันเข้า",
+   "action": "ราชาทรุด โอมเข้าประคอง",
+   "light": "มืดเย็น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 4,
+   "file": "engine/episodes/four_kingdoms_ep4/s4.js",
+   "start": 46.95,
+   "end": 48.9,
+   "duration": 1.95,
+   "framing": "กว้าง",
+   "camera": "ลอยตามเส้นแสง",
+   "action": "สายใยทองจากอกราชาไปปราสาท",
+   "light": "มืด เส้นทอง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 4,
+   "file": "engine/episodes/four_kingdoms_ep4/s4b.js",
+   "start": 48.9,
+   "end": 51.0,
+   "duration": 2.1,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ไฟศักดิ์สิทธิ์ใกล้ดับ",
+   "light": "แดงหม่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 5,
+   "file": "engine/episodes/four_kingdoms_ep4/s5.js",
+   "start": 51,
+   "end": 52.4,
+   "duration": 1.4,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมแบมือดู",
+   "light": "มืด",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 5,
+   "file": "engine/episodes/four_kingdoms_ep4/s5.js",
+   "start": 52.4,
+   "end": 55.7,
+   "duration": 3.3,
+   "framing": "ใกล้มาก ฝ่ามือ",
+   "camera": "ดันเข้า",
+   "action": "เปลวทองดวงเล็กในแสงขาว",
+   "light": "ขาวทอง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 5,
+   "file": "engine/episodes/four_kingdoms_ep4/s5.js",
+   "start": 55.7,
+   "end": 58,
+   "duration": 2.3,
+   "framing": "ด้านหลังโอม",
+   "camera": "ดันเข้า",
+   "action": "ภาพย้อน ลูกไฟถูกดูดเข้าวังวน",
+   "light": "ม่วงขาว",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 5,
+   "file": "engine/episodes/four_kingdoms_ep4/s5.js",
+   "start": 58,
+   "end": 60.25,
+   "duration": 2.25,
+   "framing": "กว้าง",
+   "camera": "ถอยออก",
+   "action": "ไฟทุกหอคอยไหลเข้ามือโอม",
+   "light": "ทอง → มืด",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 5,
+   "file": "engine/episodes/four_kingdoms_ep4/s5.js",
+   "start": 60.25,
+   "end": 62.3,
+   "duration": 2.05,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ชายผมเงินยิ้ม",
+   "light": "มืด ตาแดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 5,
+   "file": "engine/episodes/four_kingdoms_ep4/s5.js",
+   "start": 62.3,
+   "end": 63.9,
+   "duration": 1.6,
+   "framing": "ใกล้มาก ฝ่ามือ",
+   "camera": "ดันเข้า",
+   "action": "แก่นธาตุทั้งสี่ลอยเหนือมือ",
+   "light": "สี่สี",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 5,
+   "file": "engine/episodes/four_kingdoms_ep4/s5.js",
+   "start": 63.9,
+   "end": 65.3,
+   "duration": 1.4,
+   "framing": "ใกล้หน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมเข้าใจทุกอย่าง",
+   "light": "มืด",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 6,
+   "file": "engine/episodes/four_kingdoms_ep4/s6.js",
+   "start": 65.3,
+   "end": 67.35,
+   "duration": 2.05,
+   "framing": "กลาง",
+   "camera": "ถอยตาม",
+   "action": "โอมวิ่งเข้าท้องพระโรง",
+   "light": "ม่วงแดง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 6,
+   "file": "engine/episodes/four_kingdoms_ep4/s6.js",
+   "start": 67.35,
+   "end": 69.25,
+   "duration": 1.9,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ชายผมเงินหันมาจากไฟ",
+   "light": "มืด ไฟริบหรี่",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 6,
+   "file": "engine/episodes/four_kingdoms_ep4/s6.js",
+   "start": 69.25,
+   "end": 72.05,
+   "duration": 2.8,
+   "framing": "กลาง",
+   "camera": "ถอยเบา ๆ",
+   "action": "ภาพย้อน ทหารทำความเคารพ",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 6,
+   "file": "engine/episodes/four_kingdoms_ep4/s6.js",
+   "start": 72.05,
+   "end": 74.05,
+   "duration": 2.0,
+   "framing": "สมมาตร ด้านข้าง",
+   "camera": "ดันเข้า",
+   "action": "ยื่นมือมา ไฟคั่นกลาง",
+   "light": "มืด",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 6,
+   "file": "engine/episodes/four_kingdoms_ep4/s6.js",
+   "start": 74.05,
+   "end": 75.35,
+   "duration": 1.3,
+   "framing": "ใกล้หน้า",
+   "camera": "ดันเข้า",
+   "action": "ชายผมเงินพูดเบา ๆ",
+   "light": "มืด",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 6,
+   "file": "engine/episodes/four_kingdoms_ep4/s6.js",
+   "start": 75.35,
+   "end": 76.93,
+   "duration": 1.58,
+   "framing": "ใกล้หน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมลังเล",
+   "light": "มืด",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 7,
+   "file": "engine/episodes/four_kingdoms_ep4/s7b.js",
+   "start": 76.93,
+   "end": 78.87,
+   "duration": 1.94,
+   "framing": "ใกล้ระฆัง",
+   "camera": "ดันเข้า สั่น",
+   "action": "ระฆังครั้งที่เก้า",
+   "light": "มืด",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 7,
+   "file": "engine/episodes/four_kingdoms_ep4/s7.js",
+   "start": 78.87,
+   "end": 79.98,
+   "duration": 1.11,
+   "framing": "สมมาตร",
+   "camera": "ดันเข้า",
+   "action": "มือสองข้างเกือบแตะกัน",
+   "light": "มืด",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 7,
+   "file": "engine/episodes/four_kingdoms_ep4/s7.js",
+   "start": 79.98,
+   "end": 81.63,
+   "duration": 1.65,
+   "framing": "มุมต่ำ",
+   "camera": "ถอยออก",
+   "action": "ภาพโอมแข็งแกร่งที่สุด สี่ธาตุล้อม",
+   "light": "ขาวฟ้า",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 7,
+   "file": "engine/episodes/four_kingdoms_ep4/s7b.js",
+   "start": 81.63,
+   "end": 83.37,
+   "duration": 1.74,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ราชานอนไม่ตื่น",
+   "light": "มืดเย็น",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 7,
+   "file": "engine/episodes/four_kingdoms_ep4/s7.js",
+   "start": 83.37,
+   "end": 84.73,
+   "duration": 1.36,
+   "framing": "ใกล้",
+   "camera": "ดันเข้า",
+   "action": "โอมหันมองไฟ",
+   "light": "มืด",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 7,
+   "file": "engine/episodes/four_kingdoms_ep4/s7.js",
+   "start": 84.73,
+   "end": 86.23,
+   "duration": 1.5,
+   "framing": "ใกล้มาก ฝ่ามือ",
+   "camera": "ดันเข้า",
+   "action": "แสงในมือหายไป",
+   "light": "มืดลง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 7,
+   "file": "engine/episodes/four_kingdoms_ep4/s7.js",
+   "start": 86.23,
+   "end": 87.63,
+   "duration": 1.4,
+   "framing": "กว้าง มุมสูง",
+   "camera": "ดันลง",
+   "action": "โอมตัวเล็กคนเดียว",
+   "light": "ไฟส้มหม่น",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 7,
+   "file": "engine/episodes/four_kingdoms_ep4/s7.js",
+   "start": 87.63,
+   "end": 89.0,
+   "duration": 1.37,
+   "framing": "ใกล้หน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมเงยหน้า ตัดสินใจ",
+   "light": "ไฟส้มหม่น",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 8,
+   "file": "engine/episodes/four_kingdoms_ep4/s8.js",
+   "start": 89,
+   "end": 90.25,
+   "duration": 1.25,
+   "framing": "ใกล้มาก ฝ่ามือ",
+   "camera": "ดันเข้า",
+   "action": "มองแสงครั้งสุดท้าย",
+   "light": "ขาวทอง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 8,
+   "file": "engine/episodes/four_kingdoms_ep4/s8.js",
+   "start": 90.25,
+   "end": 91.2,
+   "duration": 0.95,
+   "framing": "ใกล้หน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมยิ้มบาง ๆ",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 8,
+   "file": "engine/episodes/four_kingdoms_ep4/s8.js",
+   "start": 91.2,
+   "end": 91.95,
+   "duration": 0.75,
+   "framing": "กลาง ด้านข้าง",
+   "camera": "พุ่งเข้า",
+   "action": "เงื้อมือแล้วกดลงกองไฟ",
+   "light": "มืด",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 8,
+   "file": "engine/episodes/four_kingdoms_ep4/s8.js",
+   "start": 91.95,
+   "end": 93.47,
+   "duration": 1.52,
+   "framing": "กลาง → เงยขึ้น",
+   "camera": "ถอย สั่น",
+   "action": "ไฟทองระเบิดขึ้นเป็นเสา",
+   "light": "ทองจ้า",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 8,
+   "file": "engine/episodes/four_kingdoms_ep4/s8b.js",
+   "start": 93.47,
+   "end": 94.75,
+   "duration": 1.28,
+   "framing": "กว้าง ปราสาท",
+   "camera": "ถอย สั่น",
+   "action": "เสาไฟทะลุหลังคา",
+   "light": "ทอง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 56,
+   "scene": 8,
+   "file": "engine/episodes/four_kingdoms_ep4/s8b.js",
+   "start": 94.75,
+   "end": 96.8,
+   "duration": 2.05,
+   "framing": "กว้างมาก",
+   "camera": "ลอยถอย",
+   "action": "หอคอยติดทีละดวง ทั้งเมืองสว่าง",
+   "light": "ทองสว่าง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 57,
+   "scene": 8,
+   "file": "engine/episodes/four_kingdoms_ep4/s8b.js",
+   "start": 96.8,
+   "end": 99.1,
+   "duration": 2.3,
+   "framing": "กว้าง สันเขา",
+   "camera": "ลอยตาม",
+   "action": "กองทัพตาแดงหนี",
+   "light": "ม่วงส้ม",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 58,
+   "scene": 8,
+   "file": "engine/episodes/four_kingdoms_ep4/s8b.js",
+   "start": 99.1,
+   "end": 102.33,
+   "duration": 3.23,
+   "framing": "ใกล้ระฆัง → กว้าง",
+   "camera": "ถอยออก",
+   "action": "ระฆังครั้งที่สิบ",
+   "light": "ทองสว่าง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 59,
+   "scene": 9,
+   "file": "engine/episodes/four_kingdoms_ep4/s9.js",
+   "start": 102.33,
+   "end": 104.78,
+   "duration": 2.45,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "ชายผมเงินยืนนิ่ง ไม่โกรธ",
+   "light": "ทองส้ม",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 60,
+   "scene": 9,
+   "file": "engine/episodes/four_kingdoms_ep4/s9.js",
+   "start": 104.78,
+   "end": 106.28,
+   "duration": 1.5,
+   "framing": "ใกล้หน้า",
+   "camera": "ดันเข้า",
+   "action": "โอมสงสัย",
+   "light": "ทองส้ม",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 61,
+   "scene": 9,
+   "file": "engine/episodes/four_kingdoms_ep4/s9.js",
+   "start": 106.28,
+   "end": 108.63,
+   "duration": 2.35,
+   "framing": "ใกล้หน้า",
+   "camera": "ดันเข้า",
+   "action": "ชายผมเงินมองอย่างสงสาร",
+   "light": "ทองส้ม",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 62,
+   "scene": 9,
+   "file": "engine/episodes/four_kingdoms_ep4/s9.js",
+   "start": 108.63,
+   "end": 110.23,
+   "duration": 1.6,
+   "framing": "กลาง",
+   "camera": "ลอยขึ้น",
+   "action": "ไฟศักดิ์สิทธิ์ลุกโชน",
+   "light": "ทอง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 63,
+   "scene": 9,
+   "file": "engine/episodes/four_kingdoms_ep4/s9.js",
+   "start": 110.23,
+   "end": 113.2,
+   "duration": 2.97,
+   "framing": "กลาง",
+   "camera": "ถอยออก",
+   "action": "ร่างหายไปในควันดำ โอมคว้าไม่ทัน",
+   "light": "ทองส้ม ควันดำ",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 64,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10.js",
+   "start": 113.2,
+   "end": 116.97,
+   "duration": 3.77,
+   "framing": "กลาง → ใกล้",
+   "camera": "ดันเข้า",
+   "action": "ราชาลืมตาแล้วก้มหน้า",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 65,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10b.js",
+   "start": 116.97,
+   "end": 120.4,
+   "duration": 3.43,
+   "framing": "กว้าง",
+   "camera": "ลอยข้าง",
+   "action": "ไฟ น้ำ ลม ดิน สว่างทีละดวง",
+   "light": "อดีต ทองหม่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 66,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10b.js",
+   "start": 120.4,
+   "end": 121.25,
+   "duration": 0.85,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ทั้งสี่ธาตุเป็นของชายคนเดียว",
+   "light": "ทองหม่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 67,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10b.js",
+   "start": 121.25,
+   "end": 123.64,
+   "duration": 2.39,
+   "framing": "กว้าง มุมสูง",
+   "camera": "ดันลง",
+   "action": "ราชาทั้งสี่ดึงธาตุออกไป",
+   "light": "ทองหม่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 68,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10b.js",
+   "start": 123.64,
+   "end": 125.0,
+   "duration": 1.36,
+   "framing": "กลาง",
+   "camera": "ถอย สั่น",
+   "action": "ร่างถูกฉีกเป็นสอง",
+   "light": "แสงขาว",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 69,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10b.js",
+   "start": 125.0,
+   "end": 126.46,
+   "duration": 1.46,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ร่างหนึ่งกลายเป็นชายผมเงิน",
+   "light": "ทองหม่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 70,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10b.js",
+   "start": 126.46,
+   "end": 127.4,
+   "duration": 0.94,
+   "framing": "กลาง → ใกล้มาก",
+   "camera": "พุ่งเข้า",
+   "action": "อีกร่างยังเป็นแสง",
+   "light": "แสงทอง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 71,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10.js",
+   "start": 127.4,
+   "end": 128.1,
+   "duration": 0.7,
+   "framing": "ใกล้มาก",
+   "camera": "ถอยเร็ว",
+   "action": "หน้าโอมตกใจ",
+   "light": "แฟลชขาว",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 72,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10.js",
+   "start": 128.1,
+   "end": 130.5,
+   "duration": 2.4,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมก้มหน้า ราชาหลบตา",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 73,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10.js",
+   "start": 130.5,
+   "end": 132.4,
+   "duration": 1.9,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ฝั่งราชา",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 74,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10.js",
+   "start": 132.4,
+   "end": 133.5,
+   "duration": 1.1,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ฝั่งชายผมเงิน ยื่นมือ",
+   "light": "มืด ตาแดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 75,
+   "scene": 10,
+   "file": "engine/episodes/four_kingdoms_ep4/s10.js",
+   "start": 133.5,
+   "end": 135.4,
+   "duration": 1.9,
+   "framing": "ใกล้มาก ฝ่ามือ → หน้า",
+   "camera": "ดันเข้า",
+   "action": "ฝ่ามือว่างเปล่า โอมมองคนดู",
+   "light": "ไฟส้ม",
+   "narration": [
+    "p10"
+   ]
+  }
+ ]
+}
