@@ -1,0 +1,7 @@
+// Scene 2, the memory: Phupha, who raised Ohm. Late sun, a green hill; he puts his hand on the boy's head.
+import * as W from './world.js'; import { K2 as K } from './times.js'; const { rig, ramp, mix, PI, C } = W;
+export default { duration: K.len, mood: 'day', setup(ctx) { const S = W.createTown(ctx, { look: 'memory', wall: false, people: 0, houses: 26 }), P = C.phupha(ctx.scene), B = W.littleOhm(ctx, S, 0.6), L = W.keeper(ctx.scene, { color: 0xffe6c0, k: 14 }), K0 = C.sword(ctx.scene); return { S, P, B, L, K0 }; },
+  update(t, { camera, actions: A }, { S, P, B, L, K0 }) { const u = t - K.mem, h = ramp(u, 0.35, 0.85), rub = Math.sin(u * 9) * ramp(u, 0.8, 1.0); S.update(t, {}); S.L.focus(0, 0, 24); const swing = Math.sin(u * 5);
+    K0.group.visible = false; B.place(t, 1.5, 0.5, -0.42, A.addPose({ ...A.POSES.relaxed, shoulderR: [-0.5 + 0.15 * swing, 0, -0.3], elbowR: [-1.1, 0, 0], head: [-0.42, -0.35, 0.05 * rub] }, A.idle(t, 1.3)), 'happy');
+    W.stand(P, -1.25, 0, 0.32, A.addPose({ ...A.POSES.relaxed, head: [0.26, 0.38, 0], torso: [0.08, 0.05, 0.0] }, A.idle(t + 1, 1.1)), 'smile'); P.cape.set(t, { wind: 0.45, side: -0.5 }); const hd = B.headAt(1.75); if (h > 0) W.reach(P, 'L', hd.add(W.V(0.12 * rub, 0.05, 0)), { k: h, L1: 0.9, L2: 1.0 }); S.cs.set(S.slot(0), -1.25, 0, 3.4);
+    rig(camera, [[K.mem, { p: [1.0, 3.6, 18], l: [0.3, 3.6, 0], f: 38 }], [K.back, { p: [0.6, 3.9, 15.6], l: [0.3, 3.7, 0], f: 37 }]], t); L.set(P.headAt(), camera, 0.8); } };
