@@ -191,4 +191,7 @@ if __name__ == '__main__':
     for name, x in (('narration', narration()), ('music', music()), ('sfx_bed', sfx())): S.write(AUD / f'{name}.wav', x[:n])
     (AUD / 'music_cues.csv').write_text(f'# start,end,file,volume_db (self-made with ohm_synth.py)\n0,{TOTAL},{AUD / "music.wav"},-14.5\n'); (AUD / 'sfx.csv').write_text(f'# time,file,volume_db\n0,{AUD / "sfx_bed.wav"},-5\n')
     subprocess.run([sys.executable, ROOT / '.claude/skills/ohm-audio-mix/scripts/ohm_mix.py', '--narration', AUD / 'narration.wav', '--music-cues', AUD / 'music_cues.csv', '--sfx', AUD / 'sfx.csv', '--tp', '-3', '--out', AUD / 'mix.wav'], check=True)
+    # AAC adds overshoot on the loud blasts: limit once more, oversampled, with room to spare
+    raw = AUD / 'mix_raw.wav'; (AUD / 'mix.wav').replace(raw)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', 'highpass=f=28,lowpass=f=14000,volume=1.6dB,aresample=192000,alimiter=limit=0.56:attack=2:release=60:level=false,aresample=48000', '-ar', '48000', AUD / 'mix.wav'], check=True)
     print('total', round(TOTAL, 2))
