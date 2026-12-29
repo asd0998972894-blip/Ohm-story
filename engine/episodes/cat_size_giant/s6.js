@@ -1,0 +1,22 @@
+// Scene 6 (p6): the choice.  If Mochi grows, Miin lives, the town hunts him, and she will hate them for ever: the giant that swallowed her brother is Mochi.
+import * as W from './world.js'; import { LEN } from './vo_cues.js';
+const { V, PI, ramp, mix, E, G, B } = W, C = W.cut(1.5, 3.16, 4.62, 6.38, 8.86), [SX, SZ] = W.SPOT, Y = G(SX, SZ), TY = B.WALL.y;
+const CAM = [
+  [[0, { p: [1.6, Y + 5.0, SZ + 14], l: [-0.5, Y + 3.3, SZ], f: 47 }], [1.6, { p: [1.0, Y + 4.7, SZ + 13], l: [-0.5, Y + 3.4, SZ], f: 45 }]],
+  [[1.4, { p: [2.2, Y + 3.5, SZ + 9.4], l: [2.5, Y + 2.75, SZ + 3.3], f: 32 }], [3.3, { p: [2.3, Y + 3.3, SZ + 8.2], l: [2.5, Y + 2.75, SZ + 3.3], f: 31 }]],
+  [[3.05, { p: [-13, TY + 3.0, 166], l: [2, TY + 6.0, 176], f: 46 }], [4.75, { p: [-9, TY + 3.0, 165], l: [4, TY + 6.2, 176], f: 44 }]],
+  [[4.5, { p: [-1.6, Y + 4.2, SZ + 11], l: [0, Y + 3.0, SZ], f: 32 }], [6.5, { p: [-1.0, Y + 3.9, SZ + 10], l: [0, Y + 3.05, SZ], f: 28 }]],
+  [[6.3, { p: [36, 10, 70], l: [0, 86, -200], f: 58 }], [8.95, { p: [20, 12, 30], l: [0, 150, -200], f: 44 }]],
+  [[8.75, { p: [2.5, Y + 2.7, SZ + 11], l: [2.5, Y + 2.7, SZ + 3.3], f: 32 }], [10.65, { p: [2.5, Y + 2.7, SZ + 9], l: [2.5, Y + 2.7, SZ + 3.3], f: 32 }]],
+];
+export default { duration: LEN.s6, mood: 'day', bloom: 0.36,
+  setup(ctx) { const S = W.createBay(ctx, { dur: LEN.s6, folk: 6, sky: 'dark', sky2: 'night', giants: W.LYING, wave: true, waveOpt: { width: 2400, foam: 420, spray: 500 }, crowd: { n: 90, spear: true }, mochi2: true, night: 1, kdir: [60, 140, 90] }); const LH = B.lighthouse(); LH.group.position.set(0, B.ROCK.y + 0.6, B.ROCK.z); ctx.scene.add(LH.group); return { S, LH, sl: W.slab(ctx.scene), wk: W.wakes(ctx.scene, 3), cry: W.tears(S.P.miin) }; },
+  update(t, { camera }, { S, LH, sl, wk, cry }) {
+    const i = C(t), nt = i === 4, WL = Y + 0.85; S.bay.windows.emissiveIntensity = 0.6; S.update(t, { look: nt ? 'night' : 'dark', sky: { storm: nt ? 1 : 0 } }); W.layGiants(S, t, !nt && i !== 2); sl.set(0); sl.g.visible = !nt; S.ruin.visible = !nt; LH.group.visible = nt; LH.set(t, 1, { spin: 1.4, beam: 1 });
+    S.sea.set(t, nt ? 0 : WL, { amp: nt ? 2.6 : 0.32, z: -560 }); S.wave.set(t, { show: !nt, z: mix(-190, -160, t / 10.5), h: 172, y: B.FLOOR, curl: 0.8, foam: 0.3, bow: 0.05 });
+    S.M2.U.darkC.value.setRGB(0.02, 0.034, 0.085); S.M2.set(t, { visible: nt, s: 138, x: 0, z: -330, y: -30, ry: 0, dark: 0.95 - 0.5 * ramp(t, 8.35, 8.85), eyeGlow: 2.4, blink: 0, arms: 'out', look: [0, -0.7], head: [0.12, 0, 0] });
+    cry(t, i === 3 ? 1 : 0); const near = i === 0 || i === 1 || i === 5;
+    if (near || i === 3) { S.put(S.P.miin, SX, SZ, 0, W.addPose(W.STUCK(t), i === 3 ? { shoulderL: [-1.9, 0, -0.35], shoulderR: [-1.9, 0, 0.35], elbowL: [-1.2, 0, 0], elbowR: [-1.2, 0, 0], head: [0.2 + 0.05 * Math.sin(t * 9), 0, 0] } : {}), 'sad', { y: Y + 0.1 }); S.ohm(t, -3.0, SZ - 0.6, mix(PI, 0.85, ramp(t, 0.3, 0.95)), W.addPose(W.addPose(W.POSES.relaxed, W.idle(t, 1.6)), { head: [0.34, 0.25, 0] }), 'sad', { y: Y }); S.small(t, 2.5, SZ + 3.3, i === 0 ? mix(PI, 0.0, ramp(t, 0.7, 1.2)) - 0.5 : i === 1 ? -0.2 : 0, { y: Y + 1.62, ears: 0.1, sad: 0.8, tail: 0.3, look: i === 1 ? [-0.5, 0.75] : [0, 0.3], head: [i === 1 ? -0.22 : -0.08, 0, 0], lamp: i === 5 ? W.signal(t, [9.32, 9.62, 9.98], 0.5) : 0, lampK: 0.9 }); }
+    else { S.noOhm(); S.hide(S.P.miin); S.M.set(t, { visible: false }); }
+    S.crowd.set(t, { show: i === 2, ry: PI, up: 0.75, jump: 0.5, spears: true, speed: 7 }); S.folk.forEach((p, k) => { if (i !== 2) return S.hide(p); const s = Math.sin(t * 7 + k); S.put(p, [0, 5.6, -5.2, 10.6, 2.8, 8][k], [174, 173.4, 175.4, 175, 178.4, 179][k], PI + 0.15 * Math.sin(k * 3), { shoulderR: [-2.6 + 0.35 * s, 0, -0.2], elbowR: [-0.4, 0, 0], shoulderL: [0.3, 0, 0.3], torso: [0.08, 0, 0], head: [-0.05, 0, 0] }, k % 2 ? 'wow' : 'neutral', { y: TY }); });
+    wk(t, nt || i === 2 ? [] : [[SX, WL + 0.12, SZ, 2.4], [-3.0, WL + 0.12, SZ - 0.6, 2.0]]); W.rig(camera, CAM[i], t, { shake: nt ? 0.2 : i === 2 ? 0.04 : 0.025 }); S.L.focus(...(i === 2 ? [2, 176, 24] : nt ? [0, -120, 200] : [1, SZ, 24]), { y: i === 2 ? 24 : Y + 3, dir: i === 2 ? [-60, 130, -110] : [70, 130, 110] }); S.light.set(i === 2 ? V(1, TY + 4, 176) : V(1.5, Y + 3, SZ + 1.5), camera, nt ? 0 : i === 2 ? 0.4 : 0.12); S.dof(camera, i === 1 || i === 5 ? V(2.5, Y + 2.7, SZ + 3.3) : i === 2 ? V(1, TY + 4, 175) : V(0, Y + 3, SZ + 1), nt ? 0 : 0.6); } };
