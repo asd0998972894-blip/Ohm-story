@@ -2,7 +2,7 @@
 import * as W from './world.js'; import { LEN } from './vo_cues.js';
 const { V, PI, ramp, mix, E, G, B } = W, C = W.cut(2.86, 5.42, 7.0, 8.82, 10.46), R = B.ROCK, TY = B.WALL.y;
 const CAM = [
-  [[0, { p: [26, -11, -24], l: [2, -3, -66], f: 46 }], [2.95, { p: [18, -9, -36], l: [0, -1.5, -69], f: 44 }]],
+  [[0, { p: [13, -9.5, -15], l: [4, -7.5, -42], f: 48 }], [1.6, { p: [12, -8.6, -26], l: [2.4, -9.4, -50], f: 48 }], [2.95, { p: [10, -5.5, -39], l: [0.8, -1.5, -64], f: 46 }]],
   [[2.8, { p: [6, -1.4, -51], l: [0.6, -2.6, -62], f: 38 }], [5.5, { p: [4.2, -2.0, -53], l: [0.7, -2.8, -62], f: 34 }]],
   [[5.35, { p: [40, 10, 80], l: [0, 42, -90], f: 56 }], [7.1, { p: [34, 9, 70], l: [0, 62, -90], f: 66 }]],
   [[6.95, { p: [-340, 20, 0], l: [0, 64, -112], f: 56 }], [8.9, { p: [-310, 16, 0], l: [0, 56, -108], f: 56 }]],
@@ -19,7 +19,7 @@ export default { duration: LEN.s3, mood: 'day', bloom: 0.4,
     LH.set(t, i === 3 ? 1 - ramp(t, 7.9, 8.1) : 1, { spin: 1.5, beam: 1 - ramp(t, 7.2, 7.6) }); S.wave.set(t, { show: i === 2 || i === 3, z: -330, h: 70, y: -20, curl: 0.7, back: 0.05, foam: 0.7 }); bu.set(t - 8.02, V(0, -4, -70), 34);
     fl.set(-1);
     // Miin at the ruin with the drowned lantern
-    const MI = S.P.miin; if (i === 0) { const k = W.clamp01(t / 2.6), z = mix(-34, -57.5, k); S.put(MI, mix(7, 1.2, k), z, PI + 0.22, W.addPose(W.run(t, 11), { torso: [0.12, 0, 0] }), 'wow'); lan.group.position.set(-1.6, G(-1.6, -61.4) + 0.1, -61.4); lan.group.rotation.set(0.5, 0.4, 0.6); } else if (i === 1) { S.put(MI, 0.4, -61.8, 0.45, W.addPose(W.addPose(W.CROUCH2, W.idle(t)), { head: [0.24, -0.2, 0], torso: [0.12, 0, 0], shoulderL: [-0.35, 0, 0], shoulderR: [-0.35, 0, 0] }), 'sad', {}); const p = W.kidHand(MI, 'R').add(W.kidHand(MI, 'L')).multiplyScalar(0.5); lan.group.position.copy(p).add(V(0, -0.5, 0)); lan.group.rotation.set(0, t * 0.2 + 2, 0.08); } else S.hide(MI); lan.group.visible = i <= 1; lan.set(0); cry(t, i === 1 ? 1 : 0);
+    const MI = S.P.miin; if (i === 0) { const k = W.clamp01(t / 2.6), z = mix(-34, -57.5, k); S.put(MI, mix(7, 1.2, k), z, PI + 0.22, W.addPose(W.run(t, 11), { torso: [0.12, 0, 0] }), 'wow'); lan.group.position.set(-1.6, G(-1.6, -61.4) + 0.1, -61.4); lan.group.rotation.set(0.5, 0.4, 0.6); } else if (i === 1) { S.put(MI, 0.4, -61.8, 0.45, W.addPose(W.addPose(W.CROUCH2, W.idle(t)), { head: [0.24, -0.2, 0], torso: [0.12, 0, 0], shoulderL: [-0.35, 0, 0], shoulderR: [-0.35, 0, 0] }), 'sad', {}); const p = W.kidHand(MI, 'R').add(W.kidHand(MI, 'L')).multiplyScalar(0.5); lan.group.scale.setScalar(0.72); lan.group.position.copy(p).add(V(0, -1.75, 0.25)); lan.group.rotation.set(0, t * 0.2 + 2, 0.08); } else S.hide(MI); lan.group.visible = i <= 1; lan.set(0); cry(t, i === 1 ? 1 : 0);
     // the oath on the wall
     const on = i >= 4, up2 = i === 4 ? ramp(t, 9.3, 9.8) : 0.6 + 0.4 * Math.sin(t * 5); T.forEach((l, k) => { l.group.visible = on; l.set(on ? 0.8 : 0, 0.5); }); S.crowd.set(t, { show: nt, up: up2, jump: 0.35, ry: i === 5 ? PI : PI });
     S.folk.forEach((p, k) => { if (!on) return S.hide(p); const s = k % 2 ? 1 : -1, x = i === 4 ? [-1, 5.4, -6.4, 10.8, 2.2, 7.8, -3.8, 13][k] : s * (4.6 + Math.floor(k / 2) * 3.6), z = i === 4 ? [174, 173.4, 176.4, 176, 178.6, 179, 179.6, 180][k] : 172 + (k % 3) * 1.1; S.put(p, x, z, i === 4 ? PI + 0.1 * s : PI + 0.12 * s, W.addPose({ shoulderR: [-2.7 * up2 - 0.2, 0, -0.25], elbowR: [-0.25, 0, 0], torso: [-0.06, 0, 0], head: [-0.12, 0, 0] }, W.idle(t + k)), i === 4 ? 'wow' : 'neutral', { y: TY }); });

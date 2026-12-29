@@ -41,7 +41,7 @@ export function bay(scene, { seed = 7, town = true, coral = true, boats = true, 
 // the sea wall and the town on its terraces
 function townFront(scene, r, night) {
   const L = [], w = 760; for (let x = -w / 2; x < w / 2; x += 13) for (let k = 0; k < 4; k++) { const off = (k % 2) * 6.5, sh = 0.86 + 0.14 * Math.abs(Math.sin(x * 1.7 + k * 5.1)); L.push(part(box(12.8, 5.9, 2.2), new THREE.Color(0xc8b8a4).multiplyScalar(sh).getHex(), x + off, 1 + k * 6, WALL.z + 0.6 + (4 - k) * -0.25)); }
-  L.push(part(box(w, 26, WALL.d), 0x9a8a78, 0, 9, WALL.z + WALL.d / 2 + 1), part(box(w, 1.1, WALL.d + 3), 0xe0d2bc, 0, WALL.y - 0.55, WALL.z + WALL.d / 2)); for (let x = -w / 2; x < w / 2; x += 9) L.push(part(box(5.6, 2.3, 1.5), 0xe8dac4, x + 4, WALL.y + 1.1, WALL.z + 0.2));
+  L.push(part(box(w, 25, WALL.d), 0x9a8a78, 0, 8.5, WALL.z + WALL.d / 2 + 1), part(box(w, 1.1, WALL.d + 1.5), 0xe0d2bc, 0, WALL.y - 0.55, WALL.z + WALL.d / 2 - 0.75)); for (let x = -w / 2; x < w / 2; x += 9) L.push(part(box(5.6, 2.3, 1.5), 0xe8dac4, x + 4, WALL.y + 1.1, WALL.z + 0.2));
   // steps from the wall down to the beach
   for (let i = 0; i < 15; i++) L.push(part(box(16, 1.6, 2.4), i % 2 ? 0xd8c8b0 : 0xccbca6, 62, WALL.y - 1.2 - i * 1.2, WALL.z - 0.6 - i * 1.7)); for (let q = 0; q < 6; q++) L.push(part(box(900, 40, 30), [0xa8b87a, 0xb8a888][q % 2], 0, WALL.y - 20 + q * 9.5 + 0.2 * 0, WALL.z + WALL.d + 15 + q * 26));
   const wall = mesh(L); wall.frustumCulled = false; scene.add(wall);
