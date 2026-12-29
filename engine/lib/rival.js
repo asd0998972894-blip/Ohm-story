@@ -50,7 +50,7 @@ function shapes(style) {
 
   // ---- arm ----
   { const P = new Part(), up = sleeveTop({ color: C.jacket, look: body }); P.add('nylon', up, elbowFill(C.jacket)); for (const [a, b] of [[-0.165, -0.265], [-0.335, -0.435]]) P.add('cloth', up.userData.slice(a, b, { color: C.stripe, lift: 0.012 })); P.add('cloth', seam(up, [[-0.16, -0.035], [0.02, -0.075], [0.25, -0.10], [0.48, -0.075], [0.66, -0.035]], { color: C.seam })); o.shoulder = P.done(ao('shoulder', ['torso', 'head', 'armD'], { reach: 0.5, k: C.dark ? 0.8 : 0.65, min: 0.45 })); }
-  { const P = new Part(), lo = sleeveEnd({ color: C.jacket, look: body }), r = (y, w, d) => ({ y, w, d, r: 0.2, x: 0.045, z: 0 }); P.add('nylon', lo); P.add('cloth', knit([r(-0.535, 0.98, 1.01), r(-0.68, 0.96, 0.99), r(-0.83, 0.97, 1.0)], { color: C.jacketDark, capColor: 0x2a2830 })); o.elbow = P.done(ao('elbow', ['torso'], { reach: 0.42, k: 0.6, min: 0.5 })); }
+  { const P = new Part(), lo = sleeveEnd({ color: C.jacket, look: body }), r = (y, w, d) => ({ y, w, d, r: 0.2, x: 0.045, z: 0 }); P.add('nylon', lo); P.add('cloth', knit([r(-0.535, 0.98, 1.01), r(-0.68, 0.96, 0.99), r(-0.83, 0.97, 1.0)], { color: C.jacketDark, capColor: 0x101014, open: true })); o.elbow = P.done(ao('elbow', ['torso'], { reach: 0.42, k: 0.6, min: 0.5 })); }
   o.hand = { skin: fist({ skin: C.skin, side: 1 }).clone().translate(0.045, 0, 0) };
 
   // ---- hips and legs: cargo trousers ----

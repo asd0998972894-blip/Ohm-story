@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import * as T from '../../lib/toonworld.js';
 import { clockFaceCanvas, drawNumeral, handGeometry, Batch } from '../../lib/clocktown.js';
 import { createPerson } from '../../lib/townsfolk.js';
+import { dyeHair } from '../../lib/bodykit.js';
 import { rng } from '../../lib/stage.js';
 
 const canvasTexture = (c) => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -24,7 +25,7 @@ export function watchFace(ohm, { size = 0.2 } = {}) {
   const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'); g.translate(256, 256);
   const gr = g.createRadialGradient(0, 0, 20, 0, 0, 256); gr.addColorStop(0, '#0f2a8a'); gr.addColorStop(0.75, '#0a1a5a'); gr.addColorStop(1, '#2a62ff'); g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 256, 0, 7); g.fill();
   g.strokeStyle = '#8fd0ff'; for (let i = 0; i < 60; i++) { const a = i / 60 * 6.28318, b = i % 5 === 0; g.lineWidth = b ? 13 : 4; g.beginPath(); g.moveTo(Math.sin(a) * (b ? 188 : 212), -Math.cos(a) * (b ? 188 : 212)); g.lineTo(Math.sin(a) * 234, -Math.cos(a) * 234); g.stroke(); } g.lineWidth = 5; g.beginPath(); g.arc(0, 0, 120, 0, 7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 60, 0, 7); g.stroke();
-  const face = new THREE.Group(); face.position.x = 0.125; face.rotation.y = Math.PI / 2; wg.add(face);          // just in front of the strap
+  const plain = wg.getObjectByName('watchDial'), face = new THREE.Group(); face.position.x = plain.position.x + 0.01; face.rotation.y = Math.PI / 2; wg.add(face); plain.visible = wg.getObjectByName('watchCase').visible = false;          // this dial takes the place of the plain one
   const dm = new THREE.MeshBasicMaterial({ map: canvasTexture(c), toneMapped: false }), disc = new THREE.Mesh(new THREE.CircleGeometry(size * 1.02, 40), dm); face.add(disc);
   const hm = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.5, 2.6, 3.4), toneMapped: false }), mk = (len, w, z) => { const m = new THREE.Mesh(handGeometry(len, w, { depth: 0.004, tail: 0.16 }), hm); m.position.z = z; face.add(m); return m; };
   const hour = mk(size * 0.52, size * 0.12, 0.004), minute = mk(size * 0.84, size * 0.1, 0.01), light = wg.children.find((k) => k.isPointLight);
@@ -54,23 +55,20 @@ export function createTag({ worn = false, scale = 1, chain = 1.1 } = {}) {
 }
 
 // ---------- the hooded old man = Ohm many years later (Ohm's own rig + white hair, beard, wrinkles, cloak) ----------
-const BROW = { neutral: 0.10, serious: 0.22, angry: 0.38, surprised: -0.25, happy: -0.05, sad: -0.32, scared: -0.30, determined: 0.28, thinking: 0.12 };
 export function createOldMan(createOhm) {
-  const o = createOhm(), J = o.joints, headMesh = J.head.children[0], hair = J.head.children[1];
-  const white = new THREE.MeshStandardMaterial({ color: 0xe9e7ee, roughness: 0.85 }), white2 = new THREE.MeshStandardMaterial({ color: 0xcfccd8, roughness: 0.85 }); hair.traverse((m) => { if (m.isMesh) m.material = m.id % 3 ? white : white2; });
-  const tex = headMesh.material[4].map, cv = tex.image, g = cv.getContext('2d'), base = o.setExpression; let last = '';
-  o.setExpression = (e = 'neutral', blink = false) => {
-    base(e, blink); if (last === e + blink) return; last = e + blink; const W = 512, H = 512, ey = H * 0.56, dx = W * 0.21, ew = W * 0.125, eh = H * 0.085, tilt = BROW[e] ?? 0.2; g.lineCap = 'round';
-    for (const s of [-1, 1]) { const cx = W / 2 + s * dx, by = ey - eh * 2.1 - (e === 'surprised' || e === 'scared' ? H * 0.04 : 0);
-      g.strokeStyle = '#f4f2f6'; g.lineWidth = H * 0.05; g.beginPath(); g.moveTo(cx - s * ew * 0.35, by + tilt * H * 0.09); g.lineTo(cx + s * ew * 1.25, by - tilt * H * 0.06); g.stroke();
-      g.strokeStyle = 'rgba(138,78,52,0.62)'; g.lineWidth = 4.5; for (const q of [-0.35, 0.05, 0.45]) { g.beginPath(); g.moveTo(cx + s * ew * 1.22, ey + q * eh); g.lineTo(cx + s * ew * 1.62, ey + q * eh * 2.0); g.stroke(); }        // crow's feet
-      g.beginPath(); g.ellipse(cx, ey + eh * 1.25, ew * 0.8, eh * 0.42, 0, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); g.lineWidth = 5.5; g.beginPath(); g.moveTo(W / 2 + s * W * 0.105, H * 0.69); g.quadraticCurveTo(W / 2 + s * W * 0.165, H * 0.74, W / 2 + s * W * 0.16, H * 0.82); g.stroke(); }
-    g.strokeStyle = 'rgba(138,78,52,0.5)'; g.lineWidth = 4.5; for (const y of [0.335, 0.375]) { g.beginPath(); g.moveTo(W * 0.3, H * y); g.quadraticCurveTo(W * 0.5, H * (y - 0.018), W * 0.7, H * y); g.stroke(); } tex.needsUpdate = true;
-  }; o.setExpression('neutral');
+  const o = createOhm(), J = o.joints, hair = J.head.children[1];
+  const white = new THREE.MeshStandardMaterial({ color: 0xe9e7ee, roughness: 0.85 }), white2 = new THREE.MeshStandardMaterial({ color: 0xcfccd8, roughness: 0.85 }); dyeHair(hair, { color: 0xc4c2d0, hi: 0xffffff });
+  // Ohm's face with white brows and wrinkles: crow's feet, bags under the eyes, folds beside the mouth, lines on the forehead (canvas widths)
+  const wrinkles = (g) => { g.lineCap = 'round'; const L = (a, w, x0, y0, ...p) => { g.strokeStyle = `rgba(138,78,52,${a})`; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); p.length > 2 ? g.quadraticCurveTo(...p) : g.lineTo(...p); g.stroke(); };
+    for (const s of [-1, 1]) { const cx = 0.5 + s * 0.205; for (const q of [-0.35, 0.05, 0.45]) L(0.62, 0.008, cx + s * 0.112, 0.556 + q * 0.085, cx + s * 0.155, 0.556 + q * 0.17); L(0.55, 0.008, cx - 0.066, 0.688, cx, 0.712, cx + 0.066, 0.688); L(0.62, 0.010, 0.5 + s * 0.105, 0.705, 0.5 + s * 0.168, 0.750, 0.5 + s * 0.162, 0.825); }
+    for (const y of [0.318, 0.355]) L(0.5, 0.008, 0.3, y, 0.5, y - 0.018, 0.7, y); };
+  o.face.style({ brow: '#f4f2f6', browW: 1.5, mark: wrinkles }); o.setExpression('neutral');
   // beard and moustache (front of the head is z = 0.75, mouth is at y = 0.3)
   const B = new Batch(), cone = (l, r) => { const c = new THREE.ConeGeometry(r, l, 6); c.rotateX(Math.PI); return c; };
   for (let i = 0; i < 9; i++) { const x = (i - 4) * 0.165, k = 1 - Math.abs(i - 4) / 5.2, l = 0.5 + k * 0.62; B.add(cone(l, 0.17), i % 2 ? white : white2, x, 0.16 - l * 0.46, 0.8 + l * 0.17 - Math.abs(i - 4) * 0.035, -0.42, 0, (i - 4) * -0.045); if (i % 2 === 0) B.add(cone(l * 0.86, 0.17), white2, x * 0.95, 0.12 - l * 0.4, 0.7 + l * 0.12, -0.34); }
   for (const s of [-1, 1]) { for (let k = 0; k < 4; k++) B.add(cone(0.46, 0.14), k % 2 ? white : white2, s * 0.75, 0.2 + k * 0.17, 0.6 - k * 0.13, -0.15, 0, s * 0.12); B.add(new THREE.IcosahedronGeometry(0.13, 1), white, s * 0.15, 0.405, 0.8, 0, 0, s * -0.4, [1.5, 0.62, 0.6]); B.add(cone(0.34, 0.085), white, s * 0.34, 0.31, 0.81, 0, 0, s * 0.7); } const beard = new THREE.Group(); B.build(beard); J.head.add(beard);
+  // Ohm's own hoodie and sleeves are hidden under the cloak
+  const own = ['torso', 'shoulderL', 'shoulderR', 'elbowL', 'elbowR'].flatMap((n) => J[n].children.filter((c) => c.isMesh)); own.forEach((c) => { c.visible = false; });
   // cloak: robe, shoulder mantle, hood (up / down)
   const cm = new THREE.MeshStandardMaterial({ color: 0x7a5a42, roughness: 0.95, side: THREE.DoubleSide, emissive: 0x2a1a10, emissiveIntensity: 0.6 }), cd = new THREE.MeshStandardMaterial({ color: 0x51392b, roughness: 0.95, side: THREE.DoubleSide }), trim = new THREE.MeshStandardMaterial({ color: 0xb08a4e, roughness: 0.8, side: THREE.DoubleSide });
   const mk = (geo, m, par) => { const x = new THREE.Mesh(geo, m); x.castShadow = x.receiveShadow = true; par.add(x); return x; };
@@ -79,14 +77,14 @@ export function createOldMan(createOhm) {
   const hoodUp = new THREE.Group(), hoodDown = new THREE.Group(); J.neck.add(hoodUp); J.neck.add(hoodDown);
   mk(loft([[-1.2, 0.35, 0.4, 0.75], [-1.05, 0.85, 0.9, 0.75], [-0.6, 1.12, 1.16, 0.78], [0.1, 1.2, 1.24, 0.8], [0.72, 1.2, 1.26, 0.8], [1.02, 1.1, 1.18, 0.82]], { axis: 'z', seg: 30, pow: 2.6 }), cd, hoodUp); mk(loft([[1.0, 1.11, 1.19, 0.82], [1.06, 1.06, 1.14, 0.82]], { axis: 'z', seg: 30, pow: 2.6 }), trim, hoodUp);
   mk(loft([[0.42, 0.72, 0.4, -0.72], [0.3, 1.05, 0.62, -0.62], [0.0, 1.12, 0.7, -0.6], [-0.35, 0.9, 0.5, -0.75], [-0.6, 0.4, 0.25, -0.85]], { seg: 24, pow: 2.4 }), cd, hoodDown);
-  const pack = J.torso.children.find((c) => c.isGroup && c.position.z < -0.6); if (pack) pack.visible = false;
+  const pack = J.torso.children.find((c) => c.name === 'backpack'); if (pack) pack.visible = false;
   // necklace worn outside the robe (the same dog tag as Ohm's, old and scratched)
   const silver = new THREE.MeshStandardMaterial({ color: 0xd8dceb, roughness: 0.3, metalness: 0.2, emissive: 0x3a4258, emissiveIntensity: 0.6 }); const neckl = new THREE.Group(); J.torso.add(neckl); const ch = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.024, 6, 24, Math.PI), silver); ch.rotation.z = Math.PI; ch.position.set(0, 2.1, 1.08); ch.scale.set(1, 1.15, 1); ch.rotation.x = 0.16; neckl.add(ch); const tag = createTag({ worn: true, scale: 0.72, chain: 0.05 }); tag.group.position.set(0, 1.66, 1.17); neckl.add(tag.group);
   const sm = [cm, cd]; for (const n of ['L', 'R']) { const up = new THREE.Mesh(new THREE.BoxGeometry(1.04, 1.14, 1.06), cm), lo = mk(loft([[0.06, 0.52, 0.53], [-0.55, 0.58, 0.6], [-0.95, 0.68, 0.7]], { seg: 20, pow: 4 }), cm, J['elbow' + n]); up.position.y = -0.45; up.castShadow = true; J['shoulder' + n].add(up); mk(loft([[-0.86, 0.685, 0.705], [-0.98, 0.7, 0.72]], { seg: 20, pow: 4 }), trim, J['elbow' + n]); }
   const topHair = hair.children.slice(0, -9);
   const shc = document.createElement('canvas'); shc.width = 64; shc.height = 256; { const q = shc.getContext('2d'), gr = q.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(0.5, 'rgba(0,0,0,0.93)'); gr.addColorStop(0.68, 'rgba(0,0,0,0.6)'); gr.addColorStop(0.9, 'rgba(0,0,0,0)'); q.fillStyle = gr; q.fillRect(0, 0, 64, 256); }
   const shadeM = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(shc), color: 0x0a0508, transparent: true, depthWrite: false, opacity: 0 }), shade = new THREE.Mesh(new THREE.PlaneGeometry(2.05, 2.3), shadeM); shade.position.set(0, 0.62, 1.0); shade.renderOrder = 3; J.head.add(shade);
-  const api = { ...o, robe, mantle, necklace: neckl, tag, set shade(v) { shadeM.opacity = v; shade.visible = v > 0.01; }, set hood(v) { hoodUp.visible = v > 0.5; hoodDown.visible = v <= 0.5; topHair.forEach((m) => { m.visible = v <= 0.5; }); }, set cloak(v) { robe.visible = mantle.visible = band.visible = v; }, sway(p, a = 1) { robe.rotation.x = Math.sin(p) * 0.03 * a; robe.scale.set(1 + Math.abs(Math.sin(p)) * 0.03 * a, 1, 1 + Math.abs(Math.cos(p)) * 0.2 * a); }, headParts: { hoodUp, hoodDown, hair, beard } };
+  const api = { ...o, robe, mantle, necklace: neckl, tag, set shade(v) { shadeM.opacity = v; shade.visible = v > 0.01; }, set hood(v) { hoodUp.visible = v > 0.5; hoodDown.visible = v <= 0.5; topHair.forEach((m) => { m.visible = v <= 0.5; }); }, set cloak(v) { robe.visible = mantle.visible = band.visible = v; own.forEach((c) => { c.visible = !v; }); }, sway(p, a = 1) { robe.rotation.x = Math.sin(p) * 0.03 * a; robe.scale.set(1 + Math.abs(Math.sin(p)) * 0.03 * a, 1, 1 + Math.abs(Math.cos(p)) * 0.2 * a); }, headParts: { hoodUp, hoodDown, hair, beard } };
   api.hood = 1; return api;
 }
 

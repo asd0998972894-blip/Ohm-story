@@ -3,7 +3,7 @@
 // Built with lib/sculpt.js.  Sizes match the shared rig (head 1.5, sleeve ~1, foot ~1.3 long), so any part fits any character.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { PI, V, mix, smooth, clamp01, rng, grid, lock, loft, bevel, splineRings, folds, lumps, both, joint, onSurface, sweep, bar, rbox, put, aim, tone, wash, shade, merge, mirror } from './sculpt.js';
+import { PI, V, mix, smooth, clamp01, rng, grid, lock, loft, bevel, splineRings, folds, lumps, both, joint, onSurface, sweep, bar, rbox, put, aim, tone, wash, shade, merge, mirror, material } from './sculpt.js';
 
 const css = (c) => (typeof c === 'string' ? c : '#' + new THREE.Color(c).getHexString());
 
@@ -87,11 +87,16 @@ export function headGeometry({ size = 1.5, r = 0.27, skin = 0xf2c6a0, hairShadow
 
 // ---------------------------------------------------------------- hair
 // The scalp: a boxy dome round the head (head size 1.5, standing on y = 0). a = compass angle (0 front, 90 deg = +x), f = angle down from the crown.
-const POLE = V(1, 0, 0), HC = V(0, 0.80, -0.03);
-export const scalp = (a, f, out = 0, { lean = -0.26, rx = 0.83, ry = 0.92, rz = 0.86, p = 2.7 } = {}) => { const d = V(Math.sin(f) * Math.sin(a), Math.cos(f), Math.sin(f) * Math.cos(a)).applyAxisAngle(POLE, lean), t = (Math.abs(d.x / rx) ** p + Math.abs(d.y / (d.y > 0 ? ry : 1.15)) ** p + Math.abs(d.z / rz) ** p) ** (-1 / p); return HC.clone().addScaledVector(d, t + out); };
+export const HC = V(0, 0.80, -0.03);
+const POLE = V(1, 0, 0);
+// scalpAt(d) = the same dome in the direction d (unit vector from HC)
+export const scalpAt = (d, out = 0, { rx = 0.83, ry = 0.92, rz = 0.86, p = 2.7 } = {}) => HC.clone().addScaledVector(d, (Math.abs(d.x / rx) ** p + Math.abs(d.y / (d.y > 0 ? ry : 1.15)) ** p + Math.abs(d.z / rz) ** p) ** (-1 / p) + out);
+export const scalp = (a, f, out = 0, { lean = -0.26, ...o } = {}) => scalpAt(V(Math.sin(f) * Math.sin(a), Math.cos(f), Math.sin(f) * Math.cos(a)).applyAxisAngle(POLE, lean), out, o);
+// the dome is rounder than the head: hug() moves a point out until it clears the corners of the head by gap
+export const hug = (q, gap = 0.03, h = 0.75, r = 0.26) => { const x = Math.max(0, Math.abs(q.x) - h + r), y = Math.max(0, Math.abs(q.y - 0.75) - h + r), z = Math.max(0, Math.abs(q.z) - h + r), l = Math.hypot(x, y, z), k = l > 1e-6 ? Math.max(0, gap - (l - r)) / l : 0; return q.set(q.x + Math.sign(q.x) * x * k, q.y + Math.sign(q.y - 0.75) * y * k, q.z + Math.sign(q.z) * z * k); };
 export const hairOut = (p) => V(p.x, Math.max(0, p.y - 0.86) * 1.15, p.z + 0.03).normalize();
 // cap under the locks; edge(a) = how far down it reaches at compass angle a (radians from the crown)
-export function hairCap(color, edge, { out = 0.03, dark = 0.42, nj = 10, nk = 32 } = {}) { const P = []; for (let j = 0; j <= nj; j++) { const r = []; for (let k = 0; k <= nk; k++) { const a = -PI + k / nk * PI * 2; const q = scalp(a, edge(a) * j / nj + 1e-4, out); r.push([q.x, q.y, q.z]); } P.push(r); } const g = grid(P, { wrap: true, flip: true, color }); return tone(g, () => dark); }
+export function hairCap(color, edge, { out = 0.03, dark = 0.42, nj = 10, nk = 32, gap = 0.02 } = {}) { const P = []; for (let j = 0; j <= nj; j++) { const r = []; for (let k = 0; k <= nk; k++) { const a = -PI + k / nk * PI * 2; const q = hug(scalp(a, edge(a) * j / nj + 1e-4, out), gap); r.push([q.x, q.y, q.z]); } P.push(r); } const g = grid(P, { wrap: true, flip: true, color }); return tone(g, () => dark); }
 
 // OHM's hair: thick, almost black-brown locks in layers from the crown, tips flicking out, a loose fringe down to the brows.
 // -> { back, front: [geometry...], fringe: [9 geometries] }   front = locks over the forehead (they cast no hard shadow on the face)
@@ -119,6 +124,9 @@ export function messyHair({ color = 0x2e201c, hi = 0x64493e, seed = 4242 } = {})
   return { back, front, fringe };
 }
 
+// Ohm's own hair in another colour, for a character built from him (his older self, a double): hair = the hair group of createOhm(). Returns its material.
+const DYED = {};
+export function dyeHair(hair, { color, hi = 0xffffff, mat = material('hair') }) { const id = color + '|' + hi, L = DYED[id] || (DYED[id] = ((h) => [merge(h.back), merge(h.front), ...h.fringe])(messyHair({ color, hi }))); hair.children.forEach((m, i) => { m.geometry = L[i]; m.material = mat; }); return mat; }
 // RED's hair: spikes that rise from the headband and sweep back, every tip dipped in colour.
 export function spikyHair({ color = 0xe4e6ec, hi = 0xffffff, tip = 0xd0222a, seed = 777 } = {}) {
   const r = rng(seed), L = [], deg = PI / 180, J = (x) => (r() - 0.5) * 2 * x, n = 11, m = 8;
@@ -154,8 +162,11 @@ export const legFill = (color) => [joint(0.475, 0.90, { color }).translate(0.03,
 // the round underside of both hips: part of the hips, and flat on top, so it never shows through the shirt when the chest turns
 export const hipFill = (color) => [1, -1].map((s) => { const g = joint(0.46, 0.86, { color }), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > -0.17) p.setXYZ(i, p.getX(i), -0.17, p.getZ(i) * 0.92); return g.translate(s * 0.5, 0.05, 0); });
 export const trouserSeat = ({ color, look = LOOK.dark }) => cloth(bevel([ring(-0.24, 1.90, 1.02, 0.22, 0), ring(-0.13, 1.95, 1.05, 0.22, 0), ring(-0.115, 1.72, 0.92, 0.30, 0), ring(-0.02, 1.46, 0.78, 0.34, 0), ring(0.08, 1.36, 0.74, 0.34, 0)], { start: 0.12, end: 0, n: 3 }), { cs: 4, color, look });   // above the belt it steps back, so it stays inside the shirt when the chest turns
+// the end of a sleeve: rings to put after the last ring of a cuff. The cloth folds inward like a soft roll and closes round the wrist (opening = its size there).
+export const wristEnd = (R, { open = [0.56, 0.66], up = 0.15 } = {}) => [[0.30, -0.012], [0.62, 0], [0.90, 0.045], [1, up]].map(([k, y]) => ({ ...R, y: R.y + y, w: mix(R.w, open[0], k), d: mix(R.d, open[1], k), r: mix(R.r ?? 0.2, 0.24, k) }));
+export const wristShade = (g, w, d, x0 = 0.045) => tone(g, (x, y, z) => mix(0.42, 1, smooth(0.60, 0.92, Math.max(Math.abs(x - x0) * 2 / w, Math.abs(z) * 2 / d))));
 // knitted band (cuff, hem, collar): every second column is painted darker, so it reads as ribbing
-export function knit(rings, { cs = 5, ss = 12, color = 0xffffff, dark = 0.66, start = 0.035, end = 0.035, capColor = null, disp = null } = {}) { const g = loft(bevel(rings, { start, end, n: 2 }), { cs, ss, color, capColor, disp }), R = g.userData.rows, c = R[0].length, n = R.length * c; return tone(g, (x, y, z, nx, ny, nz, i) => (i < n && (i % c) % 2 ? dark : 1)); }
+export function knit(rings, { cs = 5, ss = 12, color = 0xffffff, dark = 0.66, start = 0.035, end = 0.035, capColor = null, disp = null, open = false } = {}) { const B = bevel(rings, { start, end, n: 2 }), last = rings[rings.length - 1], g = loft(open ? [...B, ...wristEnd(B[B.length - 1])] : B, { cs, ss, color, capColor, disp }), R = g.userData.rows, c = R[0].length, n = R.length * c; tone(g, (x, y, z, nx, ny, nz, i) => (i < n && (i % c) % 2 ? dark : 1)); return open ? wristShade(g, last.w, last.d) : g; }
 // a picture or badge that follows a piece's surface (uv 0..1): u0, y0 = its middle, w x h = its size
 export function decal(g, u0, y0, w, h, { lift = 0.014, nu = 8, nv = 8, per = 5.6 } = {}) { const P = []; for (let j = 0; j <= nv; j++) { const r = []; for (let i = 0; i <= nu; i++) { const s = onSurface(g, u0 + (i / nu - 0.5) * w / per, y0 + (j / nv - 0.5) * h, lift); r.push([s.p.x, s.p.y, s.p.z]); } P.push(r); } return grid(P); }
 

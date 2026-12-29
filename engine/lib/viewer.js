@@ -56,7 +56,7 @@ function shapes() {
 
   // ---- arm ----
   { const P = new Part(), up = sleeveTop({ color: C.hoodie }); P.add('cloth', up, elbowFill(C.hoodie), seam(up, [[-0.16, -0.05], [0.02, -0.12], [0.25, -0.155], [0.48, -0.12], [0.66, -0.05]], { color: stitch, w: 0.013 })); o.shoulder = P.done(ao('shoulder', ['torso', 'hood', 'armD'], { reach: 0.5, k: 0.75, min: 0.45 })); }
-  { const P = new Part(), lo = sleeveEnd({ color: C.hoodie }), r = (y, w, d) => ({ y, w, d, r: 0.2, x: 0.045, z: 0 }); P.add('cloth', lo, knit([r(-0.60, 0.97, 1.0), r(-0.72, 0.95, 0.98), r(-0.84, 0.96, 0.99)], { color: C.hoodieDark, capColor: 0x0c0d14 })); P.add('accent', loft(bevel([r(-0.535, 1.035, 1.065), r(-0.60, 1.03, 1.06)], { start: 0.018, end: 0.018, n: 2 }), { cs: 5, ss: 8, color: W })); o.elbow = P.done(ao('elbow', ['torso'], { reach: 0.42, k: 0.65, min: 0.5 })); }
+  { const P = new Part(), lo = sleeveEnd({ color: C.hoodie }), r = (y, w, d) => ({ y, w, d, r: 0.2, x: 0.045, z: 0 }); P.add('cloth', lo, knit([r(-0.60, 0.97, 1.0), r(-0.72, 0.95, 0.98), r(-0.84, 0.96, 0.99)], { color: C.hoodieDark, capColor: 0x08080d, open: true })); P.add('accent', loft(bevel([r(-0.535, 1.035, 1.065), r(-0.60, 1.03, 1.06)], { start: 0.018, end: 0.018, n: 2 }), { cs: 5, ss: 8, color: W })); o.elbow = P.done(ao('elbow', ['torso'], { reach: 0.42, k: 0.65, min: 0.5 })); }
   o.hand = { tint: fist({ skin: W, side: 1 }).clone().translate(0.045, 0, 0) };
 
   // ---- joggers ----

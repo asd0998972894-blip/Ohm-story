@@ -5,7 +5,7 @@
 // All angles in radians.  Units: 1 = one Roblox "stud"-ish block; Ohm is about 5.7 tall without the hair.
 import * as THREE from 'three';
 import { V, PI, mix, smooth, loft, shell, sweep, patch, bevel, splineRings, folds, lumps, both, rbox, chip, put, invert, circle, bar, beads, tube, ringGeo, stitches, seam, piping, onSurface, shade, tone, occlude, merge, material, Part, mirrored, meshes } from './sculpt.js';
-import { EXPRESSIONS, LOOK, createFace, headGeometry, messyHair, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill } from './bodykit.js';
+import { EXPRESSIONS, LOOK, createFace, headGeometry, messyHair, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, wristEnd, wristShade } from './bodykit.js';
 
 export const OHM_COLORS = {
   skin: 0xf2c6a0,
@@ -85,7 +85,7 @@ function shapes() {
     o.shoulder = P.done(ao('shoulder', ['torso', 'head', 'armD'], { reach: 0.5, k: 0.8, min: 0.42 })); }
   { const P = new Part(), R = (y, w, d, r = 0.20, x = 0.045, z = 0) => ({ y, w, d, r, x, z }), lo = sleeveEnd({ color: C.jacket }); P.add('nylon', lo);
     // the hoodie sleeve folded back over the jacket: two layers
-    const cuff = (y0, y1, w, d, tilt, c) => { const g = loft(bevel([{ ...R(y0, w, d), rz: tilt }, { ...R((y0 + y1) / 2, w + 0.02, d + 0.02), rz: tilt }, { ...R(y1, w, d), rz: tilt }], { start: 0.04, end: 0.04, n: 3 }), { cs: 5, ss: 9, color: c, disp: both(lumps(0.008, 1.3, 2), folds([{ a: [-0.16, y0 - 0.02], b: [0.02, y1 + 0.02], w: 0.05, h: 0.016 }, { a: [0.30, y0 - 0.02], b: [0.42, y1 + 0.02], w: 0.05, h: 0.016 }])), capColor: 0x2a2830 }); shade(g, light); return g; }; P.add('cloth', cuff(-0.545, -0.700, 1.055, 1.085, 0.02, 0xcbc8d5), cuff(-0.690, -0.860, 1.105, 1.135, -0.015, C.hoodie));
+    const cuff = (y0, y1, w, d, tilt, c, open) => { const B = bevel([{ ...R(y0, w, d), rz: tilt }, { ...R((y0 + y1) / 2, w + 0.02, d + 0.02), rz: tilt }, { ...R(y1, w, d), rz: tilt }], { start: 0.04, end: 0.04, n: 3 }), g = loft(open ? [...B, ...wristEnd(B[B.length - 1])] : B, { cs: 5, ss: 9, color: c, disp: both(lumps(0.008, 1.3, 2), folds([{ a: [-0.16, y0 - 0.02], b: [0.02, y1 + 0.02], w: 0.05, h: 0.016 }, { a: [0.30, y0 - 0.02], b: [0.42, y1 + 0.02], w: 0.05, h: 0.016 }])), capColor: 0x17161c }); shade(g, light); return open ? wristShade(g, w, d) : g; }; P.add('cloth', cuff(-0.545, -0.700, 1.055, 1.085, 0.02, 0xcbc8d5), cuff(-0.690, -0.860, 1.105, 1.135, -0.015, C.hoodie, true));
     o.elbow = P.done(ao('elbow', ['torso', 'legU'], { reach: 0.42, k: 0.7, min: 0.45 })); }
   o.hand = { skin: fist({ skin: C.skin, side: 1 }).clone().translate(0.045, 0, 0) };
 
@@ -133,7 +133,7 @@ export function createOhm({ watch = false } = {}) {
   if (watch) {
     const w = new THREE.Group(), steel = new THREE.MeshStandardMaterial({ color: C.watchBody, metalness: 0.8, roughness: 0.35, envMap: material('metal').envMap, envMapIntensity: 1 }), body = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.29, 0.13, 28), steel), glow = new THREE.Mesh(new THREE.CircleGeometry(0.215, 28), new THREE.MeshStandardMaterial({ color: 0x0a1030, emissive: C.watchGlow, emissiveIntensity: 2.5 }));
     body.rotation.z = PI / 2; body.position.x = 0.105; glow.rotation.y = PI / 2; glow.position.x = 0.172; const band = new THREE.Mesh(loft(bevel([{ y: -0.10, w: 1.165, d: 1.195, r: 0.21, x: -0.455 }, { y: 0.10, w: 1.165, d: 1.195, r: 0.21, x: -0.455 }], { start: 0.03, end: 0.03, n: 2 }), { cs: 5, ss: 5, color: C.strap }), material('nylon')); for (const m of [body, band]) m.castShadow = m.receiveShadow = true;
-    w.add(body, glow, band); w.position.set(0.5, -0.6, 0); armL.elbow.add(w); const light = new THREE.PointLight(C.watchGlow, 0.8, 2.5); light.position.x = 0.45; w.add(light);
+    body.name = 'watchCase'; glow.name = 'watchDial'; w.add(body, glow, band); w.position.set(0.5, -0.6, 0); armL.elbow.add(w); const light = new THREE.PointLight(C.watchGlow, 0.8, 2.5); light.position.x = 0.45; w.add(light);
   }
 
   // ---- expression + pose API ----
