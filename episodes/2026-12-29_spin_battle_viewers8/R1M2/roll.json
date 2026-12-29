@@ -1,0 +1,460 @@
+{
+ "seed": "7828fe250b3598af09f2ecedfff58a91",
+ "trial": false,
+ "rolledAt": "2026-12-29T10:35:46.109Z",
+ "names": [
+  "เหนือ",
+  "พีช"
+ ],
+ "rules": 3,
+ "baseHp": 200,
+ "viewer": null,
+ "viewerDmgBonus": 1,
+ "fighters": [
+  {
+   "name": "เหนือ",
+   "pity": true,
+   "combo": "ยมทูตเก็บวิญญาณ",
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โครงกระดูก",
+     "icon": "💀",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "เคียวยมทูต",
+     "icon": "🌙",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "พีช",
+   "pity": true,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โกเลม",
+     "icon": "🗿",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำแข็ง",
+     "icon": "❄️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "เคียวยมทูต",
+     "icon": "🌙",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "พีช",
+  "byDecision": false,
+  "rounds": 8,
+  "final": {
+   "เหนือ": 0,
+   "พีช": 19
+  },
+  "maxHp": {
+   "เหนือ": 212,
+   "พีช": 232
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เหนือ"
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 217
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "weapon",
+    "dmg": 24,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 188
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เหนือ"
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 23,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 194
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 187
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "power",
+    "dmg": 14,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 174
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 164
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เหนือ"
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 171
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "weapon",
+    "dmg": 16,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 148
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เหนือ"
+   },
+   {
+    "t": "clash",
+    "a": "เหนือ",
+    "b": "พีช",
+    "who": "พีช",
+    "name": "น้ำแข็ง"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "power",
+    "dmg": 20,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 128
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เหนือ"
+   },
+   {
+    "t": "combo",
+    "who": "เหนือ",
+    "name": "ยมทูตเก็บวิญญาณ"
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "combo",
+    "dmg": 47,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 124
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 111
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เหนือ"
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 13,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 111
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 103
+   },
+   {
+    "t": "counter",
+    "who": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "counter",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 106
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "power",
+    "dmg": 14,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 92
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 84
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เหนือ"
+   },
+   {
+    "t": "ult",
+    "who": "เหนือ",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "ult",
+    "dmg": 54,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 49
+   },
+   {
+    "t": "ult",
+    "who": "พีช",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "ult",
+    "dmg": 60,
+    "el": "ice",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 24
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เหนือ"
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 23,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 26
+   },
+   {
+    "t": "hit",
+    "who": "เหนือ",
+    "to": "พีช",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 19
+   },
+   {
+    "t": "counter",
+    "who": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "counter",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 16
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เหนือ",
+    "kind": "power",
+    "dmg": 30,
+    "el": "ice",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "เหนือ"
+   }
+  ]
+ }
+}
