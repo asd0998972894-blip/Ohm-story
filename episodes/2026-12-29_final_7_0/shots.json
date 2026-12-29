@@ -1,0 +1,1016 @@
+{
+ "title": "นัดชิงของโอม (เป็ดย่าง 7–0 ผีดุ)",
+ "duration": 123.6,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/final_7_0/s1.js",
+   "start": 0,
+   "end": 2.14,
+   "duration": 2.14,
+   "framing": "กว้างเต็มตัว",
+   "camera": "ถอยหลังนำหน้าทีม",
+   "action": "โอมถือบอลเดินนำเพื่อนอีก 10 คน ผีดุ 11 คนเดินคู่กันมา",
+   "light": "สนามกลางคืนไฟสว่าง → ส้มจากร้านเป็ดย่าง → ฟ้าหม่น",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/final_7_0/s1.js",
+   "start": 2.14,
+   "end": 3.52,
+   "duration": 1.38,
+   "framing": "ใกล้ ถ้วยแชมป์",
+   "camera": "หมุนรอบถ้วย",
+   "action": "ถ้วยทองส่องประกาย โอมกับเพื่อนมองอยู่ข้างหลัง",
+   "light": "สนามกลางคืนไฟสว่าง → ส้มจากร้านเป็ดย่าง → ฟ้าหม่น",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/final_7_0/s1.js",
+   "start": 3.52,
+   "end": 6.16,
+   "duration": 2.64,
+   "framing": "กลาง ร้านข้างสนาม",
+   "camera": "เลื่อนเข้า",
+   "action": "ลุงย่างเป็ด นักเตะรอกินข้าว",
+   "light": "สนามกลางคืนไฟสว่าง → ส้มจากร้านเป็ดย่าง → ฟ้าหม่น",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 1,
+   "file": "engine/episodes/final_7_0/s1.js",
+   "start": 6.16,
+   "end": 7.2,
+   "duration": 1.04,
+   "framing": "ใกล้ หน้าร้าน",
+   "camera": "ดันเข้า",
+   "action": "ป้าย \"ยึดร้าน\" ฟาดลงกลางร้าน เจ้าหนี้ยืนอยู่ข้าง ๆ",
+   "light": "สนามกลางคืนไฟสว่าง → ส้มจากร้านเป็ดย่าง → ฟ้าหม่น",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 1,
+   "file": "engine/episodes/final_7_0/s1.js",
+   "start": 7.2,
+   "end": 8,
+   "duration": 0.8,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมกับเพื่อนตกใจ",
+   "light": "สนามกลางคืนไฟสว่าง → ส้มจากร้านเป็ดย่าง → ฟ้าหม่น",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/final_7_0/s2.js",
+   "start": 8,
+   "end": 10.68,
+   "duration": 2.68,
+   "framing": "กว้าง",
+   "camera": "เลื่อนไปตามแถว",
+   "action": "ทีมเป็ดย่างครบ 11 คนถ่ายรูปหน้าป้าย",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → ไฟสนามม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/final_7_0/s2.js",
+   "start": 10.68,
+   "end": 12.02,
+   "duration": 1.34,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ลุงพัดเตาอยู่ข้างสนาม",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → ไฟสนามม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/final_7_0/s2.js",
+   "start": 12.02,
+   "end": 15.64,
+   "duration": 3.62,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้าช้า",
+   "action": "ลุงสอนโอม แล้วเป็ดพลิกตัวกลางอากาศกลับลงเตา",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → ไฟสนามม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 2,
+   "file": "engine/episodes/final_7_0/s2.js",
+   "start": 15.64,
+   "end": 19.12,
+   "duration": 3.48,
+   "framing": "ใกล้",
+   "camera": "ดันเข้า",
+   "action": "ลุงรีบคว้ารูปเก่าไปซ่อนข้างหลัง",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → ไฟสนามม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 2,
+   "file": "engine/episodes/final_7_0/s2.js",
+   "start": 19.12,
+   "end": 21.46,
+   "duration": 2.34,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "ดันเข้า",
+   "action": "ไฟสว่างทีละดวง เห็นผีดุยืนกอดอกครบ 11 คน",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → ไฟสนามม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 2,
+   "file": "engine/episodes/final_7_0/s2.js",
+   "start": 21.46,
+   "end": 23.37,
+   "duration": 1.91,
+   "framing": "กลาง",
+   "camera": "ถอย",
+   "action": "ผู้รักษาประตูตัวใหญ่ยืนหน้าประตู ขึ้นข้อความ เสีย 0 ประตู",
+   "light": "สนาม → ร้านเป็ดย่างสีส้ม → ไฟสนามม่วง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 3,
+   "file": "engine/episodes/final_7_0/s3.js",
+   "start": 23.37,
+   "end": 24.87,
+   "duration": 1.5,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "กรรมการเป่านกหวีด เขี่ยลูกจากกลางสนาม",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 3,
+   "file": "engine/episodes/final_7_0/s3.js",
+   "start": 24.87,
+   "end": 27.09,
+   "duration": 2.22,
+   "framing": "หน้าโอม",
+   "camera": "ถอยหลัง",
+   "action": "โอมเลี้ยงบอล ผีดุสามคนวิ่งเข้ามา",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 3,
+   "file": "engine/episodes/final_7_0/s3.js",
+   "start": 27.09,
+   "end": 28.11,
+   "duration": 1.02,
+   "framing": "มุมสูง",
+   "camera": "ก้มตาม",
+   "action": "ไปทางไหนก็โดนดัก",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 3,
+   "file": "engine/episodes/final_7_0/s3.js",
+   "start": 28.11,
+   "end": 29.79,
+   "duration": 1.68,
+   "framing": "ด้านข้าง",
+   "camera": "ตามโอม",
+   "action": "โดนสกัด หน้าทิ่มพื้น หญ้ากระจาย",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 3,
+   "file": "engine/episodes/final_7_0/s3.js",
+   "start": 29.79,
+   "end": 30.79,
+   "duration": 1.0,
+   "framing": "ต่ำ หน้าโอม",
+   "camera": "ถอยหลัง",
+   "action": "โอมซัดเต็มแรง",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 3,
+   "file": "engine/episodes/final_7_0/s3.js",
+   "start": 30.79,
+   "end": 32.73,
+   "duration": 1.94,
+   "framing": "หลังบอล",
+   "camera": "ตามบอล",
+   "action": "ผู้รักษาประตูพุ่งปัดออก",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 3,
+   "file": "engine/episodes/final_7_0/s3.js",
+   "start": 32.73,
+   "end": 33.79,
+   "duration": 1.06,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมกุมหัว",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 3,
+   "file": "engine/episodes/final_7_0/s3.js",
+   "start": 33.79,
+   "end": 35.13,
+   "duration": 1.35,
+   "framing": "ใกล้",
+   "camera": "ดันเข้าช้า",
+   "action": "ผู้รักษาประตูแตะหัวตัวเองแล้วส่ายนิ้ว เหมือนรู้ทาง",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 4,
+   "file": "engine/episodes/final_7_0/s4.js",
+   "start": 35.13,
+   "end": 37.98,
+   "duration": 2.85,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "พักครึ่ง 0–0 โอมนั่งกุมเข่าที่เจ็บ",
+   "light": "ฟ้าเย็น → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 4,
+   "file": "engine/episodes/final_7_0/s4.js",
+   "start": 37.98,
+   "end": 39.99,
+   "duration": 2.01,
+   "framing": "ด้านข้าง",
+   "camera": "ตามโอม",
+   "action": "โอมเดินกะเผลกผ่านม้านั่งผีดุ เห็นสมุด",
+   "light": "ฟ้าเย็น → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 4,
+   "file": "engine/episodes/final_7_0/s4.js",
+   "start": 39.99,
+   "end": 42.01,
+   "duration": 2.02,
+   "framing": "ใกล้มาก สมุด",
+   "camera": "ดันเข้า",
+   "action": "พลิกทีละหน้า มีแต่รูปโอม",
+   "light": "ฟ้าเย็น → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 4,
+   "file": "engine/episodes/final_7_0/s4.js",
+   "start": 42.01,
+   "end": 44.19,
+   "duration": 2.18,
+   "framing": "กลาง",
+   "camera": "เลื่อน",
+   "action": "ภาพย้อน: ผีดุซ้อมสกัดป้ายรูปโอม",
+   "light": "ฟ้าเย็น → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 4,
+   "file": "engine/episodes/final_7_0/s4.js",
+   "start": 44.19,
+   "end": 45.49,
+   "duration": 1.3,
+   "framing": "ใกล้ โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมหันไปมองเพื่อน",
+   "light": "ฟ้าเย็น → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 4,
+   "file": "engine/episodes/final_7_0/s4.js",
+   "start": 45.49,
+   "end": 47.47,
+   "duration": 1.97,
+   "framing": "มุมสูงทั้งสนาม",
+   "camera": "ยกขึ้น",
+   "action": "วงกลมเขียวขึ้นใต้เพื่อนทั้งสิบคนที่ไม่มีใครเฝ้า",
+   "light": "ฟ้าเย็น → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 47.47,
+   "end": 49.67,
+   "duration": 2.2,
+   "framing": "หน้าโอม",
+   "camera": "ถอยหลัง",
+   "action": "โอมวิ่งล่อผีดุมาทั้งแผง",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 49.67,
+   "end": 50.82,
+   "duration": 1.15,
+   "framing": "กว้าง",
+   "camera": "กวาดตามบอล",
+   "action": "โอมจ่ายให้หมูกรอบ (แอสซิสต์ 1)",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 50.82,
+   "end": 51.47,
+   "duration": 0.65,
+   "framing": "หลังหมูกรอบ",
+   "camera": "ดันเข้า",
+   "action": "หมูกรอบยิง",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 51.47,
+   "end": 52.47,
+   "duration": 1.0,
+   "framing": "หลังตาข่าย",
+   "camera": "ถอย",
+   "action": "บอลเข้าตาข่าย 1–0",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 52.47,
+   "end": 54.35,
+   "duration": 1.88,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "เจ้าหนี้หัวเราะแล้วชักสัญญาออกมา",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 54.35,
+   "end": 58.97,
+   "duration": 4.62,
+   "framing": "ใกล้มาก สัญญา",
+   "camera": "ซูมหาตัวหนังสือเล็ก",
+   "action": "นิ้วเลื่อนออก เห็นคำว่า 7 ประตู",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 5,
+   "file": "engine/episodes/final_7_0/s5.js",
+   "start": 58.97,
+   "end": 59.7,
+   "duration": 0.73,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมกับลุงตกใจ",
+   "light": "สนามสว่าง → ฟ้าหม่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 6,
+   "file": "engine/episodes/final_7_0/s6.js",
+   "start": 59.7,
+   "end": 61.95,
+   "duration": 2.25,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้า",
+   "action": "ถ้วยแชมป์ส่องแสง",
+   "light": "ทอง → ร้านมืด → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 6,
+   "file": "engine/episodes/final_7_0/s6.js",
+   "start": 61.95,
+   "end": 63.12,
+   "duration": 1.17,
+   "framing": "กว้าง ร้าน",
+   "camera": "ถอยช้า",
+   "action": "ร้านลุงไฟดับ ปิดป้ายยึด",
+   "light": "ทอง → ร้านมืด → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 6,
+   "file": "engine/episodes/final_7_0/s6.js",
+   "start": 63.12,
+   "end": 66.22,
+   "duration": 3.1,
+   "framing": "หน้าประตูเรา",
+   "camera": "ถอย",
+   "action": "โอมนึกภาพ: ถ้าบุกแล้วพลาด โดนยิงคืน",
+   "light": "ทอง → ร้านมืด → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 6,
+   "file": "engine/episodes/final_7_0/s6.js",
+   "start": 66.22,
+   "end": 68.7,
+   "duration": 2.48,
+   "framing": "กลาง สองคน",
+   "camera": "ดันเข้า",
+   "action": "ลุงส่ายหัวโบกมือ บอกไม่ต้องห่วงลุง",
+   "light": "ทอง → ร้านมืด → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 6,
+   "file": "engine/episodes/final_7_0/s6.js",
+   "start": 68.7,
+   "end": 70.93,
+   "duration": 2.23,
+   "framing": "ใกล้",
+   "camera": "ดันเข้าแล้วกระแทกออก",
+   "action": "โอมหันมาตะโกน บุก! เพื่อนวิ่งขึ้นหน้าทั้งทีม",
+   "light": "ทอง → ร้านมืด → ม่วง → ไฟสว่าง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 70.93,
+   "end": 71.75,
+   "duration": 0.82,
+   "framing": "ต่ำ หน้าโอม",
+   "camera": "ถอยหลัง",
+   "action": "โอมซัดเอง (ประตู 1)",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 71.75,
+   "end": 72.65,
+   "duration": 0.9,
+   "framing": "หลังตาข่าย",
+   "camera": "ถอย",
+   "action": "2–0",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 72.65,
+   "end": 73.23,
+   "duration": 0.58,
+   "framing": "ใกล้",
+   "camera": "ถอย",
+   "action": "โอมเปิดบอลจากริมเส้น (แอสซิสต์ 2)",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 73.23,
+   "end": 74.05,
+   "duration": 0.82,
+   "framing": "หน้าประตู",
+   "camera": "เลื่อน",
+   "action": "เบอร์ 7 โหม่ง 3–0",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 74.05,
+   "end": 75.21,
+   "duration": 1.16,
+   "framing": "ข้างหลังโอม",
+   "camera": "ตามโอม",
+   "action": "โอมเลี้ยงหลบสามคนที่สไลด์เข้ามา",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 75.21,
+   "end": 76.25,
+   "duration": 1.04,
+   "framing": "หลังโอม",
+   "camera": "เลื่อน",
+   "action": "โอมยิง 4–0 (ประตู 2)",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 76.25,
+   "end": 76.91,
+   "duration": 0.66,
+   "framing": "ใกล้ → กว้าง",
+   "camera": "กวาดตามบอล",
+   "action": "โอมจ่าย (แอสซิสต์ 3)",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 76.91,
+   "end": 77.45,
+   "duration": 0.54,
+   "framing": "หลังเพื่อน",
+   "camera": "ดันเข้า",
+   "action": "เบอร์ 11 ยิง 5–0",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 77.45,
+   "end": 78.35,
+   "duration": 0.9,
+   "framing": "กว้าง",
+   "camera": "กวาดตามบอล",
+   "action": "โอมจ่าย (แอสซิสต์ 4) เบอร์ 8 ยิง 6–0",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 7,
+   "file": "engine/episodes/final_7_0/s7.js",
+   "start": 78.35,
+   "end": 79.9,
+   "duration": 1.55,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "เงยขึ้น",
+   "action": "ทั้งทีมกระโดดดีใจ",
+   "light": "สนามไฟสว่าง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 8,
+   "file": "engine/episodes/final_7_0/s8.js",
+   "start": 79.9,
+   "end": 82.8,
+   "duration": 2.9,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมมองประตู นาฬิกาเหลือ 00:10",
+   "light": "ฟ้าหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 8,
+   "file": "engine/episodes/final_7_0/s8.js",
+   "start": 82.8,
+   "end": 85.9,
+   "duration": 3.1,
+   "framing": "กว้าง หน้าประตู",
+   "camera": "ดันเข้า",
+   "action": "ผีดุทั้ง 11 คนวิ่งมายืนเป็นกำแพง",
+   "light": "ฟ้าหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 8,
+   "file": "engine/episodes/final_7_0/s8.js",
+   "start": 85.9,
+   "end": 87.8,
+   "duration": 1.9,
+   "framing": "ด้านข้าง",
+   "camera": "ตามโอม",
+   "action": "โอมลากบอลเข้าไป ขาที่เจ็บหมดแรง",
+   "light": "ฟ้าหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 8,
+   "file": "engine/episodes/final_7_0/s8.js",
+   "start": 87.8,
+   "end": 89.23,
+   "duration": 1.43,
+   "framing": "ต่ำ",
+   "camera": "เงยตามบอล",
+   "action": "โอมล้มลงคุกเข่า บอลเด้งลอยขึ้น",
+   "light": "ฟ้าหม่น",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 9,
+   "file": "engine/episodes/final_7_0/s9.js",
+   "start": 89.23,
+   "end": 91.03,
+   "duration": 1.8,
+   "framing": "มุมเงย",
+   "camera": "ดันเข้าช้า",
+   "action": "บอลลอยช้า ๆ เหนือหัวโอม",
+   "light": "กลางคืน → ความทรงจำสีส้ม → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 9,
+   "file": "engine/episodes/final_7_0/s9.js",
+   "start": 91.03,
+   "end": 93.13,
+   "duration": 2.1,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "นึกถึงลุงพลิกเป็ดกลางอากาศ",
+   "light": "กลางคืน → ความทรงจำสีส้ม → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 9,
+   "file": "engine/episodes/final_7_0/s9.js",
+   "start": 93.13,
+   "end": 93.93,
+   "duration": 0.8,
+   "framing": "ใกล้",
+   "camera": "ถอยออก",
+   "action": "โอมย่อตัวแล้วกระโดด",
+   "light": "กลางคืน → ความทรงจำสีส้ม → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 9,
+   "file": "engine/episodes/final_7_0/s9.js",
+   "start": 93.93,
+   "end": 95.33,
+   "duration": 1.4,
+   "framing": "ด้านข้าง",
+   "camera": "หมุนรอบตัว",
+   "action": "โอมตีลังกาเตะกลางอากาศ",
+   "light": "กลางคืน → ความทรงจำสีส้ม → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 56,
+   "scene": 9,
+   "file": "engine/episodes/final_7_0/s9.js",
+   "start": 95.33,
+   "end": 97.53,
+   "duration": 2.2,
+   "framing": "หลังบอล",
+   "camera": "ตามบอล",
+   "action": "บอลข้ามหัวผีดุทั้งทีม แล้วชนคาน",
+   "light": "กลางคืน → ความทรงจำสีส้ม → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 57,
+   "scene": 9,
+   "file": "engine/episodes/final_7_0/s9.js",
+   "start": 97.53,
+   "end": 98.65,
+   "duration": 1.12,
+   "framing": "ใกล้ เส้นประตู",
+   "camera": "ดันเข้าช้า",
+   "action": "บอลเด้งแล้วหมุนอยู่ตรงเส้น",
+   "light": "กลางคืน → ความทรงจำสีส้ม → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 58,
+   "scene": 9,
+   "file": "engine/episodes/final_7_0/s9.js",
+   "start": 98.65,
+   "end": 99.73,
+   "duration": 1.08,
+   "framing": "หลังตาข่าย",
+   "camera": "ถอย",
+   "action": "บอลเข้าตาข่าย 7–0",
+   "light": "กลางคืน → ความทรงจำสีส้ม → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 59,
+   "scene": 9,
+   "file": "engine/episodes/final_7_0/s9.js",
+   "start": 99.73,
+   "end": 101.2,
+   "duration": 1.47,
+   "framing": "กว้าง",
+   "camera": "ถอยหลัง",
+   "action": "โอมกระโดดดีใจ เพื่อนทั้งสิบคนวิ่งเข้ามา",
+   "light": "กลางคืน → ความทรงจำสีส้ม → แสงแชมป์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 60,
+   "scene": 10,
+   "file": "engine/episodes/final_7_0/s10.js",
+   "start": 101.2,
+   "end": 102.62,
+   "duration": 1.42,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "กรรมการเป่าจบเกม",
+   "light": "แสงแชมป์ → ส้มอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 61,
+   "scene": 10,
+   "file": "engine/episodes/final_7_0/s10.js",
+   "start": 102.62,
+   "end": 104.32,
+   "duration": 1.7,
+   "framing": "กลาง หน้าร้าน",
+   "camera": "ดันเข้าช้า",
+   "action": "เจ้าหนี้ฉีกสัญญา ป้ายยึดร้านร่วง",
+   "light": "แสงแชมป์ → ส้มอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 62,
+   "scene": 10,
+   "file": "engine/episodes/final_7_0/s10.js",
+   "start": 104.32,
+   "end": 105.62,
+   "duration": 1.3,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "เจ้าหนี้กอดลุงร้องไห้",
+   "light": "แสงแชมป์ → ส้มอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 63,
+   "scene": 10,
+   "file": "engine/episodes/final_7_0/s10.js",
+   "start": 105.62,
+   "end": 111.06,
+   "duration": 5.44,
+   "framing": "ใกล้มาก รูปเก่า",
+   "camera": "ซูมจากหน้าสองคนไปป้ายสกอร์",
+   "action": "รูปเมื่อสามสิบปีก่อน ลุงกับเจ้าหนี้ใส่เสื้อเป็ดย่าง ป้าย 0–7",
+   "light": "แสงแชมป์ → ส้มอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 64,
+   "scene": 10,
+   "file": "engine/episodes/final_7_0/s10.js",
+   "start": 111.06,
+   "end": 114.77,
+   "duration": 3.71,
+   "framing": "กว้าง",
+   "camera": "ถอย",
+   "action": "สองคนชูแขนหน้าป้าย เอาคืนแล้ว! ทีมเฮอยู่ข้างหลัง",
+   "light": "แสงแชมป์ → ส้มอุ่น",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 65,
+   "scene": 11,
+   "file": "engine/episodes/final_7_0/s11.js",
+   "start": 114.77,
+   "end": 117.39,
+   "duration": 2.62,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "โอมชูถ้วย เพื่อนทั้งทีมกระโดด",
+   "light": "แสงแชมป์ กระดาษสี",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 66,
+   "scene": 11,
+   "file": "engine/episodes/final_7_0/s11.js",
+   "start": 117.39,
+   "end": 119.32,
+   "duration": 1.93,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "ตัวเลขเด้งขึ้น: ยิง 3 ประตู, 4 แอสซิสต์",
+   "light": "แสงแชมป์ กระดาษสี",
+   "narration": [
+    "p11"
+   ]
+  },
+  {
+   "shot": 67,
+   "scene": 11,
+   "file": "engine/episodes/final_7_0/s11.js",
+   "start": 119.32,
+   "end": 123.6,
+   "duration": 4.28,
+   "framing": "กลาง",
+   "camera": "ดันเข้าช้า",
+   "action": "โอมชวนคนดูคอมเมนต์แล้วโบกมือ",
+   "light": "แสงแชมป์ กระดาษสี",
+   "narration": [
+    "p11"
+   ]
+  }
+ ]
+}
