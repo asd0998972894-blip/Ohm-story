@@ -99,4 +99,4 @@
 | EP1 (กติกา v1: 5 วง × 8 ช่อง, เรดชุด ep1) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-17_spin_battle_ep1/` |
 | EP2 (กติกา v2, คนดู **art ful got you** vs เรดชุดขาว, ผู้ชนะ: เรด) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-17_spin_battle_ep2/` |
 | SS1 R1M1 (กติกา v3, **ภูมิ** vs **bbkk**, ผู้ชนะ: bbkk เข้ารอบ 4 คน) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-29_spin_battle_viewers8/R1M1/` |
-| SS1 R1M2 (กติกา v3, **เหนือ** vs **พีช**, ผู้ชนะ: พีช เข้ารอบ 4 คน) | ⏳ กำลังเรนเดอร์ | `episodes/2026-12-29_spin_battle_viewers8/R1M2/` |
+| SS1 R1M2 (กติกา v3, **เหนือ** vs **พีช**, ผู้ชนะ: พีช เข้ารอบ 4 คน) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-29_spin_battle_viewers8/R1M2/` |
