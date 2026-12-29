@@ -1,0 +1,867 @@
+{
+ "title": "ผู้ใช้ดาบมิติ ตอนที่ 1",
+ "duration": 115.97,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/dimension_sword_ep1/s1.js",
+   "start": 0,
+   "end": 2.05,
+   "duration": 2.05,
+   "framing": "กว้าง",
+   "camera": "ถอยหลังนำหน้าฝูงคน",
+   "action": "ชาวเมืองวิ่งหนีเข้าหากล้องคนละทิศ สัตว์ประหลาดไล่หลังมา",
+   "light": "ถนนในเมือง กลางวันอมม่วง รอยแยกบนฟ้า",
+   "narration": [
+    "a1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/dimension_sword_ep1/s1.js",
+   "start": 2.05,
+   "end": 3.7,
+   "duration": 1.65,
+   "framing": "กลาง ด้านหน้า",
+   "camera": "ถอยหลังนำหน้าโอม",
+   "action": "โอมวิ่งสวนทางฝูงคนเข้าไปคนเดียว",
+   "light": "ถนนในเมือง กลางวันอมม่วง รอยแยกบนฟ้า",
+   "narration": [
+    "a1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/dimension_sword_ep1/s1.js",
+   "start": 3.7,
+   "end": 5.27,
+   "duration": 1.57,
+   "framing": "กว้าง จากหลังโอม",
+   "camera": "พุ่งตาม",
+   "action": "โอมกระโดดเข้าใส่สัตว์ประหลาดที่อ้าปากอยู่",
+   "light": "ถนนในเมือง กลางวันอมม่วง รอยแยกบนฟ้า",
+   "narration": [
+    "a1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 2,
+   "file": "engine/episodes/dimension_sword_ep1/s2.js",
+   "start": 5.27,
+   "end": 9.12,
+   "duration": 3.85,
+   "framing": "กลาง สองคน",
+   "camera": "ค่อย ๆ ดันเข้า",
+   "action": "โอมกับน้องปันคีบบะหมี่กินด้วยกัน",
+   "light": "ร้านบะหมี่ริมถนน เช้าสดใส แล้วฟ้าแตกเป็นม่วง",
+   "narration": [
+    "a2"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "file": "engine/episodes/dimension_sword_ep1/s2.js",
+   "start": 9.12,
+   "end": 11.07,
+   "duration": 1.95,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "เงยขึ้นฟ้า",
+   "action": "รอยแยกสีม่วงฟาดลงกลางฟ้า ฟ้าเปลี่ยนสี",
+   "light": "ร้านบะหมี่ริมถนน เช้าสดใส แล้วฟ้าแตกเป็นม่วง",
+   "narration": [
+    "a2"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/dimension_sword_ep1/s2.js",
+   "start": 11.07,
+   "end": 13.02,
+   "duration": 1.95,
+   "framing": "กว้าง ถนน",
+   "camera": "สั่นตามแรงกระแทก",
+   "action": "สัตว์ประหลาดร่วงลงมาทีละตัว คนแตกตื่น",
+   "light": "ร้านบะหมี่ริมถนน เช้าสดใส แล้วฟ้าแตกเป็นม่วง",
+   "narration": [
+    "a2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/dimension_sword_ep1/s2.js",
+   "start": 13.02,
+   "end": 14.22,
+   "duration": 1.2,
+   "framing": "กลาง โอม",
+   "camera": "ดันเข้าเร็ว",
+   "action": "โอมหันกลับมา เก้าอี้ของน้องว่างเปล่า",
+   "light": "ร้านบะหมี่ริมถนน เช้าสดใส แล้วฟ้าแตกเป็นม่วง",
+   "narration": [
+    "a2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/dimension_sword_ep1/s2.js",
+   "start": 14.22,
+   "end": 16.9,
+   "duration": 2.68,
+   "framing": "กว้าง หน้าตึก",
+   "camera": "เงยไล่ขึ้นตึก",
+   "action": "น้องปันวิ่งเข้าตึก หุ่นยนต์ตัวโปรดอยู่ที่หน้าต่างชั้นเจ็ด",
+   "light": "ร้านบะหมี่ริมถนน เช้าสดใส แล้วฟ้าแตกเป็นม่วง",
+   "narration": [
+    "a2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 3,
+   "file": "engine/episodes/dimension_sword_ep1/s3.js",
+   "start": 16.9,
+   "end": 20.8,
+   "duration": 3.9,
+   "framing": "กว้าง จากหลังโอม",
+   "camera": "ลอยขึ้นช้า ๆ",
+   "action": "โอมยืนมองตึกที่เอียงลงเรื่อย ๆ",
+   "light": "หน้าตึกที่เอียง ฝุ่นส้มม่วง",
+   "narration": [
+    "a3"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 3,
+   "file": "engine/episodes/dimension_sword_ep1/s3.js",
+   "start": 20.8,
+   "end": 22.3,
+   "duration": 1.5,
+   "framing": "กลาง ด้านหน้า",
+   "camera": "ดันเข้า",
+   "action": "คนอื่นยืนลังเล โอมก้าวออกมาคนเดียว",
+   "light": "หน้าตึกที่เอียง ฝุ่นส้มม่วง",
+   "narration": [
+    "a3"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 3,
+   "file": "engine/episodes/dimension_sword_ep1/s3.js",
+   "start": 22.3,
+   "end": 24.4,
+   "duration": 2.1,
+   "framing": "กลาง ที่ร้านบะหมี่",
+   "camera": "วนรอบโอม",
+   "action": "โอมคว้าฝาหม้อ หินตกใส่ฝาดังเคร้ง",
+   "light": "หน้าตึกที่เอียง ฝุ่นส้มม่วง",
+   "narration": [
+    "a3"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 3,
+   "file": "engine/episodes/dimension_sword_ep1/s3.js",
+   "start": 24.4,
+   "end": 27.17,
+   "duration": 2.77,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "พุ่งตามโอม",
+   "action": "โอมสไลด์ลอดขาสัตว์ประหลาดเข้าตึก",
+   "light": "หน้าตึกที่เอียง ฝุ่นส้มม่วง",
+   "narration": [
+    "a3"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 4,
+   "file": "engine/episodes/dimension_sword_ep1/s4.js",
+   "start": 27.17,
+   "end": 30.17,
+   "duration": 3.0,
+   "framing": "กลาง ระดับพื้น",
+   "camera": "เลื่อนเข้าหาน้อง",
+   "action": "น้องปันติดใต้คาน เอื้อมหาหุ่นยนต์",
+   "light": "ห้องชั้นเจ็ดพื้นเอียง มืด แสงม่วงจากดาบ",
+   "narration": [
+    "a4"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 4,
+   "file": "engine/episodes/dimension_sword_ep1/s4.js",
+   "start": 30.17,
+   "end": 32.82,
+   "duration": 2.65,
+   "framing": "กลาง หน้าคาน",
+   "camera": "สั่นตามแรง",
+   "action": "โอมดันคานสุดแรงแต่ไม่ขยับ",
+   "light": "ห้องชั้นเจ็ดพื้นเอียง มืด แสงม่วงจากดาบ",
+   "narration": [
+    "a4"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 4,
+   "file": "engine/episodes/dimension_sword_ep1/s4.js",
+   "start": 32.82,
+   "end": 33.67,
+   "duration": 0.85,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "หันตามสายตา",
+   "action": "โอมเห็นแสงม่วง",
+   "light": "ห้องชั้นเจ็ดพื้นเอียง มืด แสงม่วงจากดาบ",
+   "narration": [
+    "a4"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 4,
+   "file": "engine/episodes/dimension_sword_ep1/s4.js",
+   "start": 33.67,
+   "end": 35.52,
+   "duration": 1.85,
+   "framing": "กลาง ดาบ",
+   "camera": "ดันเข้า",
+   "action": "ดาบสีม่วงปักคาพื้น เรืองแสงเป็นจังหวะ",
+   "light": "ห้องชั้นเจ็ดพื้นเอียง มืด แสงม่วงจากดาบ",
+   "narration": [
+    "a4"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 4,
+   "file": "engine/episodes/dimension_sword_ep1/s4.js",
+   "start": 35.52,
+   "end": 38.27,
+   "duration": 2.75,
+   "framing": "กลาง โอมกับดาบ",
+   "camera": "ถอยออกตอนดึง",
+   "action": "โอมดึงดาบหลุดออกจากพื้น",
+   "light": "ห้องชั้นเจ็ดพื้นเอียง มืด แสงม่วงจากดาบ",
+   "narration": [
+    "a4"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 5,
+   "file": "engine/episodes/dimension_sword_ep1/s5.js",
+   "start": 38.27,
+   "end": 40.17,
+   "duration": 1.9,
+   "framing": "กลาง",
+   "camera": "ถอยออก สั่น",
+   "action": "พื้นฉีกออกตรงที่ดาบเคยปัก",
+   "light": "ห้องชั้นเจ็ด แสงม่วงจ้าจากพื้น",
+   "narration": [
+    "a5a",
+    "a5b"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 5,
+   "file": "engine/episodes/dimension_sword_ep1/s5.js",
+   "start": 40.17,
+   "end": 43.39,
+   "duration": 3.22,
+   "framing": "มุมสูง",
+   "camera": "ลอยลงหาดาบ",
+   "action": "ภาพย้อน: ดาบปักอยู่กลางวงเวท กดรอยแยกเอาไว้",
+   "light": "ห้องชั้นเจ็ด แสงม่วงจ้าจากพื้น",
+   "narration": [
+    "a5a",
+    "a5b"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 5,
+   "file": "engine/episodes/dimension_sword_ep1/s5.js",
+   "start": 43.39,
+   "end": 45.02,
+   "duration": 1.63,
+   "framing": "ใกล้ โอมกับดาบ",
+   "camera": "ดันเข้า",
+   "action": "โอมมองดาบในมือ แล้วลำแสงพุ่งขึ้น",
+   "light": "ห้องชั้นเจ็ด แสงม่วงจ้าจากพื้น",
+   "narration": [
+    "a5a",
+    "a5b"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 5,
+   "file": "engine/episodes/dimension_sword_ep1/s5.js",
+   "start": 45.02,
+   "end": 46.57,
+   "duration": 1.55,
+   "framing": "กว้าง ในห้อง",
+   "camera": "สั่นตามมือที่ตบพื้น",
+   "action": "มือยักษ์สองข้างโผล่ขึ้นมาจากรอยแยก",
+   "light": "ห้องชั้นเจ็ด แสงม่วงจ้าจากพื้น",
+   "narration": [
+    "a5a",
+    "a5b"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 5,
+   "file": "engine/episodes/dimension_sword_ep1/s5.js",
+   "start": 46.57,
+   "end": 49.17,
+   "duration": 2.6,
+   "framing": "กว้าง จากหลังโอม",
+   "camera": "ถอยออกช้า ๆ",
+   "action": "สัตว์ประหลาดระดับสูงปีนขึ้นมา",
+   "light": "ห้องชั้นเจ็ด แสงม่วงจ้าจากพื้น",
+   "narration": [
+    "a5a",
+    "a5b"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 5,
+   "file": "engine/episodes/dimension_sword_ep1/s5.js",
+   "start": 49.17,
+   "end": 51.8,
+   "duration": 2.63,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "เงยตาม",
+   "action": "หัวมันทะลุเพดาน",
+   "light": "ห้องชั้นเจ็ด แสงม่วงจ้าจากพื้น",
+   "narration": [
+    "a5a",
+    "a5b"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 6,
+   "file": "engine/episodes/dimension_sword_ep1/s6.js",
+   "start": 51.8,
+   "end": 53.7,
+   "duration": 1.9,
+   "framing": "กลาง จากหลังโอม",
+   "camera": "พุ่งตาม",
+   "action": "โอมวิ่งเข้าฟันเต็มแรง",
+   "light": "ห้องชั้นเจ็ด แดงม่วง",
+   "narration": [
+    "a6"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 6,
+   "file": "engine/episodes/dimension_sword_ep1/s6.js",
+   "start": 53.7,
+   "end": 56.3,
+   "duration": 2.6,
+   "framing": "กลาง ด้านข้าง",
+   "camera": "เลื่อนตามดาบ",
+   "action": "ดาบทะลุผ่านเหมือนฟันควัน",
+   "light": "ห้องชั้นเจ็ด แดงม่วง",
+   "narration": [
+    "a6"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 6,
+   "file": "engine/episodes/dimension_sword_ep1/s6.js",
+   "start": 56.3,
+   "end": 59.0,
+   "duration": 2.7,
+   "framing": "กว้าง",
+   "camera": "เหวี่ยงตามตัวโอม",
+   "action": "มันปัดทีเดียว โอมปลิวไปติดประตูหนีไฟ",
+   "light": "ห้องชั้นเจ็ด แดงม่วง",
+   "narration": [
+    "a6"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 6,
+   "file": "engine/episodes/dimension_sword_ep1/s6.js",
+   "start": 59.0,
+   "end": 62.03,
+   "duration": 3.03,
+   "framing": "กว้าง ระดับพื้น",
+   "camera": "ดันเข้าหาน้อง",
+   "action": "มันหันไปเอื้อมมือหาน้องปัน",
+   "light": "ห้องชั้นเจ็ด แดงม่วง",
+   "narration": [
+    "a6"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 7,
+   "file": "engine/episodes/dimension_sword_ep1/s7.js",
+   "start": 62.03,
+   "end": 64.33,
+   "duration": 2.3,
+   "framing": "กลาง",
+   "camera": "เลื่อนเข้าช้า ๆ",
+   "action": "โอมทรุดหน้าประตู ดาบลืมตา",
+   "light": "หน้าประตูหนีไฟ ภาพช้าลง",
+   "narration": [
+    "a7"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 7,
+   "file": "engine/episodes/dimension_sword_ep1/s7.js",
+   "start": 64.33,
+   "end": 66.63,
+   "duration": 2.3,
+   "framing": "ใกล้ ดาบ",
+   "camera": "ดันเข้า",
+   "action": "ดาบกระซิบ โอมค่อย ๆ หันไปมอง",
+   "light": "หน้าประตูหนีไฟ ภาพช้าลง",
+   "narration": [
+    "a7"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 7,
+   "file": "engine/episodes/dimension_sword_ep1/s7.js",
+   "start": 66.63,
+   "end": 68.68,
+   "duration": 2.05,
+   "framing": "กลาง ประตู",
+   "camera": "แพนไปที่ประตู",
+   "action": "ประตูหนีไฟเปิดแง้มอยู่ข้างหลังโอมก้าวเดียว",
+   "light": "หน้าประตูหนีไฟ ภาพช้าลง",
+   "narration": [
+    "a7"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 7,
+   "file": "engine/episodes/dimension_sword_ep1/s7.js",
+   "start": 68.68,
+   "end": 69.78,
+   "duration": 1.1,
+   "framing": "กลาง น้องปัน",
+   "camera": "ดันเข้า",
+   "action": "มือยักษ์เข้าใกล้น้อง น้องมองมาที่โอม",
+   "light": "หน้าประตูหนีไฟ ภาพช้าลง",
+   "narration": [
+    "a7"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 7,
+   "file": "engine/episodes/dimension_sword_ep1/s7.js",
+   "start": 69.78,
+   "end": 71.13,
+   "duration": 1.35,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "สีหน้าโอมเปลี่ยนจากเศร้าเป็นเอาจริง",
+   "light": "หน้าประตูหนีไฟ ภาพช้าลง",
+   "narration": [
+    "a7"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 7,
+   "file": "engine/episodes/dimension_sword_ep1/s7.js",
+   "start": 71.13,
+   "end": 73.6,
+   "duration": 2.47,
+   "framing": "กลาง มุมต่ำ",
+   "camera": "ถอยออก",
+   "action": "โอมคว้าดาบแล้วชูขึ้น แสงระเบิด",
+   "light": "หน้าประตูหนีไฟ ภาพช้าลง",
+   "narration": [
+    "a7"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8.js",
+   "start": 73.6,
+   "end": 75.15,
+   "duration": 1.55,
+   "framing": "กลาง มุมต่ำ",
+   "camera": "วนรอบดาบ",
+   "action": "ดาบสว่างวาบทั้งเล่ม",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8.js",
+   "start": 75.15,
+   "end": 75.95,
+   "duration": 0.8,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมตั้งท่า",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8.js",
+   "start": 75.95,
+   "end": 76.65,
+   "duration": 0.7,
+   "framing": "กลาง",
+   "camera": "พุ่งตาม",
+   "action": "โอมพุ่งเข้าไป",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8.js",
+   "start": 76.65,
+   "end": 77.65,
+   "duration": 1.0,
+   "framing": "กว้าง",
+   "camera": "หยุดนิ่งแล้วสั่น",
+   "action": "ฟันครั้งเดียว อากาศขาดเป็นเส้นขาว",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8.js",
+   "start": 77.65,
+   "end": 79.6,
+   "duration": 1.95,
+   "framing": "กว้าง ระดับพื้น",
+   "camera": "สั่นแรง",
+   "action": "คานขาดสองท่อน อากาศแยกออก",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8.js",
+   "start": 79.6,
+   "end": 81.9,
+   "duration": 2.3,
+   "framing": "กว้าง",
+   "camera": "ดูดเข้าหารอยแยก",
+   "action": "สัตว์ประหลาดโดนดูดกลับลงไปทั้งตัว",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8.js",
+   "start": 81.9,
+   "end": 82.93,
+   "duration": 1.03,
+   "framing": "กลาง",
+   "camera": "ตามหลังโอม",
+   "action": "รอยแยกปิด โอมอุ้มน้องวิ่งออกหน้าต่าง",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8b.js",
+   "start": 82.93,
+   "end": 83.9,
+   "duration": 0.97,
+   "framing": "กว้าง หน้าตึก",
+   "camera": "ก้มตาม",
+   "action": "กระโดดลงกันสาดแล้วเด้งต่อ",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 8,
+   "file": "engine/episodes/dimension_sword_ep1/s8b.js",
+   "start": 83.9,
+   "end": 87.1,
+   "duration": 3.2,
+   "framing": "กว้าง ถนน",
+   "camera": "ถอยหลังนำหน้าโอม",
+   "action": "ตึกถล่มตามหลัง โอมอุ้มน้องวิ่งออกจากฝุ่น",
+   "light": "ห้องชั้นเจ็ด แล้วนอกตึก ม่วงขาวจ้า",
+   "narration": [
+    "a8a",
+    "a8b"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 9,
+   "file": "engine/episodes/dimension_sword_ep1/s9.js",
+   "start": 87.1,
+   "end": 89.15,
+   "duration": 2.05,
+   "framing": "กว้าง",
+   "camera": "ลดลงมาหาสองพี่น้อง",
+   "action": "ฝุ่นจาง เพื่อนบ้านโบกมือ โอมวางน้องลง",
+   "light": "ถนนหลังการต่อสู้ แสงทองอ่อน",
+   "narration": [
+    "a9"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 9,
+   "file": "engine/episodes/dimension_sword_ep1/s9.js",
+   "start": 89.15,
+   "end": 92.1,
+   "duration": 2.95,
+   "framing": "กลาง ระดับพื้น",
+   "camera": "ลอยขึ้น",
+   "action": "โอมเก็บแขนหุ่นยนต์ใส่กระเป๋า",
+   "light": "ถนนหลังการต่อสู้ แสงทองอ่อน",
+   "narration": [
+    "a9"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 9,
+   "file": "engine/episodes/dimension_sword_ep1/s9.js",
+   "start": 92.1,
+   "end": 95.15,
+   "duration": 3.05,
+   "framing": "กลาง สองคน",
+   "camera": "เลื่อนข้าง",
+   "action": "น้องปันชี้ไปที่ร้านบะหมี่",
+   "light": "ถนนหลังการต่อสู้ แสงทองอ่อน",
+   "narration": [
+    "a9"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 9,
+   "file": "engine/episodes/dimension_sword_ep1/s9.js",
+   "start": 95.15,
+   "end": 97.45,
+   "duration": 2.3,
+   "framing": "ใกล้ หน้าโอม",
+   "camera": "ดันเข้า เอียงกล้อง",
+   "action": "โอมทำหน้างง ดาบเรืองแสงวูบหนึ่ง",
+   "light": "ถนนหลังการต่อสู้ แสงทองอ่อน",
+   "narration": [
+    "a9"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 9,
+   "file": "engine/episodes/dimension_sword_ep1/s9.js",
+   "start": 97.45,
+   "end": 98.57,
+   "duration": 1.12,
+   "framing": "ใกล้ น้องปัน",
+   "camera": "ดันเข้า",
+   "action": "รอยยิ้มของน้องค่อย ๆ หายไป",
+   "light": "ถนนหลังการต่อสู้ แสงทองอ่อน",
+   "narration": [
+    "a9"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 10,
+   "file": "engine/episodes/dimension_sword_ep1/s10.js",
+   "start": 98.57,
+   "end": 99.92,
+   "duration": 1.35,
+   "framing": "กลาง",
+   "camera": "ถอยออก",
+   "action": "แสงเปลี่ยน สองพี่น้องเงยหน้ามองฟ้า",
+   "light": "ถนน ฟ้าดำม่วง",
+   "narration": [
+    "a10a",
+    "a10b",
+    "a10c"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 10,
+   "file": "engine/episodes/dimension_sword_ep1/s10.js",
+   "start": 99.92,
+   "end": 103.07,
+   "duration": 3.15,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "ถอยออก สั่น",
+   "action": "ท้องฟ้าทั้งผืนถูกฉีกออก",
+   "light": "ถนน ฟ้าดำม่วง",
+   "narration": [
+    "a10a",
+    "a10b",
+    "a10c"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 10,
+   "file": "engine/episodes/dimension_sword_ep1/s10.js",
+   "start": 103.07,
+   "end": 105.02,
+   "duration": 1.95,
+   "framing": "กว้าง จากหลังสองพี่น้อง",
+   "camera": "ก้มตามลงมา",
+   "action": "ชายปริศนาลอยลงมาตามลำแสง",
+   "light": "ถนน ฟ้าดำม่วง",
+   "narration": [
+    "a10a",
+    "a10b",
+    "a10c"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 10,
+   "file": "engine/episodes/dimension_sword_ep1/s10.js",
+   "start": 105.02,
+   "end": 107.37,
+   "duration": 2.35,
+   "framing": "ใกล้ ดาบ แล้วโอม",
+   "camera": "ดันเข้า",
+   "action": "ดาบสองเล่มลืมตาพร้อมกัน",
+   "light": "ถนน ฟ้าดำม่วง",
+   "narration": [
+    "a10a",
+    "a10b",
+    "a10c"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 10,
+   "file": "engine/episodes/dimension_sword_ep1/s10.js",
+   "start": 107.37,
+   "end": 108.77,
+   "duration": 1.4,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "ดันเข้า",
+   "action": "ชายปริศนายกดาบชี้มาที่โอม",
+   "light": "ถนน ฟ้าดำม่วง",
+   "narration": [
+    "a10a",
+    "a10b",
+    "a10c"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 10,
+   "file": "engine/episodes/dimension_sword_ep1/s10.js",
+   "start": 108.77,
+   "end": 110.62,
+   "duration": 1.85,
+   "framing": "ใกล้ ชายปริศนา",
+   "camera": "ดันเข้า",
+   "action": "เห็นแค่ดวงตาเรืองแสงใต้ผ้าคลุม",
+   "light": "ถนน ฟ้าดำม่วง",
+   "narration": [
+    "a10a",
+    "a10b",
+    "a10c"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 10,
+   "file": "engine/episodes/dimension_sword_ep1/s10.js",
+   "start": 110.62,
+   "end": 113.17,
+   "duration": 2.55,
+   "framing": "กว้าง ข้างหลังโอม",
+   "camera": "เลื่อนช้า ๆ",
+   "action": "โอมยืนขวางหน้าน้อง ประจันหน้ากัน",
+   "light": "ถนน ฟ้าดำม่วง",
+   "narration": [
+    "a10a",
+    "a10b",
+    "a10c"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 10,
+   "file": "engine/episodes/dimension_sword_ep1/s10.js",
+   "start": 113.17,
+   "end": 115.97,
+   "duration": 2.8,
+   "framing": "กลาง หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมจ้องกลับ น้องหลบอยู่ข้างหลัง แล้วตัดจบ",
+   "light": "ถนน ฟ้าดำม่วง",
+   "narration": [
+    "a10a",
+    "a10b",
+    "a10c"
+   ]
+  }
+ ]
+}
