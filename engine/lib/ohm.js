@@ -120,9 +120,9 @@ export function createOhm({ watch = false } = {}) {
   // neck sits inside the hood so the head is attached to the body (no gap)
   const neck = group(torso, 0, TH - 0.02, 0); meshes(S.neck, neck);
   const head = group(neck, 0, 0.16, 0); head.scale.setScalar(HEAD_SCALE); const HS = 1.5;                       // head geometry size before HEAD_SCALE
-  const face = createFace({ skin: C.skin }), skin = material('skin'), headMesh = new THREE.Mesh(headGeometry({ size: HS, skin: C.skin }), [skin, skin, skin, skin, face.material, skin]); headMesh.position.y = HS / 2; headMesh.castShadow = headMesh.receiveShadow = true; head.add(headMesh);
+  const face = createFace({ skin: C.skin }), skin = material('skin'), headMesh = new THREE.Mesh(headGeometry({ size: HS, skin: C.skin }), [skin, skin, skin, skin, face.material, skin]); headMesh.position.y = HS / 2; headMesh.castShadow = headMesh.receiveShadow = headMesh.userData.body = true; head.add(headMesh);
   // hair: back, front, then the nine locks of the fringe (always the last nine children).  Locks over the forehead cast no shadow, so the face stays clear.
-  const hair = new THREE.Group(); head.add(hair); [...S.hair, ...S.fringe].forEach((g, i) => { const m = new THREE.Mesh(g, material('hair')); m.castShadow = i === 0; m.receiveShadow = true; hair.add(m); });
+  const hair = new THREE.Group(); hair.userData.body = true; head.add(hair); [...S.hair, ...S.fringe].forEach((g, i) => { const m = new THREE.Mesh(g, material('hair')); m.userData.body = true; m.castShadow = i === 0; m.receiveShadow = true; hair.add(m); });
 
   // arms and legs: L = the character's left (+x)
   const arm = (side) => { const P = side > 0 ? S : S.R, shoulder = group(torso, side * SX, SY, 0); meshes(P.shoulder, shoulder); const elbow = group(shoulder, 0, -0.95, 0); meshes(P.elbow, elbow); const hand = group(elbow, 0, -0.9, 0); meshes(P.hand, hand); return { shoulder, elbow, hand }; };

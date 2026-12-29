@@ -9,7 +9,7 @@ const css = (c) => (typeof c === 'string' ? c : '#' + new THREE.Color(c).getHexS
 
 // ---------------------------------------------------------------- face
 export const EXPRESSIONS = ['neutral', 'serious', 'angry', 'surprised', 'happy', 'sad', 'scared', 'determined', 'thinking'];
-// tilt: brow slant (+ = inner end down)   lift: brow height (- = up)   open: eye height   lid: how far the upper lid comes down (- = droops outside)
+// tilt: brow slant (+ = inner end down)   lift: brow height (- = up)   open: eye height   lid: how far the upper lid comes down (- = droops outside)   slant: 0 = level lid
 // low: how far the lower lid is pushed up   pupil: size of the dark of the eye   look: gaze offset   mouth: shape
 const FACES = {
   neutral:    { tilt: 0.13, lift: -0.012, open: 1.00, lid: 0.06, mouth: 'line' },
@@ -24,17 +24,17 @@ const FACES = {
   smirk:      { tilt: 0.24, lift: -0.004, open: 0.98, lid: 0.24, raise: 0.030, mouth: 'smirk' },      // Red and the viewers only
 };
 // eye, ew, eh: size of the eyes; lid, tilt: how sharp the look is (added to every expression); soft: 0..1 calms brows and lids; spark: colour of the small highlight;
-// mouths: { expression: other mouth }; mark(g): extra marks (a scar), drawn in canvas widths
-export const FACE_STYLE = { skin: 0xf2c6a0, iris: '#7a4526', irisDark: '#2c140a', pupil: '#120806', brow: '#2a1712', line: '#20110d', mouth: '#6e3226', browW: 1, eye: 1, ew: 1, eh: 1, lid: 0, tilt: 0, soft: 0, white: '#ffffff', spark: null, mouths: null, mark: null };
+// mouths: { expression: other mouth }; faces: { expression: { changes to the table above } }; mark(g): extra marks (a scar), drawn in canvas widths
+export const FACE_STYLE = { skin: 0xf2c6a0, iris: '#7a4526', irisDark: '#2c140a', pupil: '#120806', brow: '#2a1712', line: '#20110d', mouth: '#6e3226', browW: 1, eye: 1, ew: 1, eh: 1, lid: 0, tilt: 0, soft: 0, white: '#ffffff', spark: null, mouths: null, faces: null, mark: null };
 
 // Draw on a square canvas.  Everything is measured in canvas widths, so any canvas size gives the same face.
 export function drawFace(g, W, style = {}, expr = 'serious', blink = false) {
-  const S = { ...FACE_STYLE, ...style }, F0 = FACES[expr] || FACES.serious, q0 = 1 - S.soft, F = { ...F0, tilt: F0.tilt * q0 + (F0.tilt > 0 ? S.tilt : 0), lid: (F0.lid || 0) * q0 + (F0.lid > 0 ? S.lid : 0), mouth: S.mouths?.[expr] ?? F0.mouth }; g.save(); g.scale(W, W); g.fillStyle = css(S.skin); g.fillRect(0, 0, 1, 1); g.lineCap = g.lineJoin = 'round';
+  const S = { ...FACE_STYLE, ...style }, F0 = { ...(FACES[expr] || FACES.serious), ...S.faces?.[expr] }, q0 = 1 - S.soft, F = { ...F0, tilt: F0.tilt * q0 + (F0.tilt > 0 ? S.tilt : 0), lid: (F0.lid || 0) * q0 + (F0.lid > 0 ? S.lid : 0), mouth: S.mouths?.[expr] ?? F0.mouth }; g.save(); g.scale(W, W); g.fillStyle = css(S.skin); g.fillRect(0, 0, 1, 1); g.lineCap = g.lineJoin = 'round';
   const ey = 0.556, dx = 0.205, ew = 0.090 * S.eye * S.ew, eh = 0.108 * S.eye * S.eh * F.open;
   for (const s of [-1, 1]) {
     const cx = 0.5 + s * dx, soft = g.createRadialGradient(cx, ey - 0.02, 0.05, cx, ey - 0.02, 0.17); soft.addColorStop(0, 'rgba(150,74,48,0.20)'); soft.addColorStop(1, 'rgba(150,74,48,0)'); g.fillStyle = soft; g.fillRect(cx - 0.18, ey - 0.2, 0.36, 0.36);
     // the lids: height of the visible top and bottom edge at x (-1 inner .. 1 outer)
-    const tilt = F.lid < 0 ? -1 : 1, lid = Math.abs(F.lid || 0), top = (x) => { const e = -eh * Math.sqrt(Math.max(0, 1 - x * x)), l = -eh * (1 - 2 * lid * (1 - 0.75 * x * tilt)); return lid ? Math.max(e, l) : e; }, bot = (x) => { const e = eh * Math.sqrt(Math.max(0, 1 - x * x)); return F.low ? Math.min(e, eh * (1 - 2 * F.low * (1 - 0.35 * x * x))) : e; };
+    const tilt = F.lid < 0 ? -1 : 1, lid = Math.abs(F.lid || 0), top = (x) => { const e = -eh * Math.sqrt(Math.max(0, 1 - x * x)), l = -eh * (1 - 2 * lid * (1 - (F.slant ?? 0.75) * x * tilt)); return lid ? Math.max(e, l) : e; }, bot = (x) => { const e = eh * Math.sqrt(Math.max(0, 1 - x * x)); return F.low ? Math.min(e, eh * (1 - 2 * F.low * (1 - 0.35 * x * x))) : e; };
     if (blink) { g.strokeStyle = S.line; g.lineWidth = 0.021; g.beginPath(); g.moveTo(cx - ew * 1.04, ey + 0.012); g.quadraticCurveTo(cx, ey + 0.058, cx + ew * 1.04, ey + 0.012); g.stroke(); }
     else {
       const N = 28, path = () => { g.beginPath(); for (let i = 0; i <= N; i++) { const x = -Math.cos(i / N * PI); g.lineTo(cx + s * x * ew, ey + top(x)); } for (let i = N; i >= 0; i--) { const x = -Math.cos(i / N * PI); g.lineTo(cx + s * x * ew, ey + Math.max(top(x), bot(x))); } g.closePath(); };
@@ -62,6 +62,7 @@ export function drawFace(g, W, style = {}, expr = 'serious', blink = false) {
     case 'sad': lips(); g.beginPath(); g.moveTo(0.5 - mw, my + 0.018); g.quadraticCurveTo(0.5, my - 0.026, 0.5 + mw, my + 0.018); g.stroke(); break;
     case 'angry': g.moveTo(0.5 - mw * 1.15, my + 0.020); g.quadraticCurveTo(0.5 - mw * 0.2, my - 0.030, 0.5 + mw * 1.15, my + 0.006); g.stroke(); g.lineWidth = 0.013; g.beginPath(); g.moveTo(0.5 - mw * 0.35, my + 0.046); g.lineTo(0.5 + mw * 0.45, my + 0.042); g.globalAlpha = 0.45; g.stroke(); g.globalAlpha = 1; break;
     case 'firm': lips(); g.beginPath(); g.moveTo(0.5 - mw * 1.05, my + 0.010); g.quadraticCurveTo(0.5 - mw * 0.6, my - 0.003, 0.5, my - 0.003); g.quadraticCurveTo(0.5 + mw * 0.6, my - 0.003, 0.5 + mw * 1.05, my + 0.010); g.stroke(); break;
+    case 'calm': g.moveTo(0.5 - mw * 0.90, my - 0.012); g.quadraticCurveTo(0.5, my + 0.040, 0.5 + mw * 0.90, my - 0.012); g.stroke(); break;                    // small closed smile
     case 'side': g.moveTo(0.5 - mw * 0.3, my + 0.006); g.quadraticCurveTo(0.5 + mw * 0.6, my - 0.008, 0.5 + mw * 1.2, my - 0.012); g.stroke(); break;
     case 'smirk': g.moveTo(0.5 - mw * 0.95, my + 0.004); g.quadraticCurveTo(0.5 + mw * 0.35, my + 0.026, 0.5 + mw * 1.25, my - 0.034); g.stroke(); g.lineWidth = 0.011; g.globalAlpha = 0.6; g.beginPath(); g.moveTo(0.5 + mw * 1.18, my - 0.050); g.quadraticCurveTo(0.5 + mw * 1.50, my - 0.036, 0.5 + mw * 1.42, my - 0.014); g.stroke(); g.globalAlpha = 1; break;
     case 'grit': { const w = mw * 1.15, h = 0.027; g.beginPath(); g.moveTo(0.5 - w, my - h * 0.55); g.quadraticCurveTo(0.5, my - h * 1.35, 0.5 + w, my - h * 0.55); g.lineTo(0.5 + w * 0.92, my + h); g.quadraticCurveTo(0.5, my + h * 0.62, 0.5 - w * 0.92, my + h); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.save(); g.clip(); g.strokeStyle = 'rgba(110,50,38,0.45)'; g.lineWidth = 0.006; g.beginPath(); for (const x of [-0.62, -0.2, 0.2, 0.62]) { g.moveTo(0.5 + x * w, my - 0.05); g.lineTo(0.5 + x * w * 0.97, my + 0.05); } g.stroke(); g.restore(); g.strokeStyle = S.mouth; g.lineWidth = 0.013; g.beginPath(); g.moveTo(0.5 - w, my - h * 0.55); g.quadraticCurveTo(0.5, my - h * 1.35, 0.5 + w, my - h * 0.55); g.lineTo(0.5 + w * 0.92, my + h); g.quadraticCurveTo(0.5, my + h * 0.62, 0.5 - w * 0.92, my + h); g.closePath(); g.stroke(); break; }

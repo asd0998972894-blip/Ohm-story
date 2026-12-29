@@ -244,4 +244,4 @@ export class Part {
   done(fn = null) { const o = {}; for (const [k, l] of Object.entries(this.b)) { const g = merge(l); if (fn) fn(g, k); o[k] = g; } return o; }
 }
 export const mirrored = (part) => Object.fromEntries(Object.entries(part).map(([k, g]) => [k, mirror(g)]));
-export function meshes(part, parent, { cast = true, mats = null } = {}) { const l = []; for (const [k, g] of Object.entries(part)) { const m = new THREE.Mesh(g, mats?.[k] ?? material(k)); m.castShadow = cast; m.receiveShadow = true; m.name = k; parent.add(m); l.push(m); } return l; }
+export function meshes(part, parent, { cast = true, mats = null } = {}) { const l = []; for (const [k, g] of Object.entries(part)) { const m = new THREE.Mesh(g, mats?.[k] ?? material(k)); m.castShadow = cast; m.receiveShadow = true; m.name = k; m.userData.body = true; parent.add(m); l.push(m); } return l; }   // userData.body: a part of the character himself, see fit() in lib/forms.js

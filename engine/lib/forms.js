@@ -20,6 +20,16 @@ export function handOf(fighter, side = 'R') {
   return fighter.joints['elbow' + side].children.find((c) => c.isGroup);
 }
 
+// Where the character himself ends (clothes, hair, hood), measured from outside in the space of one joint, so that armour, bones and bands sit on top of his clothes instead of inside them.
+// front(x, y) = z of the first thing seen from the front, side(y, z) = x from his left, back(x, y) = z from behind, top(x, z) = y from above. Lists give the largest value; `least` is used when nothing is there.
+const RC = new THREE.Raycaster(), _p = new THREE.Vector3(), _d = new THREE.Vector3();
+export function fit(joint) {
+  const own = [], walk = (o) => { for (const c of o.children) if (c.userData.body) { if (c.isMesh) own.push(c); else walk(c); } }; walk(joint); joint.updateWorldMatrix(true, true); const m = joint.matrixWorld, inv = m.clone().invert(), list = (v) => (Array.isArray(v) ? v : [v]);
+  const cast = (o, d) => { RC.set(_p.fromArray(o).applyMatrix4(m), _d.fromArray(d).transformDirection(m)); const h = own.length ? RC.intersectObjects(own, false)[0] : null; return h ? h.point.clone().applyMatrix4(inv) : null; };
+  const most = (A, B, ray, k) => (least = 0) => { let v = least; for (const a of list(A)) for (const b of list(B)) { const h = cast(...ray(a, b)); if (h) v = Math.max(v, k === 'n' ? -h.z : h[k]); } return v; };
+  return { front: (x, y, least) => most(x, y, (a, b) => [[a, b, 4], [0, 0, -1]], 'z')(least), side: (y, z, least) => most(y, z, (a, b) => [[4, a, b], [-1, 0, 0]], 'x')(least), back: (x, y, least) => -most(x, y, (a, b) => [[a, b, -4], [0, 0, 1]], 'n')(least), top: (x, z, least) => most(x, z, (a, b) => [[a, 6, b], [0, -1, 0]], 'y')(least) };
+}
+
 // ---------------------------------------------------------------- particles (soft additive points, world space)
 const PVERT = `attribute float size; attribute float alpha; attribute vec3 pcolor; uniform float uViewH;
   varying vec3 vC; varying float vA;
@@ -213,16 +223,16 @@ export function robotKit(fighter, { glow = 0x3ae0ff, visor = 0xff1010 } = {}) {
   const J = fighter.joints;
   const mMetal = std(0xb8bec8, { metal: 0.85, rough: 0.3 }), mDark = std(0x3a3f4a, { metal: 0.7, rough: 0.4 });
   const mGlow = std(0x0a1a20, { emissive: glow, ei: 2.2 }), mVisor = std(0x100000, { emissive: visor, ei: 1.6, rough: 0.2 });
-  const parts = [];
+  const parts = [], E = fit(J.elbowL), yy = [0.04, -0.06, -0.15, -0.23, -0.32, -0.40, -0.48, -0.56, -0.66], aw = 2 * Math.max(0.51, 0.02 + E.front([-0.3, -0.1, 0.1, 0.3], yy), 0.02 + E.side(yy, [-0.3, -0.1, 0.1, 0.3]), 0.02 - E.back([-0.3, -0.1, 0.1, 0.3], yy));   // aw: width of the arm bands, just over the sleeve
   const add = (parent, obj, delay = 0) => { parent.add(obj); parts.push({ obj, delay }); return obj; };
   for (const s of [-1, 1]) {
     const sh = J[s > 0 ? 'shoulderL' : 'shoulderR'], el = J[s > 0 ? 'elbowL' : 'elbowR'];
     const p = new THREE.Group(); p.add(at(rbox(1.2, 0.55, 1.2, mMetal, 0.12), 0, 0.08, 0)); p.add(at(rbox(1.24, 0.1, 0.5, mGlow, 0.03), 0, -0.08, 0));
     p.add(at(rbox(0.3, 0.3, 1.0, mDark, 0.06), s * 0.45, 0.4, 0)); add(sh, p, 0);
-    const g = new THREE.Group(); g.add(at(rbox(1.02, 0.78, 1.02, mDark, 0.1), 0, -0.32, 0)); g.add(at(rbox(1.05, 0.08, 1.05, mGlow, 0.02), 0, -0.2, 0)); g.add(at(rbox(1.05, 0.08, 1.05, mGlow, 0.02), 0, -0.45, 0)); add(el, g, 0.08);
+    const g = new THREE.Group(); g.add(at(rbox(aw, 0.78, aw, mDark, 0.1), 0, -0.32, 0)); g.add(at(rbox(aw + 0.03, 0.08, aw + 0.03, mGlow, 0.02), 0, -0.2, 0)); g.add(at(rbox(aw + 0.03, 0.08, aw + 0.03, mGlow, 0.02), 0, -0.45, 0)); add(el, g, 0.08);
     const kn = J[s > 0 ? 'kneeL' : 'kneeR']; add(kn, at(rbox(0.7, 0.55, 0.25, mMetal, 0.08), 0, -0.1, 0.55), 0.12);
   }
-  const core = new THREE.Group(); core.position.set(0, 1.35, 0.6);
+  const core = new THREE.Group(); core.position.set(0, 1.35, fit(J.torso).front([-0.25, 0, 0.25], [1.15, 1.35, 1.55], 0.57) + 0.03);
   core.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.1, 28), mMetal), 0, 0, 0, Math.PI / 2));
   core.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.14, 28), mGlow), 0, 0, 0.03, Math.PI / 2)); add(J.torso, core, 0.04);
   add(J.head, at(rbox(1.36, 0.3, 0.12, mVisor, 0.05), 0, 0.68, 0.78), 0.1);
@@ -395,7 +405,8 @@ export function vampireKit(fighter, { outer = 0x17121f, lining = 0xa3101c, glow 
   const panel = (w, h, x, z, ry, tilt) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; const a = at(rbox(w, h, 0.1, mO, 0.04), 0, h / 2, -0.06), b = at(rbox(w * 0.92, h * 0.94, 0.06, mL, 0.03), 0, h / 2, 0.03); const t = new THREE.Group(); t.rotation.x = tilt; t.add(a, b); g.add(t); col.add(g); };
   panel(1.9, 1.15, 0, -0.62, 0, -0.18); panel(1.15, 1.25, 1.12, -0.18, -1.15, -0.2); panel(1.15, 1.25, -1.12, -0.18, 1.15, -0.2);
   // brooch
-  const br = new THREE.Group(); br.position.set(0, 1.82, 0.6); J.torso.add(br); parts.push({ obj: br, base: 1 });
+  const br = new THREE.Group(); { const z = fit(J.torso).front([-0.18, 0, 0.18], [1.7, 1.82], 0.56) + 0.04; br.position.set(0, z > 0.7 ? 1.68 : 1.82, z); }   // on Ohm it pins the two sides of his hood together
+   J.torso.add(br); parts.push({ obj: br, base: 1 });
   br.add(rbox(0.42, 0.42, 0.12, mGold, 0.08)); br.add(at(rbox(0.24, 0.24, 0.14, mG, 0.06), 0, 0, 0.03));
   // fangs
   for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.2, 5), mW); f.position.set(s * 0.13, 0.13, 0.79); f.rotation.x = Math.PI; J.head.add(f); parts.push({ obj: f, base: 1 }); }

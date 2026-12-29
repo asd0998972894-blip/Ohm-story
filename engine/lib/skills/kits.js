@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import * as F from '../forms.js';
+import { loft, bevel } from '../sculpt.js';
 const PI = Math.PI, std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: o.r ?? 0.6, metalness: Math.min(0.35, o.m ?? 0), emissive: o.e ?? 0, emissiveIntensity: o.ei ?? 1, side: o.side ?? THREE.FrontSide, flatShading: !!o.flat });
 const sh = (m) => { m.castShadow = m.receiveShadow = true; return m; };
 const box = (w, h, d, m, r = 0.06) => sh(new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.01, h / 2.01, d / 2.01)), m));
@@ -13,15 +14,17 @@ const show = (o, k, b = 1) => { o.visible = k > 0.001; o.scale.setScalar(Math.ma
 const flat = (pts, d, m) => sh(new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), { depth: d, bevelEnabled: true, bevelSize: 0.03, bevelThickness: 0.03, bevelSegments: 1 }).translate(0, 0, -d / 2), m));
 const sides = [['L', 1], ['R', -1]];
 const partsKit = (list, anim) => { const o = { set(k, t = 0, x = {}) { list.forEach((p) => show(p, k)); if (k > 0) anim?.(t, x, k); } }; o.set(0); return o; };
+const hoop = (w, d, h, r, m) => sh(new THREE.Mesh(loft(bevel([{ y: -h / 2, w, d, r }, { y: h / 2, w, d, r }], { start: 0.04, end: 0.04, n: 3 }), { cs: 6, ss: 8, color: 0xffffff }), m));   // a band of cloth round a head with hair
 const chainCloth = (parent, x, y, z, n, w, len, m) => { const segs = []; let p = parent; for (let i = 0; i < n; i++) { const g = new THREE.Group(); g.position.set(i ? 0 : x, i ? 0 : y, i ? -len : z); p.add(g); g.add(at(box(w * (1 - i * 0.07), 0.07, len * 1.05, m, 0.03), 0, 0, -len / 2)); segs.push(g); p = g; } return segs; };
 
 // ------------------------------------------------ races
 export const RACES = {
   ninja(f) {
     const J = f.joints, red = std(0xd01c2c), steel = std(0xdfe6f0, { m: 0.9, r: 0.25 }), dk = std(0x15151c), L = [];
-    const band = G(at(box(1.72, 0.24, 1.72, red, 0.06), 0, 1.06, 0), at(box(0.8, 0.26, 0.08, steel, 0.04), 0, 1.06, 0.88)); J.head.add(band); L.push(band);
-    const knot = new THREE.Group(); knot.position.set(0, 1.06, -0.95); J.head.add(knot); L.push(knot); const a = chainCloth(knot, 0.14, 0, 0, 6, 0.3, 0.42, red), b = chainCloth(knot, -0.14, -0.08, 0, 5, 0.26, 0.42, red);
-    const scarf = G(at(box(1.5, 0.42, 1.35, red, 0.16), 0, 0, 0)); scarf.position.set(0, 2.12, 0.02); J.torso.add(scarf); L.push(scarf); const s = chainCloth(scarf, 0.5, 0.05, -0.6, 7, 0.55, 0.46, red);
+    const H = F.fit(J.head), zf = H.front([-0.4, 0, 0.4], [1.06, 1.14]), over = zf > 0.9, zb = H.back([-0.6, -0.3, 0, 0.3, 0.6], 1.14, 0.86), T = F.fit(J.torso);   // over: the band is tied over the hair
+    const band = over ? G(at(hoop(2 * H.side(1.14, [-0.3, 0, 0.3]) - 0.06, zf - zb + 0.08, 0.28, 0.62, red), 0, 1.14, (zf + zb) / 2 + 0.02), at(box(0.8, 0.26, 0.08, steel, 0.04), 0, 1.14, zf + 0.09)) : G(at(box(1.72, 0.24, 1.72, red, 0.06), 0, 1.06, 0), at(box(0.8, 0.26, 0.08, steel, 0.04), 0, 1.06, 0.88)); J.head.add(band); L.push(band);
+    const knot = new THREE.Group(); knot.position.set(0, over ? 1.14 : 1.06, over ? zb - 0.09 : -0.95); J.head.add(knot); L.push(knot); const a = chainCloth(knot, 0.14, 0, 0, 6, 0.3, 0.42, red), b = chainCloth(knot, -0.14, -0.08, 0, 5, 0.26, 0.42, red);
+    const sf = T.front([0, 0.35, 0.6], 2.05, 0.635) + 0.06, scarf = G(at(box(1.5 * sf / 0.695, 0.42, sf + 0.655, red, 0.16), 0, 0, (sf - 0.695) / 2)); scarf.position.set(0, 2.12, 0.02); J.torso.add(scarf); L.push(scarf); const s = chainCloth(scarf, 0.5, 0.05, -0.6, 7, 0.55, 0.46, red);
     const back = G(cyl(0.09, 0.09, 1.0, red, 8), at(box(0.4, 0.09, 0.4, steel, 0.03), 0, -0.5, 0), at(box(0.2, 2.3, 0.14, dk, 0.05), 0, -1.7, 0)); at(back, -0.75, 2.75, -1.35, 0, 0, 0.5); J.torso.add(back); L.push(back);
     return partsKit(L, (t, { wind = 0.5 }) => { [a, b, s].forEach((c, n) => c.forEach((g, i) => { g.rotation.x = (i ? 0.05 : -0.5 + wind * 0.5) + Math.sin(t * 9 - i * 0.8 + n) * 0.16; g.rotation.y = Math.sin(t * 6 - i * 0.6 + n * 2) * 0.14; })); });
   },
@@ -44,24 +47,26 @@ export const RACES = {
   },
   skeleton(f) {
     const J = f.joints, w = std(0xf3efe2, { r: 0.55 }), dk = std(0x100c14), eye = std(0x06200c, { e: 0x58ff7a, ei: 3 }), L = [], add = (p, o) => { p.add(o); L.push(o); };
-    const ribs = G(at(box(0.24, 1.6, 0.16, w), 0, 0, 0.02)); for (let i = 0; i < 4; i++) for (const s of [-1, 1]) ribs.add(at(box(0.88 - i * 0.08, 0.17, 0.18, w), s * 0.5, 0.6 - i * 0.36, 0, 0, s * 0.18, s * -0.16)); ribs.position.set(0, 1.15, 0.62); add(J.torso, ribs);
-    sides.forEach(([n]) => { add(J['shoulder' + n], G(at(rock(0.6, w), 0, 0.22, 0), at(box(0.26, 0.8, 0.12, w), 0, -0.45, 0.52))); add(J['elbow' + n], G(at(box(0.17, 0.75, 0.12, w), 0.16, -0.3, 0.53), at(box(0.17, 0.75, 0.12, w), -0.16, -0.3, 0.53))); add(J['knee' + n], G(at(box(0.28, 0.8, 0.14, w), 0, -0.45, 0.56), at(rock(0.32, w), 0, 0.05, 0.5))); });
+    const ribs = G(at(box(0.24, 1.6, 0.16, w), 0, 0, 0.02)); for (let i = 0; i < 4; i++) for (const s of [-1, 1]) ribs.add(at(box(0.88 - i * 0.08, 0.17, 0.18, w), s * 0.5, 0.6 - i * 0.36, 0, 0, s * 0.18, s * -0.16)); const zA = F.fit(J.shoulderL).front([-0.1, 0.1], [-0.15, -0.45, -0.75], 0.51) + 0.01, zE = F.fit(J.elbowL).front([-0.16, 0.16], [0, -0.1, -0.32, -0.6], 0.52) + 0.01, zK = F.fit(J.kneeL).front([-0.12, 0, 0.12], [-0.1, -0.3, -0.5, -0.7], 0.58) - 0.02; ribs.position.set(0, 1.15, F.fit(J.torso).front([0, 0.35, 0.7], [0.5, 0.8, 1.15, 1.5], 0.6) + 0.02); add(J.torso, ribs);
+    sides.forEach(([n]) => { add(J['shoulder' + n], G(at(rock(0.6, w), 0, 0.22, 0), at(box(0.26, 0.8, 0.12, w), 0, -0.45, zA))); add(J['elbow' + n], G(at(box(0.17, 0.75, 0.12, w), 0.16, -0.3, zE), at(box(0.17, 0.75, 0.12, w), -0.16, -0.3, zE))); add(J['knee' + n], G(at(box(0.28, 0.8, 0.14, w), 0, -0.45, zK), at(rock(0.32, w), 0, 0.05, 0.5))); });
     add(J.head, G(at(box(1.5, 0.85, 1.3, w, 0.3), 0, 0, 0), at(box(0.42, 0.38, 0.12, dk, 0.1), 0.34, -0.05, 0.62), at(box(0.42, 0.38, 0.12, dk, 0.1), -0.34, -0.05, 0.62), at(box(0.16, 0.14, 0.06, eye), 0.34, -0.05, 0.68), at(box(0.16, 0.14, 0.06, eye), -0.34, -0.05, 0.68), ...[-2, -1, 0, 1, 2].map((i) => at(box(0.17, 0.24, 0.12, w, 0.04), i * 0.21, -0.44, 0.6)))); L[L.length - 1].position.set(0, 1.95, 0.18); L[L.length - 1].rotation.x = -0.3;   // a skull worn like a helmet pushed up: his face stays visible
     return partsKit(L, (t) => { eye.emissiveIntensity = 2.5 + Math.sin(t * 7); });
   },
   robot(f) { return F.robotKit(f); },
   werewolf(f) {
     const J = f.joints, fur = std(0x6d7280, { r: 0.95, flat: true }), lite = std(0xb9bec9, { r: 0.95, flat: true }), claw = std(0xf2f0ea, { r: 0.3 }), pink = std(0xd98a8a), L = [], add = (p, o) => { p.add(o); L.push(o); return o; };
-    [1, -1].forEach((s) => add(J.head, at(G(cone(0.34, 0.95, fur, 4), at(cone(0.19, 0.6, pink, 4), 0, -0.05, 0.14)), s * 0.55, 2.05, 0, 0, 0, -s * 0.22)));
-    const mane = new THREE.Group(); for (let i = 0; i < 16; i++) { const a = (i / 16) * PI * 2; mane.add(at(cone(0.3, 0.85, i % 2 ? fur : lite, 4), Math.sin(a) * 1.0, 0, Math.cos(a) * 0.72, Math.cos(a) * 1.9, 0, -Math.sin(a) * 1.9)); } mane.position.set(0, 2.05, -0.05); add(J.torso, mane);
-    sides.forEach(([n]) => { const c = new THREE.Group(); for (let i = -1.5; i < 2; i++) c.add(at(cone(0.1, 0.75, claw, 5), i * 0.2, -0.7, 0.22, PI - 0.25)); c.add(at(box(0.98, 0.5, 0.98, fur, 0.12), 0, 0.02, 0)); add(F.handOf(f, n), c); });
+    const T = F.fit(J.torso), E = F.fit(J.elbowL), top = F.fit(J.head).top([0.5, 0.6], [-0.1, 0.1]), mx = T.side([2.05, 1.95], [-0.2, 0, 0.2], 0.92) + 0.08, mz = T.front([0, 0.35, 0.6], [2.05, 1.95], 0.66) + 0.06, cw = 2 * Math.max(0.49, E.side(-0.72, [-0.2, 0.2]) + 0.02, E.front([-0.16, 0, 0.16], -0.72) + 0.02);
+    [1, -1].forEach((s) => add(J.head, at(G(cone(0.34, 0.95, fur, 4), at(cone(0.19, 0.6, pink, 4), 0, -0.05, 0.14)), s * 0.55, Math.max(2.05, top + 0.12), 0, 0, 0, -s * 0.22)));
+    const mane = new THREE.Group(); for (let i = 0; i < 16; i++) { const a = (i / 16) * PI * 2; mane.add(at(cone(0.3, 0.85, i % 2 ? fur : lite, 4), Math.sin(a) * mx, 0, Math.cos(a) * mz, Math.cos(a) * 1.9, 0, -Math.sin(a) * 1.9)); } mane.position.set(0, 2.05, -0.05); add(J.torso, mane);
+    sides.forEach(([n]) => { const c = new THREE.Group(); for (let i = -1.5; i < 2; i++) c.add(at(cone(0.1, 0.75, claw, 5), i * 0.2, -0.7, 0.22, PI - 0.25)); c.add(at(box(cw, 0.5, cw, fur, 0.12), 0, 0.02, 0)); add(F.handOf(f, n), c); });
     const tail = new THREE.Group(); tail.position.set(0, 0.2, -0.6); add(J.hips, tail); const segs = []; let p = tail; for (let i = 0; i < 4; i++) { const g = new THREE.Group(); g.position.z = i ? -0.45 : 0; p.add(g); g.add(at(box(0.42 - Math.abs(i - 1.5) * 0.06, 0.42, 0.55, i === 3 ? lite : fur, 0.16), 0, 0, -0.25)); segs.push(g); p = g; }
     return partsKit(L, (t) => segs.forEach((g, i) => { g.rotation.set(i ? -0.12 : 0.5, Math.sin(t * 7 - i * 0.6) * 0.25, 0); }));
   },
   elf(f) {
     const J = f.joints, skin = std(0xf1c7a5), leaf = std(0x58d06a, { e: 0x1a7a30, ei: 0.5, side: THREE.DoubleSide }), gold = std(0xffd35a, { m: 0.8, r: 0.25 }), gem = std(0x04301c, { e: 0x5affb0, ei: 2.5 }), wingM = new THREE.MeshBasicMaterial({ color: 0x5affc0, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false }), L = [], add = (p, o) => { p.add(o); L.push(o); return o; };
-    [1, -1].forEach((s) => add(J.head, at(cone(0.2, 1.05, skin, 4), s * 1.12, 0.9, -0.1, -0.35, 0, -s * 1.1)));
-    const crown = G(at(sh(new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.06, 8, 30), gold)), 0, 0, 0, PI / 2), at(rock(0.17, gem), 0, 0.12, 0.98)); for (let i = 0; i < 9; i++) { const a = (i / 9) * PI * 2 + 0.35; crown.add(at(cone(0.13, 0.5, leaf, 4), Math.sin(a) * 0.98, 0.25, Math.cos(a) * 0.98, 0.3 * Math.cos(a), 0, -0.3 * Math.sin(a))); } crown.position.set(0, 1.3, 0); add(J.head, crown);
+    const H = F.fit(J.head), ex = Math.max(1.12, H.side(0.9, [-0.2, 0]) + 0.17), R = Math.max(0.98, (H.front([-0.4, 0, 0.4], 1.3) + H.side(1.3, [-0.3, 0, 0.3])) / 2 + 0.02) / 0.98;
+    [1, -1].forEach((s) => add(J.head, at(cone(0.2, 1.05, skin, 4), s * ex, 0.9, -0.1, -0.35, 0, -s * 1.1)));
+    const crown = G(at(sh(new THREE.Mesh(new THREE.TorusGeometry(0.98, 0.06, 8, 30), gold)), 0, 0, 0, PI / 2), at(rock(0.17, gem), 0, 0.12, 0.98)); for (let i = 0; i < 9; i++) { const a = (i / 9) * PI * 2 + 0.35; crown.add(at(cone(0.13, 0.5, leaf, 4), Math.sin(a) * 0.98, 0.25, Math.cos(a) * 0.98, 0.3 * Math.cos(a), 0, -0.3 * Math.sin(a))); } crown.position.set(0, 1.3, 0); add(J.head, G(crown)); crown.scale.set(R, 1, R);
     const wings = [1, -1].map((s) => { const w = G(...[[0.5, 1.9], [-0.35, 1.3]].map(([a, l]) => { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), wingM); m.scale.set(l * 0.55, 0.42, 1); m.position.set(s * Math.cos(a) * l * 0.6, Math.sin(a) * l * 0.8, 0); m.rotation.z = s * a; return m; })); w.position.set(s * 0.4, 1.4, -1.15); add(J.torso, w); return [w, s]; });
     return partsKit(L, (t) => { gem.emissiveIntensity = 2 + Math.sin(t * 6); wings.forEach(([w, s]) => { w.rotation.y = s * (0.35 + Math.sin(t * 14) * 0.35); }); });
   },

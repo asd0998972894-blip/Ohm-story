@@ -32,9 +32,9 @@ function nameTag(name, accent) {
   sp.scale.set((w / 120) * 0.9, 0.9, 1); sp.renderOrder = 5; return sp;
 }
 
-const TH = 2.1, HIP_Y = 2.45, SX = 1.52, SY = TH - 0.15, HEAD_SCALE = 0.8;
+const TH = 2.1, HIP_Y = 2.45, SX = 1.52, SY = TH - 0.15, HEAD_SCALE = 1;
 const REST = { torso: [0, HIP_Y, 0], shoulder: [SX, HIP_Y + SY, 0], elbow: [SX, HIP_Y + SY - 0.95, 0], hips: [0, HIP_Y, 0], hip: [0.5, HIP_Y + 0.05, 0], knee: [0.5, HIP_Y - 1.03, 0], foot: [0.5, HIP_Y - 2.01, 0] };
-const B = { torso: [0, 3.50, 0, 0.98, 1.0, 0.50, 0.18], hood: [0, 5.34, -0.02, 0.76, 0.78, 0.74, 0.3], armU: [1.57, 3.96, 0, 0.45, 0.46, 0.45, 0.15], armD: [1.57, 3.05, 0, 0.45, 0.42, 0.45, 0.15], armU2: [-1.57, 3.96, 0, 0.45, 0.46, 0.45, 0.15], armD2: [-1.57, 3.05, 0, 0.45, 0.42, 0.45, 0.15], legU2: [-0.53, 1.95, 0, 0.42, 0.5, 0.44, 0.15], legD: [0.56, 0.98, 0, 0.45, 0.42, 0.46, 0.15], legD2: [-0.56, 0.98, 0, 0.45, 0.42, 0.46, 0.15] };
+const B = { torso: [0, 3.50, 0, 0.98, 1.0, 0.50, 0.18], hood: [0, 5.50, -0.02, 0.95, 0.96, 0.92, 0.36], armU: [1.57, 3.96, 0, 0.45, 0.46, 0.45, 0.15], armD: [1.57, 3.05, 0, 0.45, 0.42, 0.45, 0.15], armU2: [-1.57, 3.96, 0, 0.45, 0.46, 0.45, 0.15], armD2: [-1.57, 3.05, 0, 0.45, 0.42, 0.45, 0.15], legU2: [-0.53, 1.95, 0, 0.42, 0.5, 0.44, 0.15], legD: [0.56, 0.98, 0, 0.45, 0.42, 0.46, 0.15], legD2: [-0.56, 0.98, 0, 0.45, 0.42, 0.46, 0.15] };
 
 // Kinds "accent", "glow", "tint" (skin) and "strand" (hair) are painted white here and coloured by each viewer's own materials.
 let SHAPES = null;
@@ -87,7 +87,7 @@ export function createViewer({ name = null, accent = VIEWER_ACCENTS.cyan, skin =
   const neck = group(torso, 0, TH - 0.02, 0), head = group(neck, 0, 0.16, 0); head.scale.setScalar(HEAD_SCALE); const HS = 1.5;
   // rounder, friendlier eyes than Ohm's or Red's, with a sparkle in the viewer's own colour
   const face = createFace({ skin, iris: hex(new THREE.Color(eye).lerp(new THREE.Color(0xffffff), 0.16)), irisDark: hex(eye), pupil: '#120a05', brow: hex(new THREE.Color(hair).multiplyScalar(0.8)), line: '#1a100a', ew: 1.14, eh: 1.0, browW: 0.72, soft: 0.42, spark: hex(accent), mouths: { angry: 'grit', determined: 'grit' } }); Object.assign(face.material, { emissive: new THREE.Color(0xffffff), emissiveMap: face.texture, emissiveIntensity: 0.10 });   // a touch of light of its own: the face stays readable inside the hood
-  const headMesh = new THREE.Mesh(headGeometry({ size: HS, skin: 0xffffff, hairShadow: 0.82 }), [mats.tint, mats.tint, mats.tint, mats.tint, face.material, mats.tint]); headMesh.position.y = HS / 2; headMesh.castShadow = headMesh.receiveShadow = true; head.add(headMesh); dress(S.head, head);
+  const headMesh = new THREE.Mesh(headGeometry({ size: HS, skin: 0xffffff, hairShadow: 0.82 }), [mats.tint, mats.tint, mats.tint, mats.tint, face.material, mats.tint]); headMesh.position.y = HS / 2; headMesh.castShadow = headMesh.receiveShadow = headMesh.userData.body = true; head.add(headMesh); dress(S.head, head);
   const arm = (side) => { const P = side > 0 ? S : S.R, shoulder = group(torso, side * SX, SY, 0); dress(P.shoulder, shoulder); const elbow = group(shoulder, 0, -0.95, 0); dress(P.elbow, elbow); const hand = group(elbow, 0, -0.9, 0); dress(P.hand, hand); return { shoulder, elbow, hand }; };
   const leg = (side) => { const P = side > 0 ? S : S.R, hip = group(hips, side * 0.5, 0.05, 0); dress(P.hip, hip); const knee = group(hip, 0, -1.08, 0); dress(P.knee, knee); const foot = group(knee, 0, -0.98, 0); dress(P.foot, foot); return { hip, knee, foot }; };
   const armL = arm(1), armR = arm(-1), legL = leg(1), legR = leg(-1);

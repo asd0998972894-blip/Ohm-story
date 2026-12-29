@@ -22,9 +22,13 @@ export class Detail extends THREE.Object3D {
   }
   update(camera) {
     const e = this.matrixWorld.elements, s = Math.hypot(e[0], e[1], e[2]), d = Math.max(0.01, _a.set(this.cx, this.cy, this.cz).applyMatrix4(this.matrixWorld).distanceTo(_b.setFromMatrixPosition(camera.matrixWorld)) - this.radius * s), on = s / d * 960 / Math.tan((camera.fov || 40) * PI / 360) * (camera.zoom || 1) > this.px;
-    if (on && !this.ready) { const S = new Painter(), G = new Batch(); this.fill(S, G); this.ready = true; const p = this.parts.get(paintedMaterial()); if (S.k) p.geometry = S.geometry(); const tmp = new THREE.Group(); for (const m of G.build(tmp)) { const o = this.parts.get(m.material); if (o) o.geometry = m.geometry; } }
-    for (const o of this.parts.values()) o.visible = on && !!o.geometry.attributes.position; if (this.far) this.far.visible = !on || this.keepFar;
+    if (on) this.build(); for (const o of this.parts.values()) o.visible = on && !!o.geometry.attributes.position; if (this.far) this.far.visible = !on || this.keepFar;
   }
+  build() {
+    if (this.ready) return; const S = new Painter(), G = new Batch(); this.fill(S, G); this.ready = true; const p = this.parts.get(paintedMaterial()); if (S.k) p.geometry = S.geometry(); const tmp = new THREE.Group(); for (const m of G.build(tmp)) { const o = this.parts.get(m.material); if (o) o.geometry = m.geometry; }
+  }
+  // Keep the detailed version for good (for code that merges or bends the meshes afterwards).
+  settle() { this.build(); this.autoUpdate = false; for (const o of [...this.parts.values()]) { o.visible = !!o.geometry.attributes.position; if (!o.visible) this.remove(o); } if (this.far && !this.keepFar) this.remove(this.far); }
 }
 
 // ---------- cloth, flags ----------
@@ -167,7 +171,7 @@ export function buildHouses(parent, P, plans) {
 // Where grass must not grow: under every house and its doorstep.
 export const houseBoxes = (plans) => plans.flatMap((H) => [[H.x, H.z, H.half[0], H.half[1], H.ry], [H.x + Math.sin(H.ry) * (H.half[1] + 0.55), H.z + Math.cos(H.ry) * (H.half[1] + 0.55), 0.95, 0.5, H.ry]]);
 // Scatter houses in a ring around a centre. `avoid(x,z)` returns true to keep a spot empty.
-// kind: 'house' | 'hut' | 'mix'. lit: fraction of houses with glowing windows (night). spacing: min distance.
+// kind: 'house' | 'hut' | 'mix'. lit: fraction of houses with glowing yellow windows, by day too (0 = dark glass). spacing: min distance.
 // Returns { group, spots: [[x, z], ...], boxes: [[x, z, half width, half depth, ry], ...] } (boxes: for grassField, so no grass grows indoors).
 export function village(scene, { center = [0, 0], inner = 50, outer = 140, count = 160, mode = 'night', kind = 'house', lit = 0.8, avoid = () => false, spacing = 8, faceTo, seed = 5 } = {}) {
   const P = PALETTE[mode] || PALETTE.night, r = rng(seed), spots = [], plans = [];
@@ -180,7 +184,7 @@ export function village(scene, { center = [0, 0], inner = 50, outer = 140, count
     if (avoid(x, z) || near(x, z)) continue;
     spots.push([x, z]); const k0 = key(x, z); if (!grid.has(k0)) grid.set(k0, []); grid.get(k0).push([x, z]);
     const k = kind === 'mix' ? (r() < 0.45 ? 'hut' : 'house') : kind, ry = faceTo ? faceTo(x, z) : Math.atan2(center[0] - x, center[1] - z) + (r() - 0.5) * 0.6;
-    plans.push(housePlan(P, r, { x, z, ry, lit: r() < lit && P.window != null, kind: k }));
+    plans.push(housePlan(P, r, { x, z, ry, lit: r() < lit, kind: k }));
   }
   const g = new THREE.Group(); buildHouses(g, P, plans); scene.add(g);
   return { group: g, spots, boxes: houseBoxes(plans) };

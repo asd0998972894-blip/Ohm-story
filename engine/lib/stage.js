@@ -8,6 +8,13 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Pass } from 'three/addons/postprocessing/Pass.js';
 import { progress, ease, lerp } from './actions.js';
 
+// Edges are smoothed by taking 4 samples per pixel.  On very thin triangles (hair tips, stitches) the painted colour and the place of the pixel would then
+// be read from outside the triangle and run off to thousands above or below their real values: one broken pixel, which the blur and glow passes blow up
+// into a white dot.  "centroid" keeps the reading inside the triangle.  (Flat-shaded and bump-mapped surfaces need the plain reading of the place.)
+for (const k of ['color_pars_vertex', 'color_pars_fragment']) THREE.ShaderChunk[k] = THREE.ShaderChunk[k].replace(/\bvarying vec/g, 'centroid varying vec');
+THREE.ShaderChunk.color_fragment = THREE.ShaderChunk.color_fragment.replace(/\*= vColor;/g, '*= max( vColor, 0.0 );');
+for (const k of ['standard', 'physical']) for (const s of ['vertexShader', 'fragmentShader']) THREE.ShaderLib[k][s] = THREE.ShaderLib[k][s].replace(/^varying vec3 vViewPosition;/m, '#if defined( FLAT_SHADED ) || defined( USE_BUMPMAP ) || defined( USE_NORMALMAP )\nvarying vec3 vViewPosition;\n#else\ncentroid varying vec3 vViewPosition;\n#endif');
+
 // deterministic random
 export function rng(seed = 1) {
   let s = seed % 2147483647 || 1;

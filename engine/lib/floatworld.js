@@ -36,8 +36,8 @@ export function taperTube(pts, r0, r1, seg = 14, rad = 8, { bump = 0, seed = 1 }
 }
 // merge every mesh of a group that shares a material, so a car or a house costs a few draw calls instead of thirty
 export function squash(group) {
-  group.updateMatrixWorld(true); const inv = group.matrixWorld.clone().invert(), by = new Map(), old = [];
-  group.traverse((o) => { if (!o.isMesh || Array.isArray(o.material)) return; old.push(o); const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2)); g.clearGroups(); if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(g); });
+  { const D = []; group.traverse((o) => { if (o.settle) D.push(o); }); for (const o of D) o.settle(); } group.updateMatrixWorld(true); const inv = group.matrixWorld.clone().invert(), by = new Map(), old = [];
+  group.traverse((o) => { if (!o.isMesh || Array.isArray(o.material)) return; old.push(o); const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld)); const vc = o.material.vertexColors, n = g.attributes.position.count; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k) && !(vc && k === 'color')) g.deleteAttribute(k); if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2)); if (vc && !g.attributes.color) g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3)); g.clearGroups(); if (!by.has(o.material)) by.set(o.material, []); by.get(o.material).push(g); });
   group.clear(); for (const [m, l] of by) { const o = new THREE.Mesh(mergeGeometries(l, false), m); o.castShadow = o.receiveShadow = true; group.add(o); } return group;
 }
 

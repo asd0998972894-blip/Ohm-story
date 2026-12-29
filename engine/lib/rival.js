@@ -1,6 +1,6 @@
 // RED (เรด): Ohm's recurring rival for the "spin battle" series.
 // Same blocky build and the SAME rig/joint names as Ohm (lib/ohm.js), so every pose in actions.js works on him.
-// Sculpted with the same tools as Ohm (lib/sculpt.js, lib/bodykit.js): cloth folds, ribbed knit, hands with fingers, small head joined to the body.
+// Sculpted with the same tools as Ohm (lib/sculpt.js, lib/bodykit.js): cloth folds, ribbed knit, hands with fingers, head joined to the body (his own head size, not Ohm's small one).
 // Two looks (same face, build and rig):
 //  'white' (DEFAULT from EP2 on, locked in formats/spin_battle/characters/red/red_character_bible.md): Ohm's opposite pole.
 //     Ohm is black, Red is white: silver-white spiky hair with red tips, RED headband, white bomber with red stripes,
@@ -23,9 +23,9 @@ export const RED_STYLES = {
 export const RED_COLORS = RED_STYLES.white;
 const EXPRESSIONS = [...BASE, 'smirk'];
 
-const TH = 2.1, HIP_Y = 2.45, SX = 1.52, SY = TH - 0.15, HEAD_SCALE = 0.8;
+const TH = 2.1, HIP_Y = 2.45, SX = 1.52, SY = TH - 0.15, HEAD_SCALE = 1;
 const REST = { torso: [0, HIP_Y, 0], shoulder: [SX, HIP_Y + SY, 0], elbow: [SX, HIP_Y + SY - 0.95, 0], hips: [0, HIP_Y, 0], hip: [0.5, HIP_Y + 0.05, 0], knee: [0.5, HIP_Y - 1.03, 0], foot: [0.5, HIP_Y - 2.01, 0] };
-const B = { torso: [0, 3.50, 0, 0.98, 1.0, 0.50, 0.18], head: [0, 5.32, 0, 0.60, 0.58, 0.60, 0.2], armU: [1.57, 3.96, 0, 0.45, 0.46, 0.45, 0.15], armD: [1.57, 3.05, 0, 0.45, 0.42, 0.45, 0.15], armU2: [-1.57, 3.96, 0, 0.45, 0.46, 0.45, 0.15], armD2: [-1.57, 3.05, 0, 0.45, 0.42, 0.45, 0.15], legU2: [-0.53, 1.95, 0, 0.42, 0.5, 0.44, 0.15], legD: [0.56, 0.98, 0, 0.45, 0.42, 0.46, 0.15], legD2: [-0.56, 0.98, 0, 0.45, 0.42, 0.46, 0.15], foot: [0.55, 0.22, 0.13, 0.44, 0.18, 0.6, 0.15] };
+const B = { torso: [0, 3.50, 0, 0.98, 1.0, 0.50, 0.18], head: [0, 5.42, 0, 0.75, 0.73, 0.75, 0.25], armU: [1.57, 3.96, 0, 0.45, 0.46, 0.45, 0.15], armD: [1.57, 3.05, 0, 0.45, 0.42, 0.45, 0.15], armU2: [-1.57, 3.96, 0, 0.45, 0.46, 0.45, 0.15], armD2: [-1.57, 3.05, 0, 0.45, 0.42, 0.45, 0.15], legU2: [-0.53, 1.95, 0, 0.42, 0.5, 0.44, 0.15], legD: [0.56, 0.98, 0, 0.45, 0.42, 0.46, 0.15], legD2: [-0.56, 0.98, 0, 0.45, 0.42, 0.46, 0.15], foot: [0.55, 0.22, 0.13, 0.44, 0.18, 0.6, 0.15] };
 
 const SHAPES = {};
 function shapes(style) {
@@ -77,7 +77,7 @@ export function createRival({ style = 'white' } = {}) {
   // amber eyes, narrower and sharper than Ohm's, and the small scar on his left cheek (the mark that tells him apart at a glance)
   const scar = (g) => { g.save(); g.lineCap = 'round'; g.strokeStyle = 'rgba(150,66,50,0.9)'; g.lineWidth = 0.013; g.beginPath(); g.moveTo(0.755, 0.672); g.lineTo(0.822, 0.752); g.stroke(); g.lineWidth = 0.008; for (const [x, y] of [[0.772, 0.706], [0.796, 0.734]]) { g.beginPath(); g.moveTo(x - 0.004, y + 0.012); g.lineTo(x + 0.020, y - 0.012); g.stroke(); } g.restore(); };
   const face = createFace({ skin: C.skin, iris: '#f0a020', irisDark: '#a85a0a', pupil: '#1a0c04', brow: '#17100e', line: '#160c0a', ew: 1.06, eh: 0.90, lid: 0.07, tilt: 0.05, mouths: { angry: 'grit' }, mark: scar });
-  const skin = material('skin'), headMesh = new THREE.Mesh(headGeometry({ size: HS, skin: C.skin, hairShadow: 0.9 }), [skin, skin, skin, skin, face.material, skin]); headMesh.position.y = HS / 2; headMesh.castShadow = headMesh.receiveShadow = true; head.add(headMesh); meshes(S.head, head);
+  const skin = material('skin'), headMesh = new THREE.Mesh(headGeometry({ size: HS, skin: C.skin, hairShadow: 0.9 }), [skin, skin, skin, skin, face.material, skin]); headMesh.position.y = HS / 2; headMesh.castShadow = headMesh.receiveShadow = headMesh.userData.body = true; head.add(headMesh); meshes(S.head, head);
   const arm = (side) => { const P = side > 0 ? S : S.R, shoulder = group(torso, side * SX, SY, 0); meshes(P.shoulder, shoulder); const elbow = group(shoulder, 0, -0.95, 0); meshes(P.elbow, elbow); const hand = group(elbow, 0, -0.9, 0); meshes(P.hand, hand); return { shoulder, elbow, hand }; };
   const leg = (side) => { const P = side > 0 ? S : S.R, hip = group(hips, side * 0.5, 0.05, 0); meshes(P.hip, hip); const knee = group(hip, 0, -1.08, 0); meshes(P.knee, knee); const foot = group(knee, 0, -0.98, 0); meshes(P.foot, foot); return { hip, knee, foot }; };
   const armL = arm(1), armR = arm(-1), legL = leg(1), legR = leg(-1);
