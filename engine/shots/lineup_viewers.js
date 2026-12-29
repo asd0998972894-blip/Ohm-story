@@ -10,12 +10,12 @@ export default {
       createViewer({ name: '@boss', accent: A.yellow, skin: S.tan, hair: 0x101010 }),
       createViewer({ name: '@nine', accent: A.purple, skin: S.light, hair: 0xb8b0a8 }),
     ];
-    vs.forEach((v, i) => { v.root.position.set((i - 1.5) * 4.2, 0, 0); v.root.rotation.y = (i - 1.5) * -0.12; scene.add(v.root); });
+    vs.forEach((v, i) => { v.root.position.set((i - 1.5) * 4.8, 0, 0); v.root.rotation.y = (i - 1.5) * -0.12; scene.add(v.root); });
     return { vs };
   },
   update(t, { camera, actions: Ac, lib }, { vs }) {
     const ex = ['happy', 'determined', 'smirk', 'surprised'];
     vs.forEach((v, i) => { v.setPose(Ac.addPose(Ac.POSES.stand, Ac.idle(t + i))); v.setExpression(ex[i]); });
-    lib.cameraAt(camera, [[0, { pos: [0, 4.6, 27], look: [0, 3.8, 0], fov: 34 }]], t);
+    lib.cameraAt(camera, [[0, { pos: [0, 4.6, 29], look: [0, 3.8, 0], fov: 34 }]], t);
   },
 };

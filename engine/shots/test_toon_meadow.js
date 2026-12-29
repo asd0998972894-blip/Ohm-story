@@ -10,7 +10,7 @@ const clear = (list, x, z, d) => list.every(([a, b]) => Math.hypot(a - x, b - z)
 export default {
   duration: 9,
   mood: 'day',
-  bloom: 0.3,
+  bloom: 0.15,
   setup({ scene, stage, createOhm, lights }) {
     const mode = 'day';
     T.toonLighting(stage, lights, mode); T.toonSky(scene, { mode, cloudCover: 0.2 });

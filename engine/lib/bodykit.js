@@ -73,7 +73,10 @@ export function drawFace(g, W, style = {}, expr = 'serious', blink = false) {
 // A face that can change: { canvas, texture, material, set(expr, blink), style(changes) }
 export function createFace(style = {}, { size = 1024 } = {}) {
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = size; const g = canvas.getContext('2d', { willReadFrequently: false }), texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 4;
-  const material = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.62, vertexColors: true }); material.name = 'face'; let S = { ...style }, cur = '', now = ['serious', false];
+  const material = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.62, vertexColors: true }); material.name = 'face';
+  // painted eyes, brows and mouth do not shine: in strong sun the reflection would wash them out
+  material.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight -= totalSpecular * (1.0 - smoothstep(0.10, 0.45, dot(diffuseColor.rgb, vec3(0.3333))));\n#include <opaque_fragment>'); };
+  let S = { ...style }, cur = '', now = ['serious', false];
   const api = { canvas, texture, material, set(expr = 'serious', blink = false) { if (!FACES[expr]) expr = 'serious'; const k = expr + '|' + !!blink; if (k === cur) return; cur = k; now = [expr, !!blink]; drawFace(g, size, S, expr, !!blink); texture.needsUpdate = true; }, style(o) { S = { ...S, ...o }; cur = ''; api.set(...now); } }; return api;
 }
 
@@ -82,7 +85,7 @@ export function createFace(style = {}, { size = 1024 } = {}) {
 const HEADS = {};
 export function headGeometry({ size = 1.5, r = 0.27, skin = 0xf2c6a0, hairShadow = 0.86, seg = 5 } = {}) {
   const id = [size, r, skin, hairShadow, seg].join(); if (HEADS[id]) return HEADS[id]; const g = new RoundedBoxGeometry(size, size, size, seg, r * size / 1.5), p = g.attributes.position.array, n = p.length / 3, c = new Float32Array(n * 3), S = new THREE.Color(skin), front = g.groups[4], nor = g.attributes.normal.array;
-  for (let i = 0; i < n; i++) { const y = p[i * 3 + 1] / size, chin = 1 - 0.045 * smooth(-0.12, -0.5, y); p[i * 3] *= chin; p[i * 3 + 2] *= mix(1, chin, 0.6); const f = i >= front.start && i < front.start + front.count, k = mix(1, hairShadow, smooth(0.08, 0.42, y)) * mix(1, 0.80, smooth(-0.40, -0.52, y)) * (0.90 + 0.10 * clamp01(0.6 + nor[i * 3 + 2])) * (nor[i * 3 + 1] < -0.6 ? 0.6 : 1); c[i * 3] = (f ? 1 : S.r) * k; c[i * 3 + 1] = (f ? 1 : S.g) * k; c[i * 3 + 2] = (f ? 1 : S.b) * k; }
+  for (let i = 0; i < n; i++) { const y = p[i * 3 + 1] / size, chin = 1 - 0.045 * smooth(-0.12, -0.5, y); p[i * 3] *= chin; p[i * 3 + 2] *= mix(1, chin, 0.6); const f = i >= front.start && i < front.start + front.count, k = mix(1, hairShadow, smooth(0.08, 0.42, y)) * mix(1, 0.80, smooth(-0.40, -0.52, y)) * (0.90 + 0.10 * clamp01(0.6 + nor[i * 3 + 2])) * mix(1, 0.6, smooth(-0.30, -0.90, nor[i * 3 + 1])); c[i * 3] = (f ? 1 : S.r) * k; c[i * 3 + 1] = (f ? 1 : S.g) * k; c[i * 3 + 2] = (f ? 1 : S.b) * k; }
   g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return (HEADS[id] = g);
 }
 

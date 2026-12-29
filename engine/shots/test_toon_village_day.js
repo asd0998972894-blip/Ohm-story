@@ -5,7 +5,7 @@ import * as T from '../lib/toonworld.js';
 export default {
   duration: 5,
   mood: 'day',
-  bloom: 0.35,
+  bloom: 0.15,
   setup({ scene, stage, createOhm, lights }) {
     T.toonLighting(stage, lights, 'day');
     T.kingdom(scene, { mode: 'day', seed: 2 });

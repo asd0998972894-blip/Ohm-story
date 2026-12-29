@@ -5,7 +5,7 @@ import * as T from '../lib/toonworld.js';
 export default {
   duration: 5,
   mood: 'day',
-  bloom: 0.3,
+  bloom: 0.15,
   setup({ scene, stage, createOhm, lights }) {
     T.toonLighting(stage, lights, 'day');
     const S = T.street(scene, { mode: 'day', seed: 4 });

@@ -10,25 +10,31 @@ node render.mjs <shot.js> out.mp4 [--fps 30]       # เรนเดอร์ 10
 node render.mjs <shot.js> sheet.png --sheet 6      # พรีวิวเร็ว 6 เฟรม (ใช้เช็กมุมกล้องและแสงก่อนเรนเดอร์จริง)
 node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ วินาทีที่ 2.5
 ```
-ความเร็วบนเครื่อง cloud (CPU) ประมาณ 0.7 วินาทีต่อเฟรม: คลิป 6 วินาที (30fps) ใช้เวลาประมาณ 2 นาที
-คลิป 2 นาทีใช้เวลาประมาณ 40 นาที วิธีเร่ง: เรนเดอร์ทีละช็อตแบบขนานในเบื้องหลัง หรือใช้ `--fps 24`
+ความเร็วบนเครื่อง cloud (CPU) ที่ 1080×1920 (วัด 2026-12-29 หลังเพิ่มรายละเอียดฉาก): ฉากใหญ่กลางแจ้งประมาณ 1.7–3 วินาทีต่อเฟรมต่อหนึ่งงานเรนเดอร์
+**ให้รัน 3 งานพร้อมกันเสมอ** (คนละช็อต หรือแบ่งช็อตเดียวด้วย `--from` `--to`) จะเฉลี่ยเหลือประมาณ 0.7 วินาทีต่อเฟรม: คลิปทุ่งหญ้า 9 วินาที (270 เฟรม) ใช้ 3 นาที
+คลิป 2 นาทีจึงใช้ประมาณ 40–60 นาที วิธีเร่งอื่น: ลองมุมกล้องด้วย `--sheet` หรือภาพเล็ก (`--w 540 --h 960`) หรือใช้ `--fps 24`
 
 ## โครงสร้าง
 | ไฟล์ | หน้าที่ |
 |---|---|
 | `lib/ohm.js` | โมเดลโอม (ชุดล็อกตาม character bible), rig ข้อต่อ, สีหน้า 9 แบบ, นาฬิกาเป็นตัวเลือก (`createOhm({ watch: true })`) |
-| `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk`), การหายใจ (`idle`), กะพริบตา, easing, keyframe |
+| `lib/sculpt.js` | เครื่องมือปั้น: ผ้ามีรอยพับ (`loft`, `folds`), ช่อผม (`lock`), ตะเข็บ (`stitches`, `seam`), กล่องขอบมน (`rbox`), แสงเงาที่ระบายลงบนผิว (`shade`, `occlude`) **สีอยู่ใน attribute `color` ของ geometry ห้ามลบทิ้ง ไม่งั้นชิ้นนั้นจะดำ** |
+| `lib/bodykit.js` | ชิ้นส่วนที่ทุกตัวละครใช้ร่วมกัน: หัวขอบมน, หน้าและสีหน้า (`createFace`), ผม (`messyHair`, `spikyHair`, `dyeHair`), มือมีนิ้ว (`fist`), แขนขา รองเท้า |
+| `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk` ก้าวครบรอบ = เดินไป 3.7 หน่วย เท้าจะไม่ไถล), การหายใจ (`idle`), กะพริบตา, easing, keyframe **มือในท่า:** `openR`/`openL: [0..1, หมุนฝ่ามือ, งอข้อมือ]` = แบมือ, `pointR`/`pointL` = ชี้นิ้ว (มือที่ถือของอยู่จะกำเสมอ) |
 | `lib/stage.js` | renderer, mood แสง (`mystery`, `day`, `sunset`, `danger`, `interior`, `studio`), พื้นเรียบสำหรับช็อตทดสอบ/ไลน์อัป (`ground`), กล้อง (`cameraAt`, `SHOTS`), bloom, vignette |
-| `lib/toonworld.js` | **ฉากมาตรฐานของช่อง: Toon World** (ใช้กับทุกฉาก ดู `docs/style/toon_world_style.md`) สเกลโลก `WORLD = 3` (ประตูสูงกว่าตัวละครนิดหน่อยแบบ Roblox): แสง `toonLighting` (night/day/dusk), ฟ้า `toonSky`, พื้น `toonGround`, ภูเขา `mountains`, ถนนเมือง `street` (ถนนยางมะตอย เส้นจราจร ทางม้าลาย ทางเท้า บ้านสองฝั่ง รถจอด), รถ `car` (sedan/hatch/pickup/van/taxi/police), ปราสาท `castle`, เมือง `village`, ลาน `plaza`, ถนนหิน `roads`, เสาไฟ `lampPosts`, ต้นไม้ `toonTrees`, พุ่มไม้ `bushes`, ฉากสำเร็จรูป `kingdom`, วัสดุ `stoneMat` `roofMat` `cobbleMat`, บรรยากาศ `groundMist` `floaters` `cinematicDOF`, เอฟเฟกต์ `magicCircle` `energyBeam` `vortex` `rift` `lightning` `toonFire` `glowSprite`; ต้องเรียก `tick(t)` ทุกเฟรม ตัวอย่าง: `shots/test_toon_castle_night.js`, `shots/test_toon_village_day.js`, `shots/test_toon_street_day.js`, `shots/test_toon_arena.js` |
+| `lib/toonworld.js` | **ฉากมาตรฐานของช่อง: Toon World** (ใช้กับทุกฉาก ดู `docs/style/toon_world_style.md`) สเกลโลก `WORLD = 3` (ประตูสูงกว่าตัวละครนิดหน่อยแบบ Roblox): แสง `toonLighting` (night/day/dusk), ฟ้า `toonSky`, พื้น `toonGround`, ภูเขา `mountains`, ถนนเมือง `street` (ถนนยางมะตอย เส้นจราจร ทางม้าลาย ทางเท้า บ้านสองฝั่ง รถจอด), รถ `car` (sedan/hatch/pickup/van/taxi/police), ปราสาท `castle`, เมือง `village`, ลาน `plaza`, ถนนหิน `roads`, เสาไฟ `lampPosts`, ต้นไม้ `toonTrees`, พุ่มไม้ `bushes`, ฉากสำเร็จรูป `kingdom`, วัสดุ `stoneMat` `roofMat` `cobbleMat`, บรรยากาศ `groundMist` `floaters` `cinematicDOF`, เอฟเฟกต์ `magicCircle` `energyBeam` `vortex` `rift` `lightning` `toonFire` `glowSprite`; ต้องเรียก `tick(t)` ทุกเฟรม ตัวอย่าง: `shots/test_toon_castle_night.js`, `shots/test_toon_village_day.js`, `shots/test_toon_street_day.js`, `shots/test_toon_meadow.js`, `shots/test_toon_arena.js` |
+| `lib/flora.js` `lib/masonry.js` `lib/buildings.js` `lib/cars.js` | ข้างในของ `toonworld.js` (import จาก `toonworld.js` ได้เลย): หญ้าเป็นใบ `grassField` ต้นไม้ พุ่มไม้ หิน ภูเขา / งานหินทีละก้อน `Painter` `paveRect` `paveRing` `stoneArch` `stonePillar` / บ้าน ปราสาท ถนน ลาน / รถ 6 แบบ บ้านกับปราสาทเป็นวัตถุ `Detail`: แบบละเอียดสร้างเมื่อกล้องเข้าใกล้ ถ้าจะหยิบ geometry ของมันไปแปลงเอง ให้เรียก `settle()` ก่อน |
+| `lib/townsfolk.js` | ชาวเมือง (`createPerson`) งานปั้นแบบเดียวกับโอม: ผม 9 ทรง หมวก (`beanie` `cap` `party` `top` `helmet`) เสื้อผ้าหลายแบบ, `looseHands: 'R'|'L'|'LR'` = แยกมือเป็นชิ้นของตัวเอง, `hairGeometry(...)` = เอาเฉพาะผมไปใช้ |
 | `lib/rival.js` | **เรด** คู่แข่งประจำซีรีส์ "สุ่มสู้" (`createRival()`) ใช้ข้อต่อชื่อเดียวกับโอม ท่าใน `actions.js` จึงใช้กับเรดได้ทั้งหมด มีสีหน้าเพิ่มคือ `smirk` |
 | `lib/wheel.js` | **วงล้อสุ่ม 3D** 8 ช่อง (`createWheel`) มีภาษาไทย + อีโมจิ ช่องหายากสีทอง ไฟรอบวง และเข็มที่กระดิกเมื่อผ่านหมุด; วงทั้ง 5 ของซีรีส์อยู่ใน `BATTLE_WHEELS`; ใช้ `stopAngle()` + `spinAngle()` กำหนดว่าจะหยุดที่ช่องไหน |
-| `lib/forms.js` | **ชุดแปลงร่าง** (เพิ่มชิ้นส่วนอย่างเดียว ไม่แตะหน้า ผม หรือชุดของโอม): `dragonKit` (เขา ปีก หาง), `robotKit`, `createAura` (ไฟ/น้ำที่มือและเท้า), `bananaKit`, `hammerKit`, `phoenixKit`, `wolfKit`, `createBurst` (แฟลชตอนแปลงร่าง), `createOrb`, `createParticles` |
+| `lib/forms.js` | **ชุดแปลงร่าง** (เพิ่มชิ้นส่วนอย่างเดียว ไม่แตะหน้า ผม หรือชุดของโอม ใช้ `fit(joint)` วัดผิวเสื้อ/ผมจริงของตัวนั้น เพื่อวางของให้พอดี ไม่จม): `dragonKit` (เขา ปีก หาง), `robotKit`, `createAura` (ไฟ/น้ำที่มือและเท้า), `bananaKit`, `hammerKit`, `phoenixKit`, `wolfKit`, `createBurst` (แฟลชตอนแปลงร่าง), `createOrb`, `createParticles` |
 | `lib/arena.js` | ลานต่อสู้หินตอนพลบค่ำ สไตล์ Toon World (สร้างจาก `toonworld.js`) มีเสาและคบไฟ ป่าสน ภูเขา (`createArena`) ใช้ซ้ำทุกตอนของซีรีส์ |
 | `lib/hud.js` | ตัวอักษรบนจอ เช่น ป้ายชื่อ ผลการสุ่ม และหัวข้อวง (ฟอนต์ไทย Loma) |
+| `lib/stage.js` (ส่วนบนสุด) | แก้ **จุดขาวในภาพซูม**: สีที่ระบายบนสามเหลี่ยมบางมาก (ปลายผม ตะเข็บ) เคยอ่านค่าผิดเป็นพันเท่าแล้วเรืองเป็นจุด ตอนนี้อ่านในสามเหลี่ยมเท่านั้นและจำกัดค่าไว้ที่ 0–4 |
 | `lib/stage.js` → `setViews()` | **แบ่งจอ**: เรนเดอร์หลายกล้องในเฟรมเดียว และขยับขนาดแต่ละช่องได้ทุกเฟรม |
 | `render.mjs` | เรนเดอร์ shot เป็น MP4 / ภาพพรีวิว |
 | `episodes/spin_battle_ep1/wheel_split.js` | สุ่มสู้ EP.1 ช่วงหมุนวงล้อ 5 วงแบบแบ่งจอ (ตัวอย่างการใช้ทุกอย่างข้างบนรวมกัน) |
-| `shots/` | `test_wheel.js`, `test_forms.js` (ดูชุดแปลงร่างทั้งหมด) และตัวอย่างเดิม: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า); ฉาก Toon World: `test_toon_castle_night.js`, `test_toon_village_day.js`, `test_toon_street_day.js`, `test_toon_arena.js` |
+| `shots/` | `test_wheel.js`, `test_forms.js` (ดูชุดแปลงร่างทั้งหมด) และตัวอย่างเดิม: `test_turnaround.js` (เทียบกับภาพอ้างอิง), `test_portrait.js` (สีหน้า); ฉาก Toon World: `test_toon_castle_night.js`, `test_toon_village_day.js`, `test_toon_street_day.js`, `test_toon_meadow.js` (ทุ่งหญ้า ซุ้มหินเก่า ภูเขา), `test_toon_arena.js` |
 
 ## เขียนช็อตใหม่
 หนึ่งช็อตคือหนึ่งไฟล์ JS ที่ export `duration`, `mood`, `setup()` และ `update(t)`
@@ -54,6 +60,7 @@ export default {
 ## กฎ
 - ห้ามแก้สีหรือชิ้นส่วนชุดของโอมใน `lib/ohm.js` เพราะเป็นชุดที่ล็อกไว้
   ถ้าจะปรับรูปทรงให้เหมือนภาพอ้างอิงมากขึ้น ต้องเรนเดอร์ `test_turnaround.js` ให้ผู้ใช้ดูก่อน
+- หน้าของตัวละครพิเศษปรับด้วย `face.style({ iris, brow, eh, lid, slant, mouths, ... })` และ `faces: { happy: { mouth: 'calm', ... } }` = แก้เฉพาะสีหน้านั้น
 - ใช้ `idle()` ทุกครั้งที่โอมยืน เพื่อไม่ให้เป็นภาพนิ่ง และกล้องควรเคลื่อนเสมอ
 - เช็กด้วย `--sheet` ก่อนเรนเดอร์จริงทุกครั้ง: ดูว่าหน้าโอมได้แสงไหม กล้องติดวัตถุไหม และฉากหลังมีอะไรหรือเปล่า
 
