@@ -13,7 +13,7 @@ export default {
     lights.hemi.color.set(0x9aa0ff); lights.hemi.groundColor.set(0x3a2a24); lights.hemi.intensity = 1.05;
     lights.fill.color.set(0x6a5a8a); lights.fill.intensity = 0.6;
     const ohm = createOhm(); ohm.root.position.set(0, ARENA_TOP, 3); scene.add(ohm.root);
-    const dof = T.cinematicDOF(stage, { focus: 60, aperture: 0.006, maxblur: 0.012 });
+    const dof = T.cinematicDOF(stage, { focus: 60, aperture: 0.00008, maxblur: 0.003 });
     return { arena, ohm, dof };
   },
   update(t, { camera, actions: A, lib }, { arena, ohm, dof }) {

@@ -9,7 +9,7 @@ export default {
   setup({ scene, stage, createOhm, lights }) {
     T.toonLighting(stage, lights, 'day');
     T.kingdom(scene, { mode: 'day', seed: 2 });
-    const dof = T.cinematicDOF(stage, { focus: 80, aperture: 0.0002, maxblur: 0.02 });
+    const dof = T.cinematicDOF(stage, { focus: 80, aperture: 0.0002, maxblur: 0.003 });
     const ohm = createOhm(); ohm.root.position.set(0, 0, 6); ohm.root.rotation.y = 0.25; scene.add(ohm.root);
     return { ohm, dof };
   },
@@ -26,6 +26,6 @@ export default {
     ], t);
     const near = A.progress(t, 1.2, 2.2);
     dof.focus = A.lerp(250, camera.position.distanceTo(ohm.root.position), near);
-    dof.aperture = A.lerp(0.00015, 0.012, near);
+    dof.aperture = A.lerp(0.00001, 0.00012, near);
   },
 };

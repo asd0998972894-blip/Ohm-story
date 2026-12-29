@@ -17,7 +17,7 @@ export default {
     const bolt = T.lightning(scene, { from: [220, 280, -200], to: [160, 0, -130], seed: 4, width: 1.0 });
     const fires = [[-120, 140], [100, 175], [-175, -25], [180, 30]].map(([x, z], i) => T.toonFire(scene, { x, z, scale: 6, seed: i + 1 }));
     const dust = T.floaters(scene, { center: [0, 0, 4], area: 34, height: 10, color: 0xffc880, size: 0.12, count: 220 });
-    const dof = T.cinematicDOF(stage, { focus: 450, aperture: 0.0002, maxblur: 0.02 });
+    const dof = T.cinematicDOF(stage, { focus: 450, aperture: 0.0002, maxblur: 0.003 });
     const ohm = createOhm(); ohm.root.position.set(0, 0, 2); scene.add(ohm.root);
     return { ohm, beam, circle, rift, bolt, fires, dust, dof };
   },
@@ -42,6 +42,6 @@ export default {
     // depth of field: deep focus in the aerial, then focus on Ohm with the castle softly blurred
     const near = A.progress(t, 2.0, 3.2);
     dof.focus = A.lerp(450, camera.position.distanceTo(ohm.root.position), near);
-    dof.aperture = A.lerp(0.00015, 0.012, near);
+    dof.aperture = A.lerp(0.00001, 0.00012, near);
   },
 };

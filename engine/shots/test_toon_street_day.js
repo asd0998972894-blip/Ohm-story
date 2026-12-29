@@ -10,7 +10,7 @@ export default {
     T.toonLighting(stage, lights, 'day');
     const S = T.street(scene, { mode: 'day', seed: 4 });
     const mover = T.car(S.root, { x: 1.8, z: -60, ry: 0, type: 'sedan', color: 0xd83a3a, mode: 'day' });   // in street metres
-    const dof = T.cinematicDOF(stage, { focus: 30, aperture: 0.004, maxblur: 0.012 });
+    const dof = T.cinematicDOF(stage, { focus: 30, aperture: 0.00006, maxblur: 0.003 });
     const ohm = createOhm(); ohm.root.position.set(S.sidewalkX - 1, 0.54, 6); ohm.root.rotation.y = -0.5; scene.add(ohm.root);
     return { S, mover, ohm, dof };
   },
