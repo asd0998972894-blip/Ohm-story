@@ -1,0 +1,11 @@
+// Key moments of every scene in seconds from the start of the scene, taken from the voice (audio/words.py). a, b, c ... = where the shots change.
+export const K1 = { len: 6.1, a: 1.15, b: 2.2, c: 3.45, hood: 3.95, d: 4.7, e: 5.3 };
+export const K2 = { len: 15.4, mir: 2.2333, back: 4.4333, king: 6.1, away: 7.25, shout: 7.9, point: 9.7, bell: 10.35, ring: 11.15, burn: 11.9, last: 13.6 };
+export const K3 = { len: 15.8, hand: 1.8, king: 4.5, front: 7.65, bell: 9.05, ring: 9.6, rain: 10.55, up: 12.15, wide: 13.35, gone: 14.85 };
+export const K4 = { len: 13.7, more: 1.5, one: 2.45, two: 3.15, city: 3.95, bell: 6.2, ring: 6.9, fall: 7.4, thread: 9.65, hall: 11.6 };
+export const K5 = { len: 14.3, palm: 1.4, back: 4.7, all: 7.0, suck: 7.85, man: 9.25, orbs: 11.3, face: 12.9 };
+export const K6 = { len: 11.6333, wait: 2.05, door: 3.95, hand: 6.75, close: 8.75, ohm: 10.05 };
+export const K7 = { len: 12.0667, hand: 1.9333, power: 3.05, king: 4.7, fire: 6.4333, gone: 7.8, alone: 9.3, eyes: 10.7 };
+export const K8 = { len: 13.3333, slam: 2.2, hit: 2.95, up: 3.7, out: 4.4667, burst: 4.7, wave: 5.75, flee: 7.8, bell: 10.1, ring: 11.1 };
+export const K9 = { len: 10.8667, ohm: 2.45, say: 3.95, fire: 6.3, go: 7.9, smoke: 8.4 };
+export const K10 = { len: 22.8, wake: 1.23, past: 3.7667, man: 7.2, kings: 8.05, steal: 8.9, tear: 10.44, two: 11.3, silver: 12.3, other: 13.26, you: 14.2, who: 14.9, side: 17.3, man2: 19.2, end: 20.3 };
