@@ -32,9 +32,10 @@ export function createBlades(scene, max = 1600) {
   m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vBY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBY = position.y;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBY;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat bk = clamp(max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), 0.0, 1.0); diffuseColor.rgb = mix(diffuseColor.rgb * 1.15, diffuseColor.rgb * 0.75, vBY); diffuseColor.a = bk * 0.62;'); };
   const o = new THREE.InstancedMesh(geo, m, max), c = new THREE.Color(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), p = new THREE.Vector3(), d = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0); o.setColorAt(0, c.set(0xffffff)); o.frustumCulled = false; o.renderOrder = 6; scene.add(o); let n = 0;
   const F = {
+    front: Infinity,   // long blades never reach past this z (keeps a close camera clear)
     begin() { n = 0; }, end() { o.count = n; o.instanceMatrix.needsUpdate = true; o.instanceColor.needsUpdate = true; }, get used() { return n; },
     // one blade: starts at (x,y,z), points along dir
-    put(x, y, z, dx, dy, dz, len, wid, col, k = 1) { if (n >= max || len < 0.02 || wid < 0.004 || k < 0.02) return; d.set(dx, dy, dz).normalize(); Q.setFromUnitVectors(up, d); o.setMatrixAt(n, M.compose(p.set(x, y, z), Q, s.set(wid, len, wid))); o.setColorAt(n++, c.set(col).multiplyScalar(k)); },
+    put(x, y, z, dx, dy, dz, len, wid, col, k = 1) { if (n >= max || len < 0.02 || wid < 0.004 || k < 0.02) return; d.set(dx, dy, dz).normalize(); if (len > 2 && z + Math.max(0, d.z * len) > F.front) return; Q.setFromUnitVectors(up, d); o.setMatrixAt(n, M.compose(p.set(x, y, z), Q, s.set(wid, len, wid))); o.setColorAt(n++, c.set(col).multiplyScalar(k)); },
     // blades shoot out of a point. R = how far they get; up: only the upper half; dir + cone: only around a direction
     burst(age, x, y, z, R, { pal = PAL.fire, n: m = 120, dur = 0.9, half = false, wid = 0.03, seed = 0, k = 0.8, dir = null, cone = 0.6, sy = 1 } = {}) {   // sy < 1: flat, along the floor
       if (age < 0 || age > dur) return;

@@ -125,7 +125,7 @@ export function createMegaStage({ scene, stage, lights, camera }, { A, B, makeCl
         return { man, hold, kits, m, tr: brawlTrack([[-2, 'stand', 0], [-0.5, 'stand', 0], [-0.1, 'roar', 0], [Math.max(0.1, H - 0.75), 'roar', 0], [H - 0.35, M[0], 0], [H - 0.17, M[0], 0], [H, M[1], 0, { stop: 1 }], [H + 0.8, M[1], 0], [H + 1.4, 'stand', 0]], { seed: id }), hide() { hold.visible = false; } };
       });
       const r = rise(q), s = 4.4 * Math.max(0.02, r), u = w(f, H - 0.17, H), out = fade(q); k.hold.visible = r > 0.01 && out > 0.01; k.kits.forEach((o) => o.set(1, q.t, { tilt: 0.5 })); applyBrawl(k.man, k.tr(f), 0); if (solid) k.hold.position.y = 0; else k.m.uniforms.k.value = out;
-      const hx = side ? 13 : -9.5, hz = -10; k.hold.scale.setScalar(s); k.hold.position.set(hx, -30 * (1 - r) - (solid ? 30 * (1 - out) : 0), hz); k.hold.rotation.y = side ? PI : 0; k.hold.updateMatrixWorld(true);
+      const hx = side ? 13 : -9.5, hz = -10; k.hold.scale.setScalar(s); k.hold.position.set(hx, -30 * (1 - r) - (solid ? 30 * (1 - out) : 0), hz - (q.end ? 11 : 0)); k.hold.rotation.y = side ? PI : 0; k.hold.updateMatrixWorld(true);
       if (move !== 'chest') { const h = V(0, wn ? -2.8 : -0.4, 0).applyMatrix4(handOf(k.man, 'R').matrixWorld); sol.worldToLocal(h); k.hold.position.x += (X - h.x) * sm(w(f, H - 0.35, H)); k.hold.position.z += (-0.5 - h.z) * sm(w(f, H - 0.35, H)) * 0.9; k.hold.position.y += (0.6 - h.y) * u * u * out * (out > 0.9 ? 1 : 0) * 0.8; if (u > 0 && f < H + 0.1) bl.trail(f, X, 2.5 + (1 - u) * 14, -1 - (1 - u) * 6, 3.4, [-0.5, 0.8, -0.3], 18, { pal: q.pal, n: 160 }); }
       else { const m = [-4.5, 14, -5], z = on(f, H - 0.45, H + 0.35, 0.08); fx.pull(...m, { r: 10, n: 130, col: c[0], size: 0.6, k: on(f, -0.2, H - 0.35) }); if (z > 0) hose(q, m, [X, q.Y * 0.4, 0], z, w(f, H - 0.45, H - 0.32), 0.6); }
       if (f < 0.6) bl.fire(f, k.hold.position.x, 0, k.hold.position.z, 2, 6, 12, { pal: q.pal, n: 110, k: 0.5 * on(f, -0.8, 0.6), seed: 33 * id });
@@ -203,10 +203,10 @@ export function createMegaStage({ scene, stage, lights, camera }, { A, B, makeCl
     const t1 = H - Math.min(0.6, Math.max(0.42, H * 0.3)), cuts = [0.12]; for (const h of s.hits) { const q = h[0] + 0.14; if (q - cuts[cuts.length - 1] > 0.42 && t1 - q > 0.3 && !s.hits.some((g) => Math.abs(g[0] - q) < 0.05)) cuts.push(q); } if (cuts.length === 1 && t1 > 1.0) cuts.push(0.12 + (t1 - 0.12) / 2);
     if (t1 - 0.12 > 0.25) cuts.forEach((q, i) => S.push({ t0: q, cam: look[(idx + i) % 4] }));
     S.push({ t0: t1, shake: 0.5, cam: blow }, { t0: H, shake: 0.8, cam: blast });
-    const hero = tr.a(H + 0.8); S.push({ t0: Math.min(H + 0.7, W.end - 0.4), cam: dolly({ pos: [hero.x + 7, 1.0, 10], look: [hero.x + 0.6, 5, -1], fov: 62, roll: 0.06 }, { pos: [hero.x + 8, 1.1, 13], look: [hero.x + 0.6, 7.5, -2], fov: 68, roll: 0 }, E.out) });
+    const hero = tr.a(H + 0.8), heroT = Math.min(H + 0.7, W.end - 0.4); S.push({ t0: heroT, cam: dolly({ pos: [hero.x + 7, 1.0, 10], look: [hero.x + 0.6, 5, -1], fov: 62, roll: 0.06 }, { pos: [hero.x + 8, 1.1, 13], look: [hero.x + 0.6, 7.5, -2], fov: 68, roll: 0 }, E.out) });
     const hits = [...s.hits.filter((h) => h[0] !== H).map((h) => [h[0], h[1], h[2], h[3] * 0.8]), [H, X, 0, 3.4], [-0.72, a0.x, 0, 1.6]].sort((p, q) => p[0] - q[0]);
     const style = kinds.some((k) => ['drop', 'heaven', 'storm', 'volcano', 'thrust', 'swords'].includes(k)) ? 'pillar' : kinds.some((k) => ['avatar', 'spikes'].includes(k)) && !MEGA[label].air ? 'quake' : kinds.some((k) => ['swing', 'beast', 'ram', 'cannon', 'spinner', 'comet', 'bow', 'pack', 'wave'].includes(k)) ? 'cone' : 'ball';
-    return (plans[label] = { style, W, H, X, a0, S, hits, seed: idx, Y: cl(bigOf(s)[2], 0.4, 6) });
+    return (plans[label] = { hero: heroT, style, W, H, X, a0, S, hits, seed: idx, Y: cl(bigOf(s)[2], 0.4, 6) });
   }
   const dirs = {}; let x0 = 0, dd = 1; const place = (o) => ({ ...o, pos: [x0 + dd * o.pos[0], o.pos[1], o.pos[2]], look: [x0 + dd * o.look[0], o.look[1], o.look[2]], roll: dd * (o.roll || 0) });
   return {
@@ -216,8 +216,9 @@ export function createMegaStage({ scene, stage, lights, camera }, { A, B, makeCl
     draw(label, r, { t = r, x = 0, d = 1 } = {}) {
       const P = plan(label), { W, H, X, a0, Y } = P, f = W.fight(r); L = label; c = MEGA[label].c; const pal = [0xffffff, c[0], c[1], c[2]].map((v, i) => (i ? v : new THREE.Color(c[0]).lerp(new THREE.Color(0xffffff), 0.5).getHex())); x0 = x; dd = d;
       impact.set(false); const { a, b } = base.draw(label, f, { x, d, t }); for (const g of [sol, eff]) { g.position.x = x; g.scale.x = d; g.updateMatrixWorld(true); } crater.set(0, 0, 0, 1);
-      live.forEach((o) => o.hide()); live.length = 0; fx.begin(f); bl.begin(); breath.set(0, f, [0, 0, 0], [0, 1, 0]); cols[0].set(0, 0); cols[1].set(0, 0);
-      const q = { f, H, X, Y, a, b, t, pal, col: 0 };
+      live.forEach((o) => o.hide()); live.length = 0; fx.begin(f); bl.begin(); const end = f >= P.hero - 1e-4; bl.front = end ? -4 : Infinity;   // the closing shot is close: nothing between Ohm and the camera
+      breath.set(0, f, [0, 0, 0], [0, 1, 0]); cols[0].set(0, 0); cols[1].set(0, 0);
+      const q = { end, f, H, X, Y, a, b, t, pal, col: 0 };
       // casting: aura, seal, the ground opens for the giant
       const cast = on(f, -PRE + 0.1, 0.25, 0.15), seal = E.out(w(f, -0.75, -0.4)), sk = on(f, -0.75, H - 0.1, 0.12); bl.fire(f, a.x, 0, 0, 0.9, 2, 6.5, { pal, n: 80, k: 0.6 * cast, lean: 0.12, life: 0.3, back: true, seed: 50 }); bl.fire(f, a.x, 0, -0.4, 0.9, 1.8, 4, { pal, n: 40, k: 0.4 * w(f, 0.2, 0.4) * (1 - w(f, H, H + 0.4)), lean: 0.12, life: 0.3, back: true, seed: 52 }); fx.pull(a0.x, 3.6, 0, { r: 7, n: 120, col: c[0], size: 0.36, k: on(f, -PRE + 0.1, -0.7) });
       bl.burst(f + 0.74, a0.x - 1, 0.3, -1, 20, { pal, n: 150, half: true, dur: 0.8, wid: 0.014 }); fx.circle(a0.x - 3, 0.12, -4, 15 * seal, c[1], sk * 0.9, { spin: 1.6 }); fx.circle(a0.x - 3, 0.16, -4, 8 * seal, c[0], sk * 0.8, { spin: -2.4 });
@@ -229,10 +230,10 @@ export function createMegaStage({ scene, stage, lights, camera }, { A, B, makeCl
       const g = f - H, air = MEGA[label].air, by = air ? Math.max(3, Y) : 0.4; const st = P.style;   // four kinds of blast, so that skills do not all end the same way
       if (st === 'cone') { bl.burst(g, X - 1, 2.5, 0, 58, { pal, n: 330, dir: [1, 0.42, 0.1], cone: 0.7, dur: 1.1, wid: 0.017, k: 0.8, seed: 11 }); bl.burst(g, X, by, 0, 26, { pal, n: 130, half: !air, dur: 0.8, wid: 0.022, k: 0.8, seed: 13 }); }
       else if (st === 'pillar') { bl.burst(g, X, 0.3, 0, 72, { pal, n: 330, half: true, dir: [0, 1, 0], cone: 0.42, dur: 1.2, wid: 0.014, k: 0.8, seed: 11 }); bl.burst(g, X, 0.3, 0, 34, { pal, n: 190, half: true, sy: 0.25, dur: 0.95, wid: 0.018, k: 0.8, seed: 13 }); }
-      else if (st === 'quake') { bl.burst(g, X, 0.4, 0, 46, { pal, n: 300, half: true, sy: 0.4, dur: 1.1, wid: 0.02, k: 0.8, seed: 11 }); if (g > 0) for (let i = 0; i < 44; i++) { const an = i * 2.4, r = 3 + (i / 44) * 13, k = E.snap(w(g, r * 0.014, r * 0.014 + 0.12)) * (1 - w(f, H + 0.85, H + 1.1)); if (k > 0.02 && Math.sin(an) * r < 7) fx.put('rock', X + Math.cos(an) * r, 0.6 * k, Math.sin(an) * r, 1.5, (2.4 + fx.rand(i, 9) * 3.4) * k, 1.4, Math.sin(an) * 0.5, i, -Math.cos(an) * 0.5, 0x5a5066); } }
+      else if (st === 'quake') { bl.burst(g, X, 0.4, 0, 46, { pal, n: 300, half: true, sy: 0.4, dur: 1.1, wid: 0.02, k: 0.8, seed: 11 }); if (g > 0) for (let i = 0; i < 44; i++) { const an = i * 2.4, r = 3 + (i / 44) * 13, k = E.snap(w(g, r * 0.014, r * 0.014 + 0.12)) * (1 - w(f, H + 0.85, H + 1.1)); if (k > 0.02 && Math.sin(an) * r < (end ? -5 : 7)) fx.put('rock', X + Math.cos(an) * r, 0.6 * k, Math.sin(an) * r, 1.5, (2.4 + fx.rand(i, 9) * 3.4) * k, 1.4, Math.sin(an) * 0.5, i, -Math.cos(an) * 0.5, 0x5a5066); } }
       else { bl.burst(g, X, by, 0, 54, { pal, n: 360, half: !air, dur: 1.15, wid: 0.017, k: 0.8, seed: 11 }); bl.burst(g, X, by, 0, 30, { pal, n: 110, half: !air, dur: 0.7, wid: 0.022, k: 0.8, seed: 13 }); }
       if (g > 0 && g < 1.2) { bl.fire(f, X, 0, 0, 1.5, 10, 10, { pal, n: 190, k: 0.65 * on(f, H + 0.02, H + 0.95, 0.2), seed: 80, lean: 0.6 }); cols[0].set(Math.max(0.6 * on(f, H, H + 0.8, 0.1), q.col), f, X, 0, 0, 7 * E.out(cl(g / 0.25)) * (1 - 0.5 * cl(g - 0.6)), 100, c[1]); for (let i = 0; i < 4; i++) fx.ring(g - i * 0.09, X, 0.3 + i * 7, 0, { col: i % 2 ? 0xffffff : c[0], r: 31 - i * 4, dur: 0.8, flat: true }); if (air) fx.ring(g, X, by, 0.5, { col: c[0], r: 24, dur: 0.6, ry: 0.3 }); }
-      fx.debris(g, X, 0, { n: 60, sp: 21, size: 1.1, dur: 0.72, col: 0x4a4258 }); fx.dust(g, X, 0, { n: 50, r: 14, dur: 1.1, k: 0.35 }); crater.set(w(f, H, H + 0.06), X, 0, 5 + 4 * E.out(w(f, H, H + 0.3)), 0.6);
+      fx.debris(g, X, 0, { n: 60, sp: 21, size: 1.1, dur: 0.66, col: 0x4a4258 }); fx.dust(g, X, 0, { n: 50, r: 14, dur: 1.1, k: 0.35 }); crater.set(w(f, H, H + 0.06), X, 0, 5 + 4 * E.out(w(f, H, H + 0.3)), 0.6);
       if (g > 0.4) for (let i = 0; i < 60; i++) { const u = (f / 2.2 + fx.rand(i, 31)) % 1, an = Math.sin(f * 3 + i * 2) * 1.2 + i; bl.put(-14 + fx.rand(i, 32) * 32, (1 - u) * 22, -8 + fx.rand(i, 33) * 18, Math.cos(an), Math.sin(an) * 0.6, 0.2, 1.1, 0.09, pal[i % 3], 0.9 * Math.sin(u * PI) * w(g, 0.4, 0.6)); }
       fx.end(); bl.end(); wet.set(true, t);
       // light: the skill's colour owns the picture
