@@ -71,6 +71,6 @@ duck = np.ones(N, np.float32)      # each blast pushes the music down for a mome
 for *_, hit, end, _k in C['m']: a = int(hit * S.SR); m = min(N - a, int(.8 * S.SR)); duck[a:a + m] = .3 + .7 * np.linspace(0, 1, m)
 mix = np.tanh((S.norm(mus, .8) * duck * .34 + S.norm(out, .9) * .95) * 2.6)[:int(T * S.SR)]; e = int(.4 * S.SR); mix[-e:] *= np.linspace(1, 0, e)
 S.write(R / 'raw.wav', S.norm(lp(mix, 14000), .68))
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R / 'raw.wav', '-af', 'highpass=f=28,loudnorm=I=-14:TP=-3:LRA=9,aresample=48000', '-ar', '48000', R / 'mix.wav'], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R / 'raw.wav', '-af', 'highpass=f=28,lowpass=f=13000,loudnorm=I=-14:TP=-3:LRA=9,volume=2.5dB,aresample=192000,alimiter=limit=0.63:attack=2:release=60:level=false,aresample=48000', '-ar', '48000', R / 'mix.wav'], check=True)
 (R / 'cut.txt').write_text(str(next(t for w, t in C['sec'] if w == 'pet')))   # where the clip is split in two
 print('seconds', round(T, 2), 'skills', len(C['n']), 'sfx', len(C['o']), 'hits', len(C['h']))

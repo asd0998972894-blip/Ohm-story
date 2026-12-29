@@ -9,6 +9,6 @@ xargs -P4 -L1 bash -c 'P='$E'/renders/parts/$0; [ -f $P.ok ] || { node render.mj
 [ $(ls $E/renders/parts/*.ok | wc -l) = $(wc -l < $E/renders/parts.txt) ] || { echo "some parts failed"; exit 1; }
 python3 $E/build_audio.py || exit 1
 cd $E/renders; CUT=$(cat cut.txt)
-ls $PWD/parts/*.mp4 | sed "s/.*/file '&'/" > list.txt; ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy video.mp4 && ffmpeg -v error -y -i video.mp4 -i mix.wav -c:v copy -c:a aac -b:a 192k -shortest full.mp4
-enc() { for p in 1 2; do ffmpeg -v error -y $1 -i full.mp4 -c:v libx264 -preset medium -b:v 2300k -maxrate 4500k -bufsize 7000k -pix_fmt yuv420p -pass $p -passlogfile p$3 -c:a aac -b:a 128k -movflags +faststart $2; done; }
+ls $PWD/parts/*.mp4 | sed "s/.*/file '&'/" > list.txt; ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy video.mp4 && ffmpeg -v error -y -i video.mp4 -i mix.wav -c:v copy -c:a pcm_s16le -shortest full.mov
+enc() { for p in 1 2; do ffmpeg -v error -y $1 -i full.mov -c:v libx264 -preset medium -b:v 2300k -maxrate 4500k -bufsize 7000k -pix_fmt yuv420p -pass $p -passlogfile p$3 -c:a aac -b:a 192k -movflags +faststart $2; done; }
 enc "-t $CUT" ../mega_1.mp4 1 & enc "-ss $CUT" ../mega_2.mp4 2 & wait; touch done
