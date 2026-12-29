@@ -1,0 +1,189 @@
+// BODY KIT — sculpted body parts shared by every blocky character of the channel (Ohm, Red, the viewers, townsfolk):
+// rounded square head, painted face with expressions, layered or spiky hair, hands with fingers, sleeves and trousers with folds, sneakers.
+// Built with lib/sculpt.js.  Sizes match the shared rig (head 1.5, sleeve ~1, foot ~1.3 long), so any part fits any character.
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { PI, V, mix, smooth, clamp01, rng, grid, lock, loft, bevel, splineRings, folds, lumps, both, joint, onSurface, sweep, bar, rbox, put, aim, tone, wash, shade, merge, mirror } from './sculpt.js';
+
+const css = (c) => (typeof c === 'string' ? c : '#' + new THREE.Color(c).getHexString());
+
+// ---------------------------------------------------------------- face
+export const EXPRESSIONS = ['neutral', 'serious', 'angry', 'surprised', 'happy', 'sad', 'scared', 'determined', 'thinking'];
+// tilt: brow slant (+ = inner end down)   lift: brow height (- = up)   open: eye height   lid: how far the upper lid comes down (- = droops outside)
+// low: how far the lower lid is pushed up   pupil: size of the dark of the eye   look: gaze offset   mouth: shape
+const FACES = {
+  neutral:    { tilt: 0.13, lift: -0.012, open: 1.00, lid: 0.06, mouth: 'line' },
+  serious:    { tilt: 0.33, lift: 0.000, open: 1.00, lid: 0.16, mouth: 'line' },
+  angry:      { tilt: 0.52, lift: 0.012, open: 0.98, lid: 0.30, mouth: 'angry' },
+  surprised:  { tilt: -0.16, lift: -0.066, open: 1.16, lid: 0, pupil: 0.80, mouth: 'o' },
+  happy:      { tilt: -0.06, lift: -0.036, open: 0.98, lid: 0, low: 0.36, mouth: 'smile' },
+  sad:        { tilt: -0.40, lift: -0.020, open: 0.94, lid: -0.26, look: [0, 0.020], mouth: 'sad' },
+  scared:     { tilt: -0.36, lift: -0.052, open: 1.14, lid: 0, pupil: 0.62, mouth: 'gasp' },
+  determined: { tilt: 0.42, lift: 0.006, open: 1.00, lid: 0.22, mouth: 'firm' },
+  thinking:   { tilt: 0.12, lift: -0.010, open: 0.98, lid: 0.12, look: [0.026, -0.020], raise: 0.05, mouth: 'side' },
+  smirk:      { tilt: 0.24, lift: -0.004, open: 0.98, lid: 0.24, raise: 0.030, mouth: 'smirk' },      // Red and the viewers only
+};
+// eye, ew, eh: size of the eyes; lid, tilt: how sharp the look is (added to every expression); soft: 0..1 calms brows and lids; spark: colour of the small highlight;
+// mouths: { expression: other mouth }; mark(g): extra marks (a scar), drawn in canvas widths
+export const FACE_STYLE = { skin: 0xf2c6a0, iris: '#7a4526', irisDark: '#2c140a', pupil: '#120806', brow: '#2a1712', line: '#20110d', mouth: '#6e3226', browW: 1, eye: 1, ew: 1, eh: 1, lid: 0, tilt: 0, soft: 0, white: '#ffffff', spark: null, mouths: null, mark: null };
+
+// Draw on a square canvas.  Everything is measured in canvas widths, so any canvas size gives the same face.
+export function drawFace(g, W, style = {}, expr = 'serious', blink = false) {
+  const S = { ...FACE_STYLE, ...style }, F0 = FACES[expr] || FACES.serious, q0 = 1 - S.soft, F = { ...F0, tilt: F0.tilt * q0 + (F0.tilt > 0 ? S.tilt : 0), lid: (F0.lid || 0) * q0 + (F0.lid > 0 ? S.lid : 0), mouth: S.mouths?.[expr] ?? F0.mouth }; g.save(); g.scale(W, W); g.fillStyle = css(S.skin); g.fillRect(0, 0, 1, 1); g.lineCap = g.lineJoin = 'round';
+  const ey = 0.556, dx = 0.205, ew = 0.090 * S.eye * S.ew, eh = 0.108 * S.eye * S.eh * F.open;
+  for (const s of [-1, 1]) {
+    const cx = 0.5 + s * dx, soft = g.createRadialGradient(cx, ey - 0.02, 0.05, cx, ey - 0.02, 0.17); soft.addColorStop(0, 'rgba(150,74,48,0.20)'); soft.addColorStop(1, 'rgba(150,74,48,0)'); g.fillStyle = soft; g.fillRect(cx - 0.18, ey - 0.2, 0.36, 0.36);
+    // the lids: height of the visible top and bottom edge at x (-1 inner .. 1 outer)
+    const tilt = F.lid < 0 ? -1 : 1, lid = Math.abs(F.lid || 0), top = (x) => { const e = -eh * Math.sqrt(Math.max(0, 1 - x * x)), l = -eh * (1 - 2 * lid * (1 - 0.75 * x * tilt)); return lid ? Math.max(e, l) : e; }, bot = (x) => { const e = eh * Math.sqrt(Math.max(0, 1 - x * x)); return F.low ? Math.min(e, eh * (1 - 2 * F.low * (1 - 0.35 * x * x))) : e; };
+    if (blink) { g.strokeStyle = S.line; g.lineWidth = 0.021; g.beginPath(); g.moveTo(cx - ew * 1.04, ey + 0.012); g.quadraticCurveTo(cx, ey + 0.058, cx + ew * 1.04, ey + 0.012); g.stroke(); }
+    else {
+      const N = 28, path = () => { g.beginPath(); for (let i = 0; i <= N; i++) { const x = -Math.cos(i / N * PI); g.lineTo(cx + s * x * ew, ey + top(x)); } for (let i = N; i >= 0; i--) { const x = -Math.cos(i / N * PI); g.lineTo(cx + s * x * ew, ey + Math.max(top(x), bot(x))); } g.closePath(); };
+      g.save(); path(); g.fillStyle = S.white; g.fill(); g.clip();
+      const [lx, ly] = F.look || [0, 0], px = cx - s * 0.010 + lx, py = ey + 0.004 + ly, k = F.pupil ?? 1, iw = ew * 0.66 * k, ih = eh * 0.78 * k / (F.open > 1 ? F.open : 1);
+      const ig = g.createLinearGradient(0, py - ih, 0, py + ih); ig.addColorStop(0, S.irisDark); ig.addColorStop(0.45, S.irisDark); ig.addColorStop(1, S.iris); g.fillStyle = ig; g.beginPath(); g.ellipse(px, py, iw, ih, 0, 0, PI * 2); g.fill();
+      g.fillStyle = S.pupil; g.beginPath(); g.ellipse(px, py - ih * 0.10, iw * 0.62, ih * 0.66, 0, 0, PI * 2); g.fill(); g.strokeStyle = S.pupil; g.lineWidth = 0.007; g.beginPath(); g.ellipse(px, py, iw, ih, 0, 0, PI * 2); g.stroke();
+      g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(px - iw * 0.36, py - ih * 0.36, iw * 0.30, ih * 0.24, 0, 0, PI * 2); g.fill(); if (S.spark) g.fillStyle = css(S.spark); else g.globalAlpha = 0.55; g.beginPath(); g.ellipse(px + iw * 0.36, py + ih * 0.46, iw * (S.spark ? 0.22 : 0.15), ih * (S.spark ? 0.16 : 0.11), 0, 0, PI * 2); g.fill(); g.globalAlpha = 1;
+      const sh = g.createLinearGradient(0, ey - eh, 0, ey - eh * 0.1); sh.addColorStop(0, 'rgba(60,40,70,0.42)'); sh.addColorStop(1, 'rgba(60,40,70,0)'); g.fillStyle = sh; g.fillRect(cx - ew, ey - eh, ew * 2, eh); g.restore();
+      g.strokeStyle = 'rgba(70,34,24,0.55)'; g.lineWidth = 0.006; path(); g.stroke();                                         // thin rim all round, then a heavier upper lash line
+      g.fillStyle = S.line; g.beginPath(); for (let i = 0; i <= N; i++) { const x = -Math.cos(i / N * PI); g.lineTo(cx + s * x * ew * 1.03, ey + top(x) + 0.003); } for (let i = N; i >= 0; i--) { const x = -Math.cos(i / N * PI), t = 0.017 * (0.45 + 0.55 * smooth(-1, 0.6, x)); g.lineTo(cx + s * x * ew * (1.03 + 0.05 * Math.max(0, x)), ey + top(x) - t * (1 - 0.5 * Math.abs(x) ** 6)); } g.closePath(); g.fill();
+    }
+    // brow: a thick slanted wedge, blunt inside, hooked down a little and pointed outside
+    const up = (F.raise && s > 0 ? F.raise : 0), by = ey - 0.108 * S.eye * S.eh - 0.030 + (F.lift || 0) - up + (blink ? 0.008 : 0), a = F.tilt * (up ? -0.6 : 1), B = [[-1.30, 0.56], [-0.55, 1], [0.35, 0.96], [0.98, 0.62], [1.55, 0.08]].map(([x, w]) => { const X = x * 0.092, hook = Math.max(0, x - 0.35) ** 2 * 0.026; return [cx + s * X * Math.cos(a), by - X * Math.sin(a) + hook + (a < 0 ? -0.006 : 0), w * 0.030 * S.browW]; });
+    const nx = s * Math.sin(a), ny = Math.cos(a), edge = (q, k) => B.map(([x, y, w]) => [x + nx * w * k, y + ny * w * k])[q], curve = (P) => { for (let i = 1; i < P.length - 1; i++) { const e = i === P.length - 2 ? P[i + 1] : [(P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2]; g.quadraticCurveTo(P[i][0], P[i][1], e[0], e[1]); } };
+    g.fillStyle = g.strokeStyle = S.brow; g.lineWidth = 0.006; g.beginPath(); g.moveTo(...edge(0, 1)); curve([0, 1, 2, 3, 4].map((q) => edge(q, 1))); g.lineTo(...edge(4, -1)); curve([4, 3, 2, 1, 0].map((q) => edge(q, -1))); g.closePath(); g.fill(); g.stroke();
+  }
+  // mouth
+  const my = 0.782, mw = 0.074; g.strokeStyle = S.mouth; g.fillStyle = S.mouth; g.lineWidth = 0.021; g.beginPath();
+  const lips = () => { g.save(); g.globalAlpha = 0.20; g.fillStyle = '#8a3a2a'; g.beginPath(); g.ellipse(0.5, my + 0.030, mw * 0.7, 0.012, 0, 0, PI * 2); g.fill(); g.restore(); };
+  switch (F.mouth) {
+    case 'smile': g.moveTo(0.5 - mw * 1.25, my - 0.026); g.quadraticCurveTo(0.5, my + 0.012, 0.5 + mw * 1.25, my - 0.026); g.quadraticCurveTo(0.5 + mw * 0.8, my + 0.062, 0.5, my + 0.064); g.quadraticCurveTo(0.5 - mw * 0.8, my + 0.062, 0.5 - mw * 1.25, my - 0.026); g.fill(); g.lineWidth = 0.012; g.stroke(); g.save(); g.clip(); g.fillStyle = '#ffffff'; g.fillRect(0.5 - mw * 1.1, my - 0.05, mw * 2.2, 0.054); g.fillStyle = '#d8685c'; g.beginPath(); g.ellipse(0.5, my + 0.066, mw * 0.6, 0.026, 0, 0, PI * 2); g.fill(); g.restore(); break;
+    case 'o': g.ellipse(0.5, my + 0.008, mw * 0.56, 0.046, 0, 0, PI * 2); g.fill(); break;
+    case 'gasp': g.moveTo(0.5 - mw, my + 0.030); g.quadraticCurveTo(0.5 - mw * 0.7, my - 0.030, 0.5, my - 0.026); g.quadraticCurveTo(0.5 + mw * 0.7, my - 0.030, 0.5 + mw, my + 0.030); g.quadraticCurveTo(0.5, my + 0.012, 0.5 - mw, my + 0.030); g.fill(); g.lineWidth = 0.012; g.stroke(); break;
+    case 'sad': lips(); g.beginPath(); g.moveTo(0.5 - mw, my + 0.018); g.quadraticCurveTo(0.5, my - 0.026, 0.5 + mw, my + 0.018); g.stroke(); break;
+    case 'angry': g.moveTo(0.5 - mw * 1.15, my + 0.020); g.quadraticCurveTo(0.5 - mw * 0.2, my - 0.030, 0.5 + mw * 1.15, my + 0.006); g.stroke(); g.lineWidth = 0.013; g.beginPath(); g.moveTo(0.5 - mw * 0.35, my + 0.046); g.lineTo(0.5 + mw * 0.45, my + 0.042); g.globalAlpha = 0.45; g.stroke(); g.globalAlpha = 1; break;
+    case 'firm': lips(); g.beginPath(); g.moveTo(0.5 - mw * 1.05, my + 0.010); g.quadraticCurveTo(0.5 - mw * 0.6, my - 0.003, 0.5, my - 0.003); g.quadraticCurveTo(0.5 + mw * 0.6, my - 0.003, 0.5 + mw * 1.05, my + 0.010); g.stroke(); break;
+    case 'side': g.moveTo(0.5 - mw * 0.3, my + 0.006); g.quadraticCurveTo(0.5 + mw * 0.6, my - 0.008, 0.5 + mw * 1.2, my - 0.012); g.stroke(); break;
+    case 'smirk': g.moveTo(0.5 - mw * 0.95, my + 0.004); g.quadraticCurveTo(0.5 + mw * 0.35, my + 0.026, 0.5 + mw * 1.25, my - 0.034); g.stroke(); g.lineWidth = 0.011; g.globalAlpha = 0.6; g.beginPath(); g.moveTo(0.5 + mw * 1.18, my - 0.050); g.quadraticCurveTo(0.5 + mw * 1.50, my - 0.036, 0.5 + mw * 1.42, my - 0.014); g.stroke(); g.globalAlpha = 1; break;
+    case 'grit': { const w = mw * 1.15, h = 0.027; g.beginPath(); g.moveTo(0.5 - w, my - h * 0.55); g.quadraticCurveTo(0.5, my - h * 1.35, 0.5 + w, my - h * 0.55); g.lineTo(0.5 + w * 0.92, my + h); g.quadraticCurveTo(0.5, my + h * 0.62, 0.5 - w * 0.92, my + h); g.closePath(); g.fillStyle = '#ffffff'; g.fill(); g.save(); g.clip(); g.strokeStyle = 'rgba(110,50,38,0.45)'; g.lineWidth = 0.006; g.beginPath(); for (const x of [-0.62, -0.2, 0.2, 0.62]) { g.moveTo(0.5 + x * w, my - 0.05); g.lineTo(0.5 + x * w * 0.97, my + 0.05); } g.stroke(); g.restore(); g.strokeStyle = S.mouth; g.lineWidth = 0.013; g.beginPath(); g.moveTo(0.5 - w, my - h * 0.55); g.quadraticCurveTo(0.5, my - h * 1.35, 0.5 + w, my - h * 0.55); g.lineTo(0.5 + w * 0.92, my + h); g.quadraticCurveTo(0.5, my + h * 0.62, 0.5 - w * 0.92, my + h); g.closePath(); g.stroke(); break; }
+    default: lips(); g.beginPath(); g.moveTo(0.5 - mw, my); g.lineTo(0.5 + mw, my); g.stroke();
+  } S.mark?.(g); g.restore();
+}
+
+// A face that can change: { canvas, texture, material, set(expr, blink), style(changes) }
+export function createFace(style = {}, { size = 1024 } = {}) {
+  const canvas = document.createElement('canvas'); canvas.width = canvas.height = size; const g = canvas.getContext('2d', { willReadFrequently: false }), texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 4;
+  const material = new THREE.MeshStandardMaterial({ map: texture, roughness: 0.62, vertexColors: true }); material.name = 'face'; let S = { ...style }, cur = '', now = ['serious', false];
+  const api = { canvas, texture, material, set(expr = 'serious', blink = false) { if (!FACES[expr]) expr = 'serious'; const k = expr + '|' + !!blink; if (k === cur) return; cur = k; now = [expr, !!blink]; drawFace(g, size, S, expr, !!blink); texture.needsUpdate = true; }, style(o) { S = { ...S, ...o }; cur = ''; api.set(...now); } }; return api;
+}
+
+// ---------------------------------------------------------------- head
+// Rounded square head standing on y = 0.  Six material groups like a box (index 4 = the face), skin painted in, soft shadow under the hair and chin.
+const HEADS = {};
+export function headGeometry({ size = 1.5, r = 0.27, skin = 0xf2c6a0, hairShadow = 0.86, seg = 5 } = {}) {
+  const id = [size, r, skin, hairShadow, seg].join(); if (HEADS[id]) return HEADS[id]; const g = new RoundedBoxGeometry(size, size, size, seg, r * size / 1.5), p = g.attributes.position.array, n = p.length / 3, c = new Float32Array(n * 3), S = new THREE.Color(skin), front = g.groups[4], nor = g.attributes.normal.array;
+  for (let i = 0; i < n; i++) { const y = p[i * 3 + 1] / size, chin = 1 - 0.045 * smooth(-0.12, -0.5, y); p[i * 3] *= chin; p[i * 3 + 2] *= mix(1, chin, 0.6); const f = i >= front.start && i < front.start + front.count, k = mix(1, hairShadow, smooth(0.08, 0.42, y)) * mix(1, 0.80, smooth(-0.40, -0.52, y)) * (0.90 + 0.10 * clamp01(0.6 + nor[i * 3 + 2])) * (nor[i * 3 + 1] < -0.6 ? 0.6 : 1); c[i * 3] = (f ? 1 : S.r) * k; c[i * 3 + 1] = (f ? 1 : S.g) * k; c[i * 3 + 2] = (f ? 1 : S.b) * k; }
+  g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return (HEADS[id] = g);
+}
+
+// ---------------------------------------------------------------- hair
+// The scalp: a boxy dome round the head (head size 1.5, standing on y = 0). a = compass angle (0 front, 90 deg = +x), f = angle down from the crown.
+const POLE = V(1, 0, 0), HC = V(0, 0.80, -0.03);
+export const scalp = (a, f, out = 0, { lean = -0.26, rx = 0.83, ry = 0.92, rz = 0.86, p = 2.7 } = {}) => { const d = V(Math.sin(f) * Math.sin(a), Math.cos(f), Math.sin(f) * Math.cos(a)).applyAxisAngle(POLE, lean), t = (Math.abs(d.x / rx) ** p + Math.abs(d.y / (d.y > 0 ? ry : 1.15)) ** p + Math.abs(d.z / rz) ** p) ** (-1 / p); return HC.clone().addScaledVector(d, t + out); };
+export const hairOut = (p) => V(p.x, Math.max(0, p.y - 0.86) * 1.15, p.z + 0.03).normalize();
+// cap under the locks; edge(a) = how far down it reaches at compass angle a (radians from the crown)
+export function hairCap(color, edge, { out = 0.03, dark = 0.42, nj = 10, nk = 32 } = {}) { const P = []; for (let j = 0; j <= nj; j++) { const r = []; for (let k = 0; k <= nk; k++) { const a = -PI + k / nk * PI * 2; const q = scalp(a, edge(a) * j / nj + 1e-4, out); r.push([q.x, q.y, q.z]); } P.push(r); } const g = grid(P, { wrap: true, flip: true, color }); return tone(g, () => dark); }
+
+// OHM's hair: thick, almost black-brown locks in layers from the crown, tips flicking out, a loose fringe down to the brows.
+// -> { back, front: [geometry...], fringe: [9 geometries] }   front = locks over the forehead (they cast no hard shadow on the face)
+export function messyHair({ color = 0x2e201c, hi = 0x64493e, seed = 4242 } = {}) {
+  const r = rng(seed), back = [], front = [], deg = PI / 180, J = (x) => (r() - 0.5) * 2 * x;
+  const run = (a0, a1, f0, f1, o) => { const pts = []; for (let i = 0; i <= 5; i++) { const s = i / 5, a = mix(a0, a1, s ** 1.4), f = mix(f0, f1, s), out = mix(o.o0, o.o1, s) + (o.lift ?? 0.05) * Math.sin(PI * s) + (o.flick ?? 0.1) * s ** 4; const q = scalp(a, f, out); q.y += (o.rise ?? 0) * s ** 4; pts.push(q); } return pts; };
+  const add = (pts, o) => (pts[5].z > 0.42 && Math.abs(pts[5].x) < 0.95 ? front : back).push(lock(pts, { out: hairOut, color, hi, seed: 1 + r() * 9, n: 10, ...o }));
+  back.push(hairCap(color, (a) => { const c = Math.cos(a); return c > 0.72 ? 1.02 : c > 0.25 ? mix(1.50, 1.02, smooth(0.25, 0.72, c)) : mix(1.50, 2.18, smooth(0.25, -0.85, c)); }));
+  // under layer: nape, over the ears, and down the temples
+  for (let i = 0; i < 21; i++) { const a = (58 + i * 12.2 + J(3)) * deg, b = Math.cos(a), low = b > 0.2 ? 1.80 : b > -0.35 ? 1.74 : 2.12, k = (i % 2) * 0.045; add(run(a, a + J(0.12), 1.05, low + J(0.10), { o0: 0.04 + k, o1: 0.08 + k, flick: 0.13, lift: 0.07 }), { w: 0.20 + r() * 0.05, h: 0.13, root: 0.35, grooves: 2 }); }
+  for (const s of [-1, 1]) for (const [a, f, w, u] of [[36, 1.62, 0.17, 0.05], [47, 1.86, 0.20, 0.09], [60, 1.74, 0.19, 0.12]]) add(run(s * a * deg, s * (a + 5) * deg, 0.80, f + J(0.06), { o0: 0.05, o1: 0.07, flick: u, lift: 0.06 }), { w, h: 0.13, root: 0.40, grooves: 2 });
+  // second under layer at the back, so the nape is not one straight curtain
+  for (let i = 0; i < 9; i++) { const a = (112 + i * 17 + J(5)) * deg; add(run(a, a + (i % 2 ? 0.22 : -0.18), 0.95, 1.88 + J(0.12), { o0: 0.13, o1: 0.15, flick: 0.17, lift: 0.08, rise: 0.03 }), { w: 0.20 + r() * 0.06, h: 0.15, root: 0.42, grooves: 3 }); }
+  // middle layer: every second lock lies on top of its neighbours
+  for (let i = 0; i < 20; i++) { const a = (42 + i * 14.6 + J(5)) * deg, k = (i % 2) * 0.06; add(run(a, a + (i % 2 ? 0.30 : -0.24) + J(0.16), 0.66 + J(0.08), 1.56 + J(0.20), { o0: 0.12 + k, o1: 0.17 + k, flick: 0.24 + J(0.06), lift: 0.11, rise: 0.07 }), { w: 0.23 + r() * 0.07, h: 0.17, root: 0.48, grooves: 3 }); }
+  // upper layer
+  for (let i = 0; i < 16; i++) { const a = (i * 22.5 + 6 + J(6)) * deg, fr = Math.cos(a) > 0.55, k = (i % 2) * 0.06 + (fr ? 0.04 : 0); add(run(a, a + (i % 2 ? 0.40 : -0.32) + J(0.16), 0.24 + J(0.06), (fr ? 0.96 : 1.24) + J(0.13), { o0: 0.19 + k, o1: 0.23 + k, flick: 0.25 + J(0.06), lift: 0.14, rise: 0.12 }), { w: 0.24 + r() * 0.08, h: 0.19, root: 0.72, grooves: 3 }); }
+  // crown whorl
+  for (let i = 0; i < 9; i++) { const a = (i * 40 + 14 + J(9)) * deg, k = (i % 2) * 0.05; add(run(a, a + 0.62 + J(0.2), 0.03, (Math.cos(a) > 0.3 ? 0.88 : 0.78) + J(0.12), { o0: 0.28 + k, o1: 0.31 + k, flick: 0.21, lift: 0.17, rise: 0.13 }), { w: 0.23 + r() * 0.06, h: 0.19, root: 0.88, grooves: 3 }); }
+  // stray tufts that break the outline
+  for (const [a, f0, f1, u, w] of [[24, 0.1, 0.52, 0.27, 0.14], [138, 0.12, 0.58, 0.24, 0.13], [205, 0.1, 0.5, 0.28, 0.14], [318, 0.12, 0.56, 0.25, 0.13], [84, 0.5, 1.10, 0.25, 0.13], [262, 0.5, 1.12, 0.26, 0.13], [178, 0.7, 1.30, 0.22, 0.13], [118, 0.9, 1.52, 0.24, 0.12], [240, 0.9, 1.50, 0.24, 0.12]]) add(run(a * deg, a * deg + 0.35, f0, f1, { o0: 0.25, o1: 0.29, flick: u, lift: 0.10, rise: 0.15 }), { w, h: 0.12, root: 0.85, grooves: 2, tip: 1.3 });
+  // fringe: [root x, middle x, tip x, tip y, half width, forward]: strands lean both ways and cross, like hair pushed aside by hand
+  const F = [[-0.60, -0.74, -0.80, 0.62, 0.17, -0.06], [-0.34, -0.60, -0.62, 0.86, 0.20, 0.08], [-0.10, -0.40, -0.45, 1.00, 0.20, 0.15], [0.04, -0.12, -0.02, 0.74, 0.19, 0.19], [-0.16, -0.20, -0.27, 0.84, 0.19, 0.07], [0.10, 0.20, 0.12, 0.92, 0.19, 0.12], [0.16, 0.44, 0.40, 0.96, 0.21, 0.17], [0.36, 0.62, 0.66, 0.84, 0.20, 0.08], [0.60, 0.75, 0.80, 0.64, 0.17, -0.06]];
+  const fringe = F.map(([x0, xm, x1, y1, w, fw], i) => lock([V(x0 * 0.55, 1.66 + Math.max(0, fw) * 0.5, 0.20), V(mix(x0, xm, 0.30), 1.66 + fw * 0.5, 0.58), V(mix(x0, xm, 0.72), 1.45, 0.89 + fw * 0.6), V(xm, mix(1.45, y1, 0.50), 0.95 + fw * 0.5), V(x1, y1, 0.87 + fw * 0.45)], { out: (p) => V(p.x * 0.55, Math.max(0, p.y - 1.25) * 1.6, 1).normalize(), w: w * 1.12, h: 0.15, color, hi, root: 0.6, grooves: 3, seed: i * 1.7 + 1, n: 12, tip: 1.45 }));
+  return { back, front, fringe };
+}
+
+// RED's hair: spikes that rise from the headband and sweep back, every tip dipped in colour.
+export function spikyHair({ color = 0xe4e6ec, hi = 0xffffff, tip = 0xd0222a, seed = 777 } = {}) {
+  const r = rng(seed), L = [], deg = PI / 180, J = (x) => (r() - 0.5) * 2 * x, n = 11, m = 8;
+  const spike = (a, f, len, w, { up = 1, back = 0.5, out = 0.4, hook = 0.16, dip = 0.70 } = {}) => {
+    const p = scalp(a * deg, f, -0.05), o = hairOut(p), d = V(o.x * out + J(0.06), up, o.z * out - back).normalize(), q = (s, k, h = 0) => p.clone().addScaledVector(o, k).addScaledVector(d, len * s).add(V(0, h * 0.6, -h));
+    const g = lock([p, q(0.30, 0.07), q(0.66, 0.09, hook * 0.25), q(1, 0.03, hook)], { out: () => o, w, h: w * 0.95, n, m, grooves: 2, color, hi, root: 0.74, full: 0.30, start: 0.80, tip: 1.30, seed: 1 + r() * 9 });
+    const bite = 0.05 * Math.sin(r() * 6); L.push(wash(g, tip, (x, y, z, nx, ny, nz, i) => smooth(dip - 0.03, dip + 0.05, Math.floor(i / (m + 4)) / n + bite * ((i % (m + 4)) / m - 0.5)))); };
+  L.push(hairCap(color, (a) => { const c = Math.cos(a); return c > 0.2 ? mix(1.12, 1.24, smooth(0.2, 0.8, c)) : mix(1.12, 2.05, smooth(0.2, -0.7, c)); }, { out: 0.095, dark: 0.70 }));
+  // a fan of thick spikes: short along the hairline, longest on the crown, sweeping back behind the ears
+  for (const [a, l, w] of [[-50, 0.66, 0.25], [-28, 0.88, 0.29], [-6, 0.72, 0.27], [16, 0.98, 0.31], [40, 0.70, 0.26]]) spike(a + J(3), 1.04, l, w, { up: 0.95, back: 0.20, out: 0.80, hook: 0.20 });
+  for (const [a, l, w] of [[-70, 0.92, 0.29], [-42, 1.12, 0.33], [-14, 1.28, 0.34], [18, 1.08, 0.32], [46, 1.24, 0.33], [74, 0.90, 0.29]]) spike(a + J(4), 0.62, l, w, { up: 0.90, back: 0.42, out: 0.85, hook: 0.24 });
+  for (const [a, l, w] of [[0, 1.22, 0.33], [72, 1.06, 0.31], [144, 1.20, 0.33], [216, 1.12, 0.32], [288, 1.10, 0.31]]) spike(a + J(6), 0.24, l, w, { up: 0.95, back: 0.66, out: 0.70, hook: 0.26 });
+  for (const s of [-1, 1]) for (const [a, f, l, w, u] of [[80, 1.00, 0.74, 0.25, 0.42], [103, 0.92, 0.92, 0.28, 0.46], [124, 1.04, 0.78, 0.26, 0.28]]) spike(s * a + J(3), f, l, w, { up: u, back: 0.62, out: 0.85, hook: 0.12 });
+  for (const [a, f, l, u] of [[148, 0.72, 1.02, 0.62], [172, 0.62, 1.10, 0.66], [198, 0.72, 1.02, 0.60], [152, 1.08, 0.80, 0.24], [180, 1.02, 0.88, 0.30], [208, 1.08, 0.80, 0.24], [228, 0.80, 0.90, 0.50], [132, 0.70, 0.90, 0.56]]) spike(a + J(4), f, l, 0.30, { up: u, back: 0.80, out: 0.45, hook: 0.10 });
+  // short hair under the headband: beside the ears and down the neck, no coloured tips
+  for (let i = 0; i < 15; i++) { const a = (78 + i * 14.6 + J(3)) * deg, b = Math.cos(a), f1 = (b > -0.3 ? 1.66 : 2.10) + J(0.07), pts = []; for (let k = 0; k <= 4; k++) { const s = k / 4; pts.push(scalp(a + J(0.02), mix(1.08, f1, s), 0.02 + 0.05 * Math.sin(PI * s) + 0.10 * s ** 4)); } L.push(lock(pts, { out: hairOut, color, hi, w: 0.19 + r() * 0.04, h: 0.11, n: 7, m: 7, grooves: 2, root: 0.45, seed: 1 + r() * 9 })); }
+  return merge(L);
+}
+
+// ---------------------------------------------------------------- clothes: one cut for every main character (left side; mirror() it for the right)
+export const LOOK = { dark: { edge: 0.95, crease: 0.55, L: 0.10 }, light: { edge: 0.04, crease: 0.55, L: 0.11 } };       // how the painted shading reads on dark and on light cloth
+const ring = (y, w, d, r = 0.20, x = 0.045, z = 0) => ({ y, w, d, r, x, z });
+// slice(piece, y0, y1): the same surface again between two heights, `lift` further out: stripes, bands and trims that follow every fold
+export function cloth(rings, { cs = 5, ss = 8, disp, color, look, capColor = null, caps = [true, true], capN = 2 }) { const g = loft(rings, { cs, ss, disp, color, capColor, caps, capN }); if (look) shade(g, look); g.userData.slice = (y0, y1, { lift = 0.014, n = 5, color: c = 0xffffff, edge = 0.012, look: l = null } = {}) => { const up = rings[rings.length - 1].y > rings[0].y, at = (y) => { let i = 0; while (i < rings.length - 2 && (up ? rings[i + 1].y < y : rings[i + 1].y > y)) i++; const a = rings[i], b = rings[i + 1], t = clamp01((y - a.y) / ((b.y - a.y) || 1)), o = {}; for (const k in a) o[k] = mix(a[k] ?? 0, b[k] ?? 0, t); o.y = y; return o; }, q = []; for (let i = 0; i <= n; i++) q.push(at(mix(y0, y1, i / n))); const f = (i) => (i === 0 || i === n ? -edge : lift), s = loft(q, { cs, ss, color: c, caps: [false, false], disp: (e) => (disp ? disp(e) : 0) + f(e.j) }); if (l) shade(s, l); return s; }; return g; }
+export const sleeveTop = ({ color, look = LOOK.dark }) => cloth(bevel(splineRings([ring(0.01, 0.98, 1.02, 0.22), ring(-0.22, 1.04, 1.07), ring(-0.55, 1.03, 1.06), ring(-0.80, 1.05, 1.07), ring(-0.97, 1.01, 1.03)], 20), { start: 0.13, end: 0.09, n: 4 }), { color, look, disp: both(lumps(0.012, 1, 1), folds([{ a: [-0.20, -0.56], b: [0.20, -0.36], w: 0.10, h: 0.045 }, { a: [-0.24, -0.84], b: [0.26, -0.62], w: 0.11, h: 0.055 }, { a: [0.30, -0.42], b: [0.62, -0.60], w: 0.10, h: 0.045 }, { a: [0.24, -0.90], b: [0.62, -0.80], w: 0.09, h: 0.045 }, { a: [-0.30, -0.18], b: [-0.12, -0.40], w: 0.09, h: 0.030 }])) });
+export const sleeveEnd = ({ color, look = LOOK.dark }) => cloth(bevel(splineRings([ring(0.02, 0.99, 1.01), ring(-0.18, 1.05, 1.08), ring(-0.38, 1.07, 1.10), ring(-0.53, 1.00, 1.03)], 16), { start: 0.07, end: 0.03, n: 3 }), { color, look, disp: both(lumps(0.012, 1, 4), folds([{ a: [-0.30, -0.16], b: [0.18, -0.06], w: 0.08, h: 0.042 }, { a: [-0.12, -0.36], b: [0.34, -0.22], w: 0.09, h: 0.050 }, { a: [0.16, -0.46], b: [0.66, -0.34], w: 0.085, h: 0.046 }, { a: [-0.46, -0.30], b: [-0.08, -0.45], w: 0.08, h: 0.042 }])) });
+export const elbowFill = (color) => joint(0.475, 0.94, { color }).translate(0.045, -0.95, 0);
+export const trouserTop = ({ color, look = LOOK.dark }) => cloth(bevel(splineRings([ring(0.06, 0.93, 0.98, 0.2, 0.0), ring(-0.25, 0.97, 1.03, 0.2, 0.015), ring(-0.70, 1.00, 1.06, 0.2, 0.025), ring(-1.04, 0.99, 1.04, 0.2, 0.03)], 20), { start: 0.08, end: 0.08, n: 3 }), { color, look, disp: both(lumps(0.014, 1, 6), folds([{ a: [-0.24, -0.24], b: [0.08, -0.40], w: 0.10, h: 0.038 }, { a: [-0.26, -0.98], b: [0.12, -0.84], w: 0.10, h: 0.048 }, { a: [0.05, -1.00], b: [0.40, -0.90], w: 0.09, h: 0.040 }, { a: [0.40, -0.30], b: [0.70, -0.46], w: 0.10, h: 0.036 }])) });
+// wide: cargo hem over the shoe; slim: gathered above an ankle cuff (joggers)
+export const trouserEnd = ({ color, look = LOOK.dark, slim = false }) => cloth(bevel(splineRings(slim ? [ring(0.02, 0.98, 1.03, 0.2, 0.03), ring(-0.22, 1.01, 1.07, 0.2, 0.03), ring(-0.52, 1.03, 1.08, 0.2, 0.035), ring(-0.70, 0.99, 1.03, 0.2, 0.04), ring(-0.80, 0.88, 0.92, 0.2, 0.045)] : [ring(0.02, 0.98, 1.03, 0.2, 0.03), ring(-0.22, 1.01, 1.07, 0.2, 0.03), ring(-0.55, 1.06, 1.13, 0.21, 0.045, 0.02), ring(-0.80, 1.11, 1.20, 0.22, 0.060, 0.03), ring(-0.90, 1.12, 1.22, 0.22, 0.062, 0.035)], 20), { start: 0.08, end: 0.03, n: 3 }), { color, look, capColor: slim ? null : 0x0c0c0e, disp: both(lumps(0.014, 1, 8), folds([{ a: [-0.22, -0.14], b: [0.20, -0.24], w: 0.09, h: 0.044 }, { a: [-0.10, -0.46], b: [0.30, -0.34], w: 0.10, h: 0.044 }, { a: [-0.34, -0.62], b: [0.12, -0.72], w: 0.095, h: 0.055 }, { a: [0.02, -0.60], b: [0.46, -0.72], w: 0.095, h: 0.050 }, { a: [0.44, -0.36], b: [0.80, -0.50], w: 0.10, h: 0.045 }])) });
+export const legFill = (color) => [joint(0.475, 0.90, { color }).translate(0.03, -1.08, 0), joint(0.46, 0.86, { color })];
+export const trouserSeat = ({ color, look = LOOK.dark }) => cloth(bevel([ring(-0.24, 1.90, 1.02, 0.22, 0), ring(-0.10, 1.95, 1.05, 0.22, 0), ring(0.08, 1.93, 1.03, 0.22, 0)], { start: 0.12, end: 0, n: 3 }), { cs: 4, color, look });
+// knitted band (cuff, hem, collar): every second column is painted darker, so it reads as ribbing
+export function knit(rings, { cs = 5, ss = 12, color = 0xffffff, dark = 0.66, start = 0.035, end = 0.035, capColor = null, disp = null } = {}) { const g = loft(bevel(rings, { start, end, n: 2 }), { cs, ss, color, capColor, disp }), R = g.userData.rows, c = R[0].length, n = R.length * c; return tone(g, (x, y, z, nx, ny, nz, i) => (i < n && (i % c) % 2 ? dark : 1)); }
+// a picture or badge that follows a piece's surface (uv 0..1): u0, y0 = its middle, w x h = its size
+export function decal(g, u0, y0, w, h, { lift = 0.014, nu = 8, nv = 8, per = 5.6 } = {}) { const P = []; for (let j = 0; j <= nv; j++) { const r = []; for (let i = 0; i <= nu; i++) { const s = onSurface(g, u0 + (i / nu - 0.5) * w / per, y0 + (j / nv - 0.5) * h, lift); r.push([s.p.x, s.p.y, s.p.z]); } P.push(r); } return grid(P); }
+
+// ---------------------------------------------------------------- hands
+// A relaxed fist hanging from the wrist (y = 0, down = -y). side = +1: left hand (palm towards -x), -1: right hand.
+const FISTS = {};
+export function fist({ skin = 0xf2c6a0, side = 1, turn = 0.42, size = 1.14 } = {}) {
+  const id = [skin, turn, size].join(); if (!FISTS[id]) {
+    const L = [], bone = (a, b, w, t, r, o = {}) => { const d = b.clone().sub(a); return aim(rbox(w, d.length() + (o.over ?? 0.10), t, r, { seg: 2, color: skin }), a.clone().add(b).multiplyScalar(0.5), d, new THREE.Vector3().crossVectors(d, V(0, 0, 1))); };
+    // palm / back of the hand
+    const palm = rbox(0.36, 0.52, 0.70, 0.13, { seg: 3, color: skin }); put(palm, 0.10, -0.17, 0); L.push(palm); L.push(put(rbox(0.42, 0.34, 0.50, 0.14, { seg: 2, color: skin }), 0.07, 0.10, 0));
+    // four fingers: knuckle -> first joint -> second joint -> tip, curled towards the palm (-x)
+    [[0.262, 0.172, 1.00], [0.088, 0.180, 1.07], [-0.088, 0.174, 1.02], [-0.254, 0.156, 0.88]].forEach(([z, w, l], i) => { const k = V(0.165, -0.355 + (i === 3 ? 0.03 : 0), z), a1 = 0.80 + i * 0.05, a2 = a1 + 1.42, a3 = a2 + 1.0, D = (a) => V(-Math.sin(a), -Math.cos(a), 0), p1 = k.clone().addScaledVector(D(a1), 0.205 * l), p2 = p1.clone().addScaledVector(D(a2), 0.175 * l), p3 = p2.clone().addScaledVector(D(a3), 0.11 * l); for (const [a, b, t] of [[k, p1, 0.20], [p1, p2, 0.185], [p2, p3, 0.165]]) { const g = bone(a, b, w, t, 0.068, { over: 0.115 }); tone(g, (x, y, zz, nx, ny, nz) => 1 - 0.42 * smooth(0.35, 0.95, i === 0 && nz > 0 ? 0 : i === 3 && nz < 0 ? 0 : Math.abs(nz))); L.push(g); } });
+    // thumb lies along the front of the fist
+    const t0 = V(0.0, -0.06, 0.30), t1 = V(-0.10, -0.235, 0.385), t2 = V(-0.095, -0.40, 0.375); L.push(bone(t0, t1, 0.19, 0.20, 0.08, { over: 0.13 }), bone(t1, t2, 0.175, 0.18, 0.075, { over: 0.11 }));
+    const g = merge(L); shade(g, { edge: 0.10, crease: 0.5, L: 0.07 }); tone(g, (x, y, z, nx, ny) => mix(0.62, 1, smooth(0.10, -0.12, y)) * (nx < -0.4 && y > -0.42 && x > -0.1 ? 0.72 : 1) * (ny < -0.6 ? 0.88 : 1)); put(g, 0, 0, 0, 0, turn, 0, size); FISTS[id] = { 1: g, [-1]: mirror(g) };
+  } return FISTS[id][side];
+}
+
+// ---------------------------------------------------------------- sneakers
+// Chunky high-top. Ankle at the origin, sole bottom at y = -0.44, toes towards +z.
+export function sneaker({ upper = 0x222226, sole = 0xeeeef2, toe = 0xe9e9ee, lace = 0xf4f4f8, trim = 0x8c8c96, panel = null, split = false } = {}) {
+  const c = [], rub = [], foot = ({ z }) => (z < -0.1 ? -0.03 * smooth(-0.1, -0.6, z) : 0.02 * Math.sin(clamp01((z + 0.1) / 0.9) * PI));
+  const S = (y, w, d, z = 0.13, r = 0.34) => ({ y, w, d, z, r }), sl = loft(bevel([S(-0.40, 1.00, 1.38), S(-0.335, 1.015, 1.40), S(-0.322, 0.985, 1.365), S(-0.305, 0.985, 1.365), S(-0.292, 1.01, 1.395), S(-0.245, 1.0, 1.385)], { start: 0.04, end: 0.035, n: 2 }), { cs: 6, ss: 6, disp: foot, color: sole }); tone(sl, (x, y, z, nx, ny) => (y < -0.30 && y > -0.33 ? 0.55 : 1) * (ny < -0.5 ? 0.5 : 1) * mix(0.82, 1, smooth(-0.44, -0.36, y))); if (!split) rub.push(sl);
+  const up = loft(bevel([S(-0.24, 0.92, 1.26, 0.11, 0.34), S(-0.14, 0.92, 1.18, 0.075, 0.33), S(-0.03, 0.89, 1.00, 0.0, 0.30), S(0.07, 0.86, 0.88, -0.055, 0.27), S(0.18, 0.86, 0.84, -0.07, 0.26)], { start: 0.02, end: 0.03, n: 2 }), { cs: 5, ss: 6, disp: foot, color: upper }); shade(up, { edge: 0.5, crease: 0.4, L: 0.12 }); c.push(up);
+  // toe cap: the front of the upper again, a little bigger; tongue, laces, heel tab, side panel
+  const front = ({ k, cols }) => Math.abs(k / (cols - 1) - 0.5) < 0.215, tc = loft([S(-0.25, 0.92, 1.26, 0.11, 0.34), S(-0.19, 0.92, 1.22, 0.095, 0.335), S(-0.13, 0.92, 1.165, 0.07, 0.33), S(-0.085, 0.91, 1.09, 0.035, 0.32), S(-0.078, 0.84, 0.98, 0.0, 0.31)], { cs: 7, ss: 7, disp: (q) => foot(q) + (front(q) ? 0.034 : -0.05), caps: [false, false], color: toe }); tone(tc, (x, y) => mix(0.80, 1, smooth(-0.25, -0.17, y))); rub.push(tc);
+  const at = (k) => [mix(0.595, 0.385, k), mix(-0.060, 0.170, k)];                                            // the front slope of the upper: k = 0 at the toe cap, 1 at the ankle
+  c.push(put(rbox(0.40, 0.44, 0.10, 0.04, { color: trim }), 0, 0.075, 0.435, -0.70));
+  for (let i = 0; i < 4; i++) { const [z, y] = at(0.10 + i * 0.27); rub.push(put(rbox(0.60 - i * 0.02, 0.064, 0.06, 0.026, { color: lace }), 0, y + 0.014, z + 0.012, -0.70, 0, (i % 2 ? 1 : -1) * 0.05)); }
+  rub.push(put(rbox(0.26, 0.30, 0.05, 0.022, { color: trim }), 0, -0.05, -0.505, 0.03));
+  if (panel !== null) for (const s of [-1, 1]) c.push(put(rbox(0.04, 0.16, 0.52, 0.018, { color: panel }), s * 0.462, -0.12, 0.02, 0.18));
+  return { cloth: merge(c), rubber: merge(rub), ...(split ? { sole: sl } : {}) };
+}

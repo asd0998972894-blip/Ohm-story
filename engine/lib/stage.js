@@ -15,7 +15,7 @@ export function rng(seed = 1) {
 }
 
 export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
   renderer.setSize(width, height, false);
   renderer.shadowMap.enabled = true;
@@ -27,7 +27,9 @@ export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 500);
 
+  // edges are smoothed here (4x MSAA): the scene is drawn into the composer's buffers, so smoothing the canvas itself would do nothing
   const composer = new EffectComposer(renderer);
+  composer.renderTarget1.samples = composer.renderTarget2.samples = 4;
   composer.setSize(width, height);
   const renderPass = new RenderPass(scene, camera);
   composer.addPass(renderPass);
@@ -39,7 +41,8 @@ export function createStage(canvas, { width = 1080, height = 1920, bloom = 0.35 
     vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
     fragmentShader: `uniform sampler2D tDiffuse; uniform float vignette; uniform float contrast; uniform vec3 tint; varying vec2 vUv;
       void main(){ vec4 c = texture2D(tDiffuse, vUv);
-        c.rgb = (c.rgb - 0.5) * contrast + 0.5; c.rgb *= tint;
+        vec3 x = max(c.rgb, 0.0);   // below the middle the contrast is a curve that ends at 0, so black clothes and hair keep their shape and colour
+        c.rgb = mix(0.5 * pow(x * 2.0, vec3(contrast)), (x - 0.5) * contrast + 0.5, step(0.5, x)); c.rgb *= tint;
         vec2 d = vUv - 0.5; d.x *= 0.75; float v = smoothstep(0.85, 0.2, length(d) * (1.0 + vignette));
         c.rgb *= mix(1.0 - vignette, 1.0, v); gl_FragColor = c; }`,
   });
