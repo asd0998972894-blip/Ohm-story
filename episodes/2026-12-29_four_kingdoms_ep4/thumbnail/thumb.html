@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover for "สงครามสี่อาณาจักร EP.4" (1080x1920). Plates: ohm.jpg and silver.jpg from engine/episodes/four_kingdoms_ep4/thumb.js. Text stays inside y 240-1680 (3:4 profile grid). Screenshot: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #0c0616; font-family: "Loma", sans-serif; font-weight: bold; position: relative; }
+  .half { position: absolute; inset: 0; } .half img { position: absolute; top: 0; width: 1080px; height: 1920px; }
+  .a { clip-path: polygon(0 0, 600px 0, 480px 1920px, 0 1920px); } .a img { left: -262px; }
+  .b { clip-path: polygon(600px 0, 1080px 0, 1080px 1920px, 480px 1920px); } .b img { left: 262px; }
+  svg { position: absolute; inset: 0; } .shade { position: absolute; inset: 0; background: linear-gradient(#0c0616e6 0, #0c061600 27%, #0c061600 58%, #0c0616e6 84%); }
+  .line { position: absolute; left: 540px; white-space: nowrap; line-height: 1.3; }
+  .back { -webkit-text-stroke: 34px #12040e; color: #12040e; filter: drop-shadow(0 12px 0 #080206) drop-shadow(0 20px 26px rgba(8,0,6,0.7)); paint-order: stroke fill; stroke-linejoin: round; }
+  .t1 { font-size: 112px; top: 246px; transform: translateX(-50%) rotate(-2deg); } .t1.front { color: #ffe14a; }
+  .t2 { font-size: 160px; top: 1225px; transform: translateX(-50%) rotate(-2deg); } .t2.front { color: #fff; }
+  .t3 { font-size: 143px; top: 1425px; transform: translateX(-50%) rotate(-2deg); } .t3.front { color: #ff2430; -webkit-text-stroke: 12px #fff; paint-order: stroke fill; }
+  .ep { position: absolute; left: 540px; top: 400px; transform: translateX(-50%) rotate(-2deg); font-size: 84px; line-height: 1.25; color: #fff; background: #d8201c; padding: 2px 40px; border-radius: 22px; border: 7px solid #fff; }
+</style></head>
+<body><div class="half a"><img src="ohm.jpg"></div><div class="half b"><img src="silver.jpg"></div><div class="shade"></div>
+<svg width="1080" height="1920"><path d="M600 0L480 1920" stroke="#ffb040" stroke-width="34" opacity=".45"/><path d="M600 0L480 1920" stroke="#fff6dc" stroke-width="13"/></svg>
+  <div class="line t1 back">สงครามสี่อาณาจักร</div><div class="line t2 back">ศัตรูคนนี้</div><div class="line t3 back">หน้าเหมือนโอม!</div>
+  <div class="line t1 front">สงครามสี่อาณาจักร</div><div class="line t2 front">ศัตรูคนนี้</div><div class="line t3 front">หน้าเหมือนโอม!</div><div class="ep front">EP.4</div>
+<script>window.box = () => [...document.querySelectorAll('.front')].map((e) => { const r = e.getBoundingClientRect(); return [e.className, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; });</script>
+</body></html>
