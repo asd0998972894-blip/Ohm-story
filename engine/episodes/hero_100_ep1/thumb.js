@@ -1,0 +1,6 @@
+// Picture for the cover (no text): Ohm with the hero's sword, the demon king huge behind them.
+import * as W from './world.js'; const { V, rig, PI, C } = W;
+export default { duration: 1, mood: 'night', setup(ctx) { const S = W.createHall(ctx), O = W.ohmActor(ctx, S), Q = W.king(ctx, S, { scale: 3.0 }), L = W.keeper(ctx.scene, { k: 30, color: 0xffe4d8 }), K0 = C.sword(ctx.scene), K1 = C.sword(ctx.scene); return { S, O, Q, L, K0, K1 }; },
+  update(t, { camera, actions: A }, { S, O, Q, L, K0, K1 }) { S.update(t, { fire: W.spare(S, 0.8, [0, 8, 7], [0, 16, 8], [0, 24, 10]), red: 0.8 }); S.L.focus(0, 2, 30); Q.put(t, 0.3, -6, 0, { shoulderR: [-0.5, 0, -0.9], elbowR: [-0.7, 0, 0], shoulderL: [-0.6, 0, 0.9], elbowL: [-0.9, 0, 0], head: [0.28, 0, 0] }, { wind: 0.6 }); Q.eyes?.(1); K1.group.visible = false; S.post.flash(0, [1, 1, 1]);
+    O.place(t, 0, 10, 0.12, { shoulderR: [-1.2, 0, -0.35], elbowR: [-1.25, 0, 0], shoulderL: [0.1, 0, 0.3], elbowL: [-0.4, 0, 0], head: [-0.02, 0, 0] }, 'angry', { blink: false }); K0.hold(O, { tilt: 2.5 }); K0.glow(1.2);
+    rig(camera, [[0, { p: [-0.4, 3.2, 22.0], l: [0.0, 6.9, 6], f: 50 }], [1, { p: [-0.4, 3.2, 22.0], l: [0.0, 6.9, 6], f: 50 }]], t); L.set(O.headAt(), camera, 1.0); } };

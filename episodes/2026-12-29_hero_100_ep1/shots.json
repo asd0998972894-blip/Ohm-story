@@ -1,0 +1,821 @@
+{
+ "title": "ผู้กล้าคนที่ 100 ตอนที่ 1",
+ "duration": 126.93,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/hero_100_ep1/s1.js",
+   "start": 0,
+   "end": 3.4,
+   "duration": 3.4,
+   "framing": "กว้าง มุมต่ำด้านหลังโอม",
+   "camera": "ลอยขึ้นตามโอม",
+   "action": "โอมถือดาบเดินขึ้นบันไดไปปราสาทดำ ฟ้าผ่า",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/hero_100_ep1/s1.js",
+   "start": 3.4,
+   "end": 4.75,
+   "duration": 1.35,
+   "framing": "กว้างมาก มองลงบันได",
+   "camera": "ไหลเข้าหาโอม",
+   "action": "ผู้กล้าหินเรียงสองข้างทาง โอมเดินอยู่คนเดียว",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/hero_100_ep1/s1.js",
+   "start": 4.75,
+   "end": 6.97,
+   "duration": 2.22,
+   "framing": "กลางเต็มตัว",
+   "camera": "ดันเข้า",
+   "action": "โอมหยุด แล้วยกดาบขึ้น",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 2,
+   "file": "engine/episodes/hero_100_ep1/s2.js",
+   "start": 6.97,
+   "end": 12.72,
+   "duration": 5.75,
+   "framing": "กว้าง ด้านหลังสองคน",
+   "camera": "ดันเข้าหากำแพงผลึก",
+   "action": "ผลึกชีวิตที่สว่างอยู่ค่อย ๆ ดับทีละก้อน",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 2,
+   "file": "engine/episodes/hero_100_ep1/s2.js",
+   "start": 12.72,
+   "end": 14.2,
+   "duration": 1.48,
+   "framing": "ใกล้ผลึก",
+   "camera": "ดันเข้า",
+   "action": "เหลือก้อนเดียวที่ยังสว่าง",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/hero_100_ep1/s2b.js",
+   "start": 14.2,
+   "end": 16.77,
+   "duration": 2.57,
+   "framing": "กลางสองคน",
+   "camera": "ดันเข้า",
+   "action": "พี่ภูผาเลี้ยงโอมตอนเด็ก ลูบหัว",
+   "light": "ความทรงจำ แดดสีทอง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/hero_100_ep1/s2.js",
+   "start": 16.77,
+   "end": 19.92,
+   "duration": 3.15,
+   "framing": "ใกล้มาก ผลึก",
+   "camera": "ดันเข้า สั่นเบา ๆ",
+   "action": "แสงกลายเป็นสีแดง แล้วร้าว",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/hero_100_ep1/s2.js",
+   "start": 19.92,
+   "end": 23.4,
+   "duration": 3.48,
+   "framing": "กลางสองคน",
+   "camera": "ดันเข้า",
+   "action": "โอมกังวล ขิมน้ำตาคลอ",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 3,
+   "file": "engine/episodes/hero_100_ep1/s3.js",
+   "start": 23.4,
+   "end": 26.7,
+   "duration": 3.3,
+   "framing": "กว้าง",
+   "camera": "ตามดาบลงมา",
+   "action": "ดาบศักดิ์สิทธิ์ลอยข้ามหัวคนมาหยุดหน้าโอม",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 3,
+   "file": "engine/episodes/hero_100_ep1/s3.js",
+   "start": 26.7,
+   "end": 27.95,
+   "duration": 1.25,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมมองดาบ",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 3,
+   "file": "engine/episodes/hero_100_ep1/s3.js",
+   "start": 27.95,
+   "end": 30.8,
+   "duration": 2.85,
+   "framing": "กลางใกล้",
+   "camera": "ดันเข้า",
+   "action": "โอมจับด้ามดาบ แสงอุ่นลอดนิ้ว",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 3,
+   "file": "engine/episodes/hero_100_ep1/s3.js",
+   "start": 30.8,
+   "end": 36.17,
+   "duration": 5.37,
+   "framing": "กลางสองคน",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "ขิมจับแขนเสื้อ โอมให้สัญญา",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 4,
+   "file": "engine/episodes/hero_100_ep1/s4.js",
+   "start": 36.17,
+   "end": 39.57,
+   "duration": 3.4,
+   "framing": "กลางเต็มตัว ด้านข้าง",
+   "camera": "เดินตาม",
+   "action": "โอมเดินผ่านรูปปั้น",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 4,
+   "file": "engine/episodes/hero_100_ep1/s4.js",
+   "start": 39.57,
+   "end": 41.67,
+   "duration": 2.1,
+   "framing": "กลาง รูปปั้น",
+   "camera": "ไล่ไปตามแถว",
+   "action": "รูปปั้นหันหน้าลงเขา ยกมือห้าม",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 4,
+   "file": "engine/episodes/hero_100_ep1/s4.js",
+   "start": 41.67,
+   "end": 42.97,
+   "duration": 1.3,
+   "framing": "กว้าง ด้านหน้า",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมเดินฝ่าขึ้นไป",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 4,
+   "file": "engine/episodes/hero_100_ep1/s4.js",
+   "start": 42.97,
+   "end": 44.17,
+   "duration": 1.2,
+   "framing": "กลาง",
+   "camera": "เลื่อนตาม",
+   "action": "โอมชี้นับรูปปั้น",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 4,
+   "file": "engine/episodes/hero_100_ep1/s4.js",
+   "start": 44.17,
+   "end": 47.07,
+   "duration": 2.9,
+   "framing": "กลางใกล้",
+   "camera": "หมุนตามโอม",
+   "action": "โอมถึงตัวสุดท้ายแล้วขนลุก",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 4,
+   "file": "engine/episodes/hero_100_ep1/s4.js",
+   "start": 47.07,
+   "end": 50.67,
+   "duration": 3.6,
+   "framing": "หลังโอม แล้วกว้างมาก",
+   "camera": "เครนขึ้นและถอย",
+   "action": "หันกลับไปเห็นรูปปั้นทั้งหมด 99 ตัว",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 5,
+   "file": "engine/episodes/hero_100_ep1/s5.js",
+   "start": 50.67,
+   "end": 52.12,
+   "duration": 1.45,
+   "framing": "ใกล้มาก หน้ารูปปั้น",
+   "camera": "เลื่อนช้า ๆ",
+   "action": "หยดน้ำตาหินบนหน้าผู้กล้า",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 5,
+   "file": "engine/episodes/hero_100_ep1/s5.js",
+   "start": 52.12,
+   "end": 54.27,
+   "duration": 2.15,
+   "framing": "กลาง ข้ามไหล่",
+   "camera": "ดันเข้า",
+   "action": "โอมเอื้อมมือไปแตะ",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 5,
+   "file": "engine/episodes/hero_100_ep1/s5.js",
+   "start": 54.27,
+   "end": 57.72,
+   "duration": 3.45,
+   "framing": "กลางใกล้",
+   "camera": "ดันเข้า",
+   "action": "โอมคิด แล้วตัดสินใจ",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 5,
+   "file": "engine/episodes/hero_100_ep1/s5.js",
+   "start": 57.72,
+   "end": 61.1,
+   "duration": 3.38,
+   "framing": "กว้าง ด้านหลัง",
+   "camera": "ไล่ตามต่ำ",
+   "action": "โอมวิ่งเข้าประตูปราสาท",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 61.1,
+   "end": 62.9,
+   "duration": 1.8,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "พุ่งตาม",
+   "action": "โอมวิ่งแล้วกระโดดฟันราชาปีศาจ",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 62.9,
+   "end": 64.6,
+   "duration": 1.7,
+   "framing": "กลางสองคน ด้านข้าง",
+   "camera": "ดันเข้า สั่น",
+   "action": "ราชาปีศาจรับดาบด้วยมือเดียว",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 64.6,
+   "end": 66.25,
+   "duration": 1.65,
+   "framing": "กว้าง",
+   "camera": "ตามโอมกระเด็น",
+   "action": "โอมโดนปัดไปกระแทกเสา",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 66.25,
+   "end": 67.4,
+   "duration": 1.15,
+   "framing": "กว้าง มุมต่ำ",
+   "camera": "ดันเข้า",
+   "action": "ไฟดำลามทั้งห้อง ราชาปีศาจเดินเข้ามา",
+   "light": "ไฟดำขอบแดงทั้งห้อง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 67.4,
+   "end": 68.65,
+   "duration": 1.25,
+   "framing": "ใกล้โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมหลับตา ยกมือกัน",
+   "light": "ไฟดำขอบแดงทั้งห้อง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 68.65,
+   "end": 69.5,
+   "duration": 0.85,
+   "framing": "มุมเงยต่ำ",
+   "camera": "สั่นตอนดาบหยุด",
+   "action": "ดาบฟันลงมาแล้วหยุดกลางอากาศ",
+   "light": "ไฟดำขอบแดงทั้งห้อง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 69.5,
+   "end": 70.55,
+   "duration": 1.05,
+   "framing": "ใกล้มาก มือ",
+   "camera": "ดันเข้า",
+   "action": "มือสั่น มีริบบิ้นเขียวผูกอยู่",
+   "light": "ไฟดำขอบแดงทั้งห้อง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 70.55,
+   "end": 71.55,
+   "duration": 1.0,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "ประตูใหญ่เปิด แสงจันทร์สาดเข้ามา",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 6,
+   "file": "engine/episodes/hero_100_ep1/s6.js",
+   "start": 71.55,
+   "end": 74.8,
+   "duration": 3.25,
+   "framing": "กลางเต็มตัว",
+   "camera": "ดันเข้า",
+   "action": "ราชาปีศาจบอกให้กลับบ้าน",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 7,
+   "file": "engine/episodes/hero_100_ep1/s7.js",
+   "start": 74.8,
+   "end": 78.3,
+   "duration": 3.5,
+   "framing": "กลาง ริมหน้าต่าง",
+   "camera": "ดันเข้า",
+   "action": "แสงแดงกลางเมืองกะพริบใกล้ดับ",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 7,
+   "file": "engine/episodes/hero_100_ep1/s7.js",
+   "start": 78.3,
+   "end": 81.1,
+   "duration": 2.8,
+   "framing": "กว้าง",
+   "camera": "ถอยนำหน้า",
+   "action": "โอมเดินไปทางประตูที่เปิดอยู่",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 7,
+   "file": "engine/episodes/hero_100_ep1/s7.js",
+   "start": 81.1,
+   "end": 83.2,
+   "duration": 2.1,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมหยุดหน้าประตู",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 7,
+   "file": "engine/episodes/hero_100_ep1/s7.js",
+   "start": 83.2,
+   "end": 84.65,
+   "duration": 1.45,
+   "framing": "กลาง ด้านหลัง",
+   "camera": "เดินตาม",
+   "action": "โอมเดินไปจับประตู",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 7,
+   "file": "engine/episodes/hero_100_ep1/s7.js",
+   "start": 84.65,
+   "end": 85.9,
+   "duration": 1.25,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "โอมปิดประตูเอง แสงแคบลงเป็นเส้น",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 7,
+   "file": "engine/episodes/hero_100_ep1/s7.js",
+   "start": 85.9,
+   "end": 87.43,
+   "duration": 1.53,
+   "framing": "กลางใกล้",
+   "camera": "ดันเข้า",
+   "action": "โอมหันกลับมา ยกดาบ",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 8,
+   "file": "engine/episodes/hero_100_ep1/s8.js",
+   "start": 87.43,
+   "end": 88.98,
+   "duration": 1.55,
+   "framing": "กว้าง ด้านข้าง",
+   "camera": "พุ่งตาม",
+   "action": "โอมฟันครั้งเดียว",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 8,
+   "file": "engine/episodes/hero_100_ep1/s8.js",
+   "start": 88.98,
+   "end": 90.58,
+   "duration": 1.6,
+   "framing": "กลาง มุมต่ำ",
+   "camera": "สั่นตอนเข่ากระแทก",
+   "action": "ราชาปีศาจล้มคุกเข่า",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 8,
+   "file": "engine/episodes/hero_100_ep1/s8.js",
+   "start": 90.58,
+   "end": 92.78,
+   "duration": 2.2,
+   "framing": "ข้ามไหล่ราชาปีศาจ",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "โอมสงสัยว่าทำไมไม่หลบ",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 8,
+   "file": "engine/episodes/hero_100_ep1/s8.js",
+   "start": 92.78,
+   "end": 93.48,
+   "duration": 0.7,
+   "framing": "ใกล้มาก หน้ากาก",
+   "camera": "ดันเข้า สั่น",
+   "action": "หน้ากากร้าว",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 8,
+   "file": "engine/episodes/hero_100_ep1/s8.js",
+   "start": 93.48,
+   "end": 95.33,
+   "duration": 1.85,
+   "framing": "กลาง โอม",
+   "camera": "ดันเข้า",
+   "action": "โอมตกใจ",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 8,
+   "file": "engine/episodes/hero_100_ep1/s8.js",
+   "start": 95.33,
+   "end": 97.77,
+   "duration": 2.43,
+   "framing": "กลางใกล้",
+   "camera": "ดันเข้า",
+   "action": "ใต้หน้ากากคือพี่ภูผา",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 9,
+   "file": "engine/episodes/hero_100_ep1/s9.js",
+   "start": 97.77,
+   "end": 100.62,
+   "duration": 2.85,
+   "framing": "กลางใกล้ พี่ภูผา",
+   "camera": "ดันเข้าช้า ๆ",
+   "action": "พี่ภูผายิ้มทั้งน้ำตา",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 9,
+   "file": "engine/episodes/hero_100_ep1/s9.js",
+   "start": 100.62,
+   "end": 102.27,
+   "duration": 1.65,
+   "framing": "กลางสองคน",
+   "camera": "ดันเข้า",
+   "action": "พี่ภูผาพูดกับโอม",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 9,
+   "file": "engine/episodes/hero_100_ep1/s9.js",
+   "start": 102.27,
+   "end": 104.47,
+   "duration": 2.2,
+   "framing": "กลางสองคน ด้านข้าง",
+   "camera": "ดันเข้า",
+   "action": "พี่ภูผายกฝ่ามือ",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 9,
+   "file": "engine/episodes/hero_100_ep1/s9.js",
+   "start": 104.47,
+   "end": 106.57,
+   "duration": 2.1,
+   "framing": "กลางใกล้",
+   "camera": "ดันเข้า",
+   "action": "พี่ภูผากลายเป็นหินทั้งตัว",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 9,
+   "file": "engine/episodes/hero_100_ep1/s9b.js",
+   "start": 106.57,
+   "end": 109.67,
+   "duration": 3.1,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "ผลึกแดงแตกต่อหน้าขิม",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 9,
+   "file": "engine/episodes/hero_100_ep1/s9b.js",
+   "start": 109.67,
+   "end": 111.13,
+   "duration": 1.47,
+   "framing": "กลางใกล้ ขิม",
+   "camera": "ดันเข้า",
+   "action": "ขิมกำหมัด",
+   "light": "เมืองกลางคืน หน้าต่างไฟเหลือง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 10,
+   "file": "engine/episodes/hero_100_ep1/s10.js",
+   "start": 111.13,
+   "end": 113.73,
+   "duration": 2.6,
+   "framing": "กลางเต็มตัว",
+   "camera": "ดันเข้า",
+   "action": "มงกุฎลอยขึ้นเหนือหัวโอม",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 10,
+   "file": "engine/episodes/hero_100_ep1/s10.js",
+   "start": 113.73,
+   "end": 115.83,
+   "duration": 2.1,
+   "framing": "กว้าง โอมกับเงา",
+   "camera": "ถอยขึ้น",
+   "action": "เงาบนกำแพงมีเขางอก แต่ตัวโอมไม่เปลี่ยน",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 10,
+   "file": "engine/episodes/hero_100_ep1/s10.js",
+   "start": 115.83,
+   "end": 119.57,
+   "duration": 3.73,
+   "framing": "กลางใกล้",
+   "camera": "ดันเข้า",
+   "action": "โอมรู้ตัวว่าเป็นราชาปีศาจคนต่อไป",
+   "light": "ห้องบัลลังก์มืด หน้าต่างแดง แสงจันทร์",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 10,
+   "file": "engine/episodes/hero_100_ep1/s10b.js",
+   "start": 119.57,
+   "end": 122.13,
+   "duration": 2.57,
+   "framing": "กว้าง บันได",
+   "camera": "เลื่อนผ่านแถวรูปปั้น",
+   "action": "ผ่านผู้กล้าหินไปหาตัวที่ 99",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p10"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 10,
+   "file": "engine/episodes/hero_100_ep1/s10b.js",
+   "start": 122.13,
+   "end": 126.93,
+   "duration": 4.8,
+   "framing": "กลางแล้วใกล้มาก",
+   "camera": "ดันเข้า",
+   "action": "รูปปั้นคลุมหัว ตาแดงวาบ",
+   "light": "แดงเข้ม พระจันทร์แดง",
+   "narration": [
+    "p10"
+   ]
+  }
+ ]
+}
