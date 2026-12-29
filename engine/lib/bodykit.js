@@ -114,9 +114,9 @@ export function messyHair({ color = 0x2e201c, hi = 0x64493e, seed = 4242 } = {})
   // middle layer: every second lock lies on top of its neighbours
   for (let i = 0; i < 20; i++) { const a = (42 + i * 14.6 + J(5)) * deg, k = (i % 2) * 0.06; add(run(a, a + (i % 2 ? 0.30 : -0.24) + J(0.16), 0.66 + J(0.08), 1.56 + J(0.20), { o0: 0.12 + k, o1: 0.17 + k, flick: 0.24 + J(0.06), lift: 0.11, rise: 0.07 }), { w: 0.23 + r() * 0.07, h: 0.17, root: 0.48, grooves: 3 }); }
   // upper layer
-  for (let i = 0; i < 16; i++) { const a = (i * 22.5 + 6 + J(6)) * deg, fr = Math.cos(a) > 0.55, k = (i % 2) * 0.06 + (fr ? 0.04 : 0); add(run(a, a + (i % 2 ? 0.40 : -0.32) + J(0.16), 0.24 + J(0.06), (fr ? 0.96 : 1.24) + J(0.13), { o0: 0.19 + k, o1: 0.23 + k, flick: 0.25 + J(0.06), lift: 0.14, rise: 0.12 }), { w: 0.24 + r() * 0.08, h: 0.19, root: 0.72, grooves: 3 }); }
+  for (let i = 0; i < 16; i++) { const a = (i * 22.5 + 6 + J(6)) * deg, fr = Math.cos(a) > 0.55, k = (i % 2) * 0.06 + (fr ? 0.04 : 0); add(run(a, a + (i % 2 ? 0.40 : -0.32) + J(0.16), 0.24 + J(0.06), (fr ? 1.10 : 1.24) + J(0.13), { o0: 0.19 + k, o1: 0.23 + k, flick: (fr ? 0.10 : 0.25) + J(0.06), lift: 0.14, rise: fr ? 0 : 0.12 }), { w: 0.24 + r() * 0.08, h: 0.19, root: 0.72, grooves: 3 }); }
   // crown whorl
-  for (let i = 0; i < 9; i++) { const a = (i * 40 + 14 + J(9)) * deg, k = (i % 2) * 0.05; add(run(a, a + 0.62 + J(0.2), 0.03, (Math.cos(a) > 0.3 ? 0.88 : 0.78) + J(0.12), { o0: 0.28 + k, o1: 0.31 + k, flick: 0.21, lift: 0.17, rise: 0.13 }), { w: 0.23 + r() * 0.06, h: 0.19, root: 0.88, grooves: 3 }); }
+  for (let i = 0; i < 9; i++) { const a = (i * 40 + 14 + J(9)) * deg, k = (i % 2) * 0.05; add(run(a, a + 0.62 + J(0.2), 0.03, (Math.cos(a) > 0.3 ? 0.94 : 0.78) + J(0.12), { o0: 0.28 + k, o1: 0.31 + k, flick: Math.cos(a) > 0.3 ? 0.08 : 0.21, lift: 0.17, rise: Math.cos(a) > 0.3 ? 0 : 0.13 }), { w: 0.23 + r() * 0.06, h: 0.19, root: 0.88, grooves: 3 }); }
   // stray tufts that break the outline
   for (const [a, f0, f1, u, w] of [[24, 0.1, 0.52, 0.27, 0.14], [138, 0.12, 0.58, 0.24, 0.13], [205, 0.1, 0.5, 0.28, 0.14], [318, 0.12, 0.56, 0.25, 0.13], [84, 0.5, 1.10, 0.25, 0.13], [262, 0.5, 1.12, 0.26, 0.13], [178, 0.7, 1.30, 0.22, 0.13], [118, 0.9, 1.52, 0.24, 0.12], [240, 0.9, 1.50, 0.24, 0.12]]) add(run(a * deg, a * deg + 0.35, f0, f1, { o0: 0.25, o1: 0.29, flick: u, lift: 0.10, rise: 0.15 }), { w, h: 0.12, root: 0.85, grooves: 2, tip: 1.3 });
   // fringe: [root x, middle x, tip x, tip y, half width, forward]: strands lean both ways and cross, like hair pushed aside by hand
@@ -172,19 +172,28 @@ export function knit(rings, { cs = 5, ss = 12, color = 0xffffff, dark = 0.66, st
 export function decal(g, u0, y0, w, h, { lift = 0.014, nu = 8, nv = 8, per = 5.6 } = {}) { const P = []; for (let j = 0; j <= nv; j++) { const r = []; for (let i = 0; i <= nu; i++) { const s = onSurface(g, u0 + (i / nu - 0.5) * w / per, y0 + (j / nv - 0.5) * h, lift); r.push([s.p.x, s.p.y, s.p.z]); } P.push(r); } return grid(P); }
 
 // ---------------------------------------------------------------- hands
-// A relaxed fist hanging from the wrist (y = 0, down = -y). side = +1: left hand (palm towards -x), -1: right hand.
+// A hand hanging from the wrist (y = 0, down = -y). side = +1: left hand (palm towards -x), -1: right hand. As it is: a relaxed fist.
+// open 0..1 stretches and spreads the fingers, point 0..1 stretches only the index finger.
 const FISTS = {};
-export function fist({ skin = 0xf2c6a0, side = 1, turn = 0.42, size = 1.14 } = {}) {
-  const id = [skin, turn, size].join(); if (!FISTS[id]) {
+export function fist({ skin = 0xf2c6a0, side = 1, turn = 0.42, size = 1.14, open = 0, point = 0 } = {}) {
+  const id = [skin, turn, size, open, point].join(); if (!FISTS[id]) {
     const L = [], bone = (a, b, w, t, r, o = {}) => { const d = b.clone().sub(a); return aim(rbox(w, d.length() + (o.over ?? 0.10), t, r, { seg: 2, color: skin }), a.clone().add(b).multiplyScalar(0.5), d, new THREE.Vector3().crossVectors(d, V(0, 0, 1))); };
     // palm / back of the hand
-    const palm = rbox(0.36, 0.52, 0.70, 0.13, { seg: 3, color: skin }); put(palm, 0.10, -0.17, 0); L.push(palm); L.push(put(rbox(0.42, 0.34, 0.50, 0.14, { seg: 2, color: skin }), 0.07, 0.10, 0));
-    // four fingers: knuckle -> first joint -> second joint -> tip, curled towards the palm (-x)
-    [[0.262, 0.172, 1.00], [0.088, 0.180, 1.07], [-0.088, 0.174, 1.02], [-0.254, 0.156, 0.88]].forEach(([z, w, l], i) => { const k = V(0.165, -0.355 + (i === 3 ? 0.03 : 0), z), a1 = 0.80 + i * 0.05, a2 = a1 + 1.42, a3 = a2 + 1.0, D = (a) => V(-Math.sin(a), -Math.cos(a), 0), p1 = k.clone().addScaledVector(D(a1), 0.205 * l), p2 = p1.clone().addScaledVector(D(a2), 0.175 * l), p3 = p2.clone().addScaledVector(D(a3), 0.11 * l); for (const [a, b, t] of [[k, p1, 0.20], [p1, p2, 0.185], [p2, p3, 0.165]]) { const g = bone(a, b, w, t, 0.068, { over: 0.115 }); tone(g, (x, y, zz, nx, ny, nz) => 1 - 0.42 * smooth(0.35, 0.95, i === 0 && nz > 0 ? 0 : i === 3 && nz < 0 ? 0 : Math.abs(nz))); L.push(g); } });
-    // thumb lies along the front of the fist
-    const t0 = V(0.0, -0.06, 0.30), t1 = V(-0.10, -0.235, 0.385), t2 = V(-0.095, -0.40, 0.375); L.push(bone(t0, t1, 0.19, 0.20, 0.08, { over: 0.13 }), bone(t1, t2, 0.175, 0.18, 0.075, { over: 0.11 }));
-    const g = merge(L); shade(g, { edge: 0.10, crease: 0.5, L: 0.07 }); tone(g, (x, y, z, nx, ny) => mix(0.62, 1, smooth(0.10, -0.12, y)) * (nx < -0.4 && y > -0.42 && x > -0.1 ? 0.72 : 1) * (ny < -0.6 ? 0.88 : 1)); put(g, 0, 0, 0, 0, turn, 0, size); FISTS[id] = { 1: g, [-1]: mirror(g) };
+    const palm = rbox(mix(0.36, 0.29, open), 0.52, 0.70, 0.13, { seg: 3, color: skin }); put(palm, 0.10, -0.17, 0); L.push(palm); L.push(put(rbox(0.42, 0.34, 0.50, 0.14, { seg: 2, color: skin }), 0.07, 0.10, 0));
+    // four fingers: knuckle -> first joint -> second joint -> tip, curled towards the palm (-x) or stretched (e = 1)
+    [[0.262, 0.172, 1.00], [0.088, 0.180, 1.07], [-0.088, 0.174, 1.02], [-0.254, 0.156, 0.88]].forEach(([z, w, l], i) => { const e = Math.max(open, i === 0 ? point : 0), fan = open * [0.20, 0.06, -0.08, -0.24][i], k = V(mix(0.165, 0.095, e), mix(-0.355, -0.385, e) + (i === 3 ? 0.03 : 0), z), a1 = mix(0.80 + i * 0.05, 0.06 + i * 0.03, e), a2 = a1 + mix(1.42, 0.14, e), a3 = a2 + mix(1.0, 0.16, e), D = (a) => V(-Math.sin(a) * Math.cos(fan), -Math.cos(a) * Math.cos(fan), Math.sin(fan)), p1 = k.clone().addScaledVector(D(a1), mix(0.205, 0.235, e) * l), p2 = p1.clone().addScaledVector(D(a2), mix(0.175, 0.19, e) * l), p3 = p2.clone().addScaledVector(D(a3), mix(0.11, 0.12, e) * l); for (const [a, b, t] of [[k, p1, 0.20], [p1, p2, 0.185], [p2, p3, 0.165]]) { const g = bone(a, b, w, t, 0.068, { over: 0.115 }); tone(g, (x, y, zz, nx, ny, nz) => 1 - mix(0.42, 0.24, e) * smooth(0.35, 0.95, i === 0 && nz > 0 ? 0 : i === 3 && nz < 0 ? 0 : Math.abs(nz))); L.push(g); } });
+    // the thumb lies along the front of the fist, or stands off to the side
+    const T = (a, b) => V(...a).lerp(V(...b), open), t0 = T([0.0, -0.06, 0.30], [0.03, -0.05, 0.29]), t1 = T([-0.10, -0.235, 0.385], [0.0, -0.215, 0.47]), t2 = T([-0.095, -0.40, 0.375], [-0.03, -0.365, 0.57]); L.push(bone(t0, t1, 0.19, 0.20, 0.08, { over: 0.13 }), bone(t1, t2, 0.175, 0.18, 0.075, { over: 0.11 }));
+    const g = merge(L); shade(g, { edge: 0.10, crease: 0.5, L: 0.07 }); tone(g, (x, y, z, nx, ny) => mix(0.62, 1, smooth(0.10, -0.12, y)) * (nx < -0.4 && y > -0.42 && x > -0.1 ? mix(0.72, 0.97, open) : 1) * (ny < -0.6 ? 0.88 : 1)); put(g, 0, 0, 0, 0, turn * (1 - open), 0, size); FISTS[id] = { 1: g, [-1]: mirror(g) };
   } return FISTS[id][side];
+}
+// Lets the hands follow the pose: openR / openL: [0..1, twist, bend] opens the hand, pointR / pointL: the same with the index finger only.
+// twist turns the palm to the front, bend lifts the fingers back at the wrist. A hand that holds something stays closed.
+export function poseHands(hands, skin) {
+  const wrist = tone(put(rbox(0.54, 0.40, 0.62, 0.17, { seg: 3, color: skin }), 0, 0.185, 0), (x, y) => mix(0.62, 0.95, smooth(0.14, -0.02, y))), made = {};                          // fills the sleeve when the hand turns and bends
+  const H = Object.entries(hands).map(([k, g]) => { const mesh = g.children[0], w = new THREE.Mesh(wrist, mesh.material); w.position.x = (k === 'L' ? 1 : -1) * 0.045; w.receiveShadow = true; w.visible = false; g.add(w); return { k, g, s: k === 'L' ? 1 : -1, n: g.children.length, mesh, w, rest: mesh.geometry }; });
+  const shape = (s, kind, q) => made[kind + q + s] || (made[kind + q + s] = fist({ skin, side: s, [kind]: q }).clone().translate(s * 0.045, 0, 0));
+  return (pose) => { for (const h of H) { const kind = h.g.children.length > h.n ? null : pose['open' + h.k]?.[0] > 0 ? 'open' : pose['point' + h.k]?.[0] > 0 ? 'point' : null, v = kind ? pose[kind + h.k] : [0, 0, 0], q = Math.round(Math.min(1, v[0]) * 4) / 4; h.mesh.geometry = q ? shape(h.s, kind, q) : h.rest; h.w.visible = q > 0; h.mesh.rotation.set(v[2] || 0, h.s * (v[1] || 0), 0); } };
 }
 
 // ---------------------------------------------------------------- sneakers

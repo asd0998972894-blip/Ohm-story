@@ -6,7 +6,7 @@
 // Locked look: formats/spin_battle/characters/viewer/viewer_character_bible.md
 import * as THREE from 'three';
 import { V, PI, mix, smooth, loft, sweep, patch, bevel, splineRings, folds, lumps, both, circle, rbox, put, tube, seam, onSurface, shade, tone, occlude, invert, lock, merge, grid, material, SculptMaterial, Part, mirrored, meshes } from './sculpt.js';
-import { EXPRESSIONS as BASE, LOOK, createFace, headGeometry, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, knit, decal } from './bodykit.js';
+import { EXPRESSIONS as BASE, LOOK, createFace, headGeometry, fist, poseHands, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, knit, decal } from './bodykit.js';
 
 export const VIEWER_ACCENTS = { cyan: 0x22d3ff, green: 0x39ff88, purple: 0xa060ff, pink: 0xff4fa3, yellow: 0xffd23a, orange: 0xff8a2a };
 export const VIEWER_SKINS = { light: 0xf1c7a5, medium: 0xe0a47e, tan: 0xc98a5e, dark: 0x8d5a3b };
@@ -97,6 +97,7 @@ export function createViewer({ name = null, accent = VIEWER_ACCENTS.cyan, skin =
 
   const setExpression = (expr = 'determined', blink = false) => face.set(EXPRESSIONS.includes(expr) ? expr : 'neutral', blink); setExpression('determined');
   const joints = { root, hips, torso, neck, head, shoulderL: armL.shoulder, elbowL: armL.elbow, shoulderR: armR.shoulder, elbowR: armR.elbow, hipL: legL.hip, kneeL: legL.knee, footL: legL.foot, hipR: legR.hip, kneeR: legR.knee, footR: legR.foot };
-  function setPose(pose = {}) { for (const [k, j] of Object.entries(joints)) { if (k === 'root') continue; const r = pose[k] || [0, 0, 0]; j.rotation.set(r[0] || 0, r[1] || 0, r[2] || 0); } hips.position.y = HIP_Y + (pose.hipsY || 0); }
-  return { root, joints, hands: { L: armL.hand, R: armR.hand }, setPose, setExpression, expressions: EXPRESSIONS, height: 6.2, name: 'viewer', tag, colors: C, face };
+  const hands = { L: armL.hand, R: armR.hand }, poseH = poseHands(hands, 0xffffff);                                // openR, pointR ... in a pose
+  function setPose(pose = {}) { for (const [k, j] of Object.entries(joints)) { if (k === 'root') continue; const r = pose[k] || [0, 0, 0]; j.rotation.set(r[0] || 0, r[1] || 0, r[2] || 0); } hips.position.y = HIP_Y + (pose.hipsY || 0); poseH(pose); }
+  return { root, joints, hands, setPose, setExpression, expressions: EXPRESSIONS, height: 6.2, name: 'viewer', tag, colors: C, face };
 }

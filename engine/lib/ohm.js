@@ -5,7 +5,7 @@
 // All angles in radians.  Units: 1 = one Roblox "stud"-ish block; Ohm is about 5.7 tall without the hair.
 import * as THREE from 'three';
 import { V, PI, mix, smooth, loft, shell, sweep, patch, bevel, splineRings, folds, lumps, both, rbox, chip, put, invert, circle, bar, beads, tube, ringGeo, stitches, seam, piping, onSurface, shade, tone, occlude, merge, material, Part, mirrored, meshes } from './sculpt.js';
-import { EXPRESSIONS, LOOK, createFace, headGeometry, messyHair, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, wristEnd, wristShade } from './bodykit.js';
+import { EXPRESSIONS, LOOK, createFace, headGeometry, messyHair, fist, poseHands, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, wristEnd, wristShade } from './bodykit.js';
 
 export const OHM_COLORS = {
   skin: 0xf2c6a0,
@@ -140,8 +140,9 @@ export function createOhm({ watch = false } = {}) {
   const setExpression = (expr = 'serious', blink = false) => face.set(EXPRESSIONS.includes(expr) ? expr : 'serious', blink); setExpression('serious');
   const joints = { root, hips, torso, neck, head, shoulderL: armL.shoulder, elbowL: armL.elbow, shoulderR: armR.shoulder, elbowR: armR.elbow, hipL: legL.hip, kneeL: legL.knee, footL: legL.foot, hipR: legR.hip, kneeR: legR.knee, footR: legR.foot };
   // pose: { jointName: [x, y, z] } — missing joints reset to 0
-  function setPose(pose = {}) { for (const [k, j] of Object.entries(joints)) { if (k === 'root') continue; const r = pose[k] || [0, 0, 0]; j.rotation.set(r[0] || 0, r[1] || 0, r[2] || 0); } hips.position.y = HIP_Y + (pose.hipsY || 0); }
+  const hands = { L: armL.hand, R: armR.hand }, poseH = poseHands(hands, C.skin);                                  // openR, pointR ... in a pose
+  function setPose(pose = {}) { for (const [k, j] of Object.entries(joints)) { if (k === 'root') continue; const r = pose[k] || [0, 0, 0]; j.rotation.set(r[0] || 0, r[1] || 0, r[2] || 0); } hips.position.y = HIP_Y + (pose.hipsY || 0); poseH(pose); }
 
   // face: createFace() from bodykit.js; a character "built from Ohm" (his older self, a double) recolours eyes and brows with face.style({ iris, brow, ... })
-  return { root, joints, setPose, setExpression, expressions: EXPRESSIONS, hasWatch: !!watch, height: 5.7, face, hands: { L: armL.hand, R: armR.hand } };
+  return { root, joints, setPose, setExpression, expressions: EXPRESSIONS, hasWatch: !!watch, height: 5.7, face, hands };
 }

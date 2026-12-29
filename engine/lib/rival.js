@@ -8,7 +8,7 @@
 //  'ep1': the first look (black hair, red bomber, white headband, dark jeans), kept so EP1 can be rendered again.
 import * as THREE from 'three';
 import { V, PI, mix, smooth, loft, shell, sweep, bevel, splineRings, folds, lumps, both, rbox, chip, put, bar, tube, ringGeo, stitches, seam, piping, onSurface, shade, tone, occlude, merge, material, Part, mirrored, meshes, paint, grid } from './sculpt.js';
-import { EXPRESSIONS as BASE, LOOK, createFace, headGeometry, spikyHair, fist, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, knit } from './bodykit.js';
+import { EXPRESSIONS as BASE, LOOK, createFace, headGeometry, spikyHair, fist, poseHands, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, knit } from './bodykit.js';
 
 export const RED_STYLES = {
   ep1: {
@@ -83,6 +83,7 @@ export function createRival({ style = 'white' } = {}) {
   const armL = arm(1), armR = arm(-1), legL = leg(1), legR = leg(-1);
   const setExpression = (expr = 'smirk', blink = false) => face.set(EXPRESSIONS.includes(expr) ? expr : 'serious', blink); setExpression('smirk');
   const joints = { root, hips, torso, neck, head, shoulderL: armL.shoulder, elbowL: armL.elbow, shoulderR: armR.shoulder, elbowR: armR.elbow, hipL: legL.hip, kneeL: legL.knee, footL: legL.foot, hipR: legR.hip, kneeR: legR.knee, footR: legR.foot };
-  function setPose(pose = {}) { for (const [k, j] of Object.entries(joints)) { if (k === 'root') continue; const r = pose[k] || [0, 0, 0]; j.rotation.set(r[0] || 0, r[1] || 0, r[2] || 0); } hips.position.y = HIP_Y + (pose.hipsY || 0); }
-  return { root, joints, hands: { L: armL.hand, R: armR.hand }, setPose, setExpression, expressions: EXPRESSIONS, height: 6.2, name: 'red', style, face };
+  const hands = { L: armL.hand, R: armR.hand }, poseH = poseHands(hands, C.skin);                                  // openR, pointR ... in a pose
+  function setPose(pose = {}) { for (const [k, j] of Object.entries(joints)) { if (k === 'root') continue; const r = pose[k] || [0, 0, 0]; j.rotation.set(r[0] || 0, r[1] || 0, r[2] || 0); } hips.position.y = HIP_Y + (pose.hipsY || 0); poseH(pose); }
+  return { root, joints, hands, setPose, setExpression, expressions: EXPRESSIONS, height: 6.2, name: 'red', style, face };
 }
