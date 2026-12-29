@@ -36,10 +36,10 @@ export function createBlades(scene, max = 1600) {
     // one blade: starts at (x,y,z), points along dir
     put(x, y, z, dx, dy, dz, len, wid, col, k = 1) { if (n >= max || len < 0.02 || wid < 0.004 || k < 0.02) return; d.set(dx, dy, dz).normalize(); Q.setFromUnitVectors(up, d); o.setMatrixAt(n, M.compose(p.set(x, y, z), Q, s.set(wid, len, wid))); o.setColorAt(n++, c.set(col).multiplyScalar(k)); },
     // blades shoot out of a point. R = how far they get; up: only the upper half; dir + cone: only around a direction
-    burst(age, x, y, z, R, { pal = PAL.fire, n: m = 120, dur = 0.9, half = false, wid = 0.03, seed = 0, k = 0.8, dir = null, cone = 0.6 } = {}) {
+    burst(age, x, y, z, R, { pal = PAL.fire, n: m = 120, dur = 0.9, half = false, wid = 0.03, seed = 0, k = 0.8, dir = null, cone = 0.6, sy = 1 } = {}) {   // sy < 1: flat, along the floor
       if (age < 0 || age > dur) return;
       for (let i = 0; i < m; i++) {
-        const life = dur * (0.45 + 0.55 * h(i, 1 + seed)), u = age / life; if (u > 1) continue; const a = h(i, 2 + seed) * TAU, v = half ? h(i, 3 + seed) ** 0.8 : h(i, 3 + seed) * 2 - 1, w = Math.sqrt(Math.max(0, 1 - v * v)); let X = Math.cos(a) * w, Y = v, Z = Math.sin(a) * w; if (dir) { X = dir[0] + X * cone; Y = dir[1] + Y * cone; Z = dir[2] + Z * cone; }
+        const life = dur * (0.45 + 0.55 * h(i, 1 + seed)), u = age / life; if (u > 1) continue; const a = h(i, 2 + seed) * TAU, v = half ? h(i, 3 + seed) ** 0.8 : h(i, 3 + seed) * 2 - 1, w = Math.sqrt(Math.max(0, 1 - v * v)); let X = Math.cos(a) * w, Y = v * sy, Z = Math.sin(a) * w; if (dir) { X = dir[0] + X * cone; Y = dir[1] + Y * cone; Z = dir[2] + Z * cone; }
         const far = R * (0.45 + 0.75 * h(i, 4 + seed)), head = far * (1 - (1 - u) ** 4), tail = far * Math.max(0, u * 1.25 - 0.12) * 0.95, L = Math.max(0, head - tail), q = Math.hypot(X, Y, Z) || 1;
         F.put(x + X / q * tail, y + Y / q * tail, z + Z / q * tail, X, Y, Z, L, R * wid * (0.4 + 1.1 * h(i, 5 + seed)) * (1 - u * 0.75), pal[Math.min(pal.length - 1, Math.floor(h(i, 6 + seed) * pal.length))], k * (1 - u * u));
       }

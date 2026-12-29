@@ -8,7 +8,7 @@ import { rng } from './stage.js';
 
 export const ARENA_TOP = 0.3;
 
-export function createArena(scene, { radius = 14, pillars = 10, seed = 6, mode = 'dusk' } = {}) {
+export function createArena(scene, { radius = 14, pillars = 10, seed = 6, mode = 'dusk', openFront = false } = {}) {   // openFront: no trees or bushes near the ring on the camera side, for low and moving cameras
   const P = T.PALETTE[mode];
   T.toonSky(scene, { mode, cloudCover: 0.45, swirl: 0.15, swirlDir: [-0.5, 0.5, -0.8] });
   scene.fog = new THREE.FogExp2(P.fog, 0.0055);
@@ -51,9 +51,9 @@ export function createArena(scene, { radius = 14, pillars = 10, seed = 6, mode =
   // keep a clear corridor on the +z side (the usual camera side) so crane moves don't fly through trees
   const lane = (x, z, w) => z > 0 && Math.abs(x) < w;
   const pines = [], round = [], bush = [];
-  for (let i = 0; i < 520; i++) { const a = r() * 6.28, d = radius + 26 + r() * 150; const x = Math.cos(a) * d, z = Math.sin(a) * d; if (!(lane(x, z, 16) && d < 90)) pines.push([x, z]); }
-  for (let i = 0; i < 30; i++) { const a = r() * 6.28, d = radius + 12 + r() * 14; const x = Math.cos(a) * d, z = Math.sin(a) * d; if (!lane(x, z, 12)) round.push([x, z]); }
-  for (let i = 0; i < 90; i++) { const a = r() * 6.28, d = radius + 5.5 + r() * 18; bush.push([Math.cos(a) * d, Math.sin(a) * d]); }
+  for (let i = 0; i < 520; i++) { const a = r() * 6.28, d = radius + 26 + r() * 150; const x = Math.cos(a) * d, z = Math.sin(a) * d; if (!(lane(x, z, openFront ? 80 : 16) && d < 90)) pines.push([x, z]); }
+  for (let i = 0; i < 30; i++) { const a = r() * 6.28, d = radius + 12 + r() * 14; const x = Math.cos(a) * d, z = Math.sin(a) * d; if (!lane(x, z, 12) && !(openFront && z > 2)) round.push([x, z]); }
+  for (let i = 0; i < 90; i++) { const a = r() * 6.28, d = radius + 5.5 + r() * 18; if (!(openFront && Math.sin(a) > -0.1)) bush.push([Math.cos(a) * d, Math.sin(a) * d]); }
   T.toonTrees(scene, { positions: pines, kind: 'pine', mode, seed: seed + 2, scale: [2.4, 4.2] });
   T.toonTrees(scene, { positions: round, kind: 'autumn', mode, seed: seed + 3, scale: [1.6, 2.4] });
   T.bushes(scene, { positions: bush, mode, seed: seed + 4, scale: [1.2, 2.2] });

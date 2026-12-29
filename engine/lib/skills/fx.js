@@ -30,7 +30,7 @@ export function createFx(group, { N = 2600, NS = 420 } = {}) {   // N, NS = how 
   const pools = Object.fromEntries(Object.entries({
     rock: [new THREE.IcosahedronGeometry(1, 0), std(), 160], box: [new THREE.BoxGeometry(1, 1, 1), std({ flatShading: false, roughness: 0.45, metalness: 0.25 }), 160], spike: [cone, std(), 80],
     ice: [cone, std({ transparent: true, opacity: 0.88, roughness: 0.15, emissive: 0x2a78b8, emissiveIntensity: 0.55 }), 80], iceBox: [new THREE.BoxGeometry(1, 1, 1), std({ transparent: true, opacity: 0.42, roughness: 0.08, emissive: 0x2a78b8, emissiveIntensity: 0.4, depthWrite: false }), 6],
-    blob: [new THREE.IcosahedronGeometry(1, 2), std({ transparent: true, opacity: 0.8, roughness: 0.12, flatShading: false, emissive: 0x0a3a70, emissiveIntensity: 0.5 }), 330], dark: [new THREE.IcosahedronGeometry(1, 3), new THREE.MeshBasicMaterial({ color: 0xffffff }), 60],
+    blob: [new THREE.IcosahedronGeometry(1, 2), std({ transparent: true, opacity: 0.8, roughness: 0.12, flatShading: false, emissive: 0x0a3a70, emissiveIntensity: 0.5 }), 700], dark: [new THREE.IcosahedronGeometry(1, 3), new THREE.MeshBasicMaterial({ color: 0xffffff }), 60],
     seg: [new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial(add({ toneMapped: false })), 420], orb: [new THREE.IcosahedronGeometry(1, 2), new THREE.MeshBasicMaterial({ toneMapped: false }), 120],
   }).map(([k, [g, m, max]]) => { const o = new THREE.InstancedMesh(g, m, max); o.setColorAt(0, c.set(0xffffff)); o.frustumCulled = false; o.castShadow = ['rock', 'box', 'spike', 'ice', 'blob'].includes(k); group.add(o); return [k, { o, max, i: 0 }]; }));
   function put(kind, x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0, col = 0xffffff, k = 1) {
@@ -44,7 +44,7 @@ export function createFx(group, { N = 2600, NS = 420 } = {}) {   // N, NS = how 
       vec3 cc = mix(col, vec3(1.0), smoothstep(0.55, 1.0, b) * (1.0 - t) * 0.8); gl_FragColor = vec4(cc * b * k * (1.0 - t * 0.7), b * k); }`, toneMapped: false }))), 16);
   const domes = pool(() => new THREE.Mesh(new THREE.SphereGeometry(1, 40, 24), new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { col: { value: new THREE.Color() }, k: { value: 1 }, body: { value: 0.1 } },
     vertexShader: 'varying float f; void main(){ vec4 m = modelViewMatrix * vec4(position, 1.0); f = 1.0 - abs(dot(normalize(normalMatrix * normal), normalize(-m.xyz))); gl_Position = projectionMatrix * m; }', fragmentShader: 'varying float f; uniform vec3 col; uniform float k, body; void main(){ gl_FragColor = vec4(col * k * (body + pow(f, 2.2)), 1.0); }' })), 5);
-  const tex = circleTexture(false), ctex = circleTexture(true), circles = pool(() => new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial(add({ map: tex, toneMapped: false }))), 5);
+  const tex = circleTexture(false), ctex = circleTexture(true), circles = pool(() => new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial(add({ map: tex, toneMapped: false }))), 10);
   const light = new THREE.PointLight(0xffffff, 0, 22, 1.3); group.add(light);
   const pt = (x, y, z, size, a, col, k = 1) => { if (n < N && a > 0.004) P.set(n++, x, y, z, size * 1.45, a, c.set(col).multiplyScalar(k)); };
   const fx = {
