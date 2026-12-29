@@ -1,0 +1,540 @@
+{
+ "seed": "191f2b9412fa25bdd7d7851bc4f33efc",
+ "trial": false,
+ "rolledAt": "2026-12-29T08:28:52.649Z",
+ "names": [
+  "ภูมิ",
+  "bbkk"
+ ],
+ "rules": 3,
+ "baseHp": 200,
+ "viewer": null,
+ "viewerDmgBonus": 1,
+ "fighters": [
+  {
+   "name": "ภูมิ",
+   "pity": false,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ปีศาจ",
+     "icon": "😈",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบเพลิง",
+     "icon": "⚔️",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "พุ่งชนเต็มแรง",
+     "icon": "💨",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "bbkk",
+   "pity": true,
+   "combo": "ทุบนรกแตก",
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โกเลม",
+     "icon": "🗿",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "พิษ",
+     "icon": "☠️",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "นกอินทรี",
+     "icon": "🦅",
+     "tier": "U",
+     "weight": 9,
+     "index": 5,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ร่างที่สอง",
+     "icon": "🌟",
+     "tier": "L",
+     "weight": 2,
+     "index": 9,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "bbkk",
+  "byDecision": false,
+  "rounds": 9,
+  "final": {
+   "ภูมิ": 0,
+   "bbkk": 114
+  },
+  "maxHp": {
+   "ภูมิ": 260,
+   "bbkk": 232
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "weapon",
+    "dmg": 25,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 207
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "weapon",
+    "dmg": 21,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 239
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "power",
+    "dmg": 13,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 194
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 185
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "power",
+    "dmg": 13,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 226
+   },
+   {
+    "t": "poisoned",
+    "who": "ภูมิ"
+   },
+   {
+    "t": "dodge",
+    "who": "ภูมิ",
+    "from": "bbkk",
+    "kind": "pet"
+   },
+   {
+    "t": "poison",
+    "who": "ภูมิ",
+    "dmg": 10,
+    "hpLeft": 216
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "weapon",
+    "dmg": 26,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 159
+   },
+   {
+    "t": "combo",
+    "who": "bbkk",
+    "name": "ทุบนรกแตก"
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "combo",
+    "dmg": 22,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 194
+   },
+   {
+    "t": "poison",
+    "who": "ภูมิ",
+    "dmg": 10,
+    "hpLeft": 184
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "power",
+    "dmg": 13,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 146
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "pet",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 139
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "power",
+    "dmg": 18,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 166
+   },
+   {
+    "t": "poisoned",
+    "who": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 158
+   },
+   {
+    "t": "counter",
+    "who": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "counter",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 133
+   },
+   {
+    "t": "poison",
+    "who": "ภูมิ",
+    "dmg": 10,
+    "hpLeft": 148
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "weapon",
+    "dmg": 28,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 105
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "weapon",
+    "dmg": 32,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 116
+   },
+   {
+    "t": "poison",
+    "who": "ภูมิ",
+    "dmg": 10,
+    "hpLeft": 106
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "power",
+    "dmg": 15,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 90
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 81
+   },
+   {
+    "t": "ult",
+    "who": "bbkk",
+    "name": "ร่างที่สอง"
+   },
+   {
+    "t": "awaken",
+    "who": "bbkk",
+    "heal": 116
+   },
+   {
+    "t": "poison",
+    "who": "ภูมิ",
+    "dmg": 10,
+    "hpLeft": 96
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "ult",
+    "who": "ภูมิ",
+    "name": "พุ่งชนเต็มแรง"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "ult",
+    "dmg": 30,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "recoil",
+    "who": "ภูมิ",
+    "dmg": 6
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "weapon",
+    "dmg": 20,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 70
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "power",
+    "dmg": 15,
+    "el": "poison",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 152
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 143
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "power",
+    "dmg": 28,
+    "el": "poison",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 42
+   },
+   {
+    "t": "poisoned",
+    "who": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "pet",
+    "dmg": 23,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 19
+   },
+   {
+    "t": "poison",
+    "who": "ภูมิ",
+    "dmg": 10,
+    "hpLeft": 9
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "ภูมิ"
+   },
+   {
+    "t": "hit",
+    "who": "ภูมิ",
+    "to": "bbkk",
+    "kind": "weapon",
+    "dmg": 29,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 114
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "ภูมิ",
+    "kind": "weapon",
+    "dmg": 22,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "ภูมิ"
+   }
+  ]
+ }
+}
