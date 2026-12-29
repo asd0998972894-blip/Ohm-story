@@ -21,9 +21,9 @@ function circleTexture(clock) {
   return new THREE.CanvasTexture(cv);
 }
 
-export function createFx(group) {
+export function createFx(group, { N = 2600, NS = 420 } = {}) {   // N, NS = how many glowing / soft particles one frame may use
   const c = new THREE.Color(), c2 = new THREE.Color(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), p = new THREE.Vector3(), q = new THREE.Vector3(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-  const N = 2600, NS = 420, P = createParticles(group, N), S = createParticles(group, NS, { soft: true }); let n = 0, ns = 0, F = 0;
+  const P = createParticles(group, N), S = createParticles(group, NS, { soft: true }); let n = 0, ns = 0, F = 0;
   const std = (o) => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.7, flatShading: true, ...o });
   // solid and glowing instanced shapes
   const cone = new THREE.ConeGeometry(1, 1, 6).translate(0, 0.5, 0);
