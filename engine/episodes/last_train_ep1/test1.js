@@ -1,5 +1,0 @@
-import * as W from './world.js'; const { V, rig, PI, SPEED } = W;
-export default { duration: 8, mood: 'night', setup(ctx) { const S = W.createTrain(ctx), O = W.ohmActor(ctx, S), N = W.nilin(ctx.scene), H = W.chief(ctx.scene), L = W.keeper(ctx.scene, { k: 20 }); return { S, O, N, H, L }; },
-  update(t, { camera, actions: A }, { S, O, N, H, L }) { S.update(t, { fog: { z: 70, mouth: t > 4 ? 1 : 0 } }); S.L.focus(0, 0, 30); S.wall.draw(47, 1);
-    O.place(t, -1.6, 5.5, 0.3, A.addPose(A.POSES.relaxed, A.idle(t, 1)), 'serious'); N.put(t, 1.6, 5.2, -0.3, A.addPose(A.POSES.relaxed, A.idle(t + 1, 1)), 'smile', { wind: 0.6 }); H.put(t, 5.0, 3.2, -0.4, A.POSES.relaxed, 'smile');
-    const c = [{ p: [0, 5.5, 24], l: [0, 5.2, 0], f: 42 }, { p: [40, 26, 70], l: [2, 12, -40], f: 60 }, { p: [-30, 20, -80], l: [2, 12, 60], f: 60 }, { p: [0, 14, -8], l: [0, 18, 60], f: 62 }, { p: [16, 2, 30], l: [0, 4, -10], f: 60 }, { p: [1.6, 4.6, 12], l: [1.6, 4.4, 5], f: 40 }, { p: [70, 40, -330], l: [90, 6, -420], f: 60 }, { p: [60, 60, 40], l: [30, 0, -200], f: 60 }][Math.floor(t)]; rig(camera, [[0, c], [8, c]], t); L.set(O.headAt(), camera, 0.8); } };

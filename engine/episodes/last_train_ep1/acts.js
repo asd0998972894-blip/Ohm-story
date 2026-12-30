@@ -1,0 +1,27 @@
+// What the people of "last train" do, shared by both episodes: the kick, the fall, holding hands, the light in the chest, the hand over the edge.
+import * as W from './world.js'; const { V, PI, ramp, mix, clamp01, E, blendPose, addPose, POSES, reach, T } = W;
+export const REL = (t, k = 1) => addPose(POSES.relaxed, W.idle(t, k));
+// the kick: leg up from t0 - 0.45, hits at t0, back on the floor at t0 + 0.9
+export function KICK(t, t0, base = POSES.relaxed) {
+  const up = ramp(t, t0 - 0.45, t0 - 0.12), hit = E.out(clamp01((t - t0 + 0.12) / 0.14)), back = ramp(t, t0 + 0.4, t0 + 0.95), A = { torso: [-0.10, 0.18, 0], head: [0.08, 0, 0], hipR: [-1.75, 0, -0.05], kneeR: [1.95, 0, 0], hipL: [0.10, 0, 0.04], kneeL: [0.12, 0, 0], shoulderL: [-0.5, 0, 0.55], elbowL: [-1.1, 0, 0], shoulderR: [0.3, 0, -0.55], elbowR: [-0.9, 0, 0], hipsY: -0.06 },
+    H = { torso: [-0.46, -0.10, 0], head: [0.36, 0, 0], hipR: [-1.62, 0, -0.02], kneeR: [0.06, 0, 0], footR: [-0.25, 0, 0], hipL: [0.16, 0, 0.05], kneeL: [0.06, 0, 0], shoulderL: [0.25, 0, 0.95], elbowL: [-0.7, 0, 0], shoulderR: [0.55, 0, -0.8], elbowR: [-0.5, 0, 0], hipsY: -0.02 };
+  return blendPose(blendPose(blendPose(base, A, up), H, hit), base, back);
+}
+// thrown backwards into the air (he looks at the train)
+export const FLY = (t, k = 1) => { const w = (f, p) => Math.sin(t * f + p); return { torso: [0.18, 0.05 * w(5, 0), 0], head: [0.25, 0, 0], shoulderL: [-1.75 + 0.22 * w(9, 1), 0, 0.5], shoulderR: [-1.55 + 0.25 * w(8, 2), 0, -0.45], elbowL: [-0.35, 0, 0], elbowR: [-0.3, 0, 0], openL: [1, 0.6, 0.3], openR: [1, 0.6, 0.3], hipL: [-0.95 * k + 0.22 * w(7, 0), 0, 0.15], hipR: [-0.7 * k + 0.25 * w(7.6, 2), 0, -0.12], kneeL: [0.7, 0, 0], kneeR: [0.9, 0, 0] }; };
+export const fall = (d, { z0 = 7.2, vy = 4.0, vz = 13, g = 13 } = {}) => (d <= 0 ? { y: 0, z: z0, rx: 0 } : { y: vy * d - g * d * d / 2, z: z0 + vz * d, rx: -0.95 * clamp01(d / 0.55) - 0.12 * d });
+// the place of the light inside a person
+export const chest = (O, y = 1.25, z = 0.78) => { O.root.updateMatrixWorld(true); return V(0, y, z).applyMatrix4(O.joints.torso.matrixWorld); };
+// light that shines through the clothes: a small glow on the chest. set(t, pos, k, cam)
+export function heart(scene, { color = 0xffa838, L = 3 } = {}) { const g = new W.THREE.Group(); scene.add(g); const a = T.glowSprite(g, { color: 0xffe0a0, size: 1.0, intensity: 0.8 }), b = T.glowSprite(g, { color, size: 3.6, intensity: 0.24 }), st = T.glowSprite(g, { color: 0xffc060, size: 1, intensity: 0.5 }), pl = new W.THREE.PointLight(color, 0, 24, 1.3); g.add(pl); return { g, set(t, pos, k, cam, { s = 1 } = {}) { g.visible = k > 0.01; pl.intensity = g.visible ? L * k : 0; if (!g.visible) return; const b1 = 1 + 0.10 * Math.sin(t * 5.2); g.position.copy(pos); if (cam) g.position.addScaledVector(cam.position.clone().sub(pos).normalize(), 0.35); a.scale.setScalar(1.0 * s * b1 * (0.6 + 0.4 * k)); b.scale.setScalar(3.6 * s * b1 * (0.5 + 0.5 * k)); st.scale.set(5.2 * s * k * b1, 0.22 * s, 1); a.material.opacity = Math.min(1, k); b.material.opacity = 0.8 * Math.min(1, k); st.material.opacity = 0.55 * Math.min(1, k); } }; }
+// Nilin's arm lengths (she is a little smaller than Ohm)
+export const NA = { L1: 0.80, L2: 0.98 };
+export const hands = (O, N, p, { o = 'R', n = 'L', k = 1 } = {}) => { reach(O, o, p.clone().add(V(0, 0, 0)), { k }); reach(N, n, p.clone().add(V(0, 0.02, 0)), { k, ...NA }); };
+// put a hand with everything that hangs on it: moves the root of P so that its hand is exactly at p (after the pose was set)
+export const hangAt = (P, side, p, len = -0.92) => { P.root.updateMatrixWorld(true); const h = V(0, len, 0.06).applyMatrix4(P.joints['elbow' + side].matrixWorld); P.root.position.add(p.clone().sub(h)); P.root.updateMatrixWorld(true); };
+// ---------- the hand over the edge ----------
+export const GRIP = V(-0.55, -1.15, 10.75);                                                       // where the two hands hold each other
+// Ohm flat on the platform, his right arm over the edge. k: how hard he strains; look: turns the head to the wall behind him (0 .. 1). Returns the place of his hand.
+export function lie(t, O, { ex = 'determined', look = 0, k = 1, grip = GRIP, z = 5.55, hold = 1, blink = false } = {}) { const sh = 0.02 * k * Math.sin(t * 31); O.place(t, 0.25, z, 0, { torso: [-0.10, sh, 0], head: [mix(-0.62, -0.95, look), mix(0.10, 0.95, look), mix(0, -0.35, look)], shoulderL: [-2.3, 0, 0.85], elbowL: [-0.75, 0, 0], hipL: [0.05, 0, 0.18], hipR: [0.05, 0, -0.18], kneeL: [0.35, 0, 0], kneeR: [0.12, 0, 0] }, ex, { y: 0.72, rx: PI / 2 - 0.02, shadow: 5, blink }); if (hold > 0) reach(O, 'R', grip.clone().add(V(0, 0.10, -0.05)), { k: hold }); return O.handR(-1.38, 0.05); }
+// Nilin hangs from her left hand. ry = the way she faces (0 = to the fog, PI = to the train); her head is turned up
+export function hang(t, N, { ex = 'sad', grip = GRIP, tears = 0, sw = 1, ry = 0.85, up = 0 } = {}) { const s = Math.sin(t * 1.25) * sw; N.put(t, 0, 0, ry + 0.06 * s, { torso: [0.02, 0, 0.04 * s], head: [-0.34 - up, 0.08, 0.10 + 0.05 * s], shoulderL: [-0.10, 0, 2.92], elbowL: [-0.10, 0, 0], shoulderR: [-0.25 + 0.1 * s, 0, -0.35], elbowR: [-0.45, 0, 0], hipL: [-0.18 + 0.12 * s, 0, 0.06], hipR: [0.10 + 0.14 * s, 0, -0.06], kneeL: [0.45, 0, 0], kneeR: [0.7 + 0.1 * s, 0, 0] }, ex, { wind: 0.45, side: 0.4, tears, rx: 0.04 * s, rz: 0.06 * s }); hangAt(N, 'L', grip, -0.98); }
