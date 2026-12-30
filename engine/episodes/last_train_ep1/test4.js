@@ -1,0 +1,4 @@
+import * as W from './world.js'; const { V, rig, PI, SPEED } = W;
+export default { duration: 4, mood: 'night', setup(ctx) { const S = W.createVoid(ctx), X = W.shadowOhm(ctx), d = W.dogTag(ctx.scene), a = W.fogArm(ctx.scene), m = W.maw(ctx.scene); return { S, X, d, a, m }; },
+  update(t, { camera, actions: A }, { S, X, d, a, m }) { S.update(t, {}); X.place(t, 0, 0, 0, A.POSES.relaxed, 'sad'); X.look(t, { shine: 1 }); d.set(V(-3, 3, 4), t > 1 ? 1 : 0, { shine: 1 }); a.set(t, V(10, 0, -4), V(3, 3, 5), { k: t > 1 ? 1 : 0, r0: 2.5, r1: 0.9, lift: 3 }); m.set(t, { at: V(0, -6, 6), R: 9, open: t > 2 ? 1 : 0 });
+    const c1 = [{ p: [0, 4.5, 14], l: [0, 3.5, 0], f: 46 }, { p: [0, 4.5, 16], l: [0, 3.5, 0], f: 46 }, { p: [0, 12, 14], l: [0, -4, 6], f: 60 }, { p: [0, 12, 14], l: [0, -4, 6], f: 60 }][Math.floor(t)]; rig(camera, [[0, c1], [8, c1]], t); } };

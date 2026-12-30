@@ -1,0 +1,4 @@
+import * as W from './world.js'; const { V, rig, PI, SPEED } = W;
+export default { duration: 6, mood: 'night', setup(ctx) { const S = W.createRoom(ctx, { kind: 'chief', people: 5 }), O = W.ohmActor(ctx, S), H = W.chief(ctx.scene), L = W.keeper(ctx.scene, { k: 12 }); return { S, O, L, H }; },
+  update(t, { camera, actions: A }, { S, O, L, H }) { S.update(t, {}); O.place(t, 1.5, 2.5, 2.6, A.POSES.relaxed, 'serious'); H.put(t, -1, -5, 0.2, A.POSES.relaxed, 'laugh'); S.folk(t, (i) => ({ x: [-6, 6, -6.4, 5, 6.5][i], z: [-2, -4, 3, 4, 1][i], ry: [1, -1, 2, -2, -1.6][i], pose: A.POSES.relaxed, ex: 'laugh' }));
+    const c1 = [{ p: [3, 6, 11], l: [-0.5, 5, -5], f: 60 }, { p: [-4, 5, -3], l: [1.5, 4.5, 3], f: 50 }, { p: [0, 5, 3], l: [-1, 5, -5], f: 40 }][Math.floor(t / 2)]; rig(camera, [[0, c1], [8, c1]], t); L.set(O.headAt(), camera, 0.8); } };
