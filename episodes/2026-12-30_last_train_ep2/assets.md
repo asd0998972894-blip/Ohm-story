@@ -8,4 +8,4 @@
 | ภาพทั้งหมดและภาพปก | `engine/episodes/last_train_ep2/` (โลกและตัวละครอยู่ใน `last_train_ep1/`) | สร้างเองด้วยโค้ด three.js (MIT) | ✅ ของช่องเอง |
 | ซับและตัวหนังสือบนปก | `subs.txt`, `subs.ass`, `thumbnail/thumb.html` | ข้อความจากบท ฟอนต์ Loma (GPL-2+ with Font exception) | ✅ |
 
-- เรนเดอร์ใหม่: `engine/episodes/last_train_ep2/render_parts.sh <OUT> 3` แล้ว `render_parts.sh <OUT> join <ไฟล์.mp4>` จากนั้นฝังซับด้วย `ohm_subs.py` และส่งออกด้วย `ohm_export.py --crf 24`
+- เรนเดอร์ใหม่: `engine/episodes/last_train_ep2/render_parts.sh <OUT> 3` แล้ว `render_parts.sh <OUT> join <ไฟล์.mp4>` จากนั้นฝังซับด้วย `ohm_subs.py` และส่งออกด้วย `ohm_export.py --crf 26`
