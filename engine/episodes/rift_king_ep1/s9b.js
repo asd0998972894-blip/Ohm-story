@@ -1,0 +1,9 @@
+// Scene 9, one flash of memory: father from behind, his hand up in the golden light. The same way of standing, the same circle.
+import * as W from './world.js'; import { K9 as K } from './times.js'; const { V, X, rig, ramp, E, kick, PI, addPose, clamp01, HILL } = W;
+export default { duration: K.len, mood: 'day', setup(ctx) { const S = W.createHill(ctx, { era: 'past', tearZ: -240, tearW: 26, tearH: 340 }), P = W.fatherActor(ctx, S, { slot: 2 }), Se = X.createSeal(ctx.scene), G = X.createGlow(ctx.scene), M = X.createSnow(ctx.scene, { n: 320, box: [50, 30, 50], color: 0xffd890, gold: 1, size: 0.26, speed: 0.6 }); return { S, P, Se, G, M }; },
+  update(t, { camera, stage }, { S, P, Se, G, M }) { const px = stage.height, Y = HILL, s = K.dad + 0.05, on = t > s, z = -15;
+    S.update(t, { look: 'memory', look2: 'memred', k: 0.35, tear: { open: 0.8, len: 1, k: 0.8 }, sky: { red: 0.5 }, sway: 0.06 * Math.sin(t * 1.5) });
+    P.put(t, 0.5, z, PI, addPose({ shoulderR: [-2.35, 0, -0.42], elbowR: [-0.30 + 0.05 * kick(t, s, 1, 8), 0, 0], shoulderL: [0.05, 0, 0.18], elbowL: [-0.2, 0, 0], head: [-0.05, 0, 0], hipL: [-0.08, 0, 0.1], hipR: [0.08, 0, -0.1] }, W.idle(t, 0.6))); const h = P.hand('R', 1.35);
+    Se.u.eye.value = 0; Se.set(t, h, 0.5 + 9 * E.out(clamp01((t - s) / 0.9)), on ? 1.3 * (1 - ramp(t, s + 0.9, s + 1.7)) : 0, camera.position, 0.005); G.set(h, 5 + 9 * ramp(t, s, s + 0.4), on ? 1.6 * kick(t, s, 1, 2.2) : 0.22);
+    const b = S.groundAt(0.5, z); rig(camera, [[K.and, { p: [0.5, b + 4.1, z + 12.8], l: [0.85, b + 5.3, z], f: 50 }], [K.len, { p: [0.5, b + 4.0, z + 10.8], l: [0.8, b + 5.4, z], f: 49 }]], t, { ease: E.lin });
+    S.L.focus(0, -12, 26, { y: Y }); M.set(t, V(0, Y + 4, -8), 1, px); const f0 = 1 - ramp(t, K.and, K.and + 0.22), f1 = ramp(t, K.len - 0.55, K.len); S.post.flash(0.8 * f0 + 0.35 * kick(t, s, 1, 6) + 0.9 * f1 * f1, [1, 0.94, 0.8]); } };
