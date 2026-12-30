@@ -1,5 +1,5 @@
 // Key moments of every scene in seconds from the start of the scene, taken from the voice (audio/words.py).
-export const K1 = { len: 7.8, tear: 0.80, king: 2.40, army: 3.90, run: 4.60, face: 5.55 };
+export const K1 = { len: 9.8, tear: 2.80, king: 4.40, army: 5.90, run: 6.60, face: 7.55 };          // the first two seconds: only the kingdom, seen from high above
 export const K2 = { len: 18.9, came: 1.41, push: 3.05, turn: 5.95, wait: 7.22, go: 9.35, snap: 10.10, gone: 11.36, saved: 12.50, alone: 13.45, never: 14.6, now: 15.35, where: 16.96 };
 export const K3 = { len: 12.7667, family: 1.16, form: 2.50, dash: 3.37, king: 4.65, raise: 5.96, chain: 6.87, bind: 7.84, stuck: 8.65, order: 9.80, all: 11.42 };
 export const K4 = { len: 11.3, land: 0.72, snap: 2.35, hand: 1.95, open: 3.10, freeze: 4.30, gone: 5.37, breath: 6.68, flood: 8.05, full: 9.54 };

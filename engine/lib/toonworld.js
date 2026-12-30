@@ -17,7 +17,7 @@ export { car } from './cars.js';
 import { Batch, Painter, M4, paveRect } from './masonry.js';
 export { Painter, paveRing, paveRect, kerbRing, stonePillar, stoneArch } from './masonry.js';
 import { roads, plaza, lampPosts, castle, village, housePlan, buildHouses, houseBoxes, Detail } from './buildings.js';
-export { roads, plaza, lampPosts, castle, village } from './buildings.js';
+export { roads, plaza, lampPosts, castle, village, rampart } from './buildings.js';
 
 // ---------- noise (deterministic simplex + fbm) ----------
 export function createNoise2D(seed = 1) {

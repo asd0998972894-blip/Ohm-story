@@ -246,6 +246,24 @@ export function castle(scene, { x = 0, z = 0, rotY = 0, scale = 1, mode = 'night
   return { group: g, spireTop: toWorld(V(6.5, 39 + 0.8 + 3.3 * 1.9 * 2.2, -6)), gate: toWorld(V(0, 0, R + 1.8)) };
 }
 
+// Castle walls to put anywhere: walls [[x1, z1, x2, z2]], round towers [{ x, z, r, h, roofH, flag }] and great gates [{ x, z, ry, open, h }]
+// (two tall towers with a bridge high above the road; `open` = half the free width). In metres, like everything here. Every piece is a group of its own
+// that stands on the ground (pieces: [{ group, x, z, kind }]), so it can be crushed or moved.
+export function rampart(scene, { walls = [], towers = [], gates = [], h = 8.5, mode = 'night', seed = 9, stone, roof, window: win, banner = 0xb8242c } = {}) {
+  const P = PALETTE[mode] || PALETTE.night, I = new THREE.Matrix4(), root = new THREE.Group(), pieces = []; stone = stone ?? P.stone; roof = roof ?? P.roof; if (win === undefined) win = P.window; scene.add(root);
+  const piece = (kind, x, z, ry, fn) => { const g = new THREE.Group(), S = new Painter(8192), G = new Batch(); g.position.set(x, 0, z); g.rotation.y = ry; fn(S, G); S.build(g); G.build(g); root.add(g); pieces.push({ group: g, x, z, kind }); };
+  walls.forEach(([x1, z1, x2, z2, hh = h], i) => piece('wall', (x1 + x2) / 2, (z1 + z2) / 2, Math.atan2(x2 - x1, z2 - z1), (S) => { const l = Math.hypot(x2 - x1, z2 - z1) / 2; curtainWall(S, P, I, rng(seed + i * 7), { x1: 0, z1: -l, x2: 0, z2: l, h: hh, stone }); }));
+  towers.forEach(({ x, z, r = 3.2, h: th = 15, roofH = 1.4, flag = 0xc8282a }, i) => piece('tower', x, z, 0, (S, G) => towerInto(S, G, P, I, { x: 0, z: 0, r, h: th, stone, roof, win, seed: seed + 40 + i, roofH, flag })));
+  gates.forEach(({ x = 0, z = 0, ry = 0, open = 6, r = 3.5, h: gh = 24, deck = 14.5 }, i) => {
+    const c = open + r * 1.22; for (const s of [-1, 1]) piece('gate', x + Math.cos(ry) * s * c, z - Math.sin(ry) * s * c, ry, (S, G) => { towerInto(S, G, P, I, { x: 0, z: 0, r, h: gh, stone, roof, win, seed: seed + 60 + i * 2 + (s > 0 ? 1 : 0), roofH: 1.6, flag: s > 0 ? 0x2a4ac8 : 0xc8282a });
+      for (const k of [1, -1]) { const y = gh * 0.52, M = M4(0, y, k * (r * 1.10 + 0.05), k > 0 ? 0 : PI); S.at(M).board(2.3, 6.4, 0.07, banner, 0, 0, 0, { b: 0.03 }).board(2.7, 0.26, 0.22, GOLD, 0, 3.3, 0, { b: 0.05 }).board(2.3, 0.22, 0.10, GOLD, 0, -3.0, 0, { b: 0.03 }); S.tri([-1.15, -3.2, 0.06], [0, -4.4, 0.06], [1.15, -3.2, 0.06], rgb(banner), 0.9); S.board(1.1, 1.1, 0.12, GOLD, 0, 0.6, 0, { rz: PI / 4, b: 0.05 }).board(0.5, 0.5, 0.16, banner, 0, 0.6, 0, { rz: PI / 4, b: 0.03 }); } });
+    piece('gate', x, z, ry, (S, G) => { const q = rng(seed + 80 + i), W = 2 * (c - r * 0.8), t = 3.0, H = 3.4, n = 11, Ro = open + 0.9;      // the bridge: a flat arch of wedge stones carries a wall with battlements
+      for (const k of [0, 2]) { const F = face(M4(0, deck, 0), k, t / 2); S.at(F); blocks(S, { len: W, h: H, block: 1.2, row: 0.68, hex: stone, r: q }); S.board(W, 0.4, 0.14, P.stoneDark, 0, 0.2, 0, { b: 0.05 }).board(W, 0.4, 0.14, P.stoneDark, 0, H - 0.1, 0, { b: 0.05 }); for (const a of [-1, 1]) castleWindow(S, G, F.clone().multiply(T3(a * open * 0.55, 0.95, 0.02)), q, { w: 0.8, h: 1.5, pane: paneMat(win), hex: P.stoneDark }); S.at(F).board(1.7, 1.7, 0.16, GOLD, 0, 1.75, 0.04, { rz: PI / 4, b: 0.06 }).board(0.9, 0.9, 0.2, banner, 0, 1.75, 0.04, { rz: PI / 4, b: 0.04 }); }
+      S.at(M4(0, deck, 0)); S.box(W, 0.3, t + 0.5, P.stoneDark, 0, H + 0.1, 0, { b: 0.05 }).quad([-W / 2, 0, -t / 2], [W / 2, 0, -t / 2], [W / 2, 0, t / 2], [-W / 2, 0, t / 2], rgb(P.stoneDark), 0.45); for (let a = -W / 2 + 0.8; a < W / 2; a += 1.7) for (const k of [-1, 1]) { const [cc, v] = stoneTint(stone, q); S.box(1.0, 1.0, 0.5, cc, a, H + 0.74, k * (t / 2 + 0.05), { b: 0.07, v }); }
+      for (const s of [-1, 1]) for (let j = 0; j < 4; j++) { const [cc, v] = stoneTint(P.stoneDark, q), w = 3.4 - j * 0.85; S.box(w, 0.78, t * 0.9, cc, s * (Ro + 0.2 - w / 2), -0.4 - j * 0.8, 0, { b: 0.07, v }); } void n; }); });
+  return { root, pieces };
+}
+
 // ---------- street lamps ----------
 // Stone foot, iron post and a glowing lantern. Batched, no real lights (the glow + bloom does the work).
 export function lampPosts(scene, { positions, mode = 'night', height = 4.2 } = {}) {
