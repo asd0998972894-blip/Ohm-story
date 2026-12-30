@@ -1,0 +1,1016 @@
+{
+ "title": "รถไฟขบวนสุดท้าย ตอนที่ 1",
+ "duration": 120.467,
+ "fps": 30,
+ "size": [
+  1080,
+  1920
+ ],
+ "shots": [
+  {
+   "shot": 1,
+   "scene": 1,
+   "file": "engine/episodes/last_train_ep1/s1.js",
+   "start": 0,
+   "end": 1.7,
+   "duration": 1.7,
+   "framing": "กว้างมาก มุมสูง",
+   "camera": "ไหลตามขบวน",
+   "action": "เมืองทั้งเมืองวิ่งอยู่บนรถไฟ หมอกดำไล่หลัง",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 2,
+   "scene": 1,
+   "file": "engine/episodes/last_train_ep1/s1.js",
+   "start": 1.7,
+   "end": 2.6,
+   "duration": 0.9,
+   "framing": "ต่ำข้างราง",
+   "camera": "วิ่งไปกับล้อ",
+   "action": "ล้อหมุนเร็ว ปากหมอกอ้าตามมา",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 3,
+   "scene": 1,
+   "file": "engine/episodes/last_train_ep1/s1.js",
+   "start": 2.6,
+   "end": 3.92,
+   "duration": 1.32,
+   "framing": "กลาง สองคนท้ายขบวน",
+   "camera": "ดันเข้า",
+   "action": "นิลินถือแสงของโอม ยืนหน้าประตู",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 4,
+   "scene": 1,
+   "file": "engine/episodes/last_train_ep1/s1.js",
+   "start": 3.92,
+   "end": 4.95,
+   "duration": 1.03,
+   "framing": "กลางด้านข้าง",
+   "camera": "ดันเข้าแล้วสะบัด",
+   "action": "นิลินถีบโอมเต็มแรง",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 5,
+   "scene": 1,
+   "file": "engine/episodes/last_train_ep1/s1.js",
+   "start": 4.95,
+   "end": 5.767,
+   "duration": 0.817,
+   "framing": "กว้างจากบนราง",
+   "camera": "ถอยตามตัวโอม",
+   "action": "โอมลอยหลุดจากขบวน รถไฟห่างออกไป",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p1"
+   ]
+  },
+  {
+   "shot": 6,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 5.767,
+   "end": 7.487,
+   "duration": 1.72,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "หมอกกินทุกอย่างที่ขวางทาง",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 7,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 7.487,
+   "end": 9.317,
+   "duration": 1.83,
+   "framing": "กว้าง ต่ำ",
+   "camera": "ถอยหนีหมอก",
+   "action": "ปากหมอกงับต้นไม้กับเสาไฟ",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 8,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 9.317,
+   "end": 11.887,
+   "duration": 2.57,
+   "framing": "กลาง",
+   "camera": "ไหลข้าง",
+   "action": "ชาวเมืองกอดกัน แสงในอกสว่าง หมอกถอย",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 9,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 11.887,
+   "end": 14.367,
+   "duration": 2.48,
+   "framing": "เต็มตัว",
+   "camera": "ดันเข้า",
+   "action": "แสงของโอมสว่างที่สุด",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 10,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 14.367,
+   "end": 17.267,
+   "duration": 2.9,
+   "framing": "กลาง สองคน",
+   "camera": "ไหลช้า",
+   "action": "โอมกับนิลินยืนหันหน้าเข้าหากัน",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 11,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 17.267,
+   "end": 18.517,
+   "duration": 1.25,
+   "framing": "ใกล้ที่มือ",
+   "camera": "ดันเข้า",
+   "action": "นิลินจับมือเขา",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 12,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 18.517,
+   "end": 19.387,
+   "duration": 0.87,
+   "framing": "ใกล้มาก",
+   "camera": "ไหลช้า",
+   "action": "ขอยืมหน่อยนะ",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 13,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 19.387,
+   "end": 20.467,
+   "duration": 1.08,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "แสงไหลจากโอมไปอยู่ในมือเธอ",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 14,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 20.467,
+   "end": 20.967,
+   "duration": 0.5,
+   "framing": "ใกล้หน้านิลิน",
+   "camera": "ดันเข้า",
+   "action": "สีหน้าเธอเย็นลง",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 15,
+   "scene": 2,
+   "file": "engine/episodes/last_train_ep1/s2.js",
+   "start": 20.967,
+   "end": 23.067,
+   "duration": 2.1,
+   "framing": "มุมสูงหลังนิลิน",
+   "camera": "พุ่งตามโอม",
+   "action": "ถีบ! โอมร่วงเข้าปากหมอก",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p2"
+   ]
+  },
+  {
+   "shot": 16,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3.js",
+   "start": 23.067,
+   "end": 25.167,
+   "duration": 2.1,
+   "framing": "กว้าง",
+   "camera": "ดันลง",
+   "action": "หมอกปิดทับตัวโอม",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 17,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3b.js",
+   "start": 25.167,
+   "end": 26.587,
+   "duration": 1.42,
+   "framing": "กว้าง",
+   "camera": "หมุนช้า",
+   "action": "โอมลอยอยู่ในความมืด",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 18,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3b.js",
+   "start": 26.587,
+   "end": 27.627,
+   "duration": 1.04,
+   "framing": "ข้ามไหล่",
+   "camera": "ดันเข้า",
+   "action": "เห็นของสีเงินอยู่ไกล ๆ",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 19,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3b.js",
+   "start": 27.627,
+   "end": 29.233,
+   "duration": 1.607,
+   "framing": "ใกล้มาก",
+   "camera": "นิ่ง",
+   "action": "ป้ายสร้อยสีเงินวาบ",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 20,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3c.js",
+   "start": 29.233,
+   "end": 29.807,
+   "duration": 0.573,
+   "framing": "ใกล้จากด้านบน",
+   "camera": "ดึงขึ้น",
+   "action": "โอมสะดุ้งตื่น",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 21,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3c.js",
+   "start": 29.807,
+   "end": 30.787,
+   "duration": 0.98,
+   "framing": "กลาง",
+   "camera": "สั่นเบา",
+   "action": "โอมหอบ มองไปรอบ ๆ",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 22,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3c.js",
+   "start": 30.787,
+   "end": 31.967,
+   "duration": 1.18,
+   "framing": "กว้าง",
+   "camera": "ไหลข้าง",
+   "action": "จับหน้าตัวเอง ทุกอย่างยังอยู่ครบ",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 23,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3c.js",
+   "start": 31.967,
+   "end": 33.997,
+   "duration": 2.03,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "หันไปมองปฏิทิน",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 24,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3c.js",
+   "start": 33.997,
+   "end": 34.957,
+   "duration": 0.96,
+   "framing": "ใกล้",
+   "camera": "ดันเข้า",
+   "action": "วันนี้วันที่ 16",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 25,
+   "scene": 3,
+   "file": "engine/episodes/last_train_ep1/s3c.js",
+   "start": 34.957,
+   "end": 36.4,
+   "duration": 1.443,
+   "framing": "ใกล้มาก",
+   "camera": "กระแทกเข้า",
+   "action": "วงแดงที่ 23 วันที่เขาจะตาย",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p3"
+   ]
+  },
+  {
+   "shot": 26,
+   "scene": 4,
+   "file": "engine/episodes/last_train_ep1/s4.js",
+   "start": 36.4,
+   "end": 38.52,
+   "duration": 2.12,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมมองฝ่ามือตัวเอง",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 27,
+   "scene": 4,
+   "file": "engine/episodes/last_train_ep1/s4.js",
+   "start": 38.52,
+   "end": 40.26,
+   "duration": 1.74,
+   "framing": "ด้านข้าง",
+   "camera": "ไหลตามมือ",
+   "action": "แตะตะเกียง แสงไหลเข้าฝ่ามือ",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 28,
+   "scene": 4,
+   "file": "engine/episodes/last_train_ep1/s4.js",
+   "start": 40.26,
+   "end": 41.933,
+   "duration": 1.673,
+   "framing": "ใกล้หน้า",
+   "camera": "นิ่ง",
+   "action": "ตะเกียงดับ หน้าโอมตกใจ",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 29,
+   "scene": 4,
+   "file": "engine/episodes/last_train_ep1/s4b.js",
+   "start": 41.933,
+   "end": 44.433,
+   "duration": 2.5,
+   "framing": "กว้างบนหลังคา",
+   "camera": "ลอยขึ้น",
+   "action": "ดึงแสงจากหน้าต่างทั้งขบวน",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 30,
+   "scene": 4,
+   "file": "engine/episodes/last_train_ep1/s4.js",
+   "start": 44.433,
+   "end": 46.35,
+   "duration": 1.917,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "กำมือ มั่นใจ",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 31,
+   "scene": 4,
+   "file": "engine/episodes/last_train_ep1/s4.js",
+   "start": 46.35,
+   "end": 48.367,
+   "duration": 2.017,
+   "framing": "ใกล้ที่มือ",
+   "camera": "ไหลตามควัน",
+   "action": "ควันดำลามขึ้นมือ",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p4"
+   ]
+  },
+  {
+   "shot": 32,
+   "scene": 5,
+   "file": "engine/episodes/last_train_ep1/s5.js",
+   "start": 48.367,
+   "end": 50.317,
+   "duration": 1.95,
+   "framing": "กลาง ข้ามไหล่",
+   "camera": "ไหลเข้า",
+   "action": "โอมเล่าให้หัวหน้าขบวนฟัง",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 33,
+   "scene": 5,
+   "file": "engine/episodes/last_train_ep1/s5.js",
+   "start": 50.317,
+   "end": 52.317,
+   "duration": 2.0,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "นิลินจะฆ่าผม",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 34,
+   "scene": 5,
+   "file": "engine/episodes/last_train_ep1/s5.js",
+   "start": 52.317,
+   "end": 53.767,
+   "duration": 1.45,
+   "framing": "กลาง",
+   "camera": "สั่นตามจังหวะ",
+   "action": "หัวหน้าหัวเราะทุบโต๊ะ",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 35,
+   "scene": 5,
+   "file": "engine/episodes/last_train_ep1/s5b.js",
+   "start": 53.767,
+   "end": 55.587,
+   "duration": 1.82,
+   "framing": "หลังโอม",
+   "camera": "เดินตาม",
+   "action": "โอมเดินไปตู้สุดท้าย ตาหมอกจ้อง",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 36,
+   "scene": 5,
+   "file": "engine/episodes/last_train_ep1/s5b.js",
+   "start": 55.587,
+   "end": 57.067,
+   "duration": 1.48,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "รางและตาของหมอก ที่เดิมที่เขาเคยตาย",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 37,
+   "scene": 5,
+   "file": "engine/episodes/last_train_ep1/s5b.js",
+   "start": 57.067,
+   "end": 58.267,
+   "duration": 1.2,
+   "framing": "กลาง",
+   "camera": "ไหลเข้า",
+   "action": "นิลินยืนรอ",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 38,
+   "scene": 5,
+   "file": "engine/episodes/last_train_ep1/s5b.js",
+   "start": 58.267,
+   "end": 61.417,
+   "duration": 3.15,
+   "framing": "ใกล้",
+   "camera": "ดันเข้า",
+   "action": "ยิ้มแล้วถามว่าวันนี้วันอะไร",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 39,
+   "scene": 5,
+   "file": "engine/episodes/last_train_ep1/s5b.js",
+   "start": 61.417,
+   "end": 63.533,
+   "duration": 2.117,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมนึกถึงภาพวันเกิด แล้วหน้าเครียด",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p5"
+   ]
+  },
+  {
+   "shot": 40,
+   "scene": 6,
+   "file": "engine/episodes/last_train_ep1/s6.js",
+   "start": 63.533,
+   "end": 67.033,
+   "duration": 3.5,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "โอมยิ้มมุมปาก วางแผน",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 41,
+   "scene": 6,
+   "file": "engine/episodes/last_train_ep1/s6b.js",
+   "start": 67.033,
+   "end": 67.883,
+   "duration": 0.85,
+   "framing": "กลาง สองคน",
+   "camera": "ไหลข้าง",
+   "action": "แกล้งโง่ หัวเราะไปกับนิลิน",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 42,
+   "scene": 6,
+   "file": "engine/episodes/last_train_ep1/s6b.js",
+   "start": 67.883,
+   "end": 68.8,
+   "duration": 0.917,
+   "framing": "กว้าง",
+   "camera": "ไหลข้าง",
+   "action": "เดินตามเธอแบบไม่รู้เรื่อง",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 43,
+   "scene": 6,
+   "file": "engine/episodes/last_train_ep1/s6.js",
+   "start": 68.8,
+   "end": 70.513,
+   "duration": 1.713,
+   "framing": "ด้านข้าง",
+   "camera": "ไหลตามตัว",
+   "action": "เดินกลืนแสงตะเกียงทีละดวง",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 44,
+   "scene": 6,
+   "file": "engine/episodes/last_train_ep1/s6.js",
+   "start": 70.513,
+   "end": 72.667,
+   "duration": 2.153,
+   "framing": "ใกล้ที่อก",
+   "camera": "ดันเข้า",
+   "action": "ปั้นแสงปลอมในมือ",
+   "light": "ไฟตะเกียงอุ่น",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 45,
+   "scene": 6,
+   "file": "engine/episodes/last_train_ep1/s6b.js",
+   "start": 72.667,
+   "end": 74.583,
+   "duration": 1.917,
+   "framing": "ข้ามไหล่โอม",
+   "camera": "ดันเข้า",
+   "action": "แอบดูนิลินขีดกำแพงตอนดึก",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 46,
+   "scene": 6,
+   "file": "engine/episodes/last_train_ep1/s6b.js",
+   "start": 74.583,
+   "end": 77.583,
+   "duration": 3.0,
+   "framing": "ใกล้หน้านิลิน",
+   "camera": "ดันเข้า",
+   "action": "เธอขีดกำแพง หน้าเศร้า",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 47,
+   "scene": 6,
+   "file": "engine/episodes/last_train_ep1/s6b.js",
+   "start": 77.583,
+   "end": 79.533,
+   "duration": 1.95,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมหลังลัง สงสัยว่านับอะไร",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p6"
+   ]
+  },
+  {
+   "shot": 48,
+   "scene": 7,
+   "file": "engine/episodes/last_train_ep1/s7.js",
+   "start": 79.533,
+   "end": 81.383,
+   "duration": 1.85,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "หมอกตามมาถึงท้ายขบวน",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 49,
+   "scene": 7,
+   "file": "engine/episodes/last_train_ep1/s7.js",
+   "start": 81.383,
+   "end": 82.753,
+   "duration": 1.37,
+   "framing": "กลาง สองคน",
+   "camera": "ไหลช้า",
+   "action": "นิลินจับมือเขา",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 50,
+   "scene": 7,
+   "file": "engine/episodes/last_train_ep1/s7.js",
+   "start": 82.753,
+   "end": 84.133,
+   "duration": 1.38,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมรอจังหวะ",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 51,
+   "scene": 7,
+   "file": "engine/episodes/last_train_ep1/s7.js",
+   "start": 84.133,
+   "end": 85.153,
+   "duration": 1.02,
+   "framing": "ใกล้หน้านิลิน",
+   "camera": "ดันเข้า",
+   "action": "ขอยืมหน่อยนะ",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 52,
+   "scene": 7,
+   "file": "engine/episodes/last_train_ep1/s7.js",
+   "start": 85.153,
+   "end": 87.433,
+   "duration": 2.28,
+   "framing": "กลางด้านข้าง",
+   "camera": "สั่นแรง",
+   "action": "ตู้ม! แสงปลอมระเบิดคามือ",
+   "light": "แฟลชทอง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 53,
+   "scene": 7,
+   "file": "engine/episodes/last_train_ep1/s7.js",
+   "start": 87.433,
+   "end": 88.983,
+   "duration": 1.55,
+   "framing": "กลาง",
+   "camera": "ไหลหมุน",
+   "action": "โอมเบี่ยงหลบเท้า",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 54,
+   "scene": 7,
+   "file": "engine/episodes/last_train_ep1/s7.js",
+   "start": 88.983,
+   "end": 90.753,
+   "duration": 1.77,
+   "framing": "กว้าง",
+   "camera": "ตามตัวนิลิน",
+   "action": "นิลินเสียหลักร่วง",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 55,
+   "scene": 7,
+   "file": "engine/episodes/last_train_ep1/s7.js",
+   "start": 90.753,
+   "end": 93.333,
+   "duration": 2.58,
+   "framing": "ใกล้ที่มือ",
+   "camera": "กระตุกหยุด",
+   "action": "โอมคว้ามือเธอไว้ทัน",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p7"
+   ]
+  },
+  {
+   "shot": 56,
+   "scene": 8,
+   "file": "engine/episodes/last_train_ep1/s8.js",
+   "start": 93.333,
+   "end": 96.133,
+   "duration": 2.8,
+   "framing": "มุมสูง",
+   "camera": "ดันลง",
+   "action": "นิลินห้อยอยู่เหนือปากหมอก",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 57,
+   "scene": 8,
+   "file": "engine/episodes/last_train_ep1/s8.js",
+   "start": 96.133,
+   "end": 98.033,
+   "duration": 1.9,
+   "framing": "ใกล้ที่มือ",
+   "camera": "ดันเข้า",
+   "action": "มือลื่นลงทีละนิด",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 58,
+   "scene": 8,
+   "file": "engine/episodes/last_train_ep1/s8.js",
+   "start": 98.033,
+   "end": 103.133,
+   "duration": 5.1,
+   "framing": "ใกล้หน้านิลิน",
+   "camera": "ดันเข้าช้า",
+   "action": "ยิ้มทั้งน้ำตา",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 59,
+   "scene": 8,
+   "file": "engine/episodes/last_train_ep1/s8.js",
+   "start": 103.133,
+   "end": 104.233,
+   "duration": 1.1,
+   "framing": "ใกล้หน้าโอม",
+   "camera": "ดันเข้า",
+   "action": "โอมตกใจ",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 60,
+   "scene": 8,
+   "file": "engine/episodes/last_train_ep1/s8.js",
+   "start": 104.233,
+   "end": 105.9,
+   "duration": 1.667,
+   "framing": "ใกล้มาก",
+   "camera": "นิ่ง",
+   "action": "รอบนี้นายจำได้แล้วใช่ไหม",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p8"
+   ]
+  },
+  {
+   "shot": 61,
+   "scene": 9,
+   "file": "engine/episodes/last_train_ep1/s9.js",
+   "start": 105.9,
+   "end": 107.68,
+   "duration": 1.78,
+   "framing": "ใกล้มาก",
+   "camera": "ดันเข้า",
+   "action": "ตาโอมเบิกกว้าง",
+   "light": "มืดสนิท ขอบม่วง",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 62,
+   "scene": 9,
+   "file": "engine/episodes/last_train_ep1/s9.js",
+   "start": 107.68,
+   "end": 109.27,
+   "duration": 1.59,
+   "framing": "กลาง",
+   "camera": "ดันเข้า",
+   "action": "รอยขีดเต็มกำแพง",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 63,
+   "scene": 9,
+   "file": "engine/episodes/last_train_ep1/s9.js",
+   "start": 109.27,
+   "end": 110.7,
+   "duration": 1.43,
+   "framing": "ใกล้",
+   "camera": "ไหลตามแถว",
+   "action": "นับได้ 47",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 64,
+   "scene": 9,
+   "file": "engine/episodes/last_train_ep1/s9.js",
+   "start": 110.7,
+   "end": 111.8,
+   "duration": 1.1,
+   "framing": "ใกล้มาก",
+   "camera": "ไหลลง",
+   "action": "ขีดสุดท้าย",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 65,
+   "scene": 9,
+   "file": "engine/episodes/last_train_ep1/s9.js",
+   "start": 111.8,
+   "end": 115.07,
+   "duration": 3.27,
+   "framing": "ใกล้",
+   "camera": "ไหลลง",
+   "action": "ลายมือนิลิน: ช่วยโอมให้ได้",
+   "light": "ไฟเหลืองจากหน้าต่าง ฟ้าน้ำเงินกลางคืน",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 66,
+   "scene": 9,
+   "file": "engine/episodes/last_train_ep1/s9.js",
+   "start": 115.07,
+   "end": 117.62,
+   "duration": 2.55,
+   "framing": "กว้าง",
+   "camera": "ถอยออก",
+   "action": "ปากหมอกงับตามท้ายขบวน",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p9"
+   ]
+  },
+  {
+   "shot": 67,
+   "scene": 9,
+   "file": "engine/episodes/last_train_ep1/s9.js",
+   "start": 117.62,
+   "end": 120.467,
+   "duration": 2.847,
+   "framing": "กว้าง",
+   "camera": "ดันเข้า",
+   "action": "มีสีเงินวาบอยู่ในหมอก",
+   "light": "ม่วงดำ แสงจากปากหมอก",
+   "narration": [
+    "p9"
+   ]
+  }
+ ]
+}
