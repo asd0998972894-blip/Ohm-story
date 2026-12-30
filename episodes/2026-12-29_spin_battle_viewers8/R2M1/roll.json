@@ -1,0 +1,793 @@
+{
+ "seed": "4ff1189221abaad05fd6c3e471b2486f",
+ "trial": false,
+ "rolledAt": "2026-12-30T17:24:37.285Z",
+ "names": [
+  "นาย",
+  "เอวา"
+ ],
+ "rules": 3,
+ "baseHp": 200,
+ "viewer": null,
+ "viewerDmgBonus": 1,
+ "fighters": [
+  {
+   "name": "นาย",
+   "pity": false,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "แวมไพร์",
+     "icon": "🧛",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "พายุดาบ",
+     "icon": "🌀",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "เอวา",
+   "pity": false,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ปีศาจ",
+     "icon": "😈",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "แรงโน้มถ่วง",
+     "icon": "🧲",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ธนู",
+     "icon": "🏹",
+     "tier": "C",
+     "weight": 15,
+     "index": 3,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "พายุดาบ",
+     "icon": "🌀",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เอวา",
+  "byDecision": false,
+  "rounds": 11,
+  "final": {
+   "นาย": 0,
+   "เอวา": 68
+  },
+  "maxHp": {
+   "นาย": 230,
+   "เอวา": 260
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 213
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 22,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 238
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "counter",
+    "who": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "counter",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 207
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "เอวา"
+   },
+   {
+    "t": "clash",
+    "a": "นาย",
+    "b": "เอวา",
+    "who": "เอวา",
+    "name": "แรงโน้มถ่วง"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "power",
+    "dmg": 25,
+    "el": "gravity",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 182
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "weapon",
+    "dmg": 17,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 165
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 21,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 217
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "power",
+    "dmg": 19,
+    "el": "gravity",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 150
+   },
+   {
+    "t": "slam",
+    "who": "นาย"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "pet",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 140
+   },
+   {
+    "t": "skip",
+    "who": "นาย"
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 122
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 32,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 185
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 6,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "power",
+    "dmg": 22,
+    "el": "gravity",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 106
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 98
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 16,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 169
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 3,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 160
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "weapon",
+    "dmg": 19,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 84
+   },
+   {
+    "t": "ult",
+    "who": "นาย",
+    "name": "พายุดาบ"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 155
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 152
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 149
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 145
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 3,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 142
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 137
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 128
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 123
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "dodge",
+    "who": "เอวา",
+    "from": "นาย",
+    "kind": "ult"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "ult",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 118
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 1,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "power",
+    "dmg": 18,
+    "el": "gravity",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 76
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "pet",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 67
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 19,
+    "el": "water",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 99
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 4,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 91
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 2,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "เอวา"
+   },
+   {
+    "t": "ult",
+    "who": "เอวา",
+    "name": "พายุดาบ"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 68
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 62
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 56
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 50
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 45
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 41
+   },
+   {
+    "t": "dodge",
+    "who": "นาย",
+    "from": "เอวา",
+    "kind": "ult"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 36
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 30
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 25
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 23,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 68
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 5,
+    "why": "ดูดเลือด"
+   },
+   {
+    "t": "round",
+    "n": 10,
+    "first": "เอวา"
+   },
+   {
+    "t": "clash",
+    "a": "นาย",
+    "b": "เอวา",
+    "who": "เอวา",
+    "name": "แรงโน้มถ่วง"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "power",
+    "dmg": 26,
+    "el": "gravity",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 4
+   },
+   {
+    "t": "round",
+    "n": 11,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "นาย",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "นาย"
+   }
+  ]
+ }
+}
