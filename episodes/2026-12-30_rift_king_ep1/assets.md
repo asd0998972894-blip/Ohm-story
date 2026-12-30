@@ -10,4 +10,4 @@
 | ซับและตัวหนังสือบนปก | `subs.txt`, `subs.ass`, `thumbnail/thumb.html` | ข้อความจากบท ฟอนต์ Loma (GPL-2+ with Font exception) | ✅ |
 
 - **ใบ้ที่ซ่อนในเสียง (ห้ามเฉลย):** ทำนองกล่องดนตรีตอนพ่อผลักชิงช้า กับทำนองของราชาปีศาจ เป็นทำนองเดียวกัน (สดใส / มืด) และเสียงดีดนิ้วของพ่อ โอม และราชาเป็นเสียงเดียวกัน ตอนต่อไปให้ใช้ชุดเดิม
-- เรนเดอร์ใหม่: `engine/episodes/rift_king_ep1/render_parts.sh <OUT> 4` แล้ว `render_parts.sh <OUT> join <ไฟล์.mp4>` จากนั้นฝังซับด้วย `ohm_subs.py` และส่งออกด้วย `ohm_export.py --crf 24`
+- เรนเดอร์ใหม่: `engine/episodes/rift_king_ep1/render_parts.sh <OUT> 4` แล้ว `render_parts.sh <OUT> join <ไฟล์.mp4>` จากนั้นฝังซับด้วย `ohm_subs.py` และส่งออกด้วย `ohm_export.py --crf 27` (ค่า 24 ได้ไฟล์ 141 MB เกินที่ GitHub รับ)
