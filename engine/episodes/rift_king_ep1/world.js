@@ -1,12 +1,14 @@
 // The places of "the king of the rift", episode 1, and everyone in them. Everything is a pure function of time.
 //   createCity(ctx)   the main street in the evening; the hill with the swing stands at its far end, the torn sky behind it
 //   createHill(ctx)   the hill with father's swing, today or in Ohm's memory (era: 'now' | 'past')
-import { THREE, T, F, V, PI, smooth, ramp, mix, E, num, pick, wob, steps, kick, rig, stand, makePerson, ohmActor, keeper, addPose, blendPose, idle, walk, POSES, dustRing, chips, sparkBurst, rng, clamp01, cut, reach, kidHand, littleOhm, SIT, RUN, PANIC, FOLK, tears } from '../lie_comes_true/world.js';
+import { THREE, T, F, V, PI, smooth, ramp, mix, E, num, pick, wob, steps, kick, rig, stand, makePerson, ohmActor, keeper, addPose, blendPose, idle, walk, POSES, dustRing as dust0, chips, sparkBurst, rng, clamp01, cut, reach, kidHand, littleOhm, SIT, RUN, PANIC, FOLK, tears } from '../lie_comes_true/world.js';
 import { contactShadows } from '../../lib/townsfolk.js'; import { createPost } from '../dragon_fire/post.js'; import { groundCracks } from '../dragon_fire/fx.js';
 import { createHero, HERO_IDS, HERO_POSE, HERO_COLORS } from '../../lib/heroes.js'; import { createDemonKing, KING_POSE, KING_CAST } from '../../lib/awakened.js';
 import * as X from './fx.js';
-export { THREE, T, F, X, V, PI, smooth, ramp, mix, E, num, pick, wob, steps, kick, rig, stand, makePerson, ohmActor, keeper, addPose, blendPose, idle, walk, POSES, dustRing, chips, sparkBurst, rng, clamp01, cut, reach, kidHand, littleOhm, SIT, RUN, PANIC, FOLK, tears, groundCracks, HERO_IDS, HERO_POSE, HERO_COLORS, KING_POSE, KING_CAST };
+export { THREE, T, F, X, V, PI, smooth, ramp, mix, E, num, pick, wob, steps, kick, rig, stand, makePerson, ohmActor, keeper, addPose, blendPose, idle, walk, POSES, chips, sparkBurst, rng, clamp01, cut, reach, kidHand, littleOhm, SIT, RUN, PANIC, FOLK, tears, groundCracks, HERO_IDS, HERO_POSE, HERO_COLORS, KING_POSE, KING_CAST };
 const { part, mesh } = F;
+// A ring of dust that rolls away from a hit. size: how big the lumps look, speed x life: how far they get. The lumps never write depth, so the torn sky behind them stays whole.
+export const dustRing = (scene, { count = 40, color, size = 4, speed = 12, life = 1, seed } = {}) => { const d = dust0(scene, { count, color, seed, life, size: size * 0.24, reach: speed * life * 0.55 }); d.mesh.material.depthWrite = false; d.mesh.renderOrder = 6; return { mesh: d.mesh, set: (tau, at) => d.set(tau, at) }; };
 
 // ---------- light ----------
 const LOOK = {                                                          // key, sky/ground light, rim (from the torn sky), fill, fog, exposure, grade
