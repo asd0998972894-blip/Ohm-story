@@ -11,7 +11,7 @@ import { createChains, coil } from '../rift_king_ep1/fx.js';
 import { createWaen, NAME } from './waen.js';
 export { ARENA_TOP, coil, NAME, popScale, textCanvas };
 export const PI = Math.PI, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), mix = (a, b, k) => a + (b - a) * k, sm = (x) => { x = cl(x); return x * x * (3 - 2 * x); }, w = (t, a, b) => cl((t - a) / (b - a)), out = (x) => 1 - (1 - cl(x)) ** 3, TOP = ARENA_TOP;
-export const NAMES = ['โอม', 'แว่นมานี่มา'], CSS = ['#c9a0ff', '#e4e8f2'], STEEL = 0x767a8a;
+export const NAMES = ['โอม', 'ThanchanokAom'], CSS = ['#c9a0ff', '#e4e8f2'], STEEL = 0x767a8a;
 
 // the black cube of the viewer: takes no light, only its twelve edges shine
 export function createCubes(parent, n = 10) {

@@ -1,4 +1,4 @@
-"""Special episode (Ohm vs แว่นมานี่มา ภูริทัศน์): narration track, music and SFX (all self-made with ohm_synth.py), then the OHM mix.
+"""Special episode (Ohm vs ThanchanokAom): narration track, music and SFX (all self-made with ohm_synth.py), then the OHM mix.
 
     python3 episodes/2026-12-30_spin_battle_special_waenmanima/audio/build_audio.py
 
@@ -21,12 +21,13 @@ blank = lambda: np.zeros(N, np.float32)
 hp, lp = S.highpass, S.lowpass
 
 
+CUT = {'h2': (0.97, 1.24), 'w2': (0.68, 1.06)}   # seconds of the mp3 taken out: the name is said as one word, without a hole in the middle
 def prep_vo():
     (AUD / 'vo_proc').mkdir(exist_ok=True)
     af = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.02,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,atempo=1.12'
     for mp3 in sorted((AUD / 'vo').glob('*.mp3')):
         wav = AUD / 'vo_proc' / (mp3.stem + '.wav')
-        if not wav.exists(): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-af', af, '-ar', str(SR), '-ac', '1', wav], check=True)
+        if not wav.exists(): subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp3, '-af', (f"aselect='not(between(t,{CUT[mp3.stem][0]},{CUT[mp3.stem][1]}))',asetpts=N/SR/TB," if mp3.stem in CUT else '') + af, '-ar', str(SR), '-ac', '1', wav], check=True)
 
 
 def narration():
@@ -146,7 +147,7 @@ def sfx():
     big, th, sm = S.impact(1.4, 1.2), S.thud(), S.impact(.5, .7); beast = add(S.growl(1.0), S.roar(1.0) * .8, lp(S.growl(1.0), 300) * 1.4) * np.minimum(1, np.arange(SR) / (.08 * SR)); lash = add(chain(7, .04), S.whoosh(.3, 400, 4000) * .7)
     # opening: the comment, the challenger, his four powers
     P(S.whoosh(.5, 200, 2500), 0, -11); P(S.impact(1.0, .6), .2, -10); [P(S.pop(500 + 90 * i, 1000 + 90 * i), 1.3 + .38 * i, -14) for i in range(5)]; P(S.shimmer(1.0), 2.9, -11); P(S.whoosh(.35, 300, 3000), C1 - .3, -9)
-    P(big, C1 + .05, -7); [Q('stomp', C1 + .15 + i * .48, -4) for i in range(4)]; P(chain(14, .07), C1 + .2, -13); P(S.impact(1.1, .9), 5.17, -8); P(S.whoosh(.3, 300, 3000), VS - .25, -9); P(big, VS + .02, -5); Q('thunder', VS + .05, -6)
+    P(big, C1 + .05, -7); [Q('stomp', C1 + .15 + i * .48, -4) for i in range(4)]; P(chain(14, .07), C1 + .2, -13); P(S.impact(1.1, .9), 4.45, -8); P(S.whoosh(.3, 300, 3000), VS - .25, -9); P(big, VS + .02, -5); Q('thunder', VS + .05, -6)
     for t in (P1, P2, P3, P4): P(S.whoosh(.3, 600, 3000, 2), t - .15, -12); P(S.pop(), t + .05, -13)
     P(lash, CH - .05, -6); P(chain(8, .05), CH + .5, -9); P(big, CH + .97, -5); Q('crack', CH + .97, 2)
     P(S.magic_sweep(.8), P2 + .1, -12); P(add(S.impact(1.2, 1.0), S.gong(1.2) * .4), SEAL, -6); P(lash, SEAL + .02, -9); Q('shatter', SEAL)

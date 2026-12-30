@@ -23,6 +23,7 @@ export default {
     applyBrawl(ohm, a, TOP); applyBrawl(waen, b, TOP); ohm.root.updateMatrixWorld(true); waen.root.updateMatrixWorld(true);
     const hurt = EVENTS.some((e) => e.who === 0 && t >= e.t && t < e.t + 0.4); ohm.setExpression(f > F.land - 0.2 ? 'sad' : hurt ? 'surprised' : at(f, F.lock, F.kick) ? 'surprised' : at(f, F.bind, F.land) ? 'angry' : 'determined', f > F.land + 0.1);
     
+    { const h = EVENTS.some((e) => e.who === 1 && t >= e.t && t < e.t + 0.45); waen.setExpression(h ? 'surprised' : at(f, F.up, 22.5) ? 'scared' : at(f, 22.5, F.clap) ? 'determined' : f > F.drop || at(f, F.yank + 0.6, F.slam1 - 0.4) || at(f, F.lock, F.kick - 0.3) || at(f, 26.2, 27.2) ? 'smirk' : 'angry', false); }
     const ho = { x: a.x, y: 3.6 + a.air, z: 0 }, hv = K.handW(waen, 'R'), hl = K.handW(waen, 'L');
     // light
     const dark = Math.max(up(f, F.rise, 17.2, 21, 22) * 0.55, 0.42); K.dim.set(dark, 0x080616); K.wet.set(wk < 0.05, t); lights.key.intensity = mix(2.8, 1.9, wk); lights.hemi.intensity = mix(1.6, 1.1, wk); lights.rim.color.set(wk > 0.3 ? 0xc8d6ff : 0x9a7cff); lights.rim.intensity = mix(3, 5, wk);

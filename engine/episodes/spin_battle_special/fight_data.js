@@ -1,4 +1,4 @@
-// Special episode: Ohm vs แว่นมานี่มา ภูริทัศน์. The fight as data (picture, subtitles, sound and check.mjs read it). Its story and its result were ordered by the channel owner: nothing here is random.
+// Special episode: Ohm vs ThanchanokAom. The fight as data (picture, subtitles, sound and check.mjs read it). Its story and its result were ordered by the channel owner: nothing here is random.
 import '../../lib/skills/keys.js';
 import { timeWarp } from '../../lib/brawl.js';
 const PI = Math.PI, S = { stop: 1 }, SL = { slide: 1 }, RUN = { run: 1 }, Y = { yaw: PI }, L = (o = {}) => ({ pitch: -PI / 2, air: -1.78, ...o });

@@ -1,10 +1,10 @@
-// แว่นมานี่มา ภูริทัศน์ (@ThanchanokAom): the viewer who asked for this episode, sculpted from his own channel picture:
-// messy black hair with pale tips, a flat black square instead of a face, a pale grey shirt with black thorn tattoos, a strap with a printed black bag, torn grey jeans, chains on both hips.
+// ThanchanokAom: the viewer who asked for this episode, sculpted from his own channel picture:
+// messy black hair with pale tips, a calm face with cool silver eyes (his picture hides the face, so the channel owner asked for one of our own), a pale grey shirt with black thorn tattoos, a strap with a printed black bag, torn grey jeans, chains on both hips.
 // Same rig and joint names as Ohm and the viewers, so every pose works.
 import * as THREE from 'three';
 import { V, PI, mix, smooth, loft, sweep, bevel, splineRings, folds, lumps, both, circle, bar, rbox, put, tube, seam, shade, tone, wash, occlude, merge, mirrored, meshes, material, Part, rng } from '../../lib/sculpt.js';
-import { LOOK, headGeometry, messyHair, fist, poseHands, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, knit, decal } from '../../lib/bodykit.js';
-export const NAME = 'แว่นมานี่มา ภูริทัศน์', ACCENT = 0xc9cfdc, SKIN = 0xeec29e;
+import { LOOK, createFace, headGeometry, messyHair, fist, poseHands, sneaker, sleeveTop, sleeveEnd, elbowFill, trouserSeat, trouserTop, trouserEnd, legFill, hipFill, knit, decal } from '../../lib/bodykit.js';
+export const NAME = 'ThanchanokAom', ACCENT = 0xc9cfdc, SKIN = 0xeec29e;
 const C = { shirt: 0x96979d, shirtDark: 0x6a6b72, hem: 0xdcdce2, jeans: 0x3b3c42, belt: 0x17171b, shoe: 0x1b1b20, black: 0x0d0d10 };
 const TH = 2.1, HIP_Y = 2.45, SX = 1.52, SY = TH - 0.15, dark = LOOK.dark, HEAD = 0.90;
 const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
@@ -57,14 +57,13 @@ export function createWaen({ tag = true } = {}) {
   const root = new THREE.Group(); root.name = 'waen'; const hips = group(root, 0, HIP_Y, 0), torso = group(hips, 0, 0, 0);
   dress(Q.hips, hips); dress(Q.torso, torso); flat(Q.chest, chest(), torso); flat(Q.bag, bagPrint(), torso, { transparent: false, depthWrite: true });
   const neck = group(torso, 0, TH - 0.02, 0), head = group(neck, 0, 0.14, 0), HS = 1.5; head.scale.setScalar(HEAD);
-  const hw = material('skin').clone(); hw.color.set(SKIN); const hm = new THREE.Mesh(headGeometry({ size: HS, skin: 0xffffff, hairShadow: 0.8 }), Array(6).fill(hw)); hm.position.y = HS / 2; hm.castShadow = hm.receiveShadow = hm.userData.body = true; head.add(hm);
-  // the black square: not a mask, a hole in the picture. It takes no light at all
-  const sq = new THREE.Mesh(new THREE.BoxGeometry(1.26, 1.24, 0.30), new THREE.MeshBasicMaterial({ color: 0x000000 })); sq.position.set(0, 0.63, HS / 2 + 0.20); sq.userData.body = true; head.add(sq); const rim = new THREE.LineSegments(new THREE.EdgesGeometry(sq.geometry), new THREE.LineBasicMaterial({ color: 0x3a3b46 })); sq.add(rim);
+  const hw = material('skin').clone(); hw.color.set(SKIN); const face = createFace({ skin: SKIN, iris: '#aeb9d2', irisDark: '#39415a', pupil: '#0c0e16', brow: '#101014', line: '#14121a', mouth: '#6a3428', eh: 0.90, ew: 1.04, lid: 0.05, tilt: 0.04, browW: 0.92 }), hm = new THREE.Mesh(headGeometry({ size: HS, skin: 0xffffff, hairShadow: 0.8 }), [hw, hw, hw, hw, face.material, hw]); hm.position.y = HS / 2; hm.castShadow = hm.receiveShadow = hm.userData.body = true; head.add(hm);
   const hairM = material('hair'); for (const g of [...Q.hair, ...Q.fringe]) { const m = new THREE.Mesh(g, hairM); m.castShadow = m.receiveShadow = true; head.add(m); }
   const arm = (s) => { const P = s > 0 ? Q : Q.R, a = group(torso, s * SX, SY, 0); dress(P.shoulder, a); const e = group(a, 0, -0.95, 0); dress(P.elbow, e); const h = group(e, 0, -0.9, 0); dress(P.hand, h); return { a, e, h }; }, leg = (s) => { const P = s > 0 ? Q : Q.R, a = group(hips, s * 0.5, 0.05, 0); dress(P.hip, a); const k = group(a, 0, -1.08, 0); dress(P.knee, k); const f = group(k, 0, -0.98, 0); dress(P.foot, f); return { a, k, f }; };
   const aL = arm(1), aR = arm(-1), lL = leg(1), lR = leg(-1); const T = tears(); flat(Q.thigh, patchPrint(), lL.a); flat(Q.thigh, T, lR.a); flat(Q.shin, T, lL.k); flat(Q.shin, T, lR.k);
   const joints = { root, hips, torso, neck, head, shoulderL: aL.a, elbowL: aL.e, shoulderR: aR.a, elbowR: aR.e, hipL: lL.a, kneeL: lL.k, footL: lL.f, hipR: lR.a, kneeR: lR.k, footR: lR.f }, hands = { L: aL.h, R: aR.h }, poseH = poseHands(hands, 0xffffff);
   let sp = null; if (tag) { const t = canvas(16, 16, () => {}), c = t.image, g = c.getContext('2d'), F = 'bold 72px "Loma", sans-serif'; g.font = F; const w = Math.ceil(g.measureText(NAME).width) + 80; c.width = w; c.height = 130; g.font = F; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(10,12,20,0.86)'; g.beginPath(); g.roundRect(4, 4, w - 8, 122, 50); g.fill(); g.lineWidth = 8; g.strokeStyle = '#e4e8f2'; g.stroke(); g.fillStyle = '#fff'; g.fillText(NAME, w / 2, 70); sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false, transparent: true })); sp.scale.set(w / 130 * 0.9, 0.9, 1); sp.position.set(0, 7.0, 0); sp.renderOrder = 5; root.add(sp); }
   const setPose = (p = {}) => { for (const [k, j] of Object.entries(joints)) { if (k === 'root') continue; const r = p[k] || [0, 0, 0]; j.rotation.set(r[0] || 0, r[1] || 0, r[2] || 0); } hips.position.y = HIP_Y + (p.hipsY || 0); poseH(p); };
-  return { root, joints, hands, setPose, setExpression() {}, expressions: [], height: 6.2, name: 'waen', tag: sp ?? new THREE.Group(), square: sq };
+  face.set('smirk');
+  return { root, joints, hands, setPose, setExpression: (e = 'smirk', blink = false) => face.set(e, blink), expressions: [], height: 6.2, name: 'waen', tag: sp ?? new THREE.Group(), face };
 }
