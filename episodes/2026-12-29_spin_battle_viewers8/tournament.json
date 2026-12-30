@@ -48,6 +48,31 @@
      "id": "R1M4",
      "a": "นาย",
      "b": "อิคคิว",
+     "winner": "นาย"
+    }
+   ]
+  },
+  {
+   "round": 2,
+   "seed": "82bd23845aaa07ae4bfa61ef50edb07d",
+   "drawnAt": "2026-12-30T17:22:52.427Z",
+   "players": [
+    "bbkk",
+    "พีช",
+    "เอวา",
+    "นาย"
+   ],
+   "matches": [
+    {
+     "id": "R2M1",
+     "a": "นาย",
+     "b": "เอวา",
+     "winner": null
+    },
+    {
+     "id": "R2M2",
+     "a": "พีช",
+     "b": "bbkk",
      "winner": null
     }
    ]

@@ -1,0 +1,464 @@
+{
+ "seed": "6ffc3edf6158a3f5641e1c9f7ca72f69",
+ "trial": false,
+ "rolledAt": "2026-12-29T15:59:21.656Z",
+ "names": [
+  "นาย",
+  "อิคคิว"
+ ],
+ "rules": 3,
+ "baseHp": 200,
+ "viewer": null,
+ "viewerDmgBonus": 1,
+ "fighters": [
+  {
+   "name": "นาย",
+   "pity": false,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "ก็อบลิน",
+     "icon": "👺",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ความมืด",
+     "icon": "🌑",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมี",
+     "icon": "🐻",
+     "tier": "U",
+     "weight": 8,
+     "index": 6,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "หมัดรัว",
+     "icon": "👊",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    }
+   ]
+  },
+  {
+   "name": "อิคคิว",
+   "pity": true,
+   "combo": "ทุบนรกแตก",
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "โกเลม",
+     "icon": "🗿",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "สายฟ้า",
+     "icon": "⚡",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ค้อนยักษ์",
+     "icon": "🔨",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมงป่องยักษ์",
+     "icon": "🦂",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "นาย",
+  "byDecision": false,
+  "rounds": 8,
+  "final": {
+   "นาย": 35,
+   "อิคคิว": 0
+  },
+  "maxHp": {
+   "นาย": 216,
+   "อิคคิว": 232
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "นาย"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 214
+   },
+   {
+    "t": "hit",
+    "who": "อิคคิว",
+    "to": "นาย",
+    "kind": "weapon",
+    "dmg": 20,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 196
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "นาย"
+   },
+   {
+    "t": "clash",
+    "a": "นาย",
+    "b": "อิคคิว",
+    "who": "นาย",
+    "name": "ความมืด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "power",
+    "dmg": 29,
+    "el": "dark",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 185
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "นาย"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 167
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "pet",
+    "dmg": 21,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 146
+   },
+   {
+    "t": "combo",
+    "who": "อิคคิว",
+    "name": "ทุบนรกแตก"
+   },
+   {
+    "t": "hit",
+    "who": "อิคคิว",
+    "to": "นาย",
+    "kind": "combo",
+    "dmg": 30,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 166
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "นาย"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "power",
+    "dmg": 20,
+    "el": "dark",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 126
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 6,
+    "why": "ดูดพลังความมืด"
+   },
+   {
+    "t": "hit",
+    "who": "อิคคิว",
+    "to": "นาย",
+    "kind": "power",
+    "dmg": 26,
+    "el": "lightning",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 146
+   },
+   {
+    "t": "hit",
+    "who": "อิคคิว",
+    "to": "นาย",
+    "kind": "pet",
+    "dmg": 6,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 140
+   },
+   {
+    "t": "poisoned",
+    "who": "นาย"
+   },
+   {
+    "t": "poison",
+    "who": "นาย",
+    "dmg": 10,
+    "hpLeft": 130
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "นาย"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "weapon",
+    "dmg": 22,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 104
+   },
+   {
+    "t": "dodge",
+    "who": "นาย",
+    "from": "อิคคิว",
+    "kind": "weapon"
+   },
+   {
+    "t": "poison",
+    "who": "นาย",
+    "dmg": 10,
+    "hpLeft": 120
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "นาย"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "power",
+    "dmg": 31,
+    "el": "dark",
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 73
+   },
+   {
+    "t": "heal",
+    "who": "นาย",
+    "amount": 9,
+    "why": "ดูดพลังความมืด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "pet",
+    "dmg": 23,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 50
+   },
+   {
+    "t": "counter",
+    "who": "อิคคิว"
+   },
+   {
+    "t": "hit",
+    "who": "อิคคิว",
+    "to": "นาย",
+    "kind": "counter",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 119
+   },
+   {
+    "t": "ult",
+    "who": "อิคคิว",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "hit",
+    "who": "อิคคิว",
+    "to": "นาย",
+    "kind": "ult",
+    "dmg": 62,
+    "el": "lightning",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 57
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "นาย"
+   },
+   {
+    "t": "ult",
+    "who": "นาย",
+    "name": "หมัดรัว"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "ult",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 41
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "ult",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 33
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "ult",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 24
+   },
+   {
+    "t": "hit",
+    "who": "อิคคิว",
+    "to": "นาย",
+    "kind": "weapon",
+    "dmg": 22,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 35
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "นาย"
+   },
+   {
+    "t": "clash",
+    "a": "นาย",
+    "b": "อิคคิว",
+    "who": "นาย",
+    "name": "ความมืด"
+   },
+   {
+    "t": "hit",
+    "who": "นาย",
+    "to": "อิคคิว",
+    "kind": "power",
+    "dmg": 33,
+    "el": "dark",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "อิคคิว"
+   }
+  ]
+ }
+}
