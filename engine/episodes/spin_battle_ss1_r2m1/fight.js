@@ -8,6 +8,7 @@ import { createFx } from '../../lib/skills/fx.js';
 import { brawlTrack, applyBrawl } from '../../lib/brawl.js';
 import { handOf } from '../../lib/forms.js';
 import { setViews } from '../../lib/stage.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { createHud, textCanvas, popScale, createSubs } from '../../lib/hud.js';
 import { createPair, makeNai, makeEva, farEmbers, gravAura, CSS, PICKS } from './fighters.js';
 import { SEGS, EVENTS, DURATION, MAX, NAMES, KO, hpAt, at } from './fight_data.js';
@@ -50,6 +51,11 @@ export default {
 
     const hud = createHud(1080, 1920); M[1].views(hud); const views = M[0].views(hud);   // both stages share one HUD (lines, flash)
     setViews(stage, [M[0].impact.view, M[1].impact.view, M[0].main, views[2]]);
+    // one broken pixel (not a number) in the scene becomes a big black block in the bloom: take the good neighbours instead, before the bloom
+    stage.composer.insertPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv; bool bad(vec4 c){ return any(isnan(c)) || any(isinf(c)); }
+        void main(){ vec4 c = texture2D(tDiffuse, vUv); if (bad(c)) { vec4 s = vec4(0.0); float n = 0.0; ivec2 p = ivec2(gl_FragCoord.xy), z = textureSize(tDiffuse, 0) - 1;
+          for (int y = -2; y <= 2; y++) for (int x = -2; x <= 2; x++) { vec4 q = texelFetch(tDiffuse, clamp(p + ivec2(x, y), ivec2(0), z), 0); if (!bad(q)) { s += q; n += 1.0; } } c = n > 0.0 ? s / n : vec4(0.0, 0.0, 0.0, 1.0); } gl_FragColor = c; }` }), 1);
     const panels = [hpPanel(hud, 0), hpPanel(hud, 1)], KIND = { gravity: '🧲 ', water: '💧 ', pet: '🐾 ', heal: '💚 ', ult: '' }, NC = { gravity: '#d8b4ff', water: '#a8e4ff', heal: '#8dffa0', ult: '#cfe4ff' };
     const nums = EVENTS.map((e) => ({ e, it: hud.add(textCanvas(`${KIND[e.kind] || ''}${e.amt > 0 ? '+' : ''}${e.amt}`, { size: e.kind === 'ult' ? (e.crit ? 104 : 84) : e.crit ? 150 : 118, color: NC[e.kind] || (e.crit ? '#ffb02a' : '#ffffff'), stroke: '#1c0408', strokeWidth: 16 }), { z: 6, opacity: 0 }), crit: e.crit && e.kind !== 'ult' ? hud.add(textCanvas('คริติคอล!', { size: 78, color: '#ffe14a', stroke: '#8a0a0a', strokeWidth: 14 }), { z: 7, opacity: 0 }) : null }));
     const notes = SEGS.flatMap((s) => (s.notes || []).map(([f, who, text, dur]) => ({ t: s.t0 + s.real(f), dur, who, mega: !!s.mega, it: hud.add(textCanvas(text, { size: 70, color: who ? '#ffe89a' : '#b8ffd6', stroke: '#100818', strokeWidth: 13 }), { z: 6, opacity: 0 }) })));
