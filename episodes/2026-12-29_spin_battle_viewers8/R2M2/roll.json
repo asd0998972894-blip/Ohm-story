@@ -1,0 +1,484 @@
+{
+ "seed": "f20cdde9f5852ca0de997c6d3c8cbc57",
+ "trial": false,
+ "rolledAt": "2026-12-30T23:08:49.471Z",
+ "names": [
+  "พีช",
+  "bbkk"
+ ],
+ "rules": 3,
+ "baseHp": 200,
+ "viewer": null,
+ "viewerDmgBonus": 1,
+ "fighters": [
+  {
+   "name": "พีช",
+   "pity": true,
+   "combo": "นักฆ่าเงา",
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "นินจา",
+     "icon": "🥷",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "ดาบ",
+     "icon": "🗡️",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "bbkk",
+   "pity": true,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "นินจา",
+     "icon": "🥷",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "หมา",
+     "icon": "🐶",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "เรียกอุกกาบาต",
+     "icon": "☄️",
+     "tier": "R",
+     "weight": 4,
+     "index": 8,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "พีช",
+  "byDecision": false,
+  "rounds": 9,
+  "final": {
+   "พีช": 5,
+   "bbkk": 0
+  },
+  "maxHp": {
+   "พีช": 212,
+   "bbkk": 212
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "bbkk"
+   },
+   {
+    "t": "backstab",
+    "who": "bbkk"
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 18,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 194
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "weapon",
+    "dmg": 15,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 197
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "bbkk"
+   },
+   {
+    "t": "clash",
+    "a": "พีช",
+    "b": "bbkk",
+    "who": "พีช",
+    "name": "น้ำ"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "power",
+    "dmg": 35,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 162
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "พีช"
+   },
+   {
+    "t": "backstab",
+    "who": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "weapon",
+    "dmg": 24,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 138
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 10,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 184
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "power",
+    "dmg": 24,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 114
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 106
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 20,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 164
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "pet",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 156
+   },
+   {
+    "t": "counter",
+    "who": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "counter",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 98
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "bbkk"
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 9,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 147
+   },
+   {
+    "t": "combo",
+    "who": "พีช",
+    "name": "นักฆ่าเงา"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "combo",
+    "dmg": 24,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 74
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "bbkk"
+   },
+   {
+    "t": "ult",
+    "who": "bbkk",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "bbkk"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "power",
+    "dmg": 23,
+    "el": "water",
+    "mult": 1.5,
+    "crit": false,
+    "hpLeft": 51
+   },
+   {
+    "t": "block",
+    "who": "bbkk",
+    "from": "พีช",
+    "kind": "pet"
+   },
+   {
+    "t": "reflect",
+    "who": "bbkk",
+    "to": "พีช",
+    "dmg": 9,
+    "hpLeft": 138
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "พีช"
+   },
+   {
+    "t": "backstab",
+    "who": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "weapon",
+    "dmg": 24,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 27
+   },
+   {
+    "t": "meteor_hit",
+    "who": "bbkk"
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "ult",
+    "dmg": 71,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 67
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 56
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "bbkk"
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 18,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 38
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "pet",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 26
+   },
+   {
+    "t": "ult",
+    "who": "พีช",
+    "name": "เรียกอุกกาบาต"
+   },
+   {
+    "t": "meteor_call",
+    "who": "พีช"
+   },
+   {
+    "t": "round",
+    "n": 9,
+    "first": "bbkk"
+   },
+   {
+    "t": "backstab",
+    "who": "bbkk"
+   },
+   {
+    "t": "hit",
+    "who": "bbkk",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 21,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 5
+   },
+   {
+    "t": "meteor_hit",
+    "who": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "bbkk",
+    "kind": "ult",
+    "dmg": 78,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "bbkk"
+   }
+  ]
+ }
+}
