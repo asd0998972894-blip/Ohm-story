@@ -16,7 +16,7 @@ export function blobs(scene, n, { detail = 2, lo = 0x07060f, hi = 0x1f1836, rim 
     fragmentShader: `uniform vec3 lo, hi, rim, warm, L; uniform float gold, wr, dim, t, fade; varying vec3 vN, vP; varying float vS, vC;
       void main(){ vec3 V = normalize(cameraPosition - vP), F = normalize(cross(dFdx(vP), dFdy(vP))); if (dot(F, V) < 0.0) F = -F; vec3 n = normalize(mix(vN, F, 0.38)); float fr = pow(1.0 - max(dot(n, V), 0.0), 3.0), up = 0.5 + 0.5 * n.y, ao = smoothstep(-0.25, 0.85, vC);
         vec3 c = mix(lo, hi, up) * (0.65 + 0.6 * vS) * (0.30 + 0.70 * ao) * (0.35 + 0.65 * smoothstep(-0.5, 0.7, n.y)); c += rim * fr * up * up * (0.25 + 0.75 * ao) * (0.4 + 0.6 * vS); vec3 q = L - vP; float d = length(q); c += warm * max(dot(n, q / d) * 0.8 + 0.2, 0.0) / (1.0 + d * d / (wr * wr) * 3.0) * 0.26 * ao;
-        vec3 g = mix(vec3(0.80, 0.34, 0.10), vec3(1.65, 1.05, 0.42), up) * (0.75 + 0.3 * vS) * (0.6 + 0.4 * ao) + vec3(1.0, 0.62, 0.22) * fr; gl_FragColor = vec4(mix(c * dim, g, gold), fade); }` });
+        vec3 g = mix(vec3(0.62, 0.20, 0.10), vec3(1.18, 0.66, 0.20), up) * (0.72 + 0.3 * vS) * (0.5 + 0.5 * ao) + vec3(0.72, 0.42, 0.13) * fr; gl_FragColor = vec4(mix(c * dim, g, gold), fade); }` });
   const o = new THREE.InstancedMesh(g, m, n); o.frustumCulled = false; o.castShadow = false; for (let i = 0; i < n; i++) o.setMatrixAt(i, HIDE); scene.add(o);
   return { mesh: o, u, n, put(i, p, s, sy = s) { o.setMatrixAt(i, s > 0.001 ? M4.compose(p, Q.identity(), V(s, sy, s)) : HIDE); }, done() { o.instanceMatrix.needsUpdate = true; } };
 }

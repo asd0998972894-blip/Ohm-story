@@ -15,7 +15,7 @@ Object.assign(LOOK, {
   cabin: { key: [0xffd8a0, 1.5], hemi: [0xffcf98, 0x5a3a44, 0.78], rim: [0x90a8ff, 1.0], fill: [0x8a90d0, 0.45], fog: [0x5a4048, 0.0016], exp: 1.08, tint: [1.04, 0.99, 0.94], sat: 1.18, con: 1.09, lift: [0.018, 0.012, 0.022], bloom: 0.46, vig: 0.48 },
   dim: { key: [0x90a4e8, 0.8], hemi: [0x6272c0, 0x2a2238, 0.5], rim: [0x90a8ff, 1.2], fill: [0x5a64b0, 0.35], fog: [0x20244c, 0.0020], exp: 1.12, tint: [0.97, 0.98, 1.07], sat: 1.1, con: 1.1, lift: [0.010, 0.010, 0.034], bloom: 0.5, vig: 0.56 },
   void: { key: [0x9a90ff, 0.9], hemi: [0x5a48b0, 0x140e24, 0.7], rim: [0xa880ff, 2.6], fill: [0x4a40a0, 0.4], fog: [0x0a0618, 0.012], exp: 1.14, tint: [0.98, 0.96, 1.08], sat: 1.12, con: 1.14, lift: [0.008, 0.005, 0.026], bloom: 0.6, vig: 0.6 },
-  golden: { key: [0xffd890, 2.9], hemi: [0xffd8a8, 0x9a6a48, 1.25], rim: [0xffd070, 2.8], fill: [0xffb880, 0.7], fog: [0xe0a060, 0.0024], exp: 1.02, tint: [1.05, 1.0, 0.91], sat: 1.2, con: 1.07, lift: [0.028, 0.018, 0.016], bloom: 0.5, vig: 0.36 },
+  golden: { key: [0xffd8a0, 1.9], hemi: [0xffdcb8, 0x8a5a48, 0.95], rim: [0xffc860, 2.4], fill: [0xd8a0a0, 0.5], fog: [0xe09a58, 0.0022], exp: 0.90, tint: [1.03, 1.0, 0.95], sat: 1.34, con: 1.12, lift: [0.018, 0.010, 0.016], bloom: 0.26, vig: 0.40 },
   oldtime: { key: [0xffc878, 2.7], hemi: [0xffdcb0, 0x9a6a4a, 1.05], rim: [0xffd8a0, 2.2], fill: [0xc09a98, 0.45], fog: [0xe8b070, 0.0042], exp: 0.96, tint: [1.07, 0.99, 0.86], sat: 1.12, con: 1.06, lift: [0.034, 0.024, 0.016], bloom: 0.5, vig: 0.52 },
   morning: { key: [0xffe2b0, 3.3], hemi: [0xcfe6ff, 0x9ab070, 1.3], rim: [0xfff0d0, 1.5], fill: [0xb0c8ff, 0.55], fog: [0xf4dcc0, 0.0016], exp: 1.0, tint: [1.02, 1.0, 0.97], sat: 1.24, con: 1.08, lift: [0.012, 0.012, 0.024], bloom: 0.36, vig: 0.30 },
 });

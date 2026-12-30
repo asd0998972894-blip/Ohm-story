@@ -1,0 +1,4 @@
+// The order of the film: every line is FILE FROM TO (seconds of that scene's clock), in pieces of at most 4 seconds, on whole frames.
+import { LEN } from './vo_cues.js'; import { K3, K4, K5, K6, K7, K9, K10 } from './times.js';
+const f = (x) => Math.round(x * 30), L = [['s1', 0, LEN.s1], ['s2', 0, LEN.s2], ['s3', 0, K3.tunnel], ['s3b', K3.tunnel, K3.chase], ['s3', K3.chase, LEN.s3], ['s4', 0, K4.carry], ['s4b', K4.carry, K4.night], ['s4', K4.night, LEN.s4], ['s5', 0, K5.wall], ['s5b', K5.wall, LEN.s5], ['s6', 0, K6.hungry], ['s6b', K6.hungry, LEN.s6], ['s7', 0, K7.open], ['s7b', K7.open, LEN.s7], ['s8', 0, LEN.s8], ['s9b', 0, K9.out], ['s9', K9.out, LEN.s9], ['s10b', 0, K10.ring], ['s10', K10.ring, K10.hold], ['s10b', K10.hold, K10.stop], ['s10', K10.stop, LEN.s10], ['s11', 0, LEN.s11]];
+for (const [s, a, b] of L) for (let x = f(a); x < f(b); x += 120) console.log(s, (x / 30).toFixed(4), (Math.min(f(b), x + 120) / 30).toFixed(4));
