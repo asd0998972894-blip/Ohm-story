@@ -1,0 +1,454 @@
+{
+ "seed": "931069d0009d60c62d5be7c61214240f",
+ "trial": false,
+ "rolledAt": "2026-12-31T07:32:59.066Z",
+ "names": [
+  "เอวา",
+  "พีช"
+ ],
+ "rules": 3,
+ "baseHp": 200,
+ "viewer": null,
+ "viewerDmgBonus": 1,
+ "fighters": [
+  {
+   "name": "เอวา",
+   "pity": true,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "หุ่นยนต์",
+     "icon": "🤖",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "น้ำ",
+     "icon": "💧",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โล่",
+     "icon": "🛡️",
+     "tier": "C",
+     "weight": 16,
+     "index": 1,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  },
+  {
+   "name": "พีช",
+   "pity": true,
+   "combo": null,
+   "picks": [
+    {
+     "wheel": "race",
+     "title": "เผ่า",
+     "label": "หุ่นยนต์",
+     "icon": "🤖",
+     "tier": "U",
+     "weight": 9,
+     "index": 4,
+     "pity": false
+    },
+    {
+     "wheel": "power",
+     "title": "พลัง",
+     "label": "ไฟ",
+     "icon": "🔥",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "weapon",
+     "title": "อาวุธ",
+     "label": "โซ่ตะขอ",
+     "icon": "⛓️",
+     "tier": "C",
+     "weight": 15,
+     "index": 2,
+     "pity": false
+    },
+    {
+     "wheel": "pet",
+     "title": "คู่หู",
+     "label": "แมว",
+     "icon": "🐱",
+     "tier": "C",
+     "weight": 16,
+     "index": 0,
+     "pity": false
+    },
+    {
+     "wheel": "ult",
+     "title": "ท่าไม้ตาย",
+     "label": "ระเบิดพลัง",
+     "icon": "💣",
+     "tier": "R",
+     "weight": 6,
+     "index": 7,
+     "pity": true
+    }
+   ]
+  }
+ ],
+ "battle": {
+  "winner": "เอวา",
+  "byDecision": false,
+  "rounds": 8,
+  "final": {
+   "เอวา": 148,
+   "พีช": 0
+  },
+  "maxHp": {
+   "เอวา": 228,
+   "พีช": 228
+  },
+  "log": [
+   {
+    "t": "round",
+    "n": 1,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 221
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 11,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 217
+   },
+   {
+    "t": "round",
+    "n": 2,
+    "first": "พีช"
+   },
+   {
+    "t": "block",
+    "who": "เอวา",
+    "from": "พีช",
+    "kind": "power"
+   },
+   {
+    "t": "reflect",
+    "who": "เอวา",
+    "to": "พีช",
+    "dmg": 9,
+    "hpLeft": 212
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เอวา",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 213
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 54,
+    "el": "water",
+    "mult": 2.25,
+    "crit": true,
+    "hpLeft": 158
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "pet",
+    "dmg": 4,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 154
+   },
+   {
+    "t": "round",
+    "n": 3,
+    "first": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 147
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 13,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 200
+   },
+   {
+    "t": "round",
+    "n": 4,
+    "first": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 17,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 183
+   },
+   {
+    "t": "block",
+    "who": "เอวา",
+    "from": "พีช",
+    "kind": "pet"
+   },
+   {
+    "t": "reflect",
+    "who": "เอวา",
+    "to": "พีช",
+    "dmg": 9,
+    "hpLeft": 138
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 38,
+    "el": "water",
+    "mult": 2.25,
+    "crit": false,
+    "hpLeft": 100
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 95
+   },
+   {
+    "t": "round",
+    "n": 5,
+    "first": "พีช"
+   },
+   {
+    "t": "dodge",
+    "who": "เอวา",
+    "from": "พีช",
+    "kind": "weapon"
+   },
+   {
+    "t": "hook",
+    "who": "พีช",
+    "to": "เอวา"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เอวา",
+    "kind": "hook",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": true,
+    "hpLeft": 176
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 8,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 87
+   },
+   {
+    "t": "round",
+    "n": 6,
+    "first": "พีช"
+   },
+   {
+    "t": "ult",
+    "who": "พีช",
+    "name": "ระเบิดพลัง"
+   },
+   {
+    "t": "block",
+    "who": "เอวา",
+    "from": "พีช",
+    "kind": "ult"
+   },
+   {
+    "t": "reflect",
+    "who": "เอวา",
+    "to": "พีช",
+    "dmg": 9,
+    "hpLeft": 78
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 39,
+    "el": "water",
+    "mult": 2.25,
+    "crit": false,
+    "hpLeft": 39
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "pet",
+    "dmg": 5,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 34
+   },
+   {
+    "t": "round",
+    "n": 7,
+    "first": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เอวา",
+    "kind": "weapon",
+    "dmg": 12,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 164
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "weapon",
+    "dmg": 7,
+    "el": null,
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 27
+   },
+   {
+    "t": "round",
+    "n": 8,
+    "first": "พีช"
+   },
+   {
+    "t": "hit",
+    "who": "พีช",
+    "to": "เอวา",
+    "kind": "power",
+    "dmg": 16,
+    "el": "fire",
+    "mult": 1,
+    "crit": false,
+    "hpLeft": 148
+   },
+   {
+    "t": "block",
+    "who": "เอวา",
+    "from": "พีช",
+    "kind": "pet"
+   },
+   {
+    "t": "reflect",
+    "who": "เอวา",
+    "to": "พีช",
+    "dmg": 9,
+    "hpLeft": 18
+   },
+   {
+    "t": "hit",
+    "who": "เอวา",
+    "to": "พีช",
+    "kind": "power",
+    "dmg": 40,
+    "el": "water",
+    "mult": 2.25,
+    "crit": false,
+    "hpLeft": 0
+   },
+   {
+    "t": "ko",
+    "who": "พีช"
+   }
+  ]
+ }
+}

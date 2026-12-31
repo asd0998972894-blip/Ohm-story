@@ -76,7 +76,24 @@
      "winner": "พีช"
     }
    ]
+  },
+  {
+   "round": 3,
+   "seed": "488cba2f568d5afed07de54b1ad06f44",
+   "drawnAt": "2026-12-31T07:32:58.981Z",
+   "players": [
+    "เอวา",
+    "พีช"
+   ],
+   "matches": [
+    {
+     "id": "R3M1",
+     "a": "เอวา",
+     "b": "พีช",
+     "winner": "เอวา"
+    }
+   ]
   }
  ],
- "champion": null
+ "champion": "เอวา"
 }
