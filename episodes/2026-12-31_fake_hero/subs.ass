@@ -8,8 +8,8 @@ YCbCr Matrix: TV.709
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: glow,Loma,146,&H90000000,&H90000000,&H90000000,&HFF000000,-1,0,0,0,100,100,0,0,1,15,0,5,40,40,0,1
-Style: karaoke,Loma,146,&H0030D6FF,&H00FFFFFF,&H00260E14,&H80000000,-1,0,0,0,100,100,0,0,1,6,3,5,40,40,0,1
+Style: glow,Loma,186,&H90000000,&H90000000,&H90000000,&HFF000000,-1,0,0,0,100,100,0,0,1,24,0,5,40,40,0,1
+Style: karaoke,Loma,186,&H0030D6FF,&H00FFFFFF,&H00000000,&H60000000,-1,0,0,0,100,100,0,0,1,14,5,5,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -51,10 +51,12 @@ Dialogue: 0,0:00:10.48,0:00:10.90,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy
 Dialogue: 1,0:00:10.48,0:00:10.90,karaoke,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf20}อยู่{\kf19}บน
 Dialogue: 0,0:00:10.90,0:00:12.00,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ยอดต้นไม้ยักษ์
 Dialogue: 1,0:00:10.90,0:00:12.00,karaoke,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k5}{\kf23}ยอด{\kf34}ต้นไม้{\kf20}ยักษ์
-Dialogue: 0,0:00:12.00,0:00:12.69,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}พอมีสัตว์ประหลาด
-Dialogue: 1,0:00:12.00,0:00:12.69,karaoke,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf26}พอมี{\kf43}สัตว์ประหลาด
-Dialogue: 0,0:00:12.69,0:00:13.66,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}บินมาทีไร
-Dialogue: 1,0:00:12.69,0:00:13.66,karaoke,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf21}บิน{\kf14}มา{\kf41}ทีไร
+Dialogue: 0,0:00:12.00,0:00:12.33,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}พอมี
+Dialogue: 1,0:00:12.00,0:00:12.33,karaoke,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf26}พอมี
+Dialogue: 0,0:00:12.33,0:00:12.75,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}สัตว์ประหลาด
+Dialogue: 1,0:00:12.33,0:00:12.75,karaoke,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k1}{\kf43}สัตว์ประหลาด
+Dialogue: 0,0:00:12.75,0:00:13.66,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}บินมาทีไร
+Dialogue: 1,0:00:12.75,0:00:13.66,karaoke,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k2}{\kf21}บิน{\kf14}มา{\kf41}ทีไร
 Dialogue: 0,0:00:13.66,0:00:14.08,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}พี่กล้า
 Dialogue: 1,0:00:13.66,0:00:14.08,karaoke,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)}{\k8}{\kf40}พี่กล้า
 Dialogue: 0,0:00:14.08,0:00:14.61,glow,p2,0,0,0,,{\an5\pos(540,1490)\fscx86\fscy86\t(0,70,\fscx104\fscy104)\t(70,130,\fscx100\fscy100)\fad(40,0)\blur12}ก็จะก้าว
