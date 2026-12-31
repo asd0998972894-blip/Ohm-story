@@ -213,6 +213,7 @@ def sfx():
 def main():
     t0 = time.time(); vo = H0.narration(CUES); S.write(AUD / 'narration.wav', vo)
     with ProcessPoolExecutor(2) as ex: jm, js = ex.submit(music), ex.submit(sfx); mu, fx = jm.result(), js.result()
+    mu = np.tanh(mu / 2.1) * 2.1                                                                    # rounds off a few tall drum peaks, so that the music lies as high under the voice as in the other episodes
     fx = fx * H1.under(vo)
     S.write(AUD / 'music.wav', mu.T); S.write(AUD / 'sfx_bed.wav', fx.T)
     print(f'music and sfx {time.time() - t0:.0f}s, peaks: voice {np.abs(vo).max():.2f} music {np.abs(mu).max():.2f} sfx {np.abs(fx).max():.2f}')
