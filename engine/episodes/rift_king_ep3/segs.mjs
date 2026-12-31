@@ -1,0 +1,4 @@
+// The order of the film: every line is FILE FROM TO (seconds of that scene's clock), in pieces of at most 4 seconds, on whole frames.
+import { K1, K2, K3, K4, K5, K6, K7, K8, K9, K10 } from './times.js';
+const f = (x) => Math.round(x * 30), L = [['s1', 0, K1.len], ['s2a', 0, K2.grown], ['s2b', K2.grown, K2.ten], ['s2c', K2.ten, K2.same], ['s2d', K2.same, K2.see], ['s2e', K2.see, K2.power], ['s2f', K2.power, K2.go], ['s2g', K2.go, K2.len], ['s3', 0, K3.len], ['s4', 0, K4.since], ['s4b', K4.since, K4.want], ['s4', K4.want, K4.len], ['s5', 0, K5.len], ['s6', 0, K6.len], ['s7', 0, K7.len], ['s8', 0, K8.tell], ['s8b', K8.tell, K8.saw], ['s8c', K8.saw, K8.once], ['s8d', K8.once, K8.shard - 0.1], ['s8', K8.shard - 0.1, K8.len], ['s9', 0, K9.len], ['s10', 0, K10.len]];
+for (const [s, a, b] of L) for (let x = f(a); x < f(b); x += 120) console.log(s, (x / 30).toFixed(4), (Math.min(f(b), x + 120) / 30).toFixed(4));
