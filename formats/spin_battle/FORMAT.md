@@ -103,3 +103,4 @@
 | SS1 R1M3 (กติกา v3, **พอร์ชโตโต้** vs **เอวา**, ผู้ชนะ: เอวา เข้ารอบ 4 คน) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-29_spin_battle_viewers8/R1M3/` |
 | SS1 R2M1 รอบรองชนะเลิศ (กติกา v3, **นาย** vs **เอวา**, ผู้ชนะ: เอวา เข้ารอบชิง) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-29_spin_battle_viewers8/R2M1/` |
 | SS1 R2M2 รอบรองชนะเลิศ (กติกา v3, **พีช** vs **bbkk**, ผู้ชนะ: พีช เข้ารอบชิง) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-29_spin_battle_viewers8/R2M2/` |
+| SS1 R3M1 รอบชิงชนะเลิศ (กติกา v3, **เอวา** vs **พีช**, **แชมป์ SS1: เอวา**) | ✅ เสร็จ `final.mp4` | `episodes/2026-12-29_spin_battle_viewers8/R3M1/` |
