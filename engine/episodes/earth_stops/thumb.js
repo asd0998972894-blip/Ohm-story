@@ -1,0 +1,10 @@
+// Picture for the cover (no text): the ground has braked. Ohm hangs on to the lamp post like a flag, the dog in his backpack, while cars, carts and houses fly past him; the earth hangs huge in the sky.
+import * as W from './world.js'; import { K2 as K } from './times.js'; const { V, rig, EW, F, PI } = W;
+export default { duration: 1, mood: 'day', setup(ctx) { const S = W.createStreet(ctx), O = W.ohmActor(ctx, null), PD = W.packDog(O), D = W.khaitun(ctx.scene), G = new W.THREE.Group(); ctx.scene.add(G); const Ea = EW.createEarth(G, { R: 15, detail: 56, clouds: 1, relief: 0.022 }); const ds = EW.dustStorm(ctx.scene), ws = EW.windStreaks(ctx.scene); return { S, O, PD, D, G, Ea, ds, ws }; },
+  update(v, { camera }, { S, O, PD, D, G, Ea, ds, ws }) { const t = K.brake + 0.95, lx = W.LAMP.x, lz = W.LAMP.z, th = 1.12, y0 = 5.6, L = 6.05; S.show(true); S.update(t, K.brake, { homeAt: t - 1.15, lampAt: 1e9, look: ['day', 'dust', 0.10], lo: { fog: 0.5 } }); S.L.focus(-8, 2, 52); S.folk(t, () => null); for (let j = 0; j < 4; j++) S.cs.set(S.slot(j), 0, -999, 0.01);
+    // he hangs on the post, body blown out to the right, face to the camera
+    const lean = S.lamp.rotation.z, hx = lx + 0.55 - Math.sin(lean) * y0; O.root.visible = true;
+    O.place(t, hx + Math.sin(th) * L, lz + 0.6, 0, { torso: [-0.1, 0, 0], head: [-0.05, 0.05, -0.35], shoulderL: [-3.0, 0, -0.16], shoulderR: [-3.0, 0, 0.16], hipL: [0.5, 0, 0.25], hipR: [-0.35, 0, -0.2], kneeL: [0.5, 0, 0], kneeR: [0.9, 0, 0] }, 'scared', { y: y0 - Math.cos(th) * L, rz: th, blink: false }); PD.set(t, { show: false });
+    D.root.visible = true; D.set(t, { x: hx + 3.0, y: 6.6, z: lz + 2.2, ry: -0.9, wag: 1.2, head: [-0.15, 0.6, 0.25], jaw: 1, tongue: 1.3, ear: 1.6, phase: 0.6, amp: 1.2 }); D.root.rotation.z = 0.35;
+    G.position.set(3.2, 27.5, -70); Ea.set(t, { sun: [0.5, 0.6, 0.8], spin: 100.5, cloud: 1, thai: 0, city: 0, air: 0.8 }); ds.set(t, 0.35, V(-6, 0, -14), { size: 2.6 }); ws.set(t, 0.7, V(-6, 9, 4), { speed: 170 }); void F; void PI;
+    const c = { p: [-9.6, 5.0, 24], l: [-10.6, 6.9, 4], f: 44 }; rig(camera, [[0, c], [1, c]], 0); } };

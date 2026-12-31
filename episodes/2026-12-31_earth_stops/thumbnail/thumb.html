@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover for "จะเกิดอะไรขึ้นถ้าโลกหยุดหมุน" (1080x1920). Plate: plate.jpg from engine/episodes/earth_stops/thumb.js. Text stays clear of both faces. Screenshot: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #12060e; font-family: "Loma", sans-serif; font-weight: bold; position: relative; }
+  img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .line { position: absolute; left: 540px; white-space: nowrap; line-height: 1.3; }
+  .back { -webkit-text-stroke: 34px #14040c; color: #14040c; filter: drop-shadow(0 12px 0 #080206) drop-shadow(0 20px 26px rgba(8,0,6,0.7)); paint-order: stroke fill; stroke-linejoin: round; }
+  .t1 { font-size: 118px; top: 40px; transform: translateX(-50%) rotate(-2deg); } .t1.front { color: #fff; }
+  .t2 { font-size: 168px; top: 160px; transform: translateX(-50%) rotate(-2deg); } .t2.front { color: #ffe14a; }
+  .t3 { font-size: 148px; top: 1640px; transform: translateX(-50%) rotate(-2deg); } .t3.front { color: #ff2430; -webkit-text-stroke: 12px #fff; paint-order: stroke fill; }
+</style></head>
+<body><img src="plate.jpg">
+  <div class="line t1 back">จะเกิดอะไรขึ้นถ้า</div><div class="line t2 back">โลกหยุดหมุน</div><div class="line t3 back">รอดได้ที่เดียว!?</div>
+  <div class="line t1 front">จะเกิดอะไรขึ้นถ้า</div><div class="line t2 front">โลกหยุดหมุน</div><div class="line t3 front">รอดได้ที่เดียว!?</div>
+<script>const q = new URLSearchParams(location.search); if (q.get('plate')) document.querySelector('img').src = q.get('plate');
+window.box = () => [...document.querySelectorAll('.front')].map((e) => { const r = e.getBoundingClientRect(); return [e.className, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; });</script>
+</body></html>
