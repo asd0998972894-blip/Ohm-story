@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Cover for "บ้านที่มีคนเกิน" (1080x1920). Plate: plate.jpg from engine/episodes/count_the_house/thumb.js. Text stays clear of the faces. Screenshot: node make_thumb.mjs -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1080px; height: 1920px; overflow: hidden; background: #1a0a08; font-family: "Loma", sans-serif; font-weight: bold; position: relative; }
+  img { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .line { position: absolute; left: 540px; white-space: nowrap; line-height: 1.3; }
+  .back { -webkit-text-stroke: 34px #170806; color: #170806; filter: drop-shadow(0 12px 0 #0a0302) drop-shadow(0 20px 26px rgba(10,3,0,0.7)); paint-order: stroke fill; stroke-linejoin: round; }
+  .t1 { font-size: 150px; top: 60px; transform: translateX(-50%) rotate(-2deg); } .t1.front { color: #fff; } .t1 b { color: #58b4ff; }
+  .t2 { font-size: 196px; top: 1330px; transform: translateX(-50%) rotate(-2deg); } .t2.front { color: #ff2a2a; -webkit-text-stroke: 12px #fff; paint-order: stroke fill; }
+  .t3 { font-size: 118px; top: 1590px; transform: translateX(-50%) rotate(-2deg); } .t3.front { color: #ffe14a; }
+  .back b { color: inherit !important; }
+</style></head>
+<body><img src="plate.jpg">
+  <div class="line t1 back">บ้านนี้มี <b>4</b> คน</div><div class="line t2 back">แต่นับได้ 5!</div><div class="line t3 back">ใครคือคนที่เกิน?</div>
+  <div class="line t1 front">บ้านนี้มี <b>4</b> คน</div><div class="line t2 front">แต่นับได้ 5!</div><div class="line t3 front">ใครคือคนที่เกิน?</div>
+<script>const q = new URLSearchParams(location.search); if (q.get('plate')) document.querySelector('img').src = q.get('plate');
+window.box = () => [...document.querySelectorAll('.front')].map((e) => { const r = e.getBoundingClientRect(); return [e.className, Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; });</script>
+</body></html>

@@ -1,0 +1,2 @@
+# start,end,file,volume_db (self-made, see build_audio.py; the end lies after the film so that the last note is not faded)
+0,147.6667,/home/user/Ohm-story/episodes/2027-01-01_count_the_house/audio/music.wav,-14
