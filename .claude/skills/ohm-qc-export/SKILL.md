@@ -33,6 +33,6 @@ Exit code 1 = at least one FAIL. Fix and re-run before delivering.
 
 ## 3. Human review (always)
 Open the contact sheet and check every frame against `characters/ohm/ohm_character_bible.md` section 7:
-face, messy dark-brown hair, black jacket + light-grey hoodie, dog tag, black backpack, black cargo pants,
-black/white sneakers; watch only if the story uses it. Report the sheet path and the QC results to the user,
+half-closed ice-blue eyes, fluffy white-lavender hair, black coat with the tall collar over the mouth, plain block hands,
+wide black trousers, black boots; watch only if the story uses it. Report the sheet path and the QC results to the user,
 and ask for approval before calling the video final.

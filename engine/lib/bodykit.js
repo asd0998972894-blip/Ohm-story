@@ -102,30 +102,42 @@ export const hairOut = (p) => V(p.x, Math.max(0, p.y - 0.86) * 1.15, p.z + 0.03)
 // cap under the locks; edge(a) = how far down it reaches at compass angle a (radians from the crown)
 export function hairCap(color, edge, { out = 0.03, dark = 0.42, nj = 10, nk = 32, gap = 0.02 } = {}) { const P = []; for (let j = 0; j <= nj; j++) { const r = []; for (let k = 0; k <= nk; k++) { const a = -PI + k / nk * PI * 2; const q = hug(scalp(a, edge(a) * j / nj + 1e-4, out), gap); r.push([q.x, q.y, q.z]); } P.push(r); } const g = grid(P, { wrap: true, flip: true, color }); return tone(g, () => dark); }
 
-// OHM's hair: thick, almost black-brown locks in layers from the crown, tips flicking out, a loose fringe down to the brows.
+// OHM's hair: snow-white with violet shade, many thin pointed locks in fluffy layers, every tip flicking out, a long loose fringe over the eyes.
 // -> { back, front: [geometry...], fringe: [9 geometries] }   front = locks over the forehead (they cast no hard shadow on the face)
-export function messyHair({ color = 0x2e201c, hi = 0x64493e, seed = 4242 } = {}) {
+export function messyHair({ color = 0xbfbce8, hi = 0xe6e4fb, seed = 4242 } = {}) {
   const r = rng(seed), back = [], front = [], deg = PI / 180, J = (x) => (r() - 0.5) * 2 * x;
-  const run = (a0, a1, f0, f1, o) => { const pts = []; for (let i = 0; i <= 5; i++) { const s = i / 5, a = mix(a0, a1, s ** 1.4), f = mix(f0, f1, s), out = mix(o.o0, o.o1, s) + (o.lift ?? 0.05) * Math.sin(PI * s) + (o.flick ?? 0.1) * s ** 4; const q = scalp(a, f, out); q.y += (o.rise ?? 0) * s ** 4; pts.push(q); } return pts; };
-  const add = (pts, o) => (pts[5].z > 0.42 && Math.abs(pts[5].x) < 0.95 ? front : back).push(lock(pts, { out: hairOut, color, hi, seed: 1 + r() * 9, n: 10, ...o }));
-  back.push(hairCap(color, (a) => { const c = Math.cos(a); return c > 0.72 ? 1.02 : c > 0.25 ? mix(1.50, 1.02, smooth(0.25, 0.72, c)) : mix(1.50, 2.18, smooth(0.25, -0.85, c)); }));
-  // under layer: nape, over the ears, and down the temples
-  for (let i = 0; i < 21; i++) { const a = (58 + i * 12.2 + J(3)) * deg, b = Math.cos(a), low = b > 0.2 ? 1.80 : b > -0.35 ? 1.74 : 2.12, k = (i % 2) * 0.045; add(run(a, a + J(0.12), 1.05, low + J(0.10), { o0: 0.04 + k, o1: 0.08 + k, flick: 0.13, lift: 0.07 }), { w: 0.20 + r() * 0.05, h: 0.13, root: 0.35, grooves: 2 }); }
-  for (const s of [-1, 1]) for (const [a, f, w, u] of [[36, 1.62, 0.17, 0.05], [47, 1.86, 0.20, 0.09], [60, 1.74, 0.19, 0.12]]) add(run(s * a * deg, s * (a + 5) * deg, 0.80, f + J(0.06), { o0: 0.05, o1: 0.07, flick: u, lift: 0.06 }), { w, h: 0.13, root: 0.40, grooves: 2 });
-  // second under layer at the back, so the nape is not one straight curtain
-  for (let i = 0; i < 9; i++) { const a = (112 + i * 17 + J(5)) * deg; add(run(a, a + (i % 2 ? 0.22 : -0.18), 0.95, 1.88 + J(0.12), { o0: 0.13, o1: 0.15, flick: 0.17, lift: 0.08, rise: 0.03 }), { w: 0.20 + r() * 0.06, h: 0.15, root: 0.42, grooves: 3 }); }
-  // middle layer: every second lock lies on top of its neighbours
-  for (let i = 0; i < 20; i++) { const a = (42 + i * 14.6 + J(5)) * deg, k = (i % 2) * 0.06; add(run(a, a + (i % 2 ? 0.30 : -0.24) + J(0.16), 0.66 + J(0.08), 1.56 + J(0.20), { o0: 0.12 + k, o1: 0.17 + k, flick: 0.24 + J(0.06), lift: 0.11, rise: 0.07 }), { w: 0.23 + r() * 0.07, h: 0.17, root: 0.48, grooves: 3 }); }
-  // upper layer
-  for (let i = 0; i < 16; i++) { const a = (i * 22.5 + 6 + J(6)) * deg, fr = Math.cos(a) > 0.55, k = (i % 2) * 0.06 + (fr ? 0.04 : 0); add(run(a, a + (i % 2 ? 0.40 : -0.32) + J(0.16), 0.24 + J(0.06), (fr ? 1.10 : 1.24) + J(0.13), { o0: 0.19 + k, o1: 0.23 + k, flick: (fr ? 0.10 : 0.25) + J(0.06), lift: 0.14, rise: fr ? 0 : 0.12 }), { w: 0.24 + r() * 0.08, h: 0.19, root: 0.72, grooves: 3 }); }
-  // crown whorl
-  for (let i = 0; i < 9; i++) { const a = (i * 40 + 14 + J(9)) * deg, k = (i % 2) * 0.05; add(run(a, a + 0.62 + J(0.2), 0.03, (Math.cos(a) > 0.3 ? 0.94 : 0.78) + J(0.12), { o0: 0.28 + k, o1: 0.31 + k, flick: Math.cos(a) > 0.3 ? 0.08 : 0.21, lift: 0.17, rise: Math.cos(a) > 0.3 ? 0 : 0.13 }), { w: 0.23 + r() * 0.06, h: 0.19, root: 0.88, grooves: 3 }); }
-  // stray tufts that break the outline
-  for (const [a, f0, f1, u, w] of [[24, 0.1, 0.52, 0.27, 0.14], [138, 0.12, 0.58, 0.24, 0.13], [205, 0.1, 0.5, 0.28, 0.14], [318, 0.12, 0.56, 0.25, 0.13], [84, 0.5, 1.10, 0.25, 0.13], [262, 0.5, 1.12, 0.26, 0.13], [178, 0.7, 1.30, 0.22, 0.13], [118, 0.9, 1.52, 0.24, 0.12], [240, 0.9, 1.50, 0.24, 0.12]]) add(run(a * deg, a * deg + 0.35, f0, f1, { o0: 0.25, o1: 0.29, flick: u, lift: 0.10, rise: 0.15 }), { w, h: 0.12, root: 0.85, grooves: 2, tip: 1.3 });
-  // fringe: [root x, middle x, tip x, tip y, half width, forward]: strands lean both ways and cross, like hair pushed aside by hand
-  const F = [[-0.60, -0.74, -0.80, 0.62, 0.17, -0.06], [-0.34, -0.60, -0.62, 0.86, 0.20, 0.08], [-0.10, -0.40, -0.45, 1.00, 0.20, 0.15], [0.04, -0.12, -0.02, 0.74, 0.19, 0.19], [-0.16, -0.20, -0.27, 0.84, 0.19, 0.07], [0.10, 0.20, 0.12, 0.92, 0.19, 0.12], [0.16, 0.44, 0.40, 0.96, 0.21, 0.17], [0.36, 0.62, 0.66, 0.84, 0.20, 0.08], [0.60, 0.75, 0.80, 0.64, 0.17, -0.06]];
-  const fringe = F.map(([x0, xm, x1, y1, w, fw], i) => lock([V(x0 * 0.55, 1.66 + Math.max(0, fw) * 0.5, 0.20), V(mix(x0, xm, 0.30), 1.66 + fw * 0.5, 0.58), V(mix(x0, xm, 0.72), 1.45, 0.89 + fw * 0.6), V(xm, mix(1.45, y1, 0.50), 0.95 + fw * 0.5), V(x1, y1, 0.87 + fw * 0.45)], { out: (p) => V(p.x * 0.55, Math.max(0, p.y - 1.25) * 1.6, 1).normalize(), w: w * 1.12, h: 0.15, color, hi, root: 0.6, grooves: 3, seed: i * 1.7 + 1, n: 12, tip: 1.45 }));
-  return { back, front, fringe };
+  const run = (a0, a1, f0, f1, o) => { const pts = []; for (let i = 0; i <= 5; i++) { const s = i / 5, a = mix(a0, a1, s ** 1.4), f = mix(f0, f1, s), out = mix(o.o0, o.o1, s) + (o.lift ?? 0.05) * Math.sin(PI * s) + (o.flick ?? 0.1) * s ** 2.7; const q = scalp(a, f, out, { lean: mix(-0.10, -0.26, smooth(0.5, 1.1, f)) }); q.y += (o.rise ?? 0) * s ** 3.4; pts.push(q); } return pts; };
+  const add = (pts, o) => (pts[5].z > 0.42 && Math.abs(pts[5].x) < 0.95 ? front : back).push(lock(pts, { out: hairOut, color, hi, seed: 1 + r() * 9, n: 9, m: 6, grooves: 2, tip: 1.25, ...o }));
+  back.push(hairCap(color, (a) => { const c = Math.cos(a); return c > 0.72 ? 1.02 : c > 0.25 ? mix(1.50, 1.02, smooth(0.25, 0.72, c)) : mix(1.50, 1.84, smooth(0.25, -0.85, c)); }, { dark: 0.62 }));
+  // n locks round the head from compass angle a0 to a1 (degrees); every lock leans left or right of its neighbours
+  const ring = (n, a0, a1, f0, f1, o) => { for (let i = 0; i < n; i++) { const a = (mix(a0, a1, n > 1 ? i / (n - 1) : 0) + J(4)) * deg, c = Math.cos(a), k = (i % 3) * 0.035, v = (x) => (typeof x === 'function' ? x(c) : x), side = (i % 2 ? 1 : -1); add(run(a, a + side * (o.lean ?? 0.2) + J(0.14), v(f0) + J(0.06), v(f1) + J(o.jf ?? 0.12), { o0: o.o0 + k, o1: o.o1 + k, flick: v(o.flick) + J(0.06), lift: o.lift, rise: v(o.rise ?? 0) + J(0.03) }), { w: o.w * (0.8 + r() * 0.45), h: o.h ?? 0.10, root: o.root ?? 0.72 }); } };
+  // nape and sides, close to the head; short at the neck so the high collar stays free
+  ring(30, 52, 308, 1.05, (c) => (c > 0.2 ? 1.84 : c > -0.35 ? 1.72 : 1.74), { o0: 0.04, o1: 0.05, flick: 0.12, lift: 0.06, lean: 0.10, w: 0.135, root: 0.62, jf: 0.09 });
+  for (const s of [-1, 1]) for (const [a, f, w, u] of [[36, 1.66, 0.11, 0.04], [42, 1.90, 0.10, 0.06], [50, 1.98, 0.12, 0.08], [58, 1.80, 0.12, 0.13], [66, 1.92, 0.11, 0.12]]) add(run(s * a * deg, s * (a + 4) * deg, 0.80, f + J(0.05), { o0: 0.05, o1: 0.07, flick: u, lift: 0.06 }), { w, h: 0.09, root: 0.66 });
+  // the fluffy outline: layer over layer, each one a little higher, with tips that turn up and out
+  ring(26, 48, 312, 0.90, (c) => (c < -0.3 ? 1.56 : 1.62), { o0: 0.12, o1: 0.16, flick: 0.34, lift: 0.10, lean: 0.24, rise: 0.06, w: 0.155, root: 0.72 });
+  ring(26, 42, 318, 0.66, 1.38, { o0: 0.20, o1: 0.24, flick: 0.42, lift: 0.12, lean: 0.30, rise: (c) => (c > 0.3 ? 0.05 : 0.12), w: 0.165, root: 0.78 });
+  ring(24, 50, 310, 0.44, 1.12, { o0: 0.28, o1: 0.31, flick: 0.34, lift: 0.14, lean: 0.38, rise: 0.03, w: 0.170, root: 0.84 });
+  // over the forehead: clumps that start at the crown, fan out to both sides and end free above the fringe, row over row
+  for (const [n, f0, f1, o, u, w] of [[13, 0.34, 1.46, 0.13, 0.09, 0.15], [12, 0.24, 1.30, 0.20, 0.14, 0.16], [11, 0.14, 1.10, 0.28, 0.17, 0.165], [9, 0.06, 0.84, 0.35, 0.18, 0.165]]) for (let i = 0; i < n; i++) { const k = i / (n - 1) * 2 - 1, e = Math.abs(k), side = i % 2 ? 1 : -1; add(run(k * 52 * deg + J(0.08), (k * 76 + side * 13 * (1 - e * 0.5)) * deg + J(0.10), f0 + J(0.04), f1 + J(0.10) - 0.06 * e, { o0: o, o1: o, flick: u + (f1 > 1.2 ? 0.16 : -0.04) * e + J(0.04), lift: 0.10, rise: f1 > 1.2 ? 0.03 + 0.08 * e : 0 }), { w: w * (0.85 + r() * 0.35), h: 0.11, root: 0.86, n: 11, m: 8, grooves: 3, tip: 1.05 }); }
+  ring(15, 60, 300, 0.20, 0.84, { o0: 0.36, o1: 0.36, flick: 0.24, lift: 0.17, lean: 0.52, rise: 0.02, w: 0.175, root: 0.88 });
+  ring(12, 10, 340, 0.02, (c) => (c > 0.3 ? 0.80 : 0.70), { o0: 0.42, o1: 0.42, flick: 0.20, lift: 0.18, lean: 0.70, rise: 0.02, w: 0.185, root: 0.94 });
+  // single tufts that break the outline
+  for (const [a, f0, f1, u, w, up] of [[40, 0.05, 0.62, 0.20, 0.10, 0.03], [318, 0.05, 0.58, 0.20, 0.10, 0.04], [150, 0.06, 0.60, 0.20, 0.10, 0.04], [215, 0.05, 0.60, 0.20, 0.10, 0.03], [62, 0.6, 1.16, 0.36, 0.09, 0.08], [88, 0.8, 1.40, 0.38, 0.09, 0.04], [108, 0.7, 1.24, 0.35, 0.09, 0.10], [132, 0.9, 1.48, 0.35, 0.09, 0.05], [160, 0.7, 1.28, 0.32, 0.09, 0.10], [184, 0.9, 1.52, 0.32, 0.09, 0.05], [208, 0.7, 1.26, 0.33, 0.09, 0.10], [232, 0.9, 1.46, 0.36, 0.09, 0.05], [254, 0.7, 1.22, 0.35, 0.09, 0.10], [274, 0.8, 1.42, 0.38, 0.09, 0.04], [298, 0.6, 1.14, 0.36, 0.09, 0.08]]) add(run(a * deg, a * deg + 0.30, f0, f1, { o0: 0.34, o1: 0.38, flick: u, lift: 0.12, rise: up }), { w, h: 0.08, root: 0.88 });
+  // fringe: nine bundles from the crown down to the eyes, sweeping both ways and crossing, every tip hooked: [root x, middle x, tip x, tip y, half width, forward, hook of the tip]
+  const strand = ([x0, xm, x1, y1, w, fw, hk], i) => lock([V(x0 * 0.5, 1.76 + fw * 0.3, 0.10), V(mix(x0, xm, 0.25) * 0.95, 1.76 + fw * 0.2, 0.46), V(mix(x0, xm, 0.72), 1.53 + fw * 0.1, 0.82 + fw * 0.4), V(xm * 1.03, mix(1.50, y1, 0.48), 0.92 + fw * 0.4), V(mix(xm, x1, 0.72), mix(1.50, y1, 0.82), 0.87 + fw * 0.4), V(x1 + hk, y1, 0.84 + fw * 0.45)], { out: (p) => V(p.x * 0.6, Math.max(0, p.y - 1.25) * 1.7, 1).normalize(), w, h: 0.09, color, hi, root: 0.82, full: 0.30, grooves: 3, seed: i * 1.7 + 1, n: 14, m: 8, tip: 1.05 });
+  const F = [
+    [[-0.46, -0.84, -0.90, 0.42, 0.15, -0.06, -0.06], [-0.30, -0.74, -0.86, 0.72, 0.14, 0.04, -0.14], [-0.40, -0.72, -0.68, 0.56, 0.11, 0.00, 0.06]],
+    [[-0.20, -0.56, -0.80, 0.90, 0.15, 0.12, -0.12], [-0.40, -0.60, -0.56, 0.78, 0.13, 0.06, 0.08], [0.02, -0.40, -0.66, 1.06, 0.12, 0.20, -0.10]],
+    [[-0.28, -0.46, -0.40, 0.84, 0.13, 0.08, 0.10], [0.04, -0.28, -0.46, 0.90, 0.13, 0.17, -0.10]],
+    [[-0.06, -0.24, -0.20, 0.70, 0.13, 0.06, 0.08], [0.10, -0.10, -0.24, 0.84, 0.12, 0.17, -0.08], [-0.20, -0.16, -0.02, 0.90, 0.11, 0.22, 0.10]],
+    [[-0.10, -0.06, 0.02, 0.56, 0.12, 0.08, 0.07], [0.14, 0.08, -0.04, 0.70, 0.12, 0.14, -0.09]],
+    [[0.00, 0.12, 0.20, 0.74, 0.13, 0.10, 0.08], [0.22, 0.24, 0.14, 0.86, 0.12, 0.18, -0.08], [-0.06, 0.20, 0.36, 0.98, 0.11, 0.23, 0.10]],
+    [[0.10, 0.36, 0.48, 0.87, 0.14, 0.11, 0.10], [0.34, 0.44, 0.34, 0.84, 0.12, 0.06, -0.08]],
+    [[0.10, 0.52, 0.74, 0.94, 0.14, 0.15, 0.14], [0.36, 0.62, 0.62, 0.74, 0.14, 0.06, -0.06], [0.24, 0.66, 0.84, 0.78, 0.13, 0.08, 0.12]],
+    [[0.46, 0.84, 0.90, 0.44, 0.15, -0.06, 0.06], [0.42, 0.74, 0.72, 0.54, 0.12, 0.00, -0.06]]];
+  const fluff = (g, k) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) - HC.y; p.setXYZ(i, p.getX(i) * k, HC.y + y * (y > 0 ? 1.20 : 1), HC.z + (p.getZ(i) - HC.z) * k); } }; back.forEach((g, i) => fluff(g, i ? 0.99 : 1.02)); front.forEach((g) => fluff(g, 1.01));      // round and tall like the reference: 1.8 x the head wide
+  let q = 0; return { back, front, fringe: F.map((b) => merge(b.map((s) => strand(s, q++)))) };
 }
 
 // Ohm's own hair in another colour, for a character built from him (his older self, a double): hair = the hair group of createOhm(). Returns its material.

@@ -17,7 +17,7 @@ node render.mjs <shot.js> still.png --still 2.5    # ภาพนิ่ง ณ �
 ## โครงสร้าง
 | ไฟล์ | หน้าที่ |
 |---|---|
-| `lib/ohm.js` | โมเดลโอม (ชุดล็อกตาม character bible), rig ข้อต่อ, สีหน้า 9 แบบ, นาฬิกาเป็นตัวเลือก (`createOhm({ watch: true })`) |
+| `lib/ohm.js` | โมเดลโอม (ชุดล็อกตาม character bible), rig ข้อต่อ, สีหน้า 9 แบบ, ตาเรืองแสง (`face.glow(0..1)`), นาฬิกาเป็นตัวเลือก (`createOhm({ watch: true })`) ผ้าอยู่ใน `lib/ohm_coat.js` หน้าอยู่ใน `lib/ohm_face.js` |
 | `lib/sculpt.js` | เครื่องมือปั้น: ผ้ามีรอยพับ (`loft`, `folds`), ช่อผม (`lock`), ตะเข็บ (`stitches`, `seam`), กล่องขอบมน (`rbox`), แสงเงาที่ระบายลงบนผิว (`shade`, `occlude`) **สีอยู่ใน attribute `color` ของ geometry ห้ามลบทิ้ง ไม่งั้นชิ้นนั้นจะดำ** |
 | `lib/bodykit.js` | ชิ้นส่วนที่ทุกตัวละครใช้ร่วมกัน: หัวขอบมน, หน้าและสีหน้า (`createFace`), ผม (`messyHair`, `spikyHair`, `dyeHair`), มือมีนิ้ว (`fist`), แขนขา รองเท้า |
 | `lib/actions.js` | ท่าทาง (`POSES`), การเดินและวิ่ง (`walk` ก้าวครบรอบ = เดินไป 3.7 หน่วย เท้าจะไม่ไถล), การหายใจ (`idle`), กะพริบตา, easing, keyframe **มือในท่า:** `openR`/`openL: [0..1, หมุนฝ่ามือ, งอข้อมือ]` = แบมือ, `pointR`/`pointL` = ชี้นิ้ว (มือที่ถือของอยู่จะกำเสมอ) |
